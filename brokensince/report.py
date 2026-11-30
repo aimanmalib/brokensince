@@ -342,7 +342,7 @@ def case(n: int, runs: dict[str, dict], releases: list[str], loc: dict) -> str:
         ag = x.get("agent") or {}
         parts.append(f'<section class="arm-run"><h2>{t(loc, "arm_live" if key.startswith("live") else "arm_" + key.rsplit("-", 1)[1])}: {verdict(x, loc)}</h2>'
                      f'<p class="proof">{proof_text(x, loc)} {since_text(x, loc)}</p>{strip(x, releases, loc)}'
-                     f'<p class="note">{t(loc, "cost_line", tin=ag.get("tokens_in", 0), tout=ag.get("tokens_out", 0), turns=ag.get("turns"), secs=x.get("seconds"))}</p>'
+                     f'<p class="note">{t(loc, "cost_line", tin=ag.get("tokens_in", 0), tout=ag.get("tokens_out", 0), turns=ag.get("turns") or 0, secs=x.get("seconds"))}</p>'
                      + (f'<p>{t(loc, "dup_named", n=x["duplicate_of"])}</p>' if x.get("duplicate_of") else "")
                      + (f'<h3>{t(loc, "test_title")}</h3><pre><code>{esc(x["test_code"])}</code></pre>' if x.get("test_code") else "")
                      + (f'<h3>{t(loc, "explain_title")}</h3><p>{esc(x["explanation"])}</p>' if x.get("explanation") else "")

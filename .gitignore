@@ -5,3 +5,7 @@ __pycache__/
 state/
 runs/
 eval/cache/
+video/work/
+video/out/
+video/*.mp4
+video/.hyperframes/

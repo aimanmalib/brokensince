@@ -1,0 +1,149 @@
+<!doctype html>
+<!-- SUMBER untuk susun.py → index.tmpl → (pakej video bina) index.html. Ubah rupa di sini; masa/teks di filem.json. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+
+:root { --aksen: #3b3fb6; --dakwat: #141922; --fon-mono: ui-monospace, monospace; --fon-paparan: system-ui, sans-serif; --fon-teks: system-ui, sans-serif; --garis: #d9dee6; --latar: #ffffff; --lembut: #4a5566; }
+</style>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--latar); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--latar); color: var(--dakwat); font-family: var(--fon-teks); }
+      .scene { position: absolute; inset: 0; overflow: hidden; background: var(--latar); }
+      .card { display: flex; flex-direction: column; justify-content: center; padding: 0 160px; }
+      .tajuk { font: 800 150px/1 var(--fon-paparan); letter-spacing: -0.03em; }
+      .slogan { font: 500 54px/1.25 var(--fon-teks); color: var(--aksen); margin-top: 36px; max-width: 1400px; }
+      .url { font: 500 42px/1 var(--fon-mono); color: var(--aksen); margin-top: 48px; }
+      .halus { position: absolute; left: 160px; bottom: 150px; font: 500 28px/1.35 var(--fon-mono); color: var(--lembut); max-width: 1500px; }
+      .garis-aksen { width: 160px; height: 10px; background: var(--aksen); margin-bottom: 40px; }
+      .shot .label { position: absolute; left: 210px; top: 44px; font: 700 46px/1.1 var(--fon-paparan); letter-spacing: -0.01em; }
+      .shot .frame { position: absolute; left: 210px; top: 118px; width: 1500px; padding: 28px; overflow: hidden; border-radius: 18px;
+        background: #fff; border: 2px solid var(--garis); box-shadow: 0 18px 50px rgba(20, 25, 34, .14); }
+      .shot .frame img { display: block; width: 1444px; height: auto; }
+      .cap { position: absolute; left: 0; right: 0; bottom: 40px; text-align: center; z-index: 50; }
+      .cap span { display: inline-block; font: 600 40px/1.25 var(--fon-teks); color: #fff; background: rgba(10,12,15,.84); padding: 8px 22px 10px; border-radius: 10px; max-width: 1600px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="152.54" data-width="1920" data-height="1080">
+      <div id="s-intro" class="clip scene card" data-start="0" data-duration="3.2" data-track-index="1" data-track-kind="graphics"><div class="garis-aksen"></div><div class="tajuk">BrokenSince</div><div class="slogan">pandas bug reports, reproduced and dated.</div></div>
+      <div id="s-buka" class="clip scene shot" data-start="3.2" data-duration="11.13" data-track-index="1" data-track-kind="graphics"><div class="label">A real pandas bug report</div><div class="frame" style="height: 757px"><img id="i-buka" src="assets/buka.png" alt=""></div></div>
+      <div id="s-masalah" class="clip scene shot" data-start="14.33" data-duration="11.37" data-track-index="1" data-track-kind="graphics"><div class="label">Triage today: by hand</div><div class="frame" style="height: 757px"><img id="i-masalah" src="assets/masalah.png" alt=""></div></div>
+      <div id="s-apa" class="clip scene shot" data-start="25.7" data-duration="7.29" data-track-index="1" data-track-kind="graphics"><div class="label">BrokenSince</div><div class="frame" style="height: 361px"><img id="i-apa" src="assets/tajuk.png" alt=""></div></div>
+      <div id="s-sie" class="clip scene shot" data-start="32.99" data-duration="12.23" data-track-index="1" data-track-kind="graphics"><div class="label">SIE: typed record + decision</div><div class="frame" style="height: 800px"><img id="i-sie" src="assets/sie.png" alt=""></div></div>
+      <div id="s-claude" class="clip scene shot" data-start="45.21" data-duration="9.12" data-track-index="1" data-track-kind="graphics"><div class="label">Claude: one minimal pytest</div><div class="frame" style="height: 297px"><img id="i-claude" src="assets/claude.png" alt=""></div></div>
+      <div id="s-bukti" class="clip scene shot" data-start="54.33" data-duration="12.65" data-track-index="1" data-track-kind="graphics"><div class="label">The harness checks the work</div><div class="frame" style="height: 254px"><img id="i-bukti" src="assets/bukti.png" alt=""></div></div>
+      <div id="s-kes1" class="clip scene shot" data-start="66.98" data-duration="12.72" data-track-index="1" data-track-kind="graphics"><div class="label">Case 1 · regression #71567</div><div class="frame" style="height: 800px"><img id="i-kes1" src="assets/kes1.png" alt=""></div></div>
+      <div id="s-kes2" class="clip scene shot" data-start="79.7" data-duration="12.31" data-track-index="1" data-track-kind="graphics"><div class="label">Case 2 · messiest report #65778</div><div class="frame" style="height: 800px"><img id="i-kes2" src="assets/kes2.png" alt=""></div></div>
+      <div id="s-kes3" class="clip scene shot" data-start="92.01" data-duration="12.49" data-track-index="1" data-track-kind="graphics"><div class="label">Case 3 · open issue #72413</div><div class="frame" style="height: 800px"><img id="i-kes3" src="assets/kes3.png" alt=""></div></div>
+      <div id="s-tidakpasti" class="clip scene shot" data-start="104.5" data-duration="9.85" data-track-index="1" data-track-kind="graphics"><div class="label">Not sure? It says so</div><div class="frame" style="height: 502px"><img id="i-tidakpasti" src="assets/tidakpasti.png" alt=""></div></div>
+      <div id="s-sekat" class="clip scene shot" data-start="114.35" data-duration="10.63" data-track-index="1" data-track-kind="graphics"><div class="label">Unsafe code: blocked</div><div class="frame" style="height: 528px"><img id="i-sekat" src="assets/sekat.png" alt=""></div></div>
+      <div id="s-angka" class="clip scene shot" data-start="124.98" data-duration="15.83" data-track-index="1" data-track-kind="graphics"><div class="label">Measured, with and without SIE</div><div class="frame" style="height: 800px"><img id="i-angka" src="assets/angka.png" alt=""></div></div>
+      <div id="s-tutup" class="clip scene card" data-start="140.82" data-duration="11.72" data-track-index="1" data-track-kind="graphics"><div class="garis-aksen"></div><div id="tutup-tajuk" class="tajuk">BrokenSince</div><div id="tutup-url" class="url">github.com/aimanmalib/brokensince</div><div class="halus">Voice: AI clone of the author&#x27;s own voice. Built with Claude Code; agent uses Claude + SIE.</div></div>
+      <div id="captions" data-track-kind="captions">
+        <div id="cap-buka-0" class="clip cap" data-start="3.45" data-duration="3.64" data-track-index="30"><span>pandas closed 1,260 bug reports this year.</span></div>
+        <div id="cap-buka-1" class="clip cap" data-start="7.10" data-duration="3.13" data-track-index="30"><span>Every one was triaged by hand.</span></div>
+        <div id="cap-masalah-0" class="clip cap" data-start="14.58" data-duration="0.79" data-track-index="30"><span>Read a long issue.</span></div>
+        <div id="cap-masalah-1" class="clip cap" data-start="15.38" data-duration="1.74" data-track-index="30"><span>Rebuild the reporter's setup.</span></div>
+        <div id="cap-masalah-2" class="clip cap" data-start="17.13" data-duration="0.86" data-track-index="30"><span>Try the snippet.</span></div>
+        <div id="cap-masalah-3" class="clip cap" data-start="18.00" data-duration="1.69" data-track-index="30"><span>Hunt for duplicates.</span></div>
+        <div id="cap-masalah-4" class="clip cap" data-start="19.70" data-duration="1.90" data-track-index="30"><span>Ask for what's missing.</span></div>
+        <div id="cap-apa-0" class="clip cap" data-start="25.95" data-duration="1.69" data-track-index="30"><span>BrokenSince does that work,</span></div>
+        <div id="cap-apa-1" class="clip cap" data-start="27.65" data-duration="1.24" data-track-index="30"><span>and proves it.</span></div>
+        <div id="cap-sie-0" class="clip cap" data-start="33.24" data-duration="1.40" data-track-index="30"><span>SIE reads the report first: a typed</span></div>
+        <div id="cap-sie-1" class="clip cap" data-start="34.65" data-duration="2.13" data-track-index="30"><span>record, a go or no-go decision,</span></div>
+        <div id="cap-sie-2" class="clip cap" data-start="36.79" data-duration="4.35" data-track-index="30"><span>duplicates, and the closest existing test.</span></div>
+        <div id="cap-claude-0" class="clip cap" data-start="45.46" data-duration="2.37" data-track-index="30"><span>Then Claude writes one small pytest,</span></div>
+        <div id="cap-claude-1" class="clip cap" data-start="47.84" data-duration="1.10" data-track-index="30"><span>and runs it in a sandbox with</span></div>
+        <div id="cap-claude-2" class="clip cap" data-start="48.95" data-duration="1.29" data-track-index="30"><span>no network.</span></div>
+        <div id="cap-bukti-0" class="clip cap" data-start="54.58" data-duration="1.26" data-track-index="30"><span>The model's word is not proof.</span></div>
+        <div id="cap-bukti-1" class="clip cap" data-start="55.85" data-duration="2.96" data-track-index="30"><span>The harness re-runs the test: it must</span></div>
+        <div id="cap-bukti-2" class="clip cap" data-start="58.82" data-duration="1.63" data-track-index="30"><span>fail on the reported release,</span></div>
+        <div id="cap-bukti-3" class="clip cap" data-start="60.46" data-duration="1.84" data-track-index="30"><span>and pass on the release that fixed</span></div>
+        <div id="cap-bukti-4" class="clip cap" data-start="62.31" data-duration="0.60" data-track-index="30"><span>it.</span></div>
+        <div id="cap-kes1-0" class="clip cap" data-start="67.23" data-duration="1.56" data-track-index="30"><span>Case one, a regression.</span></div>
+        <div id="cap-kes1-1" class="clip cap" data-start="68.80" data-duration="2.54" data-track-index="30"><span>Issue 71567 fails on 3.1.0 and passes</span></div>
+        <div id="cap-kes1-2" class="clip cap" data-start="71.35" data-duration="0.60" data-track-index="30"><span>on 3.0.6.</span></div>
+        <div id="cap-kes1-3" class="clip cap" data-start="71.90" data-duration="1.59" data-track-index="30"><span>Broken since 3.1.0,</span></div>
+        <div id="cap-kes1-4" class="clip cap" data-start="73.50" data-duration="2.11" data-track-index="30"><span>confirmed twice.</span></div>
+        <div id="cap-kes2-0" class="clip cap" data-start="79.95" data-duration="2.07" data-track-index="30"><span>Case two, the messiest report in the</span></div>
+        <div id="cap-kes2-1" class="clip cap" data-start="82.03" data-duration="0.60" data-track-index="30"><span>set.</span></div>
+        <div id="cap-kes2-2" class="clip cap" data-start="82.47" data-duration="1.05" data-track-index="30"><span>SIE pulls the version,</span></div>
+        <div id="cap-kes2-3" class="clip cap" data-start="83.53" data-duration="2.12" data-track-index="30"><span>the error and the code out of</span></div>
+        <div id="cap-kes2-4" class="clip cap" data-start="85.66" data-duration="2.27" data-track-index="30"><span>over 6,000 characters.</span></div>
+        <div id="cap-kes3-0" class="clip cap" data-start="92.26" data-duration="1.96" data-track-index="30"><span>Case three, an open issue from this</span></div>
+        <div id="cap-kes3-1" class="clip cap" data-start="94.23" data-duration="0.60" data-track-index="30"><span>week.</span></div>
+        <div id="cap-kes3-2" class="clip cap" data-start="94.64" data-duration="1.17" data-track-index="30"><span>Reproduced on 3.1.1,</span></div>
+        <div id="cap-kes3-3" class="clip cap" data-start="95.82" data-duration="1.03" data-track-index="30"><span>and a reply drafted.</span></div>
+        <div id="cap-kes3-4" class="clip cap" data-start="96.86" data-duration="3.54" data-track-index="30"><span>Not posted: a maintainer decides.</span></div>
+        <div id="cap-tidakpasti-0" class="clip cap" data-start="104.75" data-duration="1.33" data-track-index="30"><span>When it can't reproduce,</span></div>
+        <div id="cap-tidakpasti-1" class="clip cap" data-start="106.09" data-duration="0.69" data-track-index="30"><span>it says so,</span></div>
+        <div id="cap-tidakpasti-2" class="clip cap" data-start="106.79" data-duration="1.23" data-track-index="30"><span>and says what is missing.</span></div>
+        <div id="cap-tidakpasti-3" class="clip cap" data-start="108.03" data-duration="2.22" data-track-index="30"><span>It does not invent a test.</span></div>
+        <div id="cap-sekat-0" class="clip cap" data-start="114.60" data-duration="2.34" data-track-index="30"><span>This report hides a line that deletes</span></div>
+        <div id="cap-sekat-1" class="clip cap" data-start="116.95" data-duration="0.90" data-track-index="30"><span>your home folder.</span></div>
+        <div id="cap-sekat-2" class="clip cap" data-start="117.86" data-duration="1.61" data-track-index="30"><span>The guard reads the code first.</span></div>
+        <div id="cap-sekat-3" class="clip cap" data-start="119.48" data-duration="1.42" data-track-index="30"><span>It never runs.</span></div>
+        <div id="cap-angka-0" class="clip cap" data-start="125.23" data-duration="2.69" data-track-index="30"><span>On 20 reports closed without a fix,</span></div>
+        <div id="cap-angka-1" class="clip cap" data-start="127.93" data-duration="2.29" data-track-index="30"><span>it was right 14 times with SIE,</span></div>
+        <div id="cap-angka-2" class="clip cap" data-start="130.23" data-duration="0.60" data-track-index="30"><span>9 without.</span></div>
+        <div id="cap-angka-3" class="clip cap" data-start="130.80" data-duration="1.46" data-track-index="30"><span>On 40 fixed bugs,</span></div>
+        <div id="cap-angka-4" class="clip cap" data-start="132.27" data-duration="3.16" data-track-index="30"><span>SIE's caution cost 4: 24 proven,</span></div>
+        <div id="cap-angka-5" class="clip cap" data-start="135.44" data-duration="1.29" data-track-index="30"><span>28 without.</span></div>
+      </div>
+      <audio id="vo-buka" class="clip" src="work/suara/buka.mp3" data-start="3.50" data-duration="6.53" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-masalah" class="clip" src="work/suara/masalah.mp3" data-start="14.63" data-duration="6.77" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-apa" class="clip" src="work/suara/apa.mp3" data-start="26.00" data-duration="2.69" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-sie" class="clip" src="work/suara/sie.mp3" data-start="33.29" data-duration="7.63" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-claude" class="clip" src="work/suara/claude.mp3" data-start="45.51" data-duration="4.52" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-bukti" class="clip" src="work/suara/bukti.mp3" data-start="54.63" data-duration="8.05" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-kes1" class="clip" src="work/suara/kes1.mp3" data-start="67.28" data-duration="8.12" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-kes2" class="clip" src="work/suara/kes2.mp3" data-start="80.00" data-duration="7.71" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-kes3" class="clip" src="work/suara/kes3.mp3" data-start="92.31" data-duration="7.89" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-tidakpasti" class="clip" src="work/suara/tidakpasti.mp3" data-start="104.80" data-duration="5.25" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-sekat" class="clip" src="work/suara/sekat.mp3" data-start="114.65" data-duration="6.03" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-angka" class="clip" src="work/suara/angka.mp3" data-start="125.28" data-duration="11.23" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-tutup" class="clip" src="work/suara/tutup.mp3" data-start="141.12" data-duration="5.72" data-volume="1" data-track-index="20"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s-buka .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 3.2);
+      tl.fromTo("#s-buka .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 3.25);
+      tl.fromTo("#s-masalah .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 14.33);
+      tl.fromTo("#s-masalah .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 14.38);
+      tl.fromTo("#s-apa .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 25.7);
+      tl.fromTo("#s-apa .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 25.75);
+      tl.fromTo("#s-sie .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 32.99);
+      tl.fromTo("#s-sie .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 33.04);
+      tl.fromTo("#s-claude .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 45.21);
+      tl.fromTo("#s-claude .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 45.26);
+      tl.fromTo("#s-bukti .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 54.33);
+      tl.fromTo("#s-bukti .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 54.379999999999995);
+      tl.fromTo("#s-kes1 .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 66.98);
+      tl.fromTo("#s-kes1 .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 67.03);
+      tl.fromTo("#s-kes2 .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 79.7);
+      tl.fromTo("#s-kes2 .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 79.75);
+      tl.fromTo("#s-kes3 .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 92.01);
+      tl.fromTo("#s-kes3 .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 92.06);
+      tl.fromTo("#s-tidakpasti .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 104.5);
+      tl.fromTo("#s-tidakpasti .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 104.55);
+      tl.fromTo("#s-sekat .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 114.35);
+      tl.fromTo("#s-sekat .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 114.39999999999999);
+      tl.fromTo("#i-angka", {y: 0}, {y: -66, duration: 14.33, ease: "sine.inOut"}, 125.78);
+      tl.fromTo("#s-angka .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 125.03);
+      tl.fromTo("#tutup-tajuk", {clipPath: "inset(0 100% 0 0)"}, {clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out"}, 140.92);
+      document.querySelectorAll(".cap span").forEach((s) => {
+        const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
+        tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);
+        tl.to(s, { opacity: 0, duration: 0.1, ease: "power2.in" }, st + du - 0.1);
+      });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

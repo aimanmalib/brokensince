@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- SUMBER (index.tmpl, kaedah v2 pakej juri). index.html DIJANA: python3 -P -E ~/hackathon/pakej video bina <repo>. Token rupa = token dek entri. -->
+<!-- SUMBER untuk susun.py → index.tmpl → (pakej video bina) index.html. Ubah rupa di sini; masa/teks di filem.json. -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -10,27 +10,37 @@
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--latar); }
       #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--latar); color: var(--dakwat); font-family: var(--fon-teks); }
-      .scene { position: absolute; inset: 0; overflow: hidden; background: var(--latar); display: flex; flex-direction: column; justify-content: center; padding: 0 160px; }
-      .tajuk { font: 900 140px/1 var(--fon-paparan); letter-spacing: -0.02em; }
-      .slogan { font: 600 52px/1.2 var(--fon-teks); color: var(--lembut); margin-top: 32px; max-width: 1400px; }
-      .url { font: 500 40px/1 var(--fon-mono); color: var(--aksen); margin-top: 48px; }
-      .halus { position: absolute; left: 160px; bottom: 72px; font: 500 30px/1.3 var(--fon-mono); color: var(--lembut); }
+      .scene { position: absolute; inset: 0; overflow: hidden; background: var(--latar); }
+      .card { display: flex; flex-direction: column; justify-content: center; padding: 0 160px; }
+      .tajuk { font: 800 150px/1 var(--fon-paparan); letter-spacing: -0.03em; }
+      .slogan { font: 500 54px/1.25 var(--fon-teks); color: var(--aksen); margin-top: 36px; max-width: 1400px; }
+      .url { font: 500 42px/1 var(--fon-mono); color: var(--aksen); margin-top: 48px; }
+      .halus { position: absolute; left: 160px; bottom: 150px; font: 500 28px/1.35 var(--fon-mono); color: var(--lembut); max-width: 1500px; }
       .garis-aksen { width: 160px; height: 10px; background: var(--aksen); margin-bottom: 40px; }
-      .cap { position: absolute; left: 0; right: 0; bottom: 64px; text-align: center; z-index: 50; }
-      .cap span { display: inline-block; font: 600 40px/1.25 var(--fon-teks); color: #fff; background: rgba(10,12,15,.80); padding: 8px 22px 10px; border-radius: 10px; max-width: 1600px; }
+      .shot .label { position: absolute; left: 210px; top: 44px; font: 700 46px/1.1 var(--fon-paparan); letter-spacing: -0.01em; }
+      .shot .frame { position: absolute; left: 210px; top: 118px; width: 1500px; padding: 28px; overflow: hidden; border-radius: 18px;
+        background: #fff; border: 2px solid var(--garis); box-shadow: 0 18px 50px rgba(20, 25, 34, .14); }
+      .shot .frame img { display: block; width: 1444px; height: auto; }
+      .cap { position: absolute; left: 0; right: 0; bottom: 40px; text-align: center; z-index: 50; }
+      .cap span { display: inline-block; font: 600 40px/1.25 var(--fon-teks); color: #fff; background: rgba(10,12,15,.84); padding: 8px 22px 10px; border-radius: 10px; max-width: 1600px; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{{tempoh}}" data-width="1920" data-height="1080">
-      <div id="s-buka" class="clip scene" data-start="0" data-duration="4.2" data-track-index="1" data-track-kind="graphics">
-        <div class="garis-aksen"></div>
-        <div id="buka-slogan" class="tajuk">{{slogan}}</div>
-      </div>
-      <div id="s-tutup" class="clip scene" data-start="4.2" data-duration="3.8" data-track-index="1" data-track-kind="graphics">
-        <div id="tutup-tajuk" class="tajuk">{{tajuk}}</div>
-        <div id="tutup-url" class="url">{{url}}</div>
-        <div class="halus">{{label_ai}}</div>
-      </div>
+      <div id="s-intro" class="clip scene card" data-start="0" data-duration="3.2" data-track-index="1" data-track-kind="graphics"><div class="garis-aksen"></div><div class="tajuk">{{tajuk}}</div><div class="slogan">{{slogan}}</div></div>
+      <div id="s-buka" class="clip scene shot" data-start="3.2" data-duration="11.13" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_buka}}</div><div class="frame" style="height: 757px"><img id="i-buka" src="assets/buka.png" alt=""></div></div>
+      <div id="s-masalah" class="clip scene shot" data-start="14.33" data-duration="11.37" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_masalah}}</div><div class="frame" style="height: 757px"><img id="i-masalah" src="assets/masalah.png" alt=""></div></div>
+      <div id="s-apa" class="clip scene shot" data-start="25.7" data-duration="7.29" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_apa}}</div><div class="frame" style="height: 361px"><img id="i-apa" src="assets/tajuk.png" alt=""></div></div>
+      <div id="s-sie" class="clip scene shot" data-start="32.99" data-duration="12.23" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_sie}}</div><div class="frame" style="height: 800px"><img id="i-sie" src="assets/sie.png" alt=""></div></div>
+      <div id="s-claude" class="clip scene shot" data-start="45.21" data-duration="9.12" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_claude}}</div><div class="frame" style="height: 297px"><img id="i-claude" src="assets/claude.png" alt=""></div></div>
+      <div id="s-bukti" class="clip scene shot" data-start="54.33" data-duration="12.65" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_bukti}}</div><div class="frame" style="height: 254px"><img id="i-bukti" src="assets/bukti.png" alt=""></div></div>
+      <div id="s-kes1" class="clip scene shot" data-start="66.98" data-duration="12.72" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_kes1}}</div><div class="frame" style="height: 800px"><img id="i-kes1" src="assets/kes1.png" alt=""></div></div>
+      <div id="s-kes2" class="clip scene shot" data-start="79.7" data-duration="12.31" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_kes2}}</div><div class="frame" style="height: 800px"><img id="i-kes2" src="assets/kes2.png" alt=""></div></div>
+      <div id="s-kes3" class="clip scene shot" data-start="92.01" data-duration="12.49" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_kes3}}</div><div class="frame" style="height: 800px"><img id="i-kes3" src="assets/kes3.png" alt=""></div></div>
+      <div id="s-tidakpasti" class="clip scene shot" data-start="104.5" data-duration="9.85" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_tidakpasti}}</div><div class="frame" style="height: 502px"><img id="i-tidakpasti" src="assets/tidakpasti.png" alt=""></div></div>
+      <div id="s-sekat" class="clip scene shot" data-start="114.35" data-duration="10.63" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_sekat}}</div><div class="frame" style="height: 528px"><img id="i-sekat" src="assets/sekat.png" alt=""></div></div>
+      <div id="s-angka" class="clip scene shot" data-start="124.98" data-duration="15.83" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_angka}}</div><div class="frame" style="height: 800px"><img id="i-angka" src="assets/angka.png" alt=""></div></div>
+      <div id="s-tutup" class="clip scene card" data-start="140.82" data-duration="11.72" data-track-index="1" data-track-kind="graphics"><div class="garis-aksen"></div><div id="tutup-tajuk" class="tajuk">{{tajuk}}</div><div id="tutup-url" class="url">{{url}}</div><div class="halus">{{label_ai}}</div></div>
       <div id="captions" data-track-kind="captions">
         <!--SARI-->
       </div>
@@ -39,9 +49,31 @@
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#buka-slogan", { y: 24 }, { y: 0, duration: 0.6, ease: "expo.out" }, 0);  // bingkai 0 = kandungan (lakaran pemain sosial)
-      tl.fromTo("#tutup-tajuk", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power3.out" }, 4.3);
-      tl.fromTo("#tutup-url", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.9);
+      tl.fromTo("#s-buka .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 3.2);
+      tl.fromTo("#s-buka .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 3.25);
+      tl.fromTo("#s-masalah .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 14.33);
+      tl.fromTo("#s-masalah .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 14.38);
+      tl.fromTo("#s-apa .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 25.7);
+      tl.fromTo("#s-apa .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 25.75);
+      tl.fromTo("#s-sie .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 32.99);
+      tl.fromTo("#s-sie .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 33.04);
+      tl.fromTo("#s-claude .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 45.21);
+      tl.fromTo("#s-claude .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 45.26);
+      tl.fromTo("#s-bukti .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 54.33);
+      tl.fromTo("#s-bukti .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 54.379999999999995);
+      tl.fromTo("#s-kes1 .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 66.98);
+      tl.fromTo("#s-kes1 .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 67.03);
+      tl.fromTo("#s-kes2 .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 79.7);
+      tl.fromTo("#s-kes2 .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 79.75);
+      tl.fromTo("#s-kes3 .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 92.01);
+      tl.fromTo("#s-kes3 .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 92.06);
+      tl.fromTo("#s-tidakpasti .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 104.5);
+      tl.fromTo("#s-tidakpasti .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 104.55);
+      tl.fromTo("#s-sekat .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 114.35);
+      tl.fromTo("#s-sekat .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 114.39999999999999);
+      tl.fromTo("#i-angka", {y: 0}, {y: -66, duration: 14.33, ease: "sine.inOut"}, 125.78);
+      tl.fromTo("#s-angka .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 125.03);
+      tl.fromTo("#tutup-tajuk", {clipPath: "inset(0 100% 0 0)"}, {clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out"}, 140.92);
       document.querySelectorAll(".cap span").forEach((s) => {
         const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
         tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);
