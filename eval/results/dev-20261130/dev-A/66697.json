@@ -1,0 +1,68 @@
+{
+ "issue": 66697,
+ "url": "https://github.com/pandas-dev/pandas/issues/66697",
+ "title": "BUG: tz_localize with a timedelta `nonexistent` silently wraps int64 when the shift leaves the representable range",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66697-A-b9e6d4",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 17944,
+  "tokens_out": 1880,
+  "model": "claude-sonnet-5-5",
+  "seconds": 27.6
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.5": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.5, tz_localize with a timedelta nonexistent that pushes the result past the int64 bounds returns a wrapped timestamp instead of raising OutOfBoundsDatetime. The test fails with \"DID NOT RAISE OutOfBoundsDatetime\". The expected behaviour is an exception, so pytest.raises expresses the correct behaviour here.",
+ "reply_draft": "Thanks for the clear report. I reproduced this on pandas 3.0.5: tz_localize with nonexistent=Timedelta.max (or a large timedelta) returns a wrapped int64 value instead of raising OutOfBoundsDatetime. The nonexistent-shift block in tz_localize_to_utc would probably need checked_add/checked_sub. A PR would be welcome.",
+ "test_code": "import pandas as pd\nimport pytest\nfrom pandas.errors import OutOfBoundsDatetime\n\n\ndef test_nonexistent_overflow_index():\n    dti = pd.DatetimeIndex([\"2011-03-13 02:30\"]).as_unit(\"ns\")\n    with pytest.raises(OutOfBoundsDatetime):\n        dti.tz_localize(\"US/Eastern\", nonexistent=pd.Timedelta.max)\n\n\ndef test_nonexistent_overflow_days():\n    dti = pd.DatetimeIndex([\"2011-03-13 02:30\"]).as_unit(\"ns\")\n    with pytest.raises(OutOfBoundsDatetime):\n        dti.tz_localize(\"US/Eastern\", nonexistent=pd.Timedelta(days=100_000))\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "6d943fa21c9b5121"
+  },
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "9718ab958f0de841"
+  }
+ ],
+ "seconds": 47.4,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

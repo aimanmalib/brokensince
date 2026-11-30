@@ -1,0 +1,75 @@
+{
+ "issue": 69037,
+ "url": "https://github.com/pandas-dev/pandas/issues/69037",
+ "title": "BUG: rolling().skew()/.kurt() return NaN once an earlier window's nobs hits 0",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/69037-A-cf1586",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12039,
+  "tokens_out": 1030,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.0
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.6",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.6": "gagal",
+    "2.2.3": "lulus",
+    "3.0.0": "gagal",
+    "2.3.1": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus"
+   }
+  }
+ },
+ "reported_version": "3.0.6",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.6 the skew test fails with an AssertionError: the last value is NaN instead of 0.0. The run stopped after that first failure, so the kurt test did not run and is unconfirmed here.",
+ "reply_draft": "Thanks for the report. I reproduced the skew case on pandas 3.0.6: the last value of s.rolling(3).skew() is NaN where 0.0 is expected. I did not get a result for the kurt case. The test run stopped after the first failure. The suspected cause is the incremental update going wrong after a window's nobs reaches 0. Contributions are welcome.",
+ "test_code": "import numpy as np\nimport pandas as pd\n\n\ndef test_skew():\n    s = pd.Series([5, np.nan, np.nan, 2, 4, 6])\n    res = s.rolling(3).skew()\n    assert res.iloc[-1] == 0.0\n\n\ndef test_kurt():\n    k = pd.Series([5, np.nan, np.nan, np.nan, 2, 4, 6, 9])\n    res = k.rolling(4).kurt()\n    assert abs(res.iloc[-1] - (-0.416106)) < 1e-5\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.6",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "e0d6a6ec57024956"
+  }
+ ],
+ "seconds": 75.8,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

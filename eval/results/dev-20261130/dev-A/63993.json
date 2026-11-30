@@ -1,0 +1,74 @@
+{
+ "issue": 63993,
+ "url": "https://github.com/pandas-dev/pandas/issues/63993",
+ "title": "BUG: `DataFrame.reindex` with multiple `columns` and a string `fill_value` raises `AssertionError` with `3.0.0`",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/63993-A-d5989e",
+ "fixed_in": "3.0.1",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 14458,
+  "tokens_out": 1000,
+  "model": "claude-sonnet-5-5",
+  "seconds": 20.5
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.0.1",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.0": "gagal",
+    "2.2.3": "lulus",
+    "2.3.1": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus"
+   }
+  }
+ },
+ "reported_version": "3.0.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.0, reindex with multiple new columns and a string fill_value raises AssertionError: 2 from make_na_array (assert ncols == 1) in managers.py. This matches the report.",
+ "reply_draft": "Thanks for the report! I reproduced this on 3.0.0. make_na_array asserts ncols == 1, but when several new columns are created with a string fill_value (the str dtype), it gets more than one column. The expected result is columns b and c filled with \"missing\". A fix would need make_na_array to handle ncols > 1 for string dtype.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\ndef test_reindex_columns_str_fill_value():\n    result = pd.DataFrame(data={\"a\": [0]}).reindex(columns=[\"a\", \"b\", \"c\"], fill_value=\"missing\")\n    expected = pd.DataFrame({\"a\": [0], \"b\": [\"missing\"], \"c\": [\"missing\"]})\n    tm.assert_frame_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "fb43f9a84da2d781"
+  }
+ ],
+ "seconds": 80.4,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

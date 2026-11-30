@@ -1,0 +1,61 @@
+{
+ "issue": 66518,
+ "url": "https://github.com/pandas-dev/pandas/issues/66518",
+ "title": "BUG: IntervalArray silently builds interval[int64] with an object-dtype right side",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66518-A-360bf5",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11978,
+  "tokens_out": 919,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.9
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "gagal",
+   "exc_type": "TypeError"
+  },
+  "proof": false,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.5": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.5, IntervalArray([Interval(0, 2**64)]) has dtype interval[int64, right] and left.dtype int64, but right.dtype is object. The test fails with an AssertionError (int64 vs object), matching the report.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.5. IntervalArray([Interval(0, 2**64)]) reports subtype int64, but right.dtype is object. _ensure_simple_new_inputs only checks left.dtype. Putting the oversized value on the left raises a TypeError instead. The two sides should be handled consistently, either by rejecting an unsupported right dtype or by deriving the subtype from both endpoints.",
+ "test_code": "import pandas as pd\n\ndef test_consistent():\n    arr = pd.arrays.IntervalArray([pd.Interval(0, 2**64)])\n    assert arr.dtype.subtype == arr.left.dtype == arr.right.dtype\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "d6a88670b8f6d94b"
+  }
+ ],
+ "seconds": 39.5,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "issue": 65833,
+ "url": "https://github.com/pandas-dev/pandas/issues/65833",
+ "title": "BUG: ignore_index=True has no effect on already sorted Series",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65833-A-64846d",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11931,
+  "tokens_out": 1057,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.7
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.3": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.3, Series.sort_values(ignore_index=True) on an already-sorted Series keeps the original index [2, 3, 4] instead of returning RangeIndex(0..2). The test fails with an index mismatch AssertionError, which matches the report.",
+ "reply_draft": "Thanks for the report! I reproduced this on 3.0.3. Series.sort_values(ignore_index=True) on an already-sorted Series returns the original index instead of a fresh RangeIndex. Unsorted input and ascending=False reset the index correctly, so the already-sorted shortcut appears to skip the reset. A fix would need to reset the index on that path too.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\ndef test_sort_values_ignore_index_sorted():\n    x = pd.Series([1, 2, 3], index=[2, 3, 4])\n    result = x.sort_values(ignore_index=True)\n    expected = pd.Series([1, 2, 3])\n    tm.assert_series_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "448ef88eee559118"
+  }
+ ],
+ "seconds": 42.5,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

@@ -1,0 +1,25 @@
+# BrokenSince evaluation summary
+
+SIE mode **L**, models {'extract': 'knowledgator/gliformer-base-v1', 'decide': 'convaiinnovations/laya', 'encode': 'sentence-transformers/all-MiniLM-L6-v2', 'score': 'cross-encoder/ms-marco-MiniLM-L-6-v2'}; agent `claude-sonnet-5-5`, max 12 turns. Same model, turns, sandbox and releases for both arms.
+
+- `dev.json` sha256 `ce588cb0cb3b087d6ece2f57d951650dc240a3c8023248a69b071afc44652e73` (15 issues)
+
+## Fixed bugs (must fail on reported release, pass on fixing release)
+
+| Metric | dev-A |
+|---|---|
+| ran / n | 15/15 |
+| M1 proven | 11 (73.3%) |
+| agent said reproduced | 14 |
+| M2 wrong symptom | 0/14 |
+| M3 frontier tokens / proven | 21082 |
+| M3 frontier tokens total | 231903 |
+| M5 regressions with adjacent pair | 2/2 |
+| M6 stopped before Claude | 0 |
+| M7 median s / issue | 43.3 |
+| M7 SIE calls | 0 |
+| harness errors | 0 |
+
+## Runs
+
+- dev-A: 15 issues in 13.2 min, ended 2026-11-30 13:14:34 UTC

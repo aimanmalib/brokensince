@@ -1,0 +1,66 @@
+{
+ "issue": 66443,
+ "url": "https://github.com/pandas-dev/pandas/issues/66443",
+ "title": "BUG: Series.dt.to_pydatetime() returns a Series with a reset RangeIndex instead of preserving the parent index",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66443-A-7eb5bc",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13023,
+  "tokens_out": 945,
+  "model": "claude-sonnet-5-5",
+  "seconds": 16.1
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since_bounded",
+   "first_broken": "3.0.0",
+   "bound": "2.3.3",
+   "runs": {
+    "3.0.3": "gagal",
+    "2.2.3": "lain",
+    "2.3.0": "lain",
+    "2.3.1": "lain",
+    "2.3.2": "lain",
+    "2.3.3": "lain",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.3, Series.dt.to_pydatetime() returns a Series with RangeIndex(0..3) rather than the parent's index [10, 11, 12]. The test fails with an AssertionError on index comparison.",
+ "reply_draft": "Thanks for the clear report. I reproduced this on 3.0.3: Series.dt.to_pydatetime() returns a Series on a fresh RangeIndex instead of the parent's index, unlike the other .dt accessors. Passing index=self._parent.index looks like the right fix. It would also be worth checking that the Arrow accessor path behaves the same way, and updating the docstring's Returns section. A PR is welcome.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_to_pydatetime_preserves_index():\n    s = pd.Series(pd.to_datetime([\"2026-01-01\", \"2026-02-01\", \"2026-03-01\"]), index=[10, 11, 12])\n    result = s.dt.to_pydatetime()\n    tm.assert_index_equal(result.index, s.index)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "23c619db4645439e"
+  }
+ ],
+ "seconds": 69.6,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}
