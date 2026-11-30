@@ -1,0 +1,3 @@
+- What changes and why:
+- `uv run pytest -q` result:
+- Decision recorded in `docs/02-DECISIONS.md` (if any):
