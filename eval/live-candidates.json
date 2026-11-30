@@ -1,0 +1,237 @@
+{
+ "built": "2026-11-30",
+ "rule": "open, label Bug, created <= 30 days, self-contained code (dataset.exclusion), not Needs Info/Closing Candidate/Usage Question; demo tries the first 5 in this order",
+ "issues": [
+  {
+   "number": 72413,
+   "title": "BUG: read_csv(engine=\"python\") drops one blank row after header when skip_blank_lines=False",
+   "created_at": "2026-11-28T17:00:29Z",
+   "labels": [
+    "Bug",
+    "Needs Triage"
+   ],
+   "reported_version": "3.1.1"
+  },
+  {
+   "number": 72399,
+   "title": "BUG: to_json raises NotImplementedError for date32[pyarrow] and date64[pyarrow] (regression in 3.0)",
+   "created_at": "2026-11-28T05:51:35Z",
+   "labels": [
+    "Bug",
+    "Needs Triage"
+   ],
+   "reported_version": "3.1.1"
+  },
+  {
+   "number": 72375,
+   "title": "BUG: Arrow time64[ns] Index treats distinct nanosecond values as duplicate keys",
+   "created_at": "2026-11-27T02:22:03Z",
+   "labels": [
+    "Bug",
+    "Needs Triage"
+   ],
+   "reported_version": "3.1.1"
+  },
+  {
+   "number": 72353,
+   "title": "DataFrame.loc setitem with all-False mask raises ValueError when column list includes a new column",
+   "created_at": "2026-11-26T10:48:49Z",
+   "labels": [
+    "Bug",
+    "Needs Triage"
+   ],
+   "reported_version": "2.3.3"
+  },
+  {
+   "number": 72326,
+   "title": "BUG: DataFrame.diff(axis=1) raises TypeError for nullable boolean and for mixed frames with adjacent bool columns",
+   "created_at": "2026-11-25T16:45:36Z",
+   "labels": [
+    "Bug",
+    "Needs Triage"
+   ],
+   "reported_version": "3.2.0.dev0+726.g1e36a1be41"
+  },
+  {
+   "number": 72303,
+   "title": "BUG:  DataFrame.value_counts includes unobserved categorical combinations",
+   "created_at": "2026-11-24T15:31:13Z",
+   "labels": [
+    "Bug",
+    "Needs Triage"
+   ],
+   "reported_version": null
+  },
+  {
+   "number": 72259,
+   "title": "BUG: var/std on nullable dtypes return inf instead of NA when ddof >= number of values",
+   "created_at": "2026-11-20T19:01:51Z",
+   "labels": [
+    "Bug",
+    "NA - MaskedArrays",
+    "Reduction Operations"
+   ],
+   "reported_version": "3.2.0.dev0+726.g1e36a1be41"
+  },
+  {
+   "number": 72244,
+   "title": "BUG: Series.map matches missing values inconsistently between dict and defaultdict",
+   "created_at": "2026-11-19T11:43:41Z",
+   "labels": [
+    "Bug",
+    "Needs Triage"
+   ],
+   "reported_version": "3.1.1"
+  },
+  {
+   "number": 72215,
+   "title": "BUG: PeriodIndex resample(...).asfreq(fill_value=...) silently ignores fill_value",
+   "created_at": "2026-11-18T21:33:25Z",
+   "labels": [
+    "Bug",
+    "Needs Triage"
+   ],
+   "reported_version": "3.1.1"
+  },
+  {
+   "number": 72206,
+   "title": "BUG: `.loc` with list-like key raises bogus KeyError or returns wrong rows when MultiIndex level 0 is a CategoricalIndex",
+   "created_at": "2026-11-18T12:42:50Z",
+   "labels": [
+    "Bug",
+    "Needs Triage"
+   ],
+   "reported_version": "3.1.1"
+  },
+  {
+   "number": 72194,
+   "title": "BUG: SparseArray converts nullable Float64 dtype to float64, causing comparison issues with nullable Series",
+   "created_at": "2026-11-17T09:00:09Z",
+   "labels": [
+    "Bug",
+    "Sparse",
+    "Needs Discussion"
+   ],
+   "reported_version": "3.1.1"
+  },
+  {
+   "number": 72098,
+   "title": "BUG: DataFrame.stack raises duplicate column error if columns contains NA value",
+   "created_at": "2026-11-13T23:20:43Z",
+   "labels": [
+    "Bug",
+    "Reshaping"
+   ],
+   "reported_version": "3.0.6"
+  },
+  {
+   "number": 72087,
+   "title": "BUG: Series.str.get_dummies drops the original index with dtype=\"Int8\"",
+   "created_at": "2026-11-13T07:52:35Z",
+   "labels": [
+    "Bug",
+    "Strings",
+    "ExtensionArray"
+   ],
+   "reported_version": "3.1.1"
+  },
+  {
+   "number": 72070,
+   "title": "BUG: DataFrame.reindex fails on overlapping IntervalIndex despite exact interval matches",
+   "created_at": "2026-11-12T11:40:07Z",
+   "labels": [
+    "Bug",
+    "Interval",
+    "Index"
+   ],
+   "reported_version": "3.2.0.dev0+628.gc3a8f5065d"
+  },
+  {
+   "number": 72010,
+   "title": "BUG: merge_asof raises MergeError when datetime keys have different resolutions (e.g. datetime64[us] and datetime64[s])",
+   "created_at": "2026-11-11T03:21:53Z",
+   "labels": [
+    "Bug",
+    "Reshaping",
+    "Non-Nano"
+   ],
+   "reported_version": "3.1.1"
+  },
+  {
+   "number": 71987,
+   "title": "BUG: to_datetime skips format inference (PDEP-4) for np.str_ and str subclasses, silently parsing mixed formats",
+   "created_at": "2026-11-10T05:30:16Z",
+   "labels": [
+    "Bug",
+    "Datetime"
+   ],
+   "reported_version": null
+  },
+  {
+   "number": 71953,
+   "title": "BUG: Series.dt.total_seconds raises ArrowInvalid for duration[ns][pyarrow] longer than ~104 days",
+   "created_at": "2026-11-08T09:52:45Z",
+   "labels": [
+    "Bug",
+    "Regression",
+    "Timedelta",
+    "Arrow"
+   ],
+   "reported_version": "3.2.0.dev0+555.g831f55cdb3"
+  },
+  {
+   "number": 71940,
+   "title": "BUG: groupby/resample ohlc raises ValueError for pyarrow numeric dtypes",
+   "created_at": "2026-11-07T06:22:27Z",
+   "labels": [
+    "Bug",
+    "Groupby",
+    "Arrow"
+   ],
+   "reported_version": "3.2.0.dev0+555.g831f55cdb3"
+  },
+  {
+   "number": 71918,
+   "title": "BUG: np.nan not masked in FloatingArray when Series initialized with dtype=\"Float64\" from list containing strings",
+   "created_at": "2026-11-05T17:03:59Z",
+   "labels": [
+    "Bug",
+    "Missing-data",
+    "NA - MaskedArrays"
+   ],
+   "reported_version": "3.1.0.dev0+1305.gea73f889f9.dirty"
+  },
+  {
+   "number": 71916,
+   "title": "BUG: excess precision when printing float32 values",
+   "created_at": "2026-11-05T10:41:29Z",
+   "labels": [
+    "Bug",
+    "Output-Formatting"
+   ],
+   "reported_version": "3.1.1"
+  },
+  {
+   "number": 71887,
+   "title": "BUG: Series.str.get_dummies adds \"NaN\" / \"\" column for categorical / Arrow-backed strings",
+   "created_at": "2026-11-03T23:33:48Z",
+   "labels": [
+    "Bug",
+    "Missing-data",
+    "Reshaping"
+   ],
+   "reported_version": null
+  },
+  {
+   "number": 71853,
+   "title": "BUG: DataFrame(frozendict(...)) silently treats keys as row values (Python 3.15 builtin frozendict)",
+   "created_at": "2026-11-02T23:10:01Z",
+   "labels": [
+    "Bug",
+    "Needs Discussion",
+    "Constructors"
+   ],
+   "reported_version": "3.1.0"
+  }
+ ]
+}
