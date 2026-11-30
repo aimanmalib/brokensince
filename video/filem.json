@@ -78,6 +78,7 @@
   "t_tidakpasti": "Not sure? It says so",
   "t_sekat": "Unsafe code: blocked",
   "t_angka": "Measured, with and without SIE",
-  "t_tutup": "BrokenSince"
+  "t_tutup": "BrokenSince",
+  "badge": "1,260 pandas bug reports closed in 2026"
  }
 }

@@ -21,6 +21,12 @@
       .shot .frame { position: absolute; left: 210px; top: 118px; width: 1500px; padding: 28px; overflow: hidden; border-radius: 18px;
         background: #fff; border: 2px solid var(--garis); box-shadow: 0 18px 50px rgba(20, 25, 34, .14); }
       .shot .frame img { display: block; width: 1444px; height: auto; }
+      .card .label { position: absolute; left: 160px; top: 120px; font: 700 46px/1.1 var(--fon-paparan); }
+      .langkah { list-style: none; counter-reset: n; font: 600 64px/1.25 var(--fon-teks); margin-top: 60px; }
+      .langkah li { counter-increment: n; margin: 14px 0; }
+      .langkah li::before { content: counter(n); display: inline-block; width: 90px; color: var(--aksen); font-family: var(--fon-mono); }
+      .badge { position: absolute; right: 150px; bottom: 150px; background: var(--aksen); color: #fff; font: 700 44px/1.2 var(--fon-teks);
+        padding: 22px 30px; border-radius: 14px; box-shadow: 0 16px 40px rgba(20,25,34,.25); }
       .cap { position: absolute; left: 0; right: 0; bottom: 40px; text-align: center; z-index: 50; }
       .cap span { display: inline-block; font: 600 40px/1.25 var(--fon-teks); color: #fff; background: rgba(10,12,15,.84); padding: 8px 22px 10px; border-radius: 10px; max-width: 1600px; }
     </style>

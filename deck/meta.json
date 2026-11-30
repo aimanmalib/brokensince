@@ -1,7 +1,15 @@
 [
  {
-  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nBrokenSince\n\nReads a pandas bug report, writes a failing test, and names the first release that broke. Proven, not claimed.\n\ngithub.com/aimanmalib/brokensince\n\nAiman Malib (Malaysia). Solo.",
-  "links": []
+  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nBrokenSince\n\nReads a pandas bug report, writes a failing test, and names the first release that broke. Proven, not claimed.\n\nhttps://github.com/aimanmalib/brokensince\n\nAiman Malib (Malaysia). Solo.",
+  "links": [
+   {
+    "href": "https://github.com/aimanmalib/brokensince",
+    "x": 128,
+    "y": 890.8125,
+    "w": 524.015625,
+    "h": 30
+   }
+  ]
  },
  {
   "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nReal engineering work\nThe work\npandas closed 1260 bug reports in 2026.\nEach one: read the issue, rebuild the reporter's setup, try the snippet, look for duplicates, ask for what is missing.\nBrokenSince does that end to end on the real pandas repo and its real releases.",
@@ -28,7 +36,15 @@
   "links": []
  },
  {
-  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nFunctional\nTry it\nuv run brokensince triage <issue>\nuv run brokensince mcp (same tools for Claude Code)\nApache-2.0.",
-  "links": []
+  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nFunctional\nTry it\nCode, results and report site: https://github.com/aimanmalib/brokensince\nuv run brokensince triage <issue>\nuv run brokensince mcp (same tools for Claude Code)\nApache-2.0.",
+  "links": [
+   {
+    "href": "https://github.com/aimanmalib/brokensince",
+    "x": 674.46875,
+    "y": 232.078125,
+    "w": 742.34375,
+    "h": 42
+   }
+  ]
  }
 ]

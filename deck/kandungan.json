@@ -17,7 +17,7 @@
    "tajuk": "BrokenSince",
    "lead": "Reads a pandas bug report, writes a failing test, and names the first release that broke. Proven, not claimed.",
    "kaki": [
-    "github.com/aimanmalib/brokensince",
+    "https://github.com/aimanmalib/brokensince",
     "Aiman Malib (Malaysia). Solo."
    ]
   },
@@ -101,6 +101,7 @@
    "tajuk": "Try it",
    "kriteria": "Functional",
    "poin": [
+    "Code, results and report site: https://github.com/aimanmalib/brokensince",
     "uv run brokensince triage <issue>",
     "uv run brokensince mcp (same tools for Claude Code)",
     "Apache-2.0."
