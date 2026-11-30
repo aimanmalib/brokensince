@@ -3,10 +3,12 @@
 H1, H2 done; H3 code done (30 Nov 22:00 MYT). Owner review material due 2 Dec night; owner away 4–5 Dec; safe full version ≤ 6 Dec 22:00.
 
 ## Blocked
-- **Arm B (anything using SIE) cannot run while `/` has < 22 GB free** (PRD R5; `brokensince sie up` refuses, measured 18–20 GB on
-  30 Nov evening, caused by other host workloads). Unblocks by itself when free space returns ≥ 22 GB (it was 23–30 GB earlier on
-  30 Nov), or when the owner puts the SIE Serverless key in `state/sie.env` (Baki KAU `k-1af2e4fd`, pemilik:login, target 1 Dec
-  12:00). Check: `uv run brokensince sie status`.
+- **Arm B (every SIE number) cannot run: `/` has 16 GB free (30 Nov 22:35 MYT), below the R5 22 GB line**, falling all evening
+  (other host workloads). Per PRD §13 mode L is stopped: old container removed, `~/.cache/brokensince/hf` deleted.
+  The with/without-SIE number cannot be cut (PRD §12). **Fast path = owner: sign up at console.superlinked.com and put
+  `SIE_API_KEY=...` in `~/brokensince/state/sie.env` (chmod 600)**: Baki KAU `k-1af2e4fd` (pemilik:login, target 1 Dec 12:00).
+  Slow path: free space returns ≥ 22 GB by itself. Check: `uv run brokensince sie status`.
+  Once unblocked: arm B dev → set → control, ~75 min total of runs at arm A speed + SIE time.
 
 ## Next, in order
 1. ✓ Dev arm A (11/15) · ✓ eval set arm A (28/40, 11/12 regressions dated) · ✓ control arm A (9/20). Committed.
