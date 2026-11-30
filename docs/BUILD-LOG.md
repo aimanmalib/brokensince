@@ -51,3 +51,12 @@ Measured facts only; each line says how it was measured.
   Fix: plain schema, Extract retries on 1,000 then 600 chars, length used recorded per issue.
 - Dev arm B run 3: 15/15, 0 harness errors, proven 10 (arm A 11), frontier tokens per proof 20,851 (arm A 21,082), no gate stop,
   118 SIE calls, $0.0112.
+
+## H5 — 1 Dec 2026
+
+- Video (house kit): 13 scenes from real site captures, voice = owner clone (vp), layout from measured voice lengths
+  (`video/susun.py`); 152.6 s, V3–V5 LULUS (-16.5 LUFS, -2.9 dBTP). First render failed `semak_hantar` video:awal (13.9 s frozen in
+  the first 15 s); the opening now reveals the report, shows the 1,260 badge and the five manual steps → LULUS. 49 captions → `demo.srt`.
+- Deck: 8 slides, `pakej/dek/semak.py` LULUS (23 numbers, all sourced). Links point at the repo (404 while private).
+- `semak_hantar` 1 Dec 02:10 MYT: GAGAL 2 (YouTube link — owner; deck link 404 — repo private until the public gate),
+  AMARAN 5, LULUS 35. gitleaks: 50 commits, no leaks.
