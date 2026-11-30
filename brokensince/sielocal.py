@@ -15,15 +15,17 @@ from urllib.parse import urlparse
 from . import config, sie
 
 DISK_STOP_GB = 22  # PRD R5: below this, mode L stops and the run waits for mode S
+SANDBOX_FLOOR_GB = 12  # D11: arm A uses no SIE, only sandbox envs (~50 MB per pandas release); host safety floor
 
 
 def free_gb(path: str = "/") -> float:
     return shutil.disk_usage(path).free / 1e9
 
 
-def disk_ok() -> tuple[bool, str]:
+def disk_ok(needs_sie: bool = True) -> tuple[bool, str]:
     gb = free_gb()
-    return gb >= DISK_STOP_GB, f"{gb:.1f} GB free on / (stop line {DISK_STOP_GB} GB)"
+    line = DISK_STOP_GB if needs_sie and sie.mode() == "L" else SANDBOX_FLOOR_GB
+    return gb >= line, f"{gb:.1f} GB free on / (stop line {line} GB)"
 
 
 def _cfg() -> dict:

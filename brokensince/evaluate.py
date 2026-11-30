@@ -68,7 +68,7 @@ def run(set_name: str, arm: str, out: str | None = None, limit: int | None = Non
             if (time.monotonic() - t0) / 60 > max_minutes:
                 print(f"chunk limit {max_minutes} min reached; resume with --out {stamp}")
                 break
-            ok, why = sielocal.disk_ok()
+            ok, why = sielocal.disk_ok(needs_sie=arm == "B")
             if not ok:
                 print("R5 disk stop:", why)
                 break

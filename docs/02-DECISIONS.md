@@ -34,3 +34,7 @@
 - **D10 (30 Nov 2026)** M4 counts a Duplicate Report control as correct when the agent reproduced it AND named the earlier issue
   in `write_report.duplicate_of` (structured field, not prose). Arm A has no duplicate search, so it can only score these by
   saying cannot_reproduce / needs_info. That difference is the SIE contribution, not a scoring trick; the summary shows both.
+- **D11 (30 Nov 2026)** The R5 22 GB stop line applies to mode L (the SIE container), so `brokensince eval` checks it only for
+  arm B. Arm A uses no SIE; it only adds sandbox envs (~50 MB per pandas release, shared by both arms), so it runs above a
+  12 GB host floor. Measured 30 Nov 21:10 MYT: 20.0 GB free (other workloads), `brokensince sie up` refused. Undo: one constant
+  in `sielocal.py`.
