@@ -14,3 +14,6 @@
   7–11 s. Extra hardening beyond R8: `--cap-drop ALL`, `no-new-privileges`.
 - **D4 (30 Nov 2026)** pandas releases with a cp312 manylinux wheel from 2.2.3: 13, not 14 (PRD). 3.0.4 is yanked on PyPI;
   `versions.py` skips yanked files.
+- **D5 (30 Nov 2026)** Mode L extract model = `knowledgator/gliformer-base-v1` (1.06 GB), second in the R4 order, because free disk
+  fell to 24 GB before any model was pulled; gliner2-large (1.95 GB) would have crossed the 22 GB stop line. gliformer also returns
+  a schema-valid record in the same pass, which `BugRecord` needs.

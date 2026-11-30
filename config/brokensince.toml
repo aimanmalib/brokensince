@@ -27,7 +27,7 @@ encode = "BAAI/bge-m3"
 score = "Qwen/Qwen3-Reranker-4B"
 
 [sie.models.L]
-extract = "fastino/gliner2-large-v1"
+extract = "knowledgator/gliformer-base-v1"
 decide = "convaiinnovations/laya"
 encode = "sentence-transformers/all-MiniLM-L6-v2"
 score = "cross-encoder/ms-marco-MiniLM-L-6-v2"
