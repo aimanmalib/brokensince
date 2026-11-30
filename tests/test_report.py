@@ -21,3 +21,13 @@ def test_reasons_localised():
     loc = report.load_locale("ms")
     assert report.reason("gagal_sepadan", loc) == loc["st_fail"]
     assert report.reason("call:shutil.rmtree", loc) == "call:shutil.rmtree"
+
+
+def test_demo_cases_by_rule():
+    ok = {"checks": {"proof": True, "bisect": {"verdict": "broken_since"}}}
+    items = {1: {"section": "Fixed regressions", "fixed_in": "3.0.2", "body_chars": 10},
+             2: {"section": "Fixed regressions", "fixed_in": "3.1.0", "body_chars": 50},
+             3: {"section": "Fixed regressions", "fixed_in": "3.1.0", "body_chars": 20},
+             4: {"section": "Bug fixes", "fixed_in": "3.1.0", "body_chars": 900}}
+    results = {n: {"set-B": ok} for n in items} | {5: {"set-A": ok}}
+    assert report.demo_cases(results, items) == {"regression": 2, "messy": 4}

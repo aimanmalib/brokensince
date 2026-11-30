@@ -212,12 +212,39 @@ def frozen_html(loc: dict) -> str:
             f'</tr></thead><tbody>{rows}</tbody></table></div></section>')
 
 
+def demo_cases(results: dict, items: dict[int, dict]) -> dict[str, int]:
+    """PRD §10, by rule not by hand. Case 1: smallest-numbered "Fixed regressions" issue of the newest fixing release that arm B
+    proved with an adjacent pair. Case 2: the longest report arm B proved. Only eval-set arm B results qualify."""
+    from packaging.version import Version
+    proved = {n: runs["set-B"] for n, runs in results.items()
+              if "set-B" in runs and (runs["set-B"].get("checks") or {}).get("proof")}
+    out = {}
+    regs = [n for n, r in proved.items() if items.get(n, {}).get("section") == "Fixed regressions"
+            and ((r["checks"].get("bisect") or {}).get("verdict")) == "broken_since"]
+    if regs:
+        newest = max(Version(items[n]["fixed_in"]) for n in regs)
+        out["regression"] = min(n for n in regs if Version(items[n]["fixed_in"]) == newest)
+    if proved:
+        out["messy"] = max(proved, key=lambda n: (items.get(n, {}).get("body_chars", 0), -n))
+    return out
+
+
+def demo_html(results: dict, loc: dict) -> str:
+    items = {i["number"]: i for i in json.loads((config.ROOT / "eval" / "set.json").read_text())}
+    picks = demo_cases(results, items)
+    if not picks:
+        return ""
+    lis = "".join(f'<li>{t(loc, "demo_" + k)}: <a href="case/{n}.html">#{n}</a> {esc(items[n]["title"])}</li>'
+                  for k, n in picks.items())
+    return f'<section><h2>{t(loc, "demo_title")}</h2><p class="note">{t(loc, "demo_rule")}</p><ul>{lis}</ul></section>'
+
+
 def index(m: dict, results: dict, releases: list[str], loc: dict) -> str:
     prefix = ""
     body = (f'<h1>{t(loc, "site_title")}</h1><p class="lede">{t(loc, "tagline")}</p>{headline_html(m, loc)}'
             f'<section><h2>{t(loc, "how_title")}</h2><p>{t(loc, "how_body")}</p></section>'
             f'<section><h2>{t(loc, "metrics_title")}</h2><p class="note">{t(loc, "metrics_note")}</p>{metrics_table(m, loc)}</section>'
-            f'<section><h2>{t(loc, "cases_title")}</h2>{cases_table(results, releases, loc, prefix)}</section>'
+            f'{demo_html(results, loc)}<section><h2>{t(loc, "cases_title")}</h2>{cases_table(results, releases, loc, prefix)}</section>'
             f'{redteam_html(loc)}{frozen_html(loc)}')
     return body
 

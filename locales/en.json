@@ -80,5 +80,9 @@
  "yes": "yes",
  "no": "no",
  "cost_line": "{tin} input / {tout} output tokens, {turns} turns, {secs} s.",
- "footer": "Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown."
+ "footer": "Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.",
+ "demo_title": "Demo cases, picked by rule",
+ "demo_rule": "Chosen by fixed rules from the eval set, not by hand: the smallest-numbered regression from the newest fixing release that SIE + Claude proved with an adjacent pair, and the longest report it proved.",
+ "demo_regression": "Regression",
+ "demo_messy": "Messiest report"
 }

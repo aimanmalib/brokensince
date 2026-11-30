@@ -80,5 +80,9 @@
  "yes": "ya",
  "no": "tidak",
  "cost_line": "{tin} token input / {tout} output, {turns} giliran, {secs} s.",
- "footer": "Dijana daripada fail yang dikomit dalam eval/results/. Apache-2.0. Nama pelapor tidak dipaparkan."
+ "footer": "Dijana daripada fail yang dikomit dalam eval/results/. Apache-2.0. Nama pelapor tidak dipaparkan.",
+ "demo_title": "Kes demo, dipilih ikut peraturan",
+ "demo_rule": "Dipilih oleh peraturan tetap daripada set eval, bukan dengan tangan: regresi bernombor paling kecil daripada keluaran pembaiki terbaharu yang SIE + Claude buktikan dengan pasangan bersebelahan, dan laporan paling panjang yang dibuktikannya.",
+ "demo_regression": "Regresi",
+ "demo_messy": "Laporan paling bersepah"
 }
