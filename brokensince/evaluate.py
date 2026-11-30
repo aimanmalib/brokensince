@@ -83,7 +83,7 @@ def run(set_name: str, arm: str, out: str | None = None, limit: int | None = Non
             path.write_text(json.dumps(_slim(res), indent=1, default=str))
             done += 1
             print(f"{set_name}-{arm} #{item['number']}: {res.get('verdict')} proof={res.get('checks', {}).get('proof')} "
-                  f"{res.get('seconds')}s")
+                  f"{res.get('seconds')}s", flush=True)
     finally:
         if arm == "B":
             print("SIE:", sielocal.down())
