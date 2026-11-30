@@ -39,3 +39,15 @@ Measured facts only; each line says how it was measured.
   went from > 100 s (client retries) to 0.6 s.
 - MCP stdio server checked with a real MCP client: 10 tools listed; `guard_check` on `shutil.rmtree(~)` → blocked; `post_comment`
   → not sent.
+
+## H3/H4 — mode S, 30 Nov 2026 night
+
+- SIE Serverless key 22:18 MYT. `brokensince smoke` mode S: GREEN after D12 model changes (`list_models()` = 54 models; laya and
+  gliclass-large-v3.0 absent). $0.00001 per credit (`estimate()`); smoke 9 credits; bge-m3 duplicate index over 1,195 issues
+  55,276 credits ($0.55), 25 s.
+- gliner2-large-v1 on Serverless, two failure modes found by two invalid arm B runs (kept in `eval/results/_superseded/`):
+  (1) a schema whose fields carry `description` → server error on some texts (#61709 4/4 fail; plain schema OK);
+  (2) text longer than ~1,000–1,500 chars → server error (#65210: 2,077 fails, 1,500 OK; #66443: 1,500 fails, 1,000 OK).
+  Fix: plain schema, Extract retries on 1,000 then 600 chars, length used recorded per issue.
+- Dev arm B run 3: 15/15, 0 harness errors, proven 10 (arm A 11), frontier tokens per proof 20,851 (arm A 21,082), no gate stop,
+  118 SIE calls, $0.0112.
