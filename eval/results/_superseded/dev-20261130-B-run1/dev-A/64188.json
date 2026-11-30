@@ -1,0 +1,81 @@
+{
+ "issue": 64188,
+ "url": "https://github.com/pandas-dev/pandas/issues/64188",
+ "title": "BUG: normalize_json no longer supports top-level missing entries",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64188-A-a9b6fb",
+ "fixed_in": "3.0.2",
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 11990,
+  "tokens_out": 1133,
+  "model": "claude-sonnet-5-5",
+  "seconds": 33.3
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError"
+  },
+  "fixed": {
+   "version": "3.0.2",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.0": "gagal",
+    "2.2.3": "lulus",
+    "2.3.1": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus"
+   }
+  }
+ },
+ "reported_version": "3.0.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.0, json_normalize raises TypeError \"All items in data must be of type dict, found float\" when a top-level entry is NaN. The same code passes on 2.3.3, so this is a regression.",
+ "reply_draft": "Thanks for the report. I reproduced this on 3.0.0. json_normalize raises TypeError when a top-level list entry is NaN. The same code works on 2.3.3, so this looks like a regression from the new type validation. A fix would likely tolerate missing top-level entries again, for example by skipping them or turning them into an empty row. I attached a minimal test.",
+ "test_code": "import numpy as np\nimport pandas as pd\n\n\ndef test_top_level_nan():\n    data = [\n        {\"id\": 1, \"name\": \"Cole Volk\", \"fitness\": {\"height\": 130, \"weight\": 60}},\n        np.nan,\n        {\"id\": 2, \"name\": np.nan, \"fitness\": np.nan},\n    ]\n    pd.json_normalize(data)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError",
+   "code_sha256": "fa0c6b9e94cec4b8"
+  },
+  {
+   "version": "2.3.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "fa0c6b9e94cec4b8"
+  }
+ ],
+ "seconds": 97.7,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

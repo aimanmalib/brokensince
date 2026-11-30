@@ -1,0 +1,57 @@
+{
+ "issue": 65804,
+ "url": "https://github.com/pandas-dev/pandas/issues/65804",
+ "title": "BUG: pd.array does not preserve missing values when converting NumPy masked arrays",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65804-A-f772bb",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 10093,
+  "tokens_out": 1043,
+  "model": "claude-sonnet-5-5",
+  "seconds": 15.3
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.3": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "inferred",
+ "reported_version": "3.0.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.3, pd.array(np.ma.array([1,2,3,4], mask=[F,T,F,T])) returns an IntegerArray with no NA values; the mask is ignored. The test fails with an NA mask mismatch.",
+ "reply_draft": "Thanks for the report! I reproduced this on pandas 3.0.3. pd.array ignores the mask of a numpy.ma.MaskedArray and returns [1, 2, 3, 4] instead of [1, <NA>, 3, <NA>]. A test is attached. It would probably be fixed by handling MaskedArray input in pd.array, for example by using the mask to build the masked extension array.",
+ "test_code": "import numpy as np\nimport pandas as pd\nimport pandas._testing as tm\n\n\ndef test_pd_array_masked():\n    arr = np.ma.array([1, 2, 3, 4], mask=[False, True, False, True])\n    result = pd.array(arr)\n    expected = pd.array([1, None, 3, None], dtype=\"Int64\")\n    tm.assert_extension_array_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "3d9aa615811f9478"
+  }
+ ],
+ "seconds": 28.7,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

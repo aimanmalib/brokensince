@@ -14,11 +14,11 @@ _TRACE_FRAMES = re.compile(r"^\s*(File \".*|\^+|~+)\s*$", re.M)
 EXTRACT_SCHEMA = {
     "type": "object",
     "properties": {
-        "reported pandas version": {"type": "string", "description": "pandas version the reporter ran, like 2.3.3 or 3.0.0"},
-        "error type": {"type": "string", "description": "Python exception class raised, like ValueError or TypeError"},
-        "error message": {"type": "string", "description": "the text after the exception class in the traceback"},
-        "expected behavior": {"type": "string", "description": "what the reporter says should happen"},
-        "actual behavior": {"type": "string", "description": "what happens instead"},
+        "reported pandas version": {"type": "string"},
+        "error type": {"type": "string"},
+        "error message": {"type": "string"},
+        "expected behavior": {"type": "string"},
+        "actual behavior": {"type": "string"},
     },
 }
 EXTRACT_LABELS = ["pandas function or method", "exception name"]
@@ -54,7 +54,10 @@ def sie_record(title: str, body: str) -> tuple[BugRecord, dict]:
     """Regex record first (show_versions lines are exact), then SIE Extract fills or overrides the prose fields."""
     rec = record.regex_record(body)
     text = clean_text(title, body)
-    res = sie.extract_schema(text, EXTRACT_SCHEMA, labels=EXTRACT_LABELS)
+    try:
+        res = sie.extract_schema(text, EXTRACT_SCHEMA, labels=EXTRACT_LABELS)
+    except Exception as exc:  # one failed SIE call must not end the issue; the regex record and entity pass still stand
+        res = {"error": f"{type(exc).__name__}: {exc}"[:200]}
     data = res.get("data") or {}
     ents = res.get("entities") or []
     if not ents and not sie.options()["extract_labels"]:  # gliner2: schema and labels are separate passes
@@ -83,7 +86,7 @@ def sie_record(title: str, body: str) -> tuple[BugRecord, dict]:
                    if e.get("label") == "pandas function or method" and e.get("score", 0) >= min_conf
                    and not e["text"].strip("`").startswith("_")})
     rec.api_names = sorted(set(rec.api_names) | {a for a in apis if re.fullmatch(r"[A-Za-z_]\w*", a)})
-    meta = {"model": res.get("model"), "usage": (res.get("request") or {}).get("usage"),
+    meta = {"model": res.get("model"), "error": res.get("error"), "usage": (res.get("request") or {}).get("usage"),
             "entities": [{"text": e["text"], "label": e["label"], "score": round(e["score"], 3)} for e in ents[:40]]}
     return rec, meta
 

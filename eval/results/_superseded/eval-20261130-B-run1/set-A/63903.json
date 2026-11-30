@@ -1,0 +1,61 @@
+{
+ "issue": 63903,
+ "url": "https://github.com/pandas-dev/pandas/issues/63903",
+ "title": "BUG: Pandas converts nullable int to float, even when this loses data",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/63903-A-227d1e",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11163,
+  "tokens_out": 1011,
+  "model": "claude-sonnet-5-5",
+  "seconds": 15.5
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.0": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.0, Series.apply on an Int64 series containing NA returns a float intermediate, so 10000000000000001 + 2 becomes 10000000000000002 after astype('Int64'). The test fails with an AssertionError that matches the reported wrong value.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.0. Series.apply on an Int64 series with NA goes through a float intermediate, so 10000000000000001 + 2 comes back as 10000000000000002 after astype('Int64'). A minimal failing test is attached. Preserving the nullable integer dtype in the apply result would fix it.",
+ "test_code": "import pandas as pd\n\ndef add_two(x):\n    if pd.isna(x):\n        return pd.NA\n    return x + 2\n\ndef test_apply_keeps_int():\n    df1 = pd.DataFrame([10000000000000001, None], dtype='Int64')\n    df1[0] = df1[0].apply(add_two).astype('Int64')\n    assert int(df1[0][0]) == 10000000000000003\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "3f4d1bc548b69c56"
+  }
+ ],
+ "seconds": 34.6,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

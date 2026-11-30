@@ -1,0 +1,32 @@
+{
+ "issue": 67756,
+ "url": "https://github.com/pandas-dev/pandas/issues/67756",
+ "title": "API: `.value_counts(normalize=False)` should return unsigned integers",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/67756-A-4c8f5a",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 2,
+  "subtype": "success",
+  "tokens_in": 5052,
+  "tokens_out": 882,
+  "model": "claude-sonnet-5-5",
+  "seconds": 12.1
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "3.0.5",
+ "verdict": "not_a_bug",
+ "explanation": "This is a question and API design proposal, not a bug. value_counts returns int64 counts, which is the intended and consistent behaviour. Nothing is documented as returning unsigned integers, and no error or wrong value is reported. Signed int64 is pandas' default integer dtype. It also avoids surprises from unsigned arithmetic, such as underflow when subtracting counts. Changing the dtype would be a breaking change, so it would need a separate discussion. I did not run the test above. It only illustrates the proposed behaviour and would fail by design, so it does not show a defect.",
+ "reply_draft": "Thanks for the question. Returning int64 from value_counts is intentional. int64 is pandas' default integer dtype, and it is signed so that arithmetic on counts, such as subtraction, doesn't underflow. This isn't a bug, because the behaviour is consistent and nothing is documented as returning unsigned integers. Switching to unsigned dtypes would be a breaking change across many APIs. If you want to propose it, please open a design discussion explaining the use case, such as memory use or a downstream need. I'm closing this as not a bug for now.",
+ "test_code": "import pandas as pd\n\ndef test_value_counts_dtype():\n    assert pd.Series([\"a\", \"b\"]).value_counts(normalize=False).dtype.kind == \"u\"\n",
+ "duplicate_of": null,
+ "agent_test_runs": [],
+ "seconds": 12.2,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

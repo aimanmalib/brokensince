@@ -1,0 +1,260 @@
+{
+ "issue": 65518,
+ "url": "https://github.com/pandas-dev/pandas/issues/65518",
+ "title": "BUG: Conversion from np.ma.masked_array to pd.array does not preserve missing values",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65518-B-32fd86",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.0",
+    "source": "regex",
+    "confidence": 0.6
+   },
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import numpy as np\nimport pandas as pd\n\na = np.ma.array([1, 2, 3, 4], mask=[False, True, False, True])\n\n# BUG: mask is ignored completely\npd.array(a)\n# Output:\n# <IntegerArray>\n# [1, 2, 3, 4]\n# Length: 4, dtype: Int64\n\n# For comparison, pd.Series handles the mask but changes dtype to float\npd.Series(a)\n# Output:\n# 0 1.0\n# 1 NaN\n# 2 3.0\n# 3 NaN\n# dtype: float64"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "Series",
+    "array"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "usage": {
+    "input_tokens": 409,
+    "credits_charged": 8,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "8.000000"
+   },
+   "entities": [
+    {
+     "text": "pd.array",
+     "label": "pandas function or method",
+     "score": 0.9
+    },
+    {
+     "text": "pd.array",
+     "label": "pandas function or method",
+     "score": 0.919
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.922
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.925
+    },
+    {
+     "text": "pd.array",
+     "label": "pandas function or method",
+     "score": 0.893
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.898
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.907
+    },
+    {
+     "text": "pd.array",
+     "label": "pandas function or method",
+     "score": 0.915
+    },
+    {
+     "text": "pd.array",
+     "label": "pandas function or method",
+     "score": 0.915
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.775,
+     "enhancement": 0.031,
+     "usage_question": 0.077,
+     "docs": 0.099,
+     "performance": 0.019
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.553,
+     "needs_file": 0.193,
+     "needs_network": 0.064,
+     "platform_specific": 0.099,
+     "needs_gui": 0.091
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.252
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 63879,
+    "title": "BUG: Conversion from numpy masked arrays to pandas array does not preserve missing values",
+    "state": "closed",
+    "cosine": 0.936,
+    "rerank": 1.0
+   },
+   {
+    "number": 65458,
+    "title": "BUG: `Series.values` returns inconsistent type (`ndarray` vs `MaskedArray`) depending on whether DataFrame rows are pre-sorted by groupby key",
+    "state": "closed",
+    "cosine": 0.723,
+    "rerank": 0.641
+   },
+   {
+    "number": 63567,
+    "title": "BUG: `pd.array([float(\"nan\")], str)` does not convert to `pd.NA`",
+    "state": "closed",
+    "cosine": 0.711,
+    "rerank": 0.531
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 63879,
+    "title": "BUG: Conversion from numpy masked arrays to pandas array does not preserve missing values",
+    "state": "closed",
+    "cosine": 0.936,
+    "rerank": 1.0
+   },
+   {
+    "number": 65458,
+    "title": "BUG: `Series.values` returns inconsistent type (`ndarray` vs `MaskedArray`) depending on whether DataFrame rows are pre-sorted by groupby key",
+    "state": "closed",
+    "cosine": 0.723,
+    "rerank": 0.641
+   },
+   {
+    "number": 63567,
+    "title": "BUG: `pd.array([float(\"nan\")], str)` does not convert to `pd.NA`",
+    "state": "closed",
+    "cosine": 0.711,
+    "rerank": 0.531
+   },
+   {
+    "number": 64280,
+    "title": "BUG: pandas.array accepts multidimensional arguments",
+    "state": "open",
+    "cosine": 0.708,
+    "rerank": 0.486
+   },
+   {
+    "number": 62800,
+    "title": "BUG: dtype and NA mask not preserved when applying numpy ufuncs to an ArrowDtype Series",
+    "state": "closed",
+    "cosine": 0.733,
+    "rerank": 0.34
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/arrays/floating/test_construction.py",
+    "name": "test_floating_array_constructor",
+    "score": 0.794,
+    "source": "def test_floating_array_constructor():\n    values = np.array([1, 2, 3, 4], dtype=\"float64\")\n    mask = np.array([False, False, False, True], dtype=\"bool\")\n\n    result = FloatingArray(values, mask)\n    expected = pd.array([1, 2, 3, pd.NA], dtype=\"Float64\")\n    tm.assert_extension_array_equal(result, expected)\n    tm.assert_numpy_array_equal(result._data, values)\n    tm.assert_numpy_array_equal(result._mask, mask)\n\n    msg = r\".* should be .* numpy array. Use the 'pd.array' function instead\"\n    with pytest.raises(TypeError, match=msg):\n        FloatingArray(values.tolist(), mask)\n\n    with pytest.raises(TypeError, match=msg):\n        FloatingArray(values, mask.tolist())\n\n    with pytest.raises(TypeError, match=msg):\n        FloatingArray(values.astype(int), mask)\n\n    msg = r\"__init__\\(\\) missing 1 required positional argument: 'mask'\"\n    with pytest.raises(TypeError, match=msg):\n        FloatingArray(values)"
+   },
+   {
+    "file": "pandas/tests/arrays/boolean/test_construction.py",
+    "name": "test_coerce_to_numpy_array",
+    "score": 0.791,
+    "source": "def test_coerce_to_numpy_array():\n    # with missing values -> object dtype\n    arr = pd.array([True, False, None], dtype=\"boolean\")\n    result = np.array(arr)\n    expected = np.array([True, False, pd.NA], dtype=\"object\")\n    tm.assert_numpy_array_equal(result, expected)\n\n    # also with no missing values -> object dtype\n    arr = pd.array([True, False, True], dtype=\"boolean\")\n    result = np.array(arr)\n    expected = np.array([True, False, True], dtype=\"bool\")\n    tm.assert_numpy_array_equal(result, expected)\n\n    # force bool dtype\n    result = np.array(arr, dtype=\"bool\")\n    expected = np.array([True, False, True], dtype=\"bool\")\n    tm.assert_numpy_array_equal(result, expected)\n    # with missing values will raise error\n    arr = pd.array([True, False, None], dtype=\"boolean\")\n    msg = (\n        \"cannot convert to 'bool'-dtype NumPy array with missing values. \"\n        \"Specify an appropriate 'na_value' for this dtype.\"\n    )\n    with pytest.raises(ValueError, match=msg):\n        np.array(arr, dtype=\"bool\")"
+   },
+   {
+    "file": "pandas/tests/arrays/integer/test_construction.py",
+    "name": "test_integer_array_constructor",
+    "score": 0.78,
+    "source": "def test_integer_array_constructor():\n    values = np.array([1, 2, 3, 4], dtype=\"int64\")\n    mask = np.array([False, False, False, True], dtype=\"bool\")\n\n    result = IntegerArray(values, mask)\n    expected = pd.array([1, 2, 3, pd.NA], dtype=\"Int64\")\n    tm.assert_extension_array_equal(result, expected)\n\n    msg = r\".* should be .* numpy array. Use the 'pd.array' function instead\"\n    with pytest.raises(TypeError, match=msg):\n        IntegerArray(values.tolist(), mask)\n\n    with pytest.raises(TypeError, match=msg):\n        IntegerArray(values, mask.tolist())\n\n    with pytest.raises(TypeError, match=msg):\n        IntegerArray(values.astype(float), mask)\n    msg = r\"__init__\\(\\) missing 1 required positional argument: 'mask'\"\n    with pytest.raises(TypeError, match=msg):\n        IntegerArray(values)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12624,
+  "tokens_out": 1121,
+  "model": "claude-sonnet-5-5",
+  "seconds": 21.5
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.0": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "3.0.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.0, pd.array(np.ma.array([1,2,3,4], mask=[F,T,F,T])) returns Int64 with no NA values; the mask is ignored. The test fails with an AssertionError (NA mask differs). Same bug as earlier issue #63879.",
+ "reply_draft": "Thanks for the report! I reproduced this on pandas 3.0.0. pd.array drops the mask of a numpy masked array, so masked entries show up as regular values instead of NA. This looks like the same bug as #63879. A fix should have pd.array honor the mask and give [1, <NA>, 3, <NA>] with dtype Int64.",
+ "test_code": "import numpy as np\nimport pandas as pd\nimport pandas._testing as tm\n\n\ndef test_array_masked_preserves_missing():\n    a = np.ma.array([1, 2, 3, 4], mask=[False, True, False, True])\n    result = pd.array(a)\n    expected = pd.array([1, pd.NA, 3, pd.NA], dtype=\"Int64\")\n    tm.assert_extension_array_equal(result, expected)\n",
+ "duplicate_of": 63879,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "af8e8d6ac27589e2"
+  }
+ ],
+ "seconds": 41.2,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 3.5,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 88,
+  "usd": 0.00088
+ }
+}

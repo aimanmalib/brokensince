@@ -1,0 +1,40 @@
+{
+ "issue": 71254,
+ "url": "https://github.com/pandas-dev/pandas/issues/71254",
+ "title": "BUG: Windows fatal exception: access violation in .core.algorithms.safe_sort() with Python 3.15",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/71254-A-14bd47",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 20021,
+  "tokens_out": 1110,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.9
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "3.0.6",
+ "verdict": "cannot_reproduce",
+ "explanation": "The crash is reported only on Windows with Python 3.15 (a native access violation). The sandbox is Linux and cannot run that combination. On pandas 3.0.6 here, the reported snippet passes, so the bug did not reproduce. Reproducing it needs a Windows machine with Python 3.15, numpy 2.4.x and pandas 3.0.6.",
+ "reply_draft": "Thanks for the report. We couldn't reproduce this on Linux with pandas 3.0.6, where safe_sort and MultiIndex.from_product work correctly. The crash appears specific to Windows with Python 3.15, which we can't test here. Could someone with a Windows and Python 3.15 setup get a C-level traceback, for example with a debugger? It would also help to know whether the crash goes away with a different numpy version or a pandas build from main.",
+ "test_code": "import numpy as np\nimport pandas as pd\nfrom pandas.core.algorithms import safe_sort\n\ndef test_safe_sort():\n    result = safe_sort(np.array([\"c\", \"a\", \"b\"]))\n    assert list(result) == [\"a\", \"b\", \"c\"]\n    idx = pd.MultiIndex.from_product([[\"foo1\", \"bar4\"], [2000, 2010]], names=[\"t\", \"y\"])\n    assert len(idx) == 4\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.6",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "a50903a4eb60b06f"
+  }
+ ],
+ "seconds": 18.1,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

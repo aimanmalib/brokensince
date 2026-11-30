@@ -1,0 +1,53 @@
+{
+ "issue": 63935,
+ "url": "https://github.com/pandas-dev/pandas/issues/63935",
+ "title": "BUG: 3.0.0 Regression - can no longer shuffle `Series[string]` with numpy",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/63935-A-4e1005",
+ "fixed_in": "3.0.1",
+ "sie": null,
+ "agent": {
+  "turns": 5,
+  "subtype": "success",
+  "tokens_in": 13285,
+  "tokens_out": 1488,
+  "model": "claude-sonnet-5-5",
+  "seconds": 27.1
+ },
+ "checks": {},
+ "reported_version": "2.3.3",
+ "verdict": "cannot_reproduce",
+ "explanation": "The report says 2.3.3 works and 3.0.0 fails with \"array is read-only\". In the sandbox the reported snippet passes on both 2.3.3 and 3.0.0. I also tried a str dtype and an object dtype Series on 3.0.0, and both passed. The error probably depends on the numpy version (the report uses 2.4.1), and the sandbox numpy is likely different. I could not test other releases or a numpy 2.4.1 setup.",
+ "reply_draft": "Thanks for the report. We couldn't reproduce this: rng.permutation(pd.Series([\"foo\",\"bar\",\"baz\"])) runs without error on pandas 2.3.3 and 3.0.0 in our sandbox. It may depend on the numpy version (you used 2.4.1). Could you share the full traceback and the output of pd.show_versions()? Does it still fail on a clean environment with only pandas 3.0.0 and numpy 2.4.1?",
+ "test_code": "import numpy as np\nimport pandas as pd\n\ndef test_shuffle():\n    s = pd.Series([\"foo\", \"bar\", \"baz\"])\n    rng = np.random.default_rng()\n    rng.permutation(s)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "2d49a827dc9628ac"
+  },
+  {
+   "version": "3.0.0",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "2d49a827dc9628ac"
+  },
+  {
+   "version": "3.0.0",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "284c9c388a33d21f"
+  }
+ ],
+ "seconds": 27.2,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

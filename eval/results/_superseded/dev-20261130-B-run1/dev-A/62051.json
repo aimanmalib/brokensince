@@ -1,0 +1,61 @@
+{
+ "issue": 62051,
+ "url": "https://github.com/pandas-dev/pandas/issues/62051",
+ "title": "BUG: ArrowEA.astype to categorical returning all-NaT",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/62051-A-221661",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 9504,
+  "tokens_out": 1114,
+  "model": "claude-sonnet-5-5",
+  "seconds": 24.8
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "gagal",
+   "exc_type": "AssertionError"
+  },
+  "proof": false,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.1": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "2.3.1",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.3.1, ArrowExtensionArray (date32[day][pyarrow]).astype(CategoricalDtype with M8[s] categories) returns all NaT, while astype to M8[s] directly works. The test fails with an AssertionError because every value is NaT.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 2.3.1: casting a date32[day][pyarrow] array to a CategoricalDtype with M8[s] categories gives all NaT, while casting directly to M8[s] works. The attached test fails on 2.3.1 and should pass once the values are matched against the categories correctly.",
+ "test_code": "import pandas as pd\n\n\ndef test_astype_categorical_date32():\n    arr = pd.array([\"2017-01-01\", \"2018-01-01\", \"2019-01-01\"], dtype=\"date32[day][pyarrow]\")\n    cats = pd.Index([\"2017-01-01\", \"2018-01-01\", \"2019-01-01\"], dtype=\"M8[s]\")\n    dtype = pd.CategoricalDtype(cats, ordered=False)\n    result = arr.astype(dtype)\n    assert not pd.isna(result).any()\n    assert list(result.categories) == list(cats)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "c000ac9cdf4d58c3"
+  }
+ ],
+ "seconds": 52.5,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

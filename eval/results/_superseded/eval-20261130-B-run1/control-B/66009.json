@@ -1,0 +1,241 @@
+{
+ "issue": 66009,
+ "url": "https://github.com/pandas-dev/pandas/issues/66009",
+ "title": "BUG: Series.combine_first incorrectly handles duplicate indices instead of raising ValueError",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66009-B-c7cad7",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.1.0.dev0+1097.gb9a5a83175",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.11.15",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.6",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "23.0.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\nimport numpy as np\n\ns1 = pd.Series([1.0, np.nan, 3.0], index=[0, 0, 1])\ns2 = pd.Series([10.0, 20.0, 30.0], index=[0, 0, 1])\n\nres = s1.combine_first(s2)\nprint(res)"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": {
+    "value": "ValueError",
+    "source": "sie",
+    "confidence": 0.999
+   },
+   "error_message": null,
+   "api_names": [
+    "Series",
+    "combine_first"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "usage": {
+    "input_tokens": 258,
+    "credits_charged": 5,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "5.000000"
+   },
+   "entities": [
+    {
+     "text": "Series.combine_first",
+     "label": "pandas function or method",
+     "score": 0.911
+    },
+    {
+     "text": "ValueError",
+     "label": "exception name",
+     "score": 0.998
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.633
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.772
+    },
+    {
+     "text": "ValueError",
+     "label": "exception name",
+     "score": 0.999
+    },
+    {
+     "text": "ValueError",
+     "label": "exception name",
+     "score": 0.999
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.85,
+     "enhancement": 0.022,
+     "usage_question": 0.1,
+     "docs": 0.018,
+     "performance": 0.01
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.579,
+     "needs_file": 0.174,
+     "needs_network": 0.057,
+     "platform_specific": 0.096,
+     "needs_gui": 0.093
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.264
+   },
+   "usage": {
+    "input_tokens": 368,
+    "credits_charged": 11,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62059,
+    "title": "BUG: Inconsistent behavior of `MultiIndex.union` depending on duplicates and names",
+    "state": "closed",
+    "cosine": 0.714,
+    "rerank": 0.582
+   },
+   {
+    "number": 62897,
+    "title": "BUG: `Index.join` works when `other` is `Series`, giving `Index`",
+    "state": "closed",
+    "cosine": 0.713,
+    "rerank": 0.566
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62059,
+    "title": "BUG: Inconsistent behavior of `MultiIndex.union` depending on duplicates and names",
+    "state": "closed",
+    "cosine": 0.714,
+    "rerank": 0.582
+   },
+   {
+    "number": 62897,
+    "title": "BUG: `Index.join` works when `other` is `Series`, giving `Index`",
+    "state": "closed",
+    "cosine": 0.713,
+    "rerank": 0.566
+   },
+   {
+    "number": 64825,
+    "title": "BUG: concatenating Series with overlapping Interval names fails",
+    "state": "closed",
+    "cosine": 0.734,
+    "rerank": 0.257
+   },
+   {
+    "number": 62903,
+    "title": "BUG: `pd.concat()` produces invalid index when inputs have `Int64Dtype` index with `NA`s",
+    "state": "open",
+    "cosine": 0.709,
+    "rerank": 0.224
+   },
+   {
+    "number": 65333,
+    "title": "BUG: Series.combine_first fails when names are of type Timestamp",
+    "state": "closed",
+    "cosine": 0.728,
+    "rerank": 0.109
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/frame/methods/test_combine_first.py",
+    "name": "test_combine_first_non_unique_columns",
+    "score": 0.999,
+    "source": "def test_combine_first_non_unique_columns(self):\n        # GH#29135\n        df1 = DataFrame([[1, np.nan], [3, 4]], columns=[\"P\", \"Q\"], index=[\"A\", \"B\"])\n        df2 = DataFrame(\n            [[5, 6, 7], [8, 9, np.nan]], columns=[\"P\", \"Q\", \"Q\"], index=[\"A\", \"B\"]\n        )\n        result = df1.combine_first(df2)\n        expected = DataFrame(\n            [[1, 6.0, 7.0], [3, 4.0, 4.0]], index=[\"A\", \"B\"], columns=[\"P\", \"Q\", \"Q\"]\n        )\n        tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/frame/methods/test_combine_first.py",
+    "name": "test_midx_losing_dtype",
+    "score": 0.994,
+    "source": "def test_midx_losing_dtype():\n    # GH#49830\n    midx = MultiIndex.from_arrays([[0, 0], [np.nan, np.nan]])\n    midx2 = MultiIndex.from_arrays([[1, 1], [np.nan, np.nan]])\n    df1 = DataFrame({\"a\": [None, 4]}, index=midx)\n    df2 = DataFrame({\"a\": [3, 3]}, index=midx2)\n    result = df1.combine_first(df2)\n    expected_midx = MultiIndex.from_arrays(\n        [[0, 0, 1, 1], [np.nan, np.nan, np.nan, np.nan]]\n    )\n    expected = DataFrame({\"a\": [np.nan, 4, 3, 3]}, index=expected_midx)\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/frame/methods/test_combine_first.py",
+    "name": "test_combine_first_duplicates_rows_for_nan_index_values",
+    "score": 0.994,
+    "source": "def test_combine_first_duplicates_rows_for_nan_index_values():\n    # GH39881\n    df1 = DataFrame(\n        {\"x\": [9, 10, 11]},\n        index=MultiIndex.from_arrays([[1, 2, 3], [np.nan, 5, 6]], names=[\"a\", \"b\"]),\n    )\n\n    df2 = DataFrame(\n        {\"y\": [12, 13, 14]},\n        index=MultiIndex.from_arrays([[1, 2, 4], [np.nan, 5, 7]], names=[\"a\", \"b\"]),\n    )\n\n    expected = DataFrame(\n        {\n            \"x\": [9.0, 10.0, 11.0, np.nan],\n            \"y\": [12.0, 13.0, np.nan, 14.0],\n        },\n        index=MultiIndex.from_arrays(\n            [[1, 2, 3, 4], [np.nan, 5, 6, 7]], names=[\"a\", \"b\"]\n        ),\n    )\n    combined = df1.combine_first(df2)\n    tm.assert_frame_equal(combined, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11380,
+  "tokens_out": 1708,
+  "model": "claude-sonnet-5-5",
+  "seconds": 20.9
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "3.0.3",
+ "verdict": "not_a_bug",
+ "explanation": "On 3.0.3 the example runs without error and returns [1.0, 20.0, 3.0] with index [0, 0, 1]. That is the sensible result: the NaN is filled from the aligned position in s2. When both indexes are identical, no real reindexing is needed, so the duplicate-label error does not apply. The existing test test_combine_first_non_unique_columns shows duplicate labels are already tolerated in combine_first for DataFrames. Raising ValueError would be a behaviour change and a possible regression for users with identical duplicate indexes. It is not a bug in the sense of wrong output. I did not confirm what happens when the two indexes differ and have duplicates. That case may be where an error is appropriate.",
+ "reply_draft": "Thanks for the report. On 3.0.3 the example returns [1.0, 20.0, 3.0] with index [0, 0, 1]. The NaN is filled from the matching position in the other Series, and that looks correct. Because both indexes are identical, no reindexing on duplicate labels takes place. DataFrame.combine_first also already tolerates duplicate labels (see GH#29135). Raising a ValueError here would be a behaviour change that could break existing code. If you have a case where the two indexes differ and have duplicates and the result is wrong or inconsistent, please share it, because that would be more clearly a bug. Otherwise I'd suggest we keep the current behaviour. A maintainer may want to confirm this.",
+ "test_code": "import numpy as np\nimport pandas as pd\n\n\ndef test_combine_first_duplicate_index_identical():\n    s1 = pd.Series([1.0, np.nan, 3.0], index=[0, 0, 1])\n    s2 = pd.Series([10.0, 20.0, 30.0], index=[0, 0, 1])\n    result = s1.combine_first(s2)\n    expected = pd.Series([1.0, 20.0, 3.0], index=[0, 0, 1])\n    pd.testing.assert_series_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "881cac8cb9d78b25"
+  }
+ ],
+ "seconds": 23.8,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 2.9,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 76,
+  "usd": 0.00076
+ }
+}

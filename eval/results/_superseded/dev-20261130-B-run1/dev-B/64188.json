@@ -1,0 +1,269 @@
+{
+ "issue": 64188,
+ "url": "https://github.com/pandas-dev/pandas/issues/64188",
+ "title": "BUG: normalize_json no longer supports top-level missing entries",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64188-B-6704db",
+ "fixed_in": "3.0.2",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.11.14",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Darwin",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\ndata = [{\n         \"id\": 1,\n         \"name\": \"Cole Volk\",\n         \"fitness\": {\"height\": 130, \"weight\": 60},     },\n     np.nan,\n     {\n         \"id\": 2,\n         \"name\": np.nan,\n         \"fitness\": np.nan,\n     },\n ]\npd.json_normalize(data)"
+   ],
+   "expected": {
+    "value": "code still to be running",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": {
+    "value": "TypeError",
+    "source": "sie",
+    "confidence": 0.994
+   },
+   "error_message": {
+    "value": "All items in data must be of type dict, found float",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "api_names": [
+    "json_normalize",
+    "normalize_json"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "usage": {
+    "input_tokens": 193,
+    "credits_charged": 4,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "4.000000"
+   },
+   "entities": [
+    {
+     "text": "normalize_json",
+     "label": "pandas function or method",
+     "score": 0.66
+    },
+    {
+     "text": "pd.json_normalize",
+     "label": "pandas function or method",
+     "score": 0.6
+    },
+    {
+     "text": "TypeError",
+     "label": "exception name",
+     "score": 0.992
+    },
+    {
+     "text": "TypeError",
+     "label": "exception name",
+     "score": 0.994
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.888,
+     "enhancement": 0.025,
+     "usage_question": 0.047,
+     "docs": 0.024,
+     "performance": 0.016
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.526,
+     "needs_file": 0.258,
+     "needs_network": 0.055,
+     "platform_specific": 0.082,
+     "needs_gui": 0.08
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.215
+   },
+   "usage": {
+    "input_tokens": 304,
+    "credits_charged": 9,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "9.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62829,
+    "title": "BUG: json_normalize doesn't handle nan well when max_level=n",
+    "state": "closed",
+    "cosine": 0.747,
+    "rerank": 0.996
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62829,
+    "title": "BUG: json_normalize doesn't handle nan well when max_level=n",
+    "state": "closed",
+    "cosine": 0.747,
+    "rerank": 0.996
+   },
+   {
+    "number": 63019,
+    "title": "BUG: pd.json_normalize has inconsistent validation for non-string keys - accepts integers in some parameter combinations but rejects in others",
+    "state": "closed",
+    "cosine": 0.67,
+    "rerank": 0.367
+   },
+   {
+    "number": 62169,
+    "title": "BUG: Index.get_level_values() does not handle boolean, pd.NA, np.nan, or pd.NaT `level` correctly",
+    "state": "closed",
+    "cosine": 0.644,
+    "rerank": 0.25
+   },
+   {
+    "number": 62052,
+    "title": "BUG: Pandas mean function fails on type pd.NA with axis=1 but not axis=0",
+    "state": "closed",
+    "cosine": 0.633,
+    "rerank": 0.249
+   },
+   {
+    "number": 63328,
+    "title": "BUG: inconsistency with missing values comparison",
+    "state": "open",
+    "cosine": 0.621,
+    "rerank": 0.18
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/io/json/test_normalize.py",
+    "name": "test_json_normalize_non_dict_items",
+    "score": 0.999,
+    "source": "def test_json_normalize_non_dict_items(self):\n        # gh-62829\n        data_list = [np.nan, {\"id\": 12}, {\"id\": 13}]\n        msg = \"All items in data must be of type dict, found float\"\n\n        with pytest.raises(TypeError, match=msg):\n            json_normalize(data_list, max_level=0)\n\n        with pytest.raises(TypeError, match=msg):\n            json_normalize(data_list)"
+   },
+   {
+    "file": "pandas/tests/io/json/test_normalize.py",
+    "name": "test_missing_field",
+    "score": 0.952,
+    "source": "def test_missing_field(self):\n        # GH20030:\n        author_missing_data = [\n            {\"info\": None},\n            {\n                \"info\": {\"created_at\": \"11/08/1993\", \"last_updated\": \"26/05/2012\"},\n                \"author_name\": {\"first\": \"Jane\", \"last_name\": \"Doe\"},\n            },\n        ]\n        result = json_normalize(author_missing_data)\n        ex_data = [\n            {\n                \"info\": np.nan,\n                \"info.created_at\": np.nan,\n                \"info.last_updated\": np.nan,\n                \"author_name.first\": np.nan,\n                \"author_name.last_name\": np.nan,\n            },\n            {\n                \"info\": None,\n                \"info.created_at\": \"11/08/1993\",\n                \"info.last_updated\": \"26/05/2012\",\n                \"author_name.first\": \"Jane\",\n                \"author_name.last_name\": \"Doe\",\n            },\n        ]\n        expected = DataFrame(ex_data)\n        tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/io/json/test_normalize.py",
+    "name": "test_accepted_input",
+    "score": 0.928,
+    "source": "def test_accepted_input(self, data, record_path, exception_type):\n        if exception_type is not None:\n            with pytest.raises(exception_type, match=\"^$\"):\n                json_normalize(data, record_path=record_path)\n        else:\n            result = json_normalize(data, record_path=record_path)\n            expected = DataFrame([0, 1], columns=[\"a\"])\n            tm.assert_frame_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 11617,
+  "tokens_out": 1426,
+  "model": "claude-sonnet-5-5",
+  "seconds": 21.5
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError"
+  },
+  "fixed": {
+   "version": "3.0.2",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.0": "gagal",
+    "2.2.3": "lulus",
+    "2.3.1": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus"
+   }
+  }
+ },
+ "reported_version": "3.0.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.0 json_normalize raises TypeError \"All items in data must be of type dict, found float\" when a top-level list item is NaN. The same code passes on 2.3.0, so this is a regression. The new check appears to come from the fix for #62829, and the existing test test_json_normalize_non_dict_items asserts this TypeError. That test would need updating if top-level NaN is to be supported again. This is not the same bug as #62829, whose report concerned NaN handling with max_level, so duplicate_of is left empty.",
+ "reply_draft": "Thanks for the report. I reproduced this: on 3.0.0 json_normalize([{...}, np.nan, {...}]) raises \"TypeError: All items in data must be of type dict, found float\", while 2.3.0 runs without error. The stricter type check seems to have been added as part of the fix for #62829, and the existing test test_json_normalize_non_dict_items asserts the TypeError. A maintainer will need to decide whether top-level missing entries should be accepted again (for example by skipping or treating them as empty rows) or whether the new error is intended.",
+ "test_code": "import numpy as np\nimport pandas as pd\n\n\ndef test_json_normalize_top_level_nan():\n    data = [\n        {\"id\": 1, \"name\": \"Cole Volk\", \"fitness\": {\"height\": 130, \"weight\": 60}},\n        np.nan,\n        {\"id\": 2, \"name\": np.nan, \"fitness\": np.nan},\n    ]\n    pd.json_normalize(data)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError",
+   "code_sha256": "dede78aaac0e49ca"
+  },
+  {
+   "version": "2.3.0",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "dede78aaac0e49ca"
+  }
+ ],
+ "seconds": 83.9,
+ "sie_calls": {
+  "calls": 8,
+  "seconds": 4.0,
+  "by_task": {
+   "extract": 2,
+   "decide": 3,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 68,
+  "usd": 0.00068
+ }
+}

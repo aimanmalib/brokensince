@@ -1,0 +1,3 @@
+{"ts": 1796049506.259, "tool": "run_test", "args_sha256": "4a3b59dd13176225", "allowed": true, "reason": "gagal_lain", "seconds": 6.74, "version": "3.0.1", "status": "gagal", "exc_type": "AssertionError"}
+{"ts": 1796049517.002, "tool": "run_test", "args_sha256": "3374265d87aa9974", "allowed": true, "reason": "lain", "seconds": 7.04, "version": "3.0.1", "status": "lain", "exc_type": "ModuleNotFoundError"}
+{"ts": 1796049522.571, "tool": "write_report", "args_sha256": "f4218ec48f2f3c03", "allowed": true, "reason": "cannot_reproduce", "seconds": 0}

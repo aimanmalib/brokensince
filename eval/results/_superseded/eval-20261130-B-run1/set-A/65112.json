@@ -1,0 +1,74 @@
+{
+ "issue": 65112,
+ "url": "https://github.com/pandas-dev/pandas/issues/65112",
+ "title": "BUG: Regression when using `.str[...]` accessor on `ArrowExtensionArray`",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65112-A-97fafa",
+ "fixed_in": "3.0.5",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12293,
+  "tokens_out": 902,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.9
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AttributeError"
+  },
+  "fixed": {
+   "version": "3.0.5",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.2": "gagal",
+    "2.2.3": "lulus",
+    "2.3.2": "lulus",
+    "3.0.0": "gagal",
+    "2.3.3": "lulus"
+   }
+  }
+ },
+ "reported_version": "3.0.2",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.2, Series([\"abc\"]).convert_dtypes(dtype_backend=\"pyarrow\").str[0] raises AttributeError: 'ArrowExtensionArray' object has no attribute '_str_getitem'. The test fails with that error.",
+ "reply_draft": "Thanks for the report. I reproduced this on 3.0.2: .str[0] on an ArrowExtensionArray-backed string Series raises AttributeError because _str_getitem is not defined. Adding _str_getitem to ArrowStringArrayMixin or ArrowExtensionArray looks like the right fix.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\ndef test_str_getitem_arrow():\n    x = pd.Series([\"abc\"]).convert_dtypes(dtype_backend=\"pyarrow\")\n    result = x.str[0]\n    assert result.iloc[0] == \"a\"\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AttributeError",
+   "code_sha256": "8e6b9a0ccc46fd26"
+  }
+ ],
+ "seconds": 81.5,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

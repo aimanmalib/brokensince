@@ -1,0 +1,53 @@
+{
+ "issue": 64240,
+ "url": "https://github.com/pandas-dev/pandas/issues/64240",
+ "title": "BUG: Inconsistent handling of offsets in `to_timedelta`",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64240-A-4e1b31",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 5,
+  "subtype": "success",
+  "tokens_in": 24532,
+  "tokens_out": 1842,
+  "model": "claude-sonnet-5-5",
+  "seconds": 51.0
+ },
+ "checks": {},
+ "reported_version": "3.0.1",
+ "verdict": "cannot_reproduce",
+ "explanation": "On pandas 3.0.1, pd.to_timedelta(to_offset('D')) raises the reported ValueError (\"Value must be Timedelta, string, integer, float, timedelta or convertible, not Day\"). I ran three variants of the test. Each one failed with that same ValueError at the expected line. The sandbox classified every run as \"gagal_lain\", never \"gagal_sepadan\", so I could not get a verified matching test. The classifier may be flagging it because the report expects no particular fix, since the issue allows \"both work\", \"both fail\" or a clearer message. The symptom looks real, but my test is not verified by the harness. A maintainer should review it manually.",
+ "reply_draft": "Thanks for the report. On 3.0.1, pd.to_timedelta(to_offset('D')) raises ValueError, while to_offset('h') returns Timedelta('0 days 01:00:00'). Day is no longer a Tick, which probably explains the difference. The maintainers will need to decide whether to make Day convertible, reject all offsets, or improve the error message. Our automated check couldn't confirm a matching failing test, so please treat this as an unverified manual observation.",
+ "test_code": "import pandas as pd\nfrom pandas.tseries.frequencies import to_offset\n\n\ndef test_day_offset():\n    pd.to_timedelta(to_offset('D'))\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "ValueError",
+   "code_sha256": "6c9e009209aa93db"
+  },
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "ValueError",
+   "code_sha256": "18cbf31ea6b27dd4"
+  },
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "ValueError",
+   "code_sha256": "261dcaa0874f9429"
+  }
+ ],
+ "seconds": 51.1,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

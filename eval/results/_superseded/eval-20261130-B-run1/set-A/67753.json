@@ -1,0 +1,59 @@
+{
+ "issue": 67753,
+ "url": "https://github.com/pandas-dev/pandas/issues/67753",
+ "title": "BUG: IntervalArray.__arrow_array__ rejects ExtensionDtype subtypes, and ArrowIntervalType metadata cannot round-trip them",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/67753-A-466d2c",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 16849,
+  "tokens_out": 1873,
+  "model": "claude-sonnet-5-5",
+  "seconds": 26.5
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "TypeError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": false
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.5, pa.array on a Series with tz-aware interval subtype raises TypeError \"Conversion to arrow with subtype 'datetime64[us, Europe/Brussels]' is not supported\", from IntervalArray.__arrow_array__ calling pyarrow.from_numpy_dtype on an ExtensionDtype. This is the exact error in the report. Caveat: the sandbox classified the run as \"gagal_lain\", not \"gagal_sepadan\", although the exception type and message match the report. The cause is probably the chained TypeError (\"Cannot interpret ... as a data type\") that precedes the final one. I did not verify the parquet round-trip half of the report, because the write fails first.",
+ "reply_draft": "Thanks for the detailed report. I reproduced this on pandas 3.0.5: pa.array(ser) for an interval Series with a tz-aware subtype raises TypeError (\"Conversion to arrow with subtype 'datetime64[us, Europe/Brussels]' is not supported\"). I agree that a fix needs a decision on the ArrowIntervalType metadata format, so it is worth discussing separately before anyone changes the serialization.",
+ "test_code": "import pandas as pd\nimport pyarrow as pa\n\n\ndef test_interval_tz_to_arrow():\n    ser = pd.Series(pd.IntervalIndex.from_breaks(pd.date_range(\"2012\", periods=5, tz=\"Europe/Brussels\")))\n    pa.array(ser)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "TypeError",
+   "code_sha256": "f124425b82ad6fd3"
+  },
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "TypeError",
+   "code_sha256": "70b6d1c647fa14eb"
+  }
+ ],
+ "seconds": 37.0,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

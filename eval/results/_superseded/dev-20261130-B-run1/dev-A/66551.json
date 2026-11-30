@@ -1,0 +1,61 @@
+{
+ "issue": 66551,
+ "url": "https://github.com/pandas-dev/pandas/issues/66551",
+ "title": "BUG: datetimelike arithmetic landing on the NaT sentinel returns NaT, plus float64 precision loss in timedelta64 arithmetic/reductions",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66551-A-3cbc1e",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 16022,
+  "tokens_out": 1095,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.3
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.5": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.5, Series([Timedelta.min]).sum() returns NaT instead of Timedelta.min. This matches section 2b of the report: nansum accumulates timedelta64 in float64, so the value is lost. The test fails with an AssertionError on 3.0.5. The second test (2**53+1 precision) is in the file but run_test stopped after the first failure, so I did not see it run. Only this 2b symptom was checked; the other sections of the report were not run.",
+ "reply_draft": "Thanks for the detailed report. I reproduced section 2b on 3.0.5: Series([Timedelta.min]).sum() returns NaT instead of Timedelta.min, because nansum accumulates timedelta64 in float64. I did not check the other sections. Since the report covers several separate root causes, splitting it into separate issues (sentinel handling, float64 in Timedelta mul/div, sum/cumsum) would make triage easier.",
+ "test_code": "import pandas as pd\nfrom pandas import Series, Timedelta\n\n\ndef test_sum_single_min():\n    result = Series([Timedelta.min]).sum()\n    assert result == Timedelta.min\n\n\ndef test_sum_precision():\n    result = Series([Timedelta(2**53 + 1, \"ns\"), Timedelta(0, \"ns\")]).sum()\n    assert result._value == 2**53 + 1\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "4bcc18faa73df35f"
+  }
+ ],
+ "seconds": 37.1,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

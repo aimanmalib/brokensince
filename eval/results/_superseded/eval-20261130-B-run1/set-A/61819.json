@@ -1,0 +1,61 @@
+{
+ "issue": 61819,
+ "url": "https://github.com/pandas-dev/pandas/issues/61819",
+ "title": "BUG: Series created from pre-2.1 legacy pickles lose their names during .copy operations",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61819-A-d19bbe",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 14098,
+  "tokens_out": 1451,
+  "model": "claude-sonnet-5-5",
+  "seconds": 22.1
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.0": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "2.3.0",
+ "verdict": "reproduced",
+ "explanation": "Simulated a pre-2.1 pickle state (name stored under 'name', _metadata=['name']) and restored it via __setstate__. The Series shows name 'hi', but .copy() returns a Series with name None on 2.3.0 (AssertionError). The cause is that the legacy _metadata overrides the instance's _metadata, so __finalize__ copies 'name' instead of '_name'.",
+ "reply_draft": "Thanks for the report. We reproduced this on 2.3.0 by restoring a Series from a legacy-style pickle state (name stored as 'name', _metadata=['name']). The name is lost on .copy(). Our guess is that the legacy _metadata is restored on the instance, so __finalize__ no longer propagates _name. A fix could remap the legacy 'name' to '_name' in __setstate__. A PR is welcome.",
+ "test_code": "import pandas as pd\n\ndef test_legacy_copy_keeps_name():\n    s = pd.Series(['a'], name='hi')\n    state = dict(s.__getstate__())\n    state.pop('_name', None)\n    state['name'] = 'hi'\n    state['_metadata'] = ['name']\n    ser = pd.Series.__new__(pd.Series)\n    ser.__setstate__(state)\n    assert ser.name == 'hi'\n    assert ser.copy().name == 'hi'\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "e9aafe5f86fe5995"
+  }
+ ],
+ "seconds": 43.1,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

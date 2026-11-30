@@ -1,0 +1,61 @@
+{
+ "issue": 65894,
+ "url": "https://github.com/pandas-dev/pandas/issues/65894",
+ "title": "BUG: Series.dt.isocalendar() does not align index when using pyarrow dates",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65894-A-528484",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13213,
+  "tokens_out": 1020,
+  "model": "claude-sonnet-5-5",
+  "seconds": 21.3
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.3": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.3, Series.dt.isocalendar() on a date32[day][pyarrow] Series returns a DataFrame with a default RangeIndex instead of the Series' index. This breaks assignment alignment.",
+ "reply_draft": "Thanks for the report! I reproduced this on pandas 3.0.3. For a date32[pyarrow] Series with index [\"a\",\"b\",\"c\"], .dt.isocalendar() returns an integer index (0, 1, 2) instead of the original index. The result should keep the Series' index. Marking as a confirmed bug.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_isocalendar_pyarrow_date_keeps_index():\n    s = pd.Series(\n        [\"2026-01-01\", \"2026-06-17\", \"2026-12-31\"],\n        dtype=\"date32[day][pyarrow]\",\n        index=[\"a\", \"b\", \"c\"],\n    )\n    result = s.dt.isocalendar()\n    tm.assert_index_equal(result.index, s.index)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "08d1bd8b9924c401"
+  }
+ ],
+ "seconds": 49.8,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

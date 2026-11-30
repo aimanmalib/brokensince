@@ -1,0 +1,65 @@
+{
+ "issue": 65588,
+ "url": "https://github.com/pandas-dev/pandas/issues/65588",
+ "title": "BUG: `DataFrame.eval` inconsistently handles duplicated columns",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65588-A-5a58e6",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12159,
+  "tokens_out": 1108,
+  "model": "claude-sonnet-5-5",
+  "seconds": 16.1
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since_bounded",
+   "first_broken": "3.0.0",
+   "bound": "2.3.3",
+   "runs": {
+    "3.0.0": "gagal",
+    "2.2.3": "lain",
+    "2.3.0": "lain",
+    "2.3.1": "lain",
+    "2.3.2": "lain",
+    "2.3.3": "lain"
+   }
+  }
+ },
+ "reported_version": "3.0.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.0, df.eval('a == 1') with duplicated column 'a' returns a Series (only one of the duplicates), while pd.eval('a == 1', resolvers=(df,)) returns a DataFrame. The test asserts both agree and fails with an AssertionError on the type mismatch.",
+ "reply_draft": "Thanks for the report! I reproduced this on 3.0.0: with duplicated column names, DataFrame.eval returns a Series (one of the duplicated columns), while pd.eval with the frame as a resolver returns a DataFrame. The two should be consistent, or an explicit error should be raised for ambiguous names. A minimal test is attached.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_eval_dup_columns():\n    df = pd.DataFrame(\n        {'a': range(3), 'b': range(10, 13), 'c': range(3)}\n    ).rename(columns={'b': 'a'})\n    result = df.eval('a == 1')\n    expected = pd.eval('a == 1', resolvers=(df,))\n    tm.assert_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "f42b58ba9431ad03"
+  }
+ ],
+ "seconds": 58.6,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

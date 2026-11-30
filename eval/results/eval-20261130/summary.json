@@ -64,6 +64,7 @@
    "median_seconds": 27.6,
    "sie_calls": 0,
    "sie_seconds": 0.0,
+   "sie_usd": 0,
    "harness_errors": 0
   }
  },
@@ -129,6 +130,7 @@
    "median_seconds": 47.2,
    "sie_calls": 0,
    "sie_seconds": 0.0,
+   "sie_usd": 0,
    "harness_errors": 0
   }
  }

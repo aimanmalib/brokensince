@@ -1,0 +1,61 @@
+{
+ "issue": 64184,
+ "url": "https://github.com/pandas-dev/pandas/issues/64184",
+ "title": "BUG: Inconsistent number conversion with leading zeros in to_numeric()",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64184-A-3c4589",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11282,
+  "tokens_out": 941,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.2
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.0": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.0, to_numeric on a mixed Series with a float returns 10084560.0 for \"000000000010084566\" instead of 10084566.0. The assertion fails as reported.",
+ "reply_draft": "Thanks for the report. I reproduced this on 3.0.0: when the result is float64, \"000000000010084566\" converts to 10084560.0 instead of 10084566.0. It looks like the string-to-float parser loses precision when there are many leading zeros. A fix would need to make the float path handle leading zeros the same way the int path does.",
+ "test_code": "import pandas as pd\n\ndef test_a():\n    s = pd.Series([0, 10084566.0, \"10084566\", \"000000000010084566\"])\n    r = pd.to_numeric(s)\n    assert r.iloc[3] == 10084566.0\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "e86079c1c7631288"
+  }
+ ],
+ "seconds": 39.6,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

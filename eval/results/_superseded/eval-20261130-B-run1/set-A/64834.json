@@ -1,0 +1,81 @@
+{
+ "issue": 64834,
+ "url": "https://github.com/pandas-dev/pandas/issues/64834",
+ "title": "BUG: bdate_range returns one less days when end and periods are given",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64834-A-fbf785",
+ "fixed_in": "3.0.3",
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 12422,
+  "tokens_out": 1172,
+  "model": "claude-sonnet-5-5",
+  "seconds": 22.1
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.0.3",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.1": "gagal",
+    "2.2.3": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.1",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.1, bdate_range(end='20260321', periods=3) returns only 2 dates (2026-03-19, 2026-03-20) instead of 3. The same test passes on 2.3.3, so this is a regression in 3.0.",
+ "reply_draft": "Thanks for the report. I reproduced this on 3.0.1: bdate_range(end='20260321', periods=3) returns 2 elements. The same call returns 3 on 2.3.3, so this is a regression in 3.0. A failing test is attached.",
+ "test_code": "import pandas as pd\n\ndef test_bdate_range_end_weekend():\n    for end in [\"20260320\", \"20260321\", \"20260322\"]:\n        assert len(pd.bdate_range(end=end, periods=3)) == 3\n    r = pd.bdate_range(end=\"20260321\", periods=3)\n    assert list(r.strftime(\"%Y-%m-%d\")) == [\"2026-03-18\", \"2026-03-19\", \"2026-03-20\"]\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "767b6256eac85b0a"
+  },
+  {
+   "version": "2.3.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "767b6256eac85b0a"
+  }
+ ],
+ "seconds": 95.2,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "issue": 63757,
+ "url": "https://github.com/pandas-dev/pandas/issues/63757",
+ "title": "BUG: inconsistent date string conversion leads to large downstream performance degradation.  ",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/63757-A-d5beda",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 25185,
+  "tokens_out": 1827,
+  "model": "claude-sonnet-5-5",
+  "seconds": 27.0
+ },
+ "checks": {
+  "reported": {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "reproduced",
+ "explanation": "With read_csv(parse_dates=[\"timestamp\"]), ISO8601 timestamps that differ only in whether fractional seconds are present (e.g. \"2026-01-19T16:09:55\" next to \"...:22.997793\") are not parsed to datetime64. The column stays object dtype on 2.2.3 (str dtype on 3.1.1), which is why matplotlib treats it as categorical strings. The test fails on 2.2.3 with an AssertionError and also fails on 3.1.1. The likely cause is that the format is inferred from the first row and the parse falls back to strings when later rows don't match. Passing date_format=\"ISO8601\" would probably work around it.",
+ "reply_draft": "Thanks for the report. I reproduced this: when ISO8601 timestamps in a CSV column differ in whether they carry fractional seconds, read_csv(parse_dates=[...]) leaves the column as strings (object dtype on 2.2.3, str dtype on 3.1.1) instead of datetime64. Matplotlib then plots it as categorical data. As a workaround, try read_csv(..., parse_dates=[\"timestamp\"], date_format=\"ISO8601\"), or call pd.to_datetime(df[\"timestamp\"], format=\"ISO8601\"). A minimal test is attached.",
+ "test_code": "import io\nimport pandas as pd\n\nCSV = \"\"\"timestamp,v\n2026-01-18T09:54:55.992045,1\n2026-01-19T16:08:22.997793,2\n2026-01-19T16:09:55,3\n2026-01-19T16:12:13.636429,4\n\"\"\"\n\ndef test_parse():\n    df = pd.read_csv(io.StringIO(CSV), parse_dates=[\"timestamp\"])\n    assert pd.api.types.is_datetime64_any_dtype(df[\"timestamp\"])\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "17b99dbe2ddabbb6"
+  },
+  {
+   "version": "3.1.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "17b99dbe2ddabbb6"
+  }
+ ],
+ "seconds": 36.5,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

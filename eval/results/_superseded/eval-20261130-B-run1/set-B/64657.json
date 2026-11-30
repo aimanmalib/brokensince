@@ -1,0 +1,226 @@
+{
+ "issue": 64657,
+ "url": "https://github.com/pandas-dev/pandas/issues/64657",
+ "title": "BUG: DataFrame.sum() crashes on empty DataFrame with string + numeric columns",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64657-B-692e51",
+ "fixed_in": "3.0.2",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.13.7",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "23.0.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Darwin",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\ndf = pd.DataFrame({'col1': ['x', 'y', 'z'], 'col2': [1, 2, 3]})\nempty_df = df[df['col2'] > 5]\nprint(empty_df)\nprint('=====')\nprint(empty_df.sum())"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": {
+    "value": "ValueError",
+    "source": "sie",
+    "confidence": 0.82
+   },
+   "error_message": null,
+   "api_names": [
+    "sum"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "usage": {
+    "input_tokens": 189,
+    "credits_charged": 4,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "4.000000"
+   },
+   "entities": [
+    {
+     "text": "DataFrame.sum()",
+     "label": "pandas function or method",
+     "score": 0.796
+    },
+    {
+     "text": "ValueError",
+     "label": "exception name",
+     "score": 0.82
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.843,
+     "enhancement": 0.031,
+     "usage_question": 0.056,
+     "docs": 0.041,
+     "performance": 0.029
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.432,
+     "needs_file": 0.272,
+     "needs_network": 0.081,
+     "platform_specific": 0.112,
+     "needs_gui": 0.103
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.285
+   },
+   "usage": {
+    "input_tokens": 299,
+    "credits_charged": 9,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "9.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 64656,
+    "title": "BUG:",
+    "state": "closed",
+    "cosine": 0.918,
+    "rerank": 1.0
+   },
+   {
+    "number": 62443,
+    "title": "BUG: Dataframe.aggregate has inconsistent behaviour for empty dataframe",
+    "state": "closed",
+    "cosine": 0.787,
+    "rerank": 0.955
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 64656,
+    "title": "BUG:",
+    "state": "closed",
+    "cosine": 0.918,
+    "rerank": 1.0
+   },
+   {
+    "number": 62443,
+    "title": "BUG: Dataframe.aggregate has inconsistent behaviour for empty dataframe",
+    "state": "closed",
+    "cosine": 0.787,
+    "rerank": 0.955
+   },
+   {
+    "number": 62705,
+    "title": "BUG: Pivoting empty DataFrame fails with period-like dtypes",
+    "state": "closed",
+    "cosine": 0.713,
+    "rerank": 0.174
+   },
+   {
+    "number": 62775,
+    "title": "BUG: DataFrame.from_dict() drops empty rows with orient='index', inconsistently with empty columns",
+    "state": "closed",
+    "cosine": 0.708,
+    "rerank": 0.032
+   },
+   {
+    "number": 63903,
+    "title": "BUG: Pandas converts nullable int to float, even when this loses data",
+    "state": "closed",
+    "cosine": 0.694,
+    "rerank": 0.014
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/frame/test_reductions.py",
+    "name": "test_frame_mixed_numeric_object_with_timestamp",
+    "score": 0.996,
+    "source": "def test_frame_mixed_numeric_object_with_timestamp(ts_value):\n    # GH 13912\n    df = DataFrame({\"a\": [1], \"b\": [1.1], \"c\": [\"foo\"], \"d\": [ts_value]})\n    with pytest.raises(TypeError, match=\"does not support operation|Cannot perform\"):\n        df.sum()"
+   },
+   {
+    "file": "pandas/tests/groupby/test_grouping.py",
+    "name": "test_groupby_multiindex_level_empty",
+    "score": 0.995,
+    "source": "def test_groupby_multiindex_level_empty(self):\n        # https://github.com/pandas-dev/pandas/issues/31670\n        df = DataFrame(\n            [[123, \"a\", 1.0], [123, \"b\", 2.0]], columns=[\"id\", \"category\", \"value\"]\n        )\n        df = df.set_index([\"id\", \"category\"])\n        empty = df[df.value < 0]\n        result = empty.groupby(\"id\").sum()\n        expected = DataFrame(\n            dtype=\"float64\",\n            columns=[\"value\"],\n            index=Index([], dtype=np.int64, name=\"id\"),\n        )\n        tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/frame/test_arithmetic.py",
+    "name": "test_frame_single_columns_object_sum_axis_1",
+    "score": 0.993,
+    "source": "def test_frame_single_columns_object_sum_axis_1():\n    # GH 13758\n    data = {\n        \"One\": Series([\"A\", 1.2, np.nan]),\n    }\n    df = DataFrame(data)\n    result = df.sum(axis=1)\n    expected = Series([\"A\", 1.2, 0])\n    tm.assert_series_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 15260,
+  "tokens_out": 1583,
+  "model": "claude-sonnet-5-5",
+  "seconds": 32.3
+ },
+ "checks": {},
+ "reported_version": "3.0.1",
+ "verdict": "cannot_reproduce",
+ "explanation": "On pandas 3.0.1 in the sandbox (no pyarrow), the reporter's code does not raise ValueError. It returns 0.0 for col1 instead of the expected \"\". That is a different symptom from the one reported, so I did not count it as reproducing the bug. The report lists pyarrow 23.0.1, and the ValueError probably comes from the pyarrow-backed default string dtype, which I can't test here because pyarrow isn't installed. #64656 looks like the same report but I couldn't confirm it.",
+ "reply_draft": "Thanks for the report. We couldn't reproduce the ValueError on pandas 3.0.1 without pyarrow installed. There, empty_df.sum() returns 0.0 for col1 rather than raising, which is still not the expected \"\". The crash may depend on the pyarrow-backed string dtype (you have pyarrow 23.0.1). Could you print df.dtypes and check whether it still happens with pd.option_context(\"future.infer_string\", False)? Please also check whether #64656 is the same issue.",
+ "test_code": "import pandas as pd\n\ndef test_empty_sum_mixed():\n    df = pd.DataFrame({'col1': ['x', 'y', 'z'], 'col2': [1, 2, 3]})\n    empty_df = df[df['col2'] > 5]\n    res = empty_df.sum()\n    assert res['col1'] == \"\"\n    assert res['col2'] == 0\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AssertionError",
+   "code_sha256": "107baaaffd60d459"
+  },
+  {
+   "version": "3.0.1",
+   "status": "lain",
+   "symptom": "lain",
+   "exc_type": "ModuleNotFoundError",
+   "code_sha256": "2a57fba2acfaae36"
+  }
+ ],
+ "seconds": 54.3,
+ "sie_calls": {
+  "calls": 8,
+  "seconds": 4.3,
+  "by_task": {
+   "extract": 2,
+   "decide": 3,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 71,
+  "usd": 0.00071
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "issue": 66389,
+ "url": "https://github.com/pandas-dev/pandas/issues/66389",
+ "title": "ENH: Support `tz_convert` on naive timestamps when naive tz specified",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66389-A-6bf777",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11052,
+  "tokens_out": 878,
+  "model": "claude-sonnet-5-5",
+  "seconds": 15.3
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "3.0.3",
+ "verdict": "not_a_bug",
+ "explanation": "This is an enhancement request for a new keyword on tz_convert, not a bug. tz_convert on a naive Timestamp raises TypeError, which is the documented behaviour. The proposed keyword does not exist, so there is nothing to fix. The existing workaround is tz_localize for naive values and tz_convert for aware ones.",
+ "reply_draft": "Thanks for the suggestion! This is a feature request rather than a bug: tz_convert on tz-naive data raising is documented behaviour, and tz_localize is the intended way to attach a timezone. Whether to add a keyword like naive_tz is an API design question for the maintainers to decide. Keeping the issue open as an enhancement for discussion seems appropriate.",
+ "test_code": "import pandas as pd\n\ndef test_x():\n    pd.Timestamp(\"2020-01-01\").tz_convert(\"UTC\", naive_tz=\"UTC\")\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "TypeError",
+   "code_sha256": "0c00d975749c46a4"
+  }
+ ],
+ "seconds": 15.4,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

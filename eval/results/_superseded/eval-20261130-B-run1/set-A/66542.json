@@ -1,0 +1,66 @@
+{
+ "issue": 66542,
+ "url": "https://github.com/pandas-dev/pandas/issues/66542",
+ "title": "BUG: to_datetime raises bare AssertionError for invalid errors= value",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66542-A-a956eb",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 5,
+  "subtype": "success",
+  "tokens_in": 26493,
+  "tokens_out": 1734,
+  "model": "claude-sonnet-5-5",
+  "seconds": 376.1
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": false
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.5, pd.to_datetime([\"2024-01-01\"], errors=\"bogus\") raises a bare AssertionError from strptime.pyx:387 (array_strptime) instead of a ValueError. This matches the report. Caveat: the sandbox classified all three of my test variants as \"gagal_lain\", not \"gagal_sepadan\", even though each failed with the reported AssertionError. The variants were a bare call, a try/except form and pytest.raises(ValueError). The bug itself reproduces. The classification mismatch is probably because the test expects ValueError while the buggy code raises AssertionError.",
+ "reply_draft": "Thanks for the report. I reproduced this on 3.0.5. to_datetime([\"2024-01-01\"], errors=\"bogus\") raises a bare AssertionError from array_strptime instead of a clear ValueError like to_timedelta. Validating `errors` at the top of to_datetime, as you suggest, looks like the right fix. Please go ahead with a PR that includes a test.",
+ "test_code": "import pytest\nimport pandas as pd\n\n\ndef test_to_datetime_invalid_errors():\n    with pytest.raises(ValueError, match=\"errors must be one of\"):\n        pd.to_datetime([\"2024-01-01\"], errors=\"bogus\")\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AssertionError",
+   "code_sha256": "aa5b68f24d073741"
+  },
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AssertionError",
+   "code_sha256": "7d4fc263a83ecc77"
+  },
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AssertionError",
+   "code_sha256": "b228a41c0a423c10"
+  }
+ ],
+ "seconds": 385.1,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

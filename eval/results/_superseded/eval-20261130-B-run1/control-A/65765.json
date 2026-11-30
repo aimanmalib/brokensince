@@ -1,0 +1,57 @@
+{
+ "issue": 65765,
+ "url": "https://github.com/pandas-dev/pandas/issues/65765",
+ "title": "BUG: pivot_table with multiple values and margins=True return result of margins not correct",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65765-A-473dbd",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 10551,
+  "tokens_out": 1804,
+  "model": "claude-sonnet-5-5",
+  "seconds": 22.3
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.3": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "inferred",
+ "reported_version": "3.0.3",
+ "verdict": "reproduced",
+ "explanation": "Reproduced on 3.0.3. I assumed the attachment is the standard Data.csv (Country, Age, Salary, Purchased), because I could not open it. The Spain/Salary margin comes out as 109000 instead of 161000. The Spain row with NaN Age (Salary 52000) is dropped when margins are computed, even though Salary is present. The margin calculation seems to drop rows with NaN in any of the values columns, instead of per column.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.3 with inline data that matches the usual Data.csv layout. A Spain row has NaN in Age but a valid Salary (52000). That row is left out of the Salary margin, so you get 109000 instead of 161000. It looks like the margin computation drops rows with NaN in any of the values columns, rather than handling each column separately. A minimal failing test is attached.",
+ "test_code": "import numpy as np\nimport pandas as pd\n\n\ndef test_pivot_margins_multiple_values_nan():\n    df = pd.DataFrame({\n        \"Country\": [\"France\", \"Spain\", \"Germany\", \"Spain\", \"Germany\", \"France\", \"Spain\", \"France\", \"Germany\", \"France\"],\n        \"Age\": [44, 27, 30, 38, 40, 35, np.nan, 48, 50, 37],\n        \"Salary\": [72000, 48000, 54000, 61000, np.nan, 58000, 52000, 79000, 83000, 67000],\n        \"Purchased\": [\"No\", \"Yes\", \"No\", \"No\", \"Yes\", \"Yes\", \"No\", \"Yes\", \"No\", \"Yes\"],\n    })\n    res = pd.pivot_table(df, index=\"Country\", columns=\"Purchased\", values=[\"Salary\", \"Age\"],\n                         aggfunc={\"Salary\": \"sum\", \"Age\": \"mean\"}, margins=True)\n    assert res.loc[\"Spain\", (\"Salary\", \"All\")] == 161000.0\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "f3cda3ca536767c6"
+  }
+ ],
+ "seconds": 35.1,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

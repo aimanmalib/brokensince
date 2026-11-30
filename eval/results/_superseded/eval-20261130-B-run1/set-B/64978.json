@@ -1,0 +1,143 @@
+{
+ "issue": 64978,
+ "url": "https://github.com/pandas-dev/pandas/issues/64978",
+ "title": "BUG: read_parquet fails with tz aware data",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64978-B-d16165",
+ "fixed_in": "3.0.3",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.11.11",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.3.4",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "18.1.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\n# Create datetime ranges\ndate_range_naive = pd.date_range(start='2024-01-01', periods=5, freq='D')\ndate_range_aware = pd.date_range(start='2024-01-01', periods=5, freq='D', tz='Europe/Berlin')\n\n# Create DataFrames\ndf_naive = pd.DataFrame({\n    'value': range(5)\n}, index=date_range_naive)\n\ndf_aware = pd.DataFrame({\n    'value': range(5, 10)\n}, index=date_range_aware)\n\n\ndf_naive.to_parquet('df_naive.parquet')\ndf_aware.to_parquet('df_aware.parquet')\n\n# Read DataFrames back from Parquet files\ndf_naive_read = pd.read_parquet('df_naive.parquet')\ndf_aware_read = pd.read_parquet('df_aware.parquet')"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "DataFrame",
+    "date_range",
+    "read_parquet"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "usage": {
+    "input_tokens": 375,
+    "credits_charged": 7,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "7.000000"
+   },
+   "entities": [
+    {
+     "text": "read_parquet",
+     "label": "pandas function or method",
+     "score": 0.617
+    },
+    {
+     "text": "pd.date_range",
+     "label": "pandas function or method",
+     "score": 0.569
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.658
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.698
+    },
+    {
+     "text": "pd.read_parquet",
+     "label": "pandas function or method",
+     "score": 0.574
+    },
+    {
+     "text": "pd.read_parquet",
+     "label": "pandas function or method",
+     "score": 0.608
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.79,
+     "enhancement": 0.034,
+     "usage_question": 0.069,
+     "docs": 0.057,
+     "performance": 0.051
+    }
+   },
+   "reproducible_here": {
+    "answer": "needs_file",
+    "probabilities": {
+     "self_contained": 0.339,
+     "needs_file": 0.374,
+     "needs_network": 0.097,
+     "platform_specific": 0.106,
+     "needs_gui": 0.084
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.294
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": false,
+   "reason": "SIE Decide: example looks 'needs_file' (self_contained p=0.34); ask for what is missing"
+  }
+ },
+ "agent": null,
+ "checks": {},
+ "verdict": "needs_info",
+ "explanation": "SIE Decide: example looks 'needs_file' (self_contained p=0.34); ask for what is missing",
+ "stopped_before_frontier": true,
+ "seconds": 1.2,
+ "sie_calls": {
+  "calls": 3,
+  "seconds": 1.1,
+  "by_task": {
+   "extract": 2,
+   "decide": 1
+  },
+  "failed": 0,
+  "credits": 26,
+  "usd": 0.00026
+ }
+}

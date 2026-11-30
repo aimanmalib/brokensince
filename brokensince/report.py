@@ -30,7 +30,7 @@ def load_locale(lang: str) -> dict:
 
 
 def latest_stamp() -> Path:
-    stamps = sorted(p for p in (config.ROOT / "eval" / "results").iterdir() if p.is_dir())
+    stamps = sorted(p for p in (config.ROOT / "eval" / "results").iterdir() if p.is_dir() and not p.name.startswith("_"))
     return stamps[-1]
 
 

@@ -1,0 +1,61 @@
+{
+ "issue": 66525,
+ "url": "https://github.com/pandas-dev/pandas/issues/66525",
+ "title": "BUG: read_csv c engine collapses distinct fields sharing a NUL-terminated prefix with dtype=object or dtype='category'",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66525-A-b46949",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 10972,
+  "tokens_out": 1321,
+  "model": "claude-sonnet-5-5",
+  "seconds": 18.2
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.5": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "On 3.0.5 the c engine returns wrong data for dtype=object: ['x','x','x'] instead of ['x\\x00y','x\\x00z','x']. The values are collapsed and truncated, which differs slightly from the report's ['x\\x00y']*3, but the bug is the same. The pytest run stopped after the first failure (test_object), so I did not see test_category fail separately. It should fail the same way as the report describes.",
+ "reply_draft": "Thanks for the report. I reproduced this on 3.0.5 with the c engine: dtype=object returns ['x', 'x', 'x'] for the example instead of ['x\\x00y', 'x\\x00z', 'x']. This is the same NUL-terminated khash key problem as GH-34551 and GH-19886, so the fix in GH-66512 should cover it. I haven't separately confirmed the category case, which should fail the same way.",
+ "test_code": "import pandas as pd\nfrom io import BytesIO\n\nDATA = b'a\\n\"x\\x00y\"\\n\"x\\x00z\"\\n\"x\"\\n'\n\n\ndef test_object():\n    r = pd.read_csv(BytesIO(DATA), dtype=object, keep_default_na=False)[\"a\"].tolist()\n    assert r == ['x\\x00y', 'x\\x00z', 'x']\n\n\ndef test_category():\n    r = pd.read_csv(BytesIO(DATA), dtype=\"category\", keep_default_na=False)[\"a\"].tolist()\n    assert r == ['x\\x00y', 'x\\x00z', 'x']\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "5cc381d327564120"
+  }
+ ],
+ "seconds": 37.6,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

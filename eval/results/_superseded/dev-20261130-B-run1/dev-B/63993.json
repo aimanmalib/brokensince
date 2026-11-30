@@ -1,0 +1,266 @@
+{
+ "issue": 63993,
+ "url": "https://github.com/pandas-dev/pandas/issues/63993",
+ "title": "BUG: `DataFrame.reindex` with multiple `columns` and a string `fill_value` raises `AssertionError` with `3.0.0`",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/63993-B-ba39bd",
+ "fixed_in": "3.0.1",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.12",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Darwin",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\npd.DataFrame(data={\"a\": [0]}).reindex(columns=[\"a\", \"b\", \"c\"], fill_value=\"missing\")"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": {
+    "value": "AssertionError",
+    "source": "sie",
+    "confidence": 1.0
+   },
+   "error_message": {
+    "value": "2",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "api_names": [
+    "DataFrame",
+    "index",
+    "reindex"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "usage": {
+    "input_tokens": 338,
+    "credits_charged": 7,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "7.000000"
+   },
+   "entities": [
+    {
+     "text": "DataFrame.reindex",
+     "label": "pandas function or method",
+     "score": 0.881
+    },
+    {
+     "text": "AssertionError",
+     "label": "exception name",
+     "score": 0.998
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.713
+    },
+    {
+     "text": "pd.DataFrame.index",
+     "label": "pandas function or method",
+     "score": 0.742
+    },
+    {
+     "text": "AssertionError",
+     "label": "exception name",
+     "score": 0.999
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.75
+    },
+    {
+     "text": "AssertionError",
+     "label": "exception name",
+     "score": 1.0
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.832,
+     "enhancement": 0.035,
+     "usage_question": 0.054,
+     "docs": 0.047,
+     "performance": 0.031
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.445,
+     "needs_file": 0.253,
+     "needs_network": 0.078,
+     "platform_specific": 0.124,
+     "needs_gui": 0.1
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.356
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [
+   {
+    "number": 61980,
+    "title": "BUG: Boolean Column Indexing Issue in Pandas",
+    "state": "open",
+    "cosine": 0.717,
+    "rerank": 0.214
+   },
+   {
+    "number": 62518,
+    "title": "BUG: Regression in `DataFrame.__setitem__` with DataFrame, Categorical  level of MultiIndex in pandas 3.x",
+    "state": "closed",
+    "cosine": 0.711,
+    "rerank": 0.091
+   },
+   {
+    "number": 63242,
+    "title": "BUG: validation merge arguments on/left_on/right_on/left_index/right_index needs improvement",
+    "state": "closed",
+    "cosine": 0.693,
+    "rerank": 0.011
+   },
+   {
+    "number": 61823,
+    "title": "BUG: drop doesn't recognise MultiIndexes",
+    "state": "closed",
+    "cosine": 0.71,
+    "rerank": 0.007
+   },
+   {
+    "number": 62150,
+    "title": "BUG: Inconsistent behaviour when merging reset-ed MultiIndex dataframe",
+    "state": "closed",
+    "cosine": 0.71,
+    "rerank": 0.006
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/frame/methods/test_reindex.py",
+    "name": "test_reindex_uint_dtypes_fill_value",
+    "score": 0.999,
+    "source": "def test_reindex_uint_dtypes_fill_value(self, any_unsigned_int_numpy_dtype):\n        # GH#48184\n        df = DataFrame({\"a\": [1, 2], \"b\": [1, 2]}, dtype=any_unsigned_int_numpy_dtype)\n        result = df.reindex(columns=list(\"abcd\"), index=[0, 1, 2, 3], fill_value=10)\n        expected = DataFrame(\n            {\"a\": [1, 2, 10, 10], \"b\": [1, 2, 10, 10], \"c\": 10, \"d\": 10},\n            dtype=any_unsigned_int_numpy_dtype,\n        )\n        tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/frame/methods/test_reindex.py",
+    "name": "test_reindex_columns_method",
+    "score": 0.996,
+    "source": "def test_reindex_columns_method(self):\n        # GH 14992, reindexing over columns ignored method\n        df = DataFrame(\n            data=[[11, 12, 13], [21, 22, 23], [31, 32, 33]],\n            index=[1, 2, 4],\n            columns=[1, 2, 4],\n            dtype=float,\n        )\n\n        # default method\n        result = df.reindex(columns=range(6))\n        expected = DataFrame(\n            data=[\n                [np.nan, 11, 12, np.nan, 13, np.nan],\n                [np.nan, 21, 22, np.nan, 23, np.nan],\n                [np.nan, 31, 32, np.nan, 33, np.nan],\n            ],\n            index=[1, 2, 4],\n            columns=range(6),\n            dtype=float,\n        )\n        tm.assert_frame_equal(result, expected)\n\n        # method='ffill'\n        result = df.reindex(columns=range(6), method=\"ffill\")\n        expected = DataFrame(\n            data=[\n                [np.nan, 11, 12, 12, 13, 13],\n                [np.nan, 21, 22, 22, 23, 23],\n                [np.nan, 31, 32, 32, 33, 33],\n            ],\n            index=[1, 2, 4],\n            columns=range(6),\n            dtype=float,\n        )\n        tm.assert_frame_equal(result, expected)\n\n        # method='bfill'\n        result = df.reindex(columns=range(6), method=\"bfill\")\n        expected = DataFrame(\n            data=[\n                [11, 11, 12, 13, 13, np.nan],\n                [21, 21, 22, 23, 23, np.nan],\n                [31, 31, 32, 33, 33, np.nan],\n            ],\n            index=[1, 2, 4],\n            columns=range(6),\n            dtype=float,\n        )\n        tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/frame/methods/test_reindex.py",
+    "name": "test_reindex_single_column_ea_index_and_columns",
+    "score": 0.996,
+    "source": "def test_reindex_single_column_ea_index_and_columns(self, any_numeric_ea_dtype):\n        # GH#48190\n        df = DataFrame({\"a\": [1, 2]}, dtype=any_numeric_ea_dtype)\n        result = df.reindex(columns=list(\"ab\"), index=[0, 1, 2], fill_value=10)\n        expected = DataFrame(\n            {\"a\": Series([1, 2, 10], dtype=any_numeric_ea_dtype), \"b\": 10}\n        )\n        tm.assert_frame_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12026,
+  "tokens_out": 1073,
+  "model": "claude-sonnet-5-5",
+  "seconds": 18.2
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.0.1",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.0": "gagal",
+    "2.2.3": "lulus",
+    "2.3.1": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus"
+   }
+  }
+ },
+ "reported_version": "3.0.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.0, reindexing columns with more than one new column and a string fill_value hits `assert ncols == 1, ncols` in make_na_array (managers.py, _make_na_block). It fails with AssertionError: 2, the same as the report. The string dtype path seems to assume a single column.",
+ "reply_draft": "Thanks for the report. I reproduced this on 3.0.0. `DataFrame({\"a\": [0]}).reindex(columns=[\"a\", \"b\", \"c\"], fill_value=\"missing\")` raises `AssertionError: 2` from `make_na_array` (`assert ncols == 1`). When more than one new column is added with a string fill_value, the NA block is built with several columns, which that code path doesn't support. A test is attached. The expected result is columns b and c filled with \"missing\".",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_reindex_columns_string_fill_value():\n    result = pd.DataFrame({\"a\": [0]}).reindex(columns=[\"a\", \"b\", \"c\"], fill_value=\"missing\")\n    expected = pd.DataFrame({\"a\": [0], \"b\": [\"missing\"], \"c\": [\"missing\"]})\n    tm.assert_frame_equal(result, expected, check_dtype=False)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "448ed9ad3a93b4f9"
+  }
+ ],
+ "seconds": 75.7,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 3.2,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 92,
+  "usd": 0.00092
+ }
+}

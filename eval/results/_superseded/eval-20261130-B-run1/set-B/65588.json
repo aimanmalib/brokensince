@@ -1,0 +1,257 @@
+{
+ "issue": 65588,
+ "url": "https://github.com/pandas-dev/pandas/issues/65588",
+ "title": "BUG: `DataFrame.eval` inconsistently handles duplicated columns",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65588-B-fa629c",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\ndf = pd.DataFrame(\n    {'a': range(3), 'b': range(10, 13), 'c': range(3)}\n).rename(columns={'b': 'a'})\n\nprint(df)\nprint(df.eval('a == 1'))\nprint(pd.eval('a == 1', resolvers=(df,)))"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "eval"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "usage": {
+    "input_tokens": 332,
+    "credits_charged": 7,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "7.000000"
+   },
+   "entities": [
+    {
+     "text": "DataFrame.eval",
+     "label": "pandas function or method",
+     "score": 0.802
+    },
+    {
+     "text": "pd.eval",
+     "label": "pandas function or method",
+     "score": 0.545
+    },
+    {
+     "text": "Dataframe.eval",
+     "label": "pandas function or method",
+     "score": 0.823
+    },
+    {
+     "text": "pandas.eval()",
+     "label": "pandas function or method",
+     "score": 0.753
+    },
+    {
+     "text": "pd.eval( ... )",
+     "label": "pandas function or method",
+     "score": 0.548
+    },
+    {
+     "text": "#59950",
+     "label": "exception name",
+     "score": 0.508
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.732,
+     "enhancement": 0.018,
+     "usage_question": 0.215,
+     "docs": 0.027,
+     "performance": 0.008
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.567,
+     "needs_file": 0.21,
+     "needs_network": 0.051,
+     "platform_specific": 0.085,
+     "needs_gui": 0.086
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.267
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 64198,
+    "title": "BUG:  `read_excel` with `usecols` still mangles column names when duplicates exist elsewhere in spreadsheet",
+    "state": "open",
+    "cosine": 0.753,
+    "rerank": 0.86
+   },
+   {
+    "number": 64546,
+    "title": "BUG: Plotting with duplicate column names gives misleading error",
+    "state": "closed",
+    "cosine": 0.741,
+    "rerank": 0.776
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 64198,
+    "title": "BUG:  `read_excel` with `usecols` still mangles column names when duplicates exist elsewhere in spreadsheet",
+    "state": "open",
+    "cosine": 0.753,
+    "rerank": 0.86
+   },
+   {
+    "number": 64546,
+    "title": "BUG: Plotting with duplicate column names gives misleading error",
+    "state": "closed",
+    "cosine": 0.741,
+    "rerank": 0.776
+   },
+   {
+    "number": 61980,
+    "title": "BUG: Boolean Column Indexing Issue in Pandas",
+    "state": "open",
+    "cosine": 0.757,
+    "rerank": 0.296
+   },
+   {
+    "number": 64047,
+    "title": "BUG: Reindexing with fill_value",
+    "state": "closed",
+    "cosine": 0.714,
+    "rerank": 0.036
+   },
+   {
+    "number": 62443,
+    "title": "BUG: Dataframe.aggregate has inconsistent behaviour for empty dataframe",
+    "state": "closed",
+    "cosine": 0.716,
+    "rerank": 0.028
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/frame/test_query_eval.py",
+    "name": "test_eval_resolvers_combined",
+    "score": 0.99,
+    "source": "def test_eval_resolvers_combined(self):\n        # GH 34966\n        df = DataFrame(\n            np.random.default_rng(2).standard_normal((10, 2)), columns=list(\"ab\")\n        )\n        dict1 = {\"c\": 2}\n\n        # Both input and default index/column resolvers should be usable\n        result = df.eval(\"a + b * c\", resolvers=[dict1])\n\n        expected = df[\"a\"] + df[\"b\"] * dict1[\"c\"]\n        tm.assert_series_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/frame/test_query_eval.py",
+    "name": "test_eval_resolvers_as_list",
+    "score": 0.981,
+    "source": "def test_eval_resolvers_as_list(self):\n        # GH 14095\n        df = DataFrame(\n            np.random.default_rng(2).standard_normal((10, 2)), columns=list(\"ab\")\n        )\n        dict1 = {\"a\": 1}\n        dict2 = {\"b\": 2}\n        assert df.eval(\"a + b\", resolvers=[dict1, dict2]) == dict1[\"a\"] + dict2[\"b\"]\n        assert pd.eval(\"a + b\", resolvers=[dict1, dict2]) == dict1[\"a\"] + dict2[\"b\"]"
+   },
+   {
+    "file": "pandas/tests/computation/test_eval.py",
+    "name": "test_assignment_not_inplace",
+    "score": 0.98,
+    "source": "def test_assignment_not_inplace(self):\n        # see gh-9297\n        df = DataFrame(\n            np.random.default_rng(2).standard_normal((5, 2)), columns=list(\"ab\")\n        )\n\n        actual = df.eval(\"c = a + b\", inplace=False)\n        assert actual is not None\n\n        expected = df.copy()\n        expected[\"c\"] = expected[\"a\"] + expected[\"b\"]\n        tm.assert_frame_equal(df, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11633,
+  "tokens_out": 1194,
+  "model": "claude-sonnet-5-5",
+  "seconds": 18.4
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since_bounded",
+   "first_broken": "3.0.0",
+   "bound": "2.3.3",
+   "runs": {
+    "3.0.0": "gagal",
+    "2.2.3": "lain",
+    "2.3.0": "lain",
+    "2.3.1": "lain",
+    "2.3.2": "lain",
+    "2.3.3": "lain"
+   }
+  }
+ },
+ "reported_version": "3.0.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.0, with duplicated column 'a', pd.eval('a == 1', resolvers=(df,)) returns a DataFrame (both columns), while df.eval('a == 1') returns a Series. The test asserts the two agree and fails with an AssertionError (type mismatch). The desired behaviour is ambiguous (consistency vs. explicit error); the test encodes the consistency option from the report. The earlier candidates (#64198, #64546) are unrelated.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.0: with duplicated column names, df.eval('a == 1') returns a Series, while pd.eval('a == 1', resolvers=(df,)) returns a DataFrame covering both 'a' columns. The two paths should probably agree, or raise an explicit error for ambiguous duplicated names. A failing test is attached for the maintainers to decide which behaviour is wanted.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_eval_duplicate_columns_consistent():\n    df = pd.DataFrame(\n        {'a': range(3), 'b': range(10, 13), 'c': range(3)}\n    ).rename(columns={'b': 'a'})\n    expected = pd.eval('a == 1', resolvers=(df,))\n    result = df.eval('a == 1')\n    tm.assert_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "e1cc36113969a7d4"
+  }
+ ],
+ "seconds": 66.3,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 3.4,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 73,
+  "usd": 0.00073
+ }
+}

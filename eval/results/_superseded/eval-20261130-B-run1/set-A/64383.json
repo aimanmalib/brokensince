@@ -1,0 +1,74 @@
+{
+ "issue": 64383,
+ "url": "https://github.com/pandas-dev/pandas/issues/64383",
+ "title": "BUG: DataFrame.sort_index does fails with `AssertionError`",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64383-A-d73a72",
+ "fixed_in": "3.0.2",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 14038,
+  "tokens_out": 955,
+  "model": "claude-sonnet-5-5",
+  "seconds": 16.5
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.0.2",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.1": "gagal",
+    "2.2.3": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.1",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.1, sort_index(level=\"foo\") on a single-level RangeIndex-backed index raises AssertionError in reindex_indexer (indexer is not an np.ndarray). Reproduced.",
+ "reply_draft": "Thanks for the report. I reproduced this on 3.0.1: DataFrame.sort_index(level=...) on a RangeIndex with a single level raises AssertionError in BlockManager.reindex_indexer, because the indexer is not an np.ndarray. A minimal test is attached. It looks like a regression from 2.x.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_sort_index_level_rangeindex():\n    df = pd.DataFrame({\"a\": [1, 2, 3], \"foo\": [0, 1, 2]}).set_index([\"foo\"], drop=True)\n    result = df.sort_index(level=\"foo\")\n    tm.assert_frame_equal(result, df)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "58d9671e00fd597a"
+  }
+ ],
+ "seconds": 70.4,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

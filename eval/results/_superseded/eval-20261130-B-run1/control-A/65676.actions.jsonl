@@ -1,0 +1,2 @@
+{"ts": 1796047242.806, "tool": "run_test", "args_sha256": "568cfe1ffc7f78cd", "allowed": true, "reason": "lulus", "seconds": 5.16, "version": "3.0.3", "status": "lulus", "exc_type": null}
+{"ts": 1796047248.808, "tool": "write_report", "args_sha256": "799789ebf6073815", "allowed": true, "reason": "needs_info", "seconds": 0}

@@ -1,0 +1,61 @@
+{
+ "issue": 66552,
+ "url": "https://github.com/pandas-dev/pandas/issues/66552",
+ "title": "BUG: datetimelike arithmetic landing on the NaT sentinel silently returns NaT",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66552-A-d73c49",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 23320,
+  "tokens_out": 1095,
+  "model": "claude-sonnet-5-5",
+  "seconds": 20.6
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "gagal",
+   "exc_type": "AssertionError"
+  },
+  "proof": false,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.5": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.5, Timestamp.min - Timedelta(1, 'ns') returns NaT. The result lands on the INT64_MIN sentinel. Timestamp.min - Timedelta(2, 'ns') raises OutOfBoundsDatetime. The test fails with an AssertionError because the result is NaT. It covers only the first scalar example from the report. I did not run the other examples.",
+ "reply_draft": "Thanks for the detailed report. I reproduced the first case on 3.0.5: Timestamp.min - Timedelta(1, 'ns') returns NaT, while subtracting 2 ns raises OutOfBoundsDatetime. A result that lands on the NaT sentinel should raise the same way. The minimal test is attached. The other sites in your inventory look like the same root cause, though I only ran this one.",
+ "test_code": "import pandas as pd\nfrom pandas import Timestamp, Timedelta\n\n\ndef test_timestamp_min_minus_1ns_not_nat():\n    res = Timestamp.min - Timedelta(1, \"ns\")\n    assert res is not pd.NaT\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "b7b55d369f03df52"
+  }
+ ],
+ "seconds": 39.4,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "issue": 65210,
+ "url": "https://github.com/pandas-dev/pandas/issues/65210",
+ "title": "API: Index.take discards fill_value and raises unnecessarily",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65210-A-bb1fd6",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 10599,
+  "tokens_out": 903,
+  "model": "claude-sonnet-5-5",
+  "seconds": 16.0
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.2": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.2",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.2, pd.Index([1,2,3]).take([0,-1], allow_fill=True, fill_value=99) raises ValueError \"Unable to fill values because Index cannot contain NA\" (from _maybe_disallow_fill), matching the report. Only the raise was tested, not the discarded fill_value for NA-capable dtypes.",
+ "reply_draft": "Thanks for the detailed report. I reproduced the ValueError on 3.0.2 with pd.Index([1, 2, 3]).take([0, -1], allow_fill=True, fill_value=99). The expected result is Index([1, 99]). Respecting fill_value and dropping the _can_hold_na gate looks like a sensible fix.",
+ "test_code": "import pandas as pd\n\ndef test_take_fill_value():\n    idx = pd.Index([1, 2, 3])\n    result = idx.take([0, -1], allow_fill=True, fill_value=99)\n    assert list(result) == [1, 99]\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError",
+   "code_sha256": "3ea833d9c9ee72b3"
+  }
+ ],
+ "seconds": 40.4,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}
