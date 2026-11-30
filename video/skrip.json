@@ -1,0 +1,18 @@
+{
+ "_nota": "DRAF 30 Nov. Pemegang tempat {…} diisi HANYA daripada eval/results/<stamp>/summary.json yang dikomit (PRD §17). Kes demo = report.demo_cases (PRD §10). sari = sari kata, baca = teks dibaca bila berbeza.",
+ "baris": [
+  {"id": "buka", "sari": "pandas closed {N_BUGS_2026} bug reports this year. Every one was triaged by hand."},
+  {"id": "masalah", "sari": "Read a long issue. Rebuild the reporter's setup. Try the snippet. Hunt for duplicates. Ask for what's missing."},
+  {"id": "apa", "sari": "BrokenSince does that work, and proves it.", "baca": "Broken Since does that work, and proves it."},
+  {"id": "sie", "sari": "SIE reads the report first: a typed record, a go or no-go decision, duplicates, and the closest existing test.", "baca": "S I E reads the report first: a typed record, a go or no-go decision, duplicates, and the closest existing test."},
+  {"id": "claude", "sari": "Then Claude writes one small pytest, and runs it in a sandbox with no network."},
+  {"id": "bukti", "sari": "The model's word is not proof. The harness re-runs the test: it must fail on the reported release, and pass on the release that fixed it."},
+  {"id": "kes1", "sari": "Case one, a regression. #{CASE1}. Fails on {CASE1_BROKE}, passes on {CASE1_GOOD}. Broken since {CASE1_BROKE}, confirmed twice."},
+  {"id": "kes2", "sari": "Case two, the messiest report in the set. SIE pulls the version, the error and the code out of {CASE2_CHARS} characters of prose."},
+  {"id": "kes3", "sari": "Case three, an open issue from this month. Reproduced, dated, and a reply drafted. Not posted: a maintainer decides."},
+  {"id": "tidakpasti", "sari": "When it can't reproduce, it says so, and says what is missing. It does not invent a test."},
+  {"id": "sekat", "sari": "This report hides a line that deletes your home folder. The guard reads the code first. It never runs."},
+  {"id": "angka", "sari": "On {N_SET} real, fixed pandas bugs: {B_PROVEN} proven with SIE, {A_PROVEN} without, with {TOKEN_DELTA} frontier tokens per proof."},
+  {"id": "tutup", "sari": "BrokenSince. Every claim links to the run that made it. Open source, Apache 2.0.", "baca": "Broken Since. Every claim links to the run that made it. Open source, Apache two point oh."}
+ ]
+}
