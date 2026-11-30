@@ -15,7 +15,37 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("--arm", choices=["A", "B"], default="B")
     t.add_argument("--fixed-in", default=None, help="known fixing release, to prove pass-after-fix")
     t.add_argument("--no-bisect", action="store_true")
+    e = sub.add_parser("eval", help="run arm A or B over a frozen set (resumable)")
+    e.add_argument("--set", dest="set_name", choices=["dev", "set", "control"], required=True)
+    e.add_argument("--arm", choices=["A", "B"], required=True)
+    e.add_argument("--out", default=None, help="results stamp folder to create or resume")
+    e.add_argument("--limit", type=int, default=None)
+    e.add_argument("--only", default=None, help="comma-separated issue numbers")
+    e.add_argument("--max-minutes", type=float, default=85)
+    s = sub.add_parser("summary", help="recompute summary.md for a results stamp folder")
+    s.add_argument("stamp")
+    k = sub.add_parser("sie", help="start/stop the self-hosted SIE container (mode L)")
+    k.add_argument("action", choices=["up", "down", "status"])
     args = parser.parse_args(argv)
+    if args.cmd == "eval":
+        from . import evaluate
+        only = [int(x) for x in args.only.split(",")] if args.only else None
+        out = evaluate.run(args.set_name, args.arm, args.out, args.limit, args.max_minutes, only)
+        print((out / "summary.md").read_text())
+        return 0
+    if args.cmd == "summary":
+        from . import config, metrics
+        stamp = config.ROOT / "eval" / "results" / args.stamp
+        metrics.write_summary(stamp)
+        print((stamp / "summary.md").read_text())
+        return 0
+    if args.cmd == "sie":
+        from . import sielocal
+        if args.action == "status":
+            print({"running": sielocal.running(), "healthy": sielocal.healthy(), "disk": sielocal.disk_ok()[1]})
+        else:
+            print(getattr(sielocal, args.action)())
+        return 0
     if args.cmd == "smoke":
         from . import smoke
         return smoke.run()

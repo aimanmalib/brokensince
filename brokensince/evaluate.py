@@ -1,0 +1,100 @@
+"""`brokensince eval`: arms A/B over a frozen set, one result file per issue, metrics M1–M7 (PRD §3, §8).
+
+Layout: eval/results/<stamp>/<set>-<arm>/<issue>.json, plus summary.json + summary.md for the whole stamp folder.
+A run is resumable (`--out <stamp>`): issues that already have a result file are skipped, so long runs can be cut into
+chunks of at most `max_minutes` (R5: the CPU guard on this host warns after ~2 h of steady load).
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import time
+from pathlib import Path
+
+from . import config, pipeline, sielocal, sie
+
+SETS = {"dev": "dev.json", "set": "set.json", "control": "control.json"}
+
+
+def eval_dir() -> Path:
+    return config.ROOT / "eval"
+
+
+def set_items(name: str) -> list[dict]:
+    return json.loads((eval_dir() / SETS[name]).read_text())
+
+
+def sha256(name: str) -> str:
+    return hashlib.sha256((eval_dir() / SETS[name]).read_bytes()).hexdigest()
+
+
+def _slim(res: dict) -> dict:
+    """Result file kept in git: everything except the long agent transcript (kept in the run folder)."""
+    out = dict(res)
+    if out.get("agent"):
+        out["agent"] = {k: v for k, v in out["agent"].items() if k not in ("transcript", "releases")}
+    return out
+
+
+def run(set_name: str, arm: str, out: str | None = None, limit: int | None = None, max_minutes: float = 85,
+        only: list[int] | None = None) -> Path:
+    stamp = out or time.strftime("%Y%m%d-%H%M%S")
+    folder = eval_dir() / "results" / stamp / f"{set_name}-{arm}"
+    folder.mkdir(parents=True, exist_ok=True)
+    items = [i for i in set_items(set_name) if not only or i["number"] in only][: limit or None]
+    meta_path = folder.parent / "meta.json"
+    meta = json.loads(meta_path.read_text()) if meta_path.exists() else {"sets": {}, "chunks": []}
+    meta["sets"][set_name] = {"file": SETS[set_name], "sha256": sha256(set_name), "n": len(set_items(set_name))}
+    meta.update({"sie_mode": sie.mode(), "sie_models": sie.models(), "agent_model": config.load()["agent"]["model"],
+                 "max_turns": config.load()["agent"]["max_turns"]})
+    if arm == "B":
+        print("SIE:", sielocal.up())
+    t0, done = time.monotonic(), 0
+    try:
+        for item in items:
+            path = folder / f"{item['number']}.json"
+            if path.exists():
+                continue
+            if (time.monotonic() - t0) / 60 > max_minutes:
+                print(f"chunk limit {max_minutes} min reached; resume with --out {stamp}")
+                break
+            ok, why = sielocal.disk_ok()
+            if not ok:
+                print("R5 disk stop:", why)
+                break
+            os.environ["BROKENSINCE_SIE_LOG"] = str(folder / f"{item['number']}.sie.jsonl")
+            try:
+                res = pipeline.triage_issue(item["number"], arm, fixed_in=item.get("fixed_in"),
+                                            reported=item.get("reported_version"), pyarrow=item.get("pyarrow"))
+            except Exception as exc:  # one broken issue must not end the run; it counts as not reproduced
+                res = {"issue": item["number"], "arm": arm, "verdict": "harness_error",
+                       "error": f"{type(exc).__name__}: {exc}"[:500], "checks": {}}
+            res["sie_calls"] = _sie_calls(folder / f"{item['number']}.sie.jsonl")
+            path.write_text(json.dumps(_slim(res), indent=1, default=str))
+            done += 1
+            print(f"{set_name}-{arm} #{item['number']}: {res.get('verdict')} proof={res.get('checks', {}).get('proof')} "
+                  f"{res.get('seconds')}s")
+    finally:
+        if arm == "B":
+            print("SIE:", sielocal.down())
+        os.environ.pop("BROKENSINCE_SIE_LOG", None)
+    meta["chunks"].append({"set": set_name, "arm": arm, "ran": done, "minutes": round((time.monotonic() - t0) / 60, 1),
+                           "ended": time.strftime("%Y-%m-%d %H:%M:%S %Z")})
+    meta_path.write_text(json.dumps(meta, indent=1))
+    from . import metrics
+    metrics.write_summary(folder.parent)
+    return folder.parent
+
+
+def _sie_calls(path: Path) -> dict:
+    if not path.exists():
+        return {"calls": 0, "seconds": 0.0, "by_task": {}}
+    rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    by: dict = {}
+    for r in rows:
+        by[r["task"]] = by.get(r["task"], 0) + 1
+    return {"calls": len(rows), "seconds": round(sum(r["seconds"] for r in rows), 1), "by_task": by,
+            "failed": sum(not r["ok"] for r in rows)}
+
