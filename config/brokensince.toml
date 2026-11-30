@@ -51,5 +51,14 @@ pids_limit = 256
 timeout_s = 120
 allowed_packages = ["pandas", "numpy", "pyarrow", "pytest", "python-dateutil", "tzdata", "pytz"]
 
+[test_index]
+# Existing pandas tests used as style templates. Indexed at a tag BEFORE every eval fix (all fixes are in >= 3.0.1),
+# so the regression test added by the fixing PR can never leak into the prompt (D8).
+tag = "v3.0.0"
+max_candidates = 40
+top_k = 3
+prompt_k = 1          # how many of the top_k go into the arm B prompt
+prompt_chars = 900
+
 [paths]
 cache = "~/.cache/brokensince"

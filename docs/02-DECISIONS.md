@@ -22,3 +22,7 @@
   costs ~250 000 input tokens per turn; with it, ~1 100. No CLAUDE.md is loaded with `setting_sources=[]` (same token count with the
   run folder under `~` or under `/tmp`). Satisfies the R6 check (< 8 000).
 - **D7 (30 Nov 2026)** Python pinned to 3.12 (`.python-version`); `uv sync` had picked 3.14.
+- **D8 (30 Nov 2026)** Existing-test index is built from `pandas/tests` at **v3.0.0**, not the latest tag (PRD §4 item 4 said latest).
+  Every eval/dev fix ships in ≥ 3.0.1, and a fixing PR adds its own regression test; indexing the latest tag would hand the answer
+  to arm B. Candidates: test functions in files whose path or body names the issue's API, ordered by word overlap with the issue,
+  then SIE Score rerank; only the top 1 (≤ 900 chars, config) goes into the prompt to keep frontier tokens low.

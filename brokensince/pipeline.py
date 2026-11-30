@@ -14,7 +14,7 @@ import time
 import uuid
 from pathlib import Path
 
-from . import agent, config, dataset, issues, record, sandbox, tools, triage, versions
+from . import agent, config, dataset, issues, record, sandbox, test_index, tools, triage, versions
 
 
 def _prompt_a(pub: dict, reported: str, pyarrow: bool) -> str:
@@ -23,7 +23,17 @@ def _prompt_a(pub: dict, reported: str, pyarrow: bool) -> str:
             f"{' pyarrow is installed.' if pyarrow else ''}")
 
 
-def _prompt_b(pub: dict, rec: record.BugRecord, decision: dict, reported: str, pyarrow: bool) -> str:
+def _templates(similar: list[dict]) -> str:
+    cfg = config.load()["test_index"]
+    picked = similar[: cfg["prompt_k"]]
+    if not picked:
+        return ""
+    body = "\n\n".join(f"# {s['file']}::{s['name']}\n{s['source'][: cfg['prompt_chars']]}" for s in picked)
+    return f"\n\nClosest existing pandas test (style template, ranked by SIE Score):\n```python\n{body}\n```"
+
+
+def _prompt_b(pub: dict, rec: record.BugRecord, decision: dict, reported: str, pyarrow: bool,
+              similar: list[dict] | None = None) -> str:
     fields = {k: v for k, v in rec.to_dict().items() if k != "snippets" and v}
     snippets = "\n\n".join(f"```python\n{s[:3000]}\n```" for s in rec.snippets[:3])
     return (f"GitHub issue pandas-dev/pandas#{pub['number']}: {pub['title']}\n\n"
@@ -32,7 +42,8 @@ def _prompt_b(pub: dict, rec: record.BugRecord, decision: dict, reported: str, p
             f"regression={decision['is_regression']['answer']} (p={decision['is_regression']['p_yes']}).\n\n"
             f"Reporter's code:\n{snippets}\n\nReport text (template, version dump and traceback frames removed):\n"
             f"{triage.clean_text('', pub['body'], 1500)}\n\n"
-            f"Reported release to test: pandas {reported}.{' pyarrow is installed.' if pyarrow else ''}")
+            f"Reported release to test: pandas {reported}.{' pyarrow is installed.' if pyarrow else ''}"
+            f"{_templates(similar or [])}")
 
 
 def resolve(pub: dict, rec: record.BugRecord) -> tuple[str | None, str]:
@@ -56,6 +67,12 @@ def triage_issue(number: int, arm: str = "B", fixed_in: str | None = None, repor
         decision = triage.decide(pub["title"], pub["body"])
         go, why = triage.gate(decision, rec)
         result["sie"] = {"record": rec.to_dict(), "extract": meta, "decision": decision, "gate": {"go": go, "reason": why}}
+        if go:
+            try:
+                q = f"{pub['title']}\n{rec.value('error_type') or ''} {rec.value('error_message') or ''}"
+                result["sie"]["similar_tests"] = test_index.similar_tests(q, rec.api_names)
+            except Exception as exc:  # templates are a help, not a requirement
+                result["sie"]["similar_tests_error"] = f"{type(exc).__name__}: {exc}"[:200]
         if not go:
             result.update({"verdict": "needs_info", "explanation": why, "stopped_before_frontier": True})
             return _finish(result, run_dir, t0)
@@ -68,7 +85,8 @@ def triage_issue(number: int, arm: str = "B", fixed_in: str | None = None, repor
     result["reported_version"] = reported
     expected = truth.value("error_type") or (rec.value("error_type") if arm == "B" else None)
     ctx = tools.RunContext(number, arm, run_dir, reported, expected, pyarrow)
-    prompt = _prompt_b(pub, rec, result["sie"]["decision"], reported, pyarrow) if arm == "B" else _prompt_a(pub, reported, pyarrow)
+    prompt = _prompt_b(pub, rec, result["sie"]["decision"], reported, pyarrow,
+                                result["sie"].get("similar_tests")) if arm == "B" else _prompt_a(pub, reported, pyarrow)
     result["agent"] = agent.run(ctx, prompt)
     final = ctx.final or {"verdict": "no_report", "test_code": ""}
     result.update({"verdict": final["verdict"], "explanation": final.get("explanation", ""),
