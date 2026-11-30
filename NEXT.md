@@ -2,18 +2,14 @@
 
 H1, H2 done; H3 code done (30 Nov 22:00 MYT). Owner review material due 2 Dec night; owner away 4–5 Dec; safe full version ≤ 6 Dec 22:00.
 
-## Blocked
-- **Arm B (every SIE number) cannot run: `/` has 16 GB free (30 Nov 22:35 MYT), below the R5 22 GB line**, falling all evening
-  (other host workloads). Per PRD §13 mode L is stopped: old container removed, `~/.cache/brokensince/hf` deleted.
-  The with/without-SIE number cannot be cut (PRD §12). **Fast path = owner: sign up at console.superlinked.com and put
-  `SIE_API_KEY=...` in `~/brokensince/state/sie.env` (chmod 600)**: Baki KAU `k-1af2e4fd` (pemilik:login, target 1 Dec 12:00).
-  Slow path: free space returns ≥ 22 GB by itself. Check: `uv run brokensince sie status`.
-  Once unblocked: arm B dev → set → control, ~75 min total of runs at arm A speed + SIE time.
+## Unblocked 30 Nov 22:18 MYT
+SIE Serverless key in `state/sie.env` (Baki KAU k-1af2e4fd closed). Final eval = mode S (D12). Mode L stopped; image kept.
+Budget: $0.00001/credit, USD 20 credit, auto-recharge off; every result file records credits + USD.
 
 ## Next, in order
 1. ✓ Dev arm A (11/15) · ✓ eval set arm A (28/40, 11/12 regressions dated) · ✓ control arm A (9/20). Committed.
-2. Arm B on dev, set, control (same stamps: `--out dev-20261130` / `--out eval-20261130`) as soon as `brokensince sie status`
-   shows ≥ 22 GB or the SIE key lands. Chunks ≤ 85 min. Then headline + README numbers + site.
+2. RUNNING (started 30 Nov ~22:50 MYT): arm B dev → set → control, mode S (logs `~/.cache/brokensince/logs/eval-*-B.log`;
+   resume with the same `--out`). Then headline + README numbers + site + redteam re-run with SIE Decide.
 3. Demo case 3: try `eval/live-candidates.json` in order (max 5) with arm B on the latest release (no --fixed-in).
 4. README to pass `gilap readme`: ≥ 2 real screenshots (site), logo + badge + "Aiman Malib" brand line + BM link in the first
    30 lines but AFTER the four PRD lines; event name; no em dashes in prose; repo description via `gilap meta`; move NEXT.md out
