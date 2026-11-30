@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#63071 — BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../">BrokenSince</a>
+<a class="lang" href="../../ms/case/63071.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../">All cases</a></p><h1><span class="num">#63071</span> BUG: DataFrame.loc[] returns object type instead of float</h1><p><a href="https://github.com/pandas-dev/pandas/issues/63071" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>Claude only — reproduced</h2><p class="proof">Proven: fails on 2.3.3 with the reported error, passes on 3.1.0. Fails on every release tested back to 2.2.3.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">2.3.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.1.0</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">11138 input / 844 output tokens, 3 turns, 43.3 s.</p><h3>The failing test</h3><pre><code>from pandas import DataFrame
+
+def test_slice_dtype():
+    df = DataFrame([[&quot;x&quot;, 10.0, 20.0], [&quot;y&quot;, 30.0, 40.0]])
+    res = df.loc[0, slice(1, 3)]
+    assert res.dtype == &quot;float64&quot;
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 2.3.3, df.loc[0, slice(1, 3)] on a mixed-dtype frame returns object dtype although the selected columns are all float64. The test fails with an AssertionError (dtype(&#x27;O&#x27;) != float64), matching the report.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report! I reproduced this on pandas 2.3.3: df.loc[0, slice(1, 3)] returns object dtype even though the selected columns are all float64. A minimal test is attached. Selecting the same columns with a list or array gives float64, so the slice path appears to be missing the same fix.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>2.3.3</code></td><td>yes</td><td>fails (reported error)</td><td class="num">6.18</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_before_range</td><td class="num">11.94</td></tr></tbody></table></div></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+from pandas import DataFrame
+
+
+df_e = DataFrame([[&quot;x&quot;, 10.0, 20.0], [&quot;y&quot;, 30.0, 40.0]])
+print(df_e.loc[0, slice(1, 3)])
+```
+
+### Issue Description
+
+When selecting columns using slices from a DataFrame that contains mixed data types, the resulting columns always have the dtype object, even when all the selected elements share the same data type (for example, float64). This issue was previously reported and fixed for array-based column selection in Issue #60600, but it still occurs when selecting columns with slices.
+
+
+### Expected Behavior
+
+```
+# Current Output: 
+1    10.0
+2    20.0
+Name: 0, dtype: object
+
+
+# Expected Output: 
+1    10.0
+2    20.0
+Name: 0, dtype: float64
+```
+
+### Installed Versions
+
+&lt;details&gt;
+commit                : 9c8bc3e55188c8aff37207a74f1dd144980b8874
+python                : 3.13.9
+python-bits           : 64
+OS                    : Darwin
+OS-release            : 24.6.0
+Version               : Darwin Kernel Version 24.6.0: Mon Jul 14 11:30:29 PDT 2025; root:xnu-11417.140.69~1/RELEASE_ARM64_T6000
+machine               : arm64
+processor             : arm
+byteorder             : little
+LC_ALL                : None
+LANG                  : en_US.UTF-8
+LOCALE                : en_US.UTF-8
+
+pandas                : 2.3.3
+numpy                 : 2.3.4
+pytz                  : 2025.2
+dateutil              : 2.9.0.post0
+pip                   : 25.2
+Cython                : None
+sphinx                : None
+IPython               : None
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : None
+blosc                 : None
+bottleneck            : None
+dataframe-api-compat  : None
+fastparquet           : None
+fsspec                : None
+html5lib              : None
+hypothesis            : None
+gcsfs                 : None
+jinja2                : None
+lxml.etree            : None
+matplotlib            : None
+numba                 : None
+numexpr               : None
+odfpy                 : None
+openpyxl              : None
+pandas_gbq            : None
+psycopg2              : None
+pymysql               : None
+pyarrow               : 22.0.0
+pyreadstat            : None
+pytest                : None
+python-calamine       : None
+pyxlsb                : None
+s3fs                  : None
+scipy                 : N/A
+sqlalchemy            : None
+tables                : None
+tabulate              : None
+xarray                : None
+xlrd                  : None
+xlsxwriter            : None
+zstandard             : None
+tzdata                : 2025.2
+qtpy                  : None
+pyqt5                 : None
+None
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

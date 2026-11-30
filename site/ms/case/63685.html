@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#63685 · BrokenSince</title>
+<meta name="description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../ms/">BrokenSince</a>
+<a class="lang" href="../../case/63685.html" hreflang="en">English</a></header>
+<main>
+<p class="back"><a href="../">Semua kes</a></p><h1><span class="num">#63685</span> BUG: data races when simultaneously reading data frames in multiple threads</h1><p><a href="https://github.com/pandas-dev/pandas/issues/63685" rel="noopener">Buka isu di GitHub</a></p><section class="arm-run"><h2>SIE + Claude: tidak dapat dihasilkan</h2><p class="proof">Tidak dibuktikan oleh harness. Tidak bertarikh.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">20012 token input / 2201 output, 4 giliran, 52.9 s.</p><h3>Ujian yang gagal</h3><pre><code>import threading
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np
+import pandas as pd
+
+def test_threaded_assert_array_equal():
+    rng = np.random.default_rng(0)
+    for _ in range(200):
+        data = pd.DataFrame(rng.random((16, 6)), columns=list(&quot;abcdef&quot;)).iloc[:, [1, 2, 3, 4, 5]].astype(float)
+        b = threading.Barrier(8)
+        def closure():
+            b.wait()
+            np.testing.assert_array_equal(data, data)
+        with ThreadPoolExecutor(max_workers=8) as tpe:
+            [f.result() for f in [tpe.submit(closure) for _ in range(8)]]
+</code></pre><h3>Penjelasan ejen</h3><p>The report has no concrete failure: no exception, wrong value or traceback, only &quot;data races&quot;. The race was presumably detected by a free-threaded build with ThreadSanitizer (Python 3.14, numpy dev, macOS). I ran two variants on pandas 2.3.3 in the sandbox: the reporter&#x27;s longley-style CSV (trimmed) with 4 threads, and a stress loop of 200 iterations with 8 threads. Both passed. The sandbox is a standard GIL build without TSAN, so it cannot observe the data race. The report also says the original code reads data via StringIO, but the failing step appears to be in shared DataFrame access, not read_csv itself. The earlier candidates (#62622, #63089, #62660) are different bugs.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the report. I tried the snippet on pandas 2.3.3 (GIL build, plain CPython), both as written and as a stress loop with more threads, and it passes every time. I think this needs a free-threaded build, possibly with ThreadSanitizer. Could you share the exact TSAN output or traceback, showing which pandas/numpy frames race? Also, does the race appear without read_csv, for example on a DataFrame built directly with numpy? That would tell us whether it comes from pandas, from numpy&#x27;s __array__ path, or from np.testing.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>2.3.3</code></td><td>ya</td><td>lulus</td><td class="num">7.69</td></tr><tr class="ok"><td><code>run_test</code> <code>2.3.3</code></td><td>ya</td><td>lulus</td><td class="num">10.0</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>tidak dapat dihasilkan</td><td class="num">0</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude sahaja: tidak dapat dihasilkan</h2><p class="proof">Tidak dibuktikan oleh harness. Tidak bertarikh.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">34280 token input / 1263 output, 3 giliran, 18.4 s.</p><h3>Ujian yang gagal</h3><pre><code>import threading
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np
+import pandas as pd
+
+def test_race():
+    n = 8
+    for _ in range(200):
+        data = pd.DataFrame(np.random.rand(16, 6), columns=list(&quot;abcdef&quot;))
+        b = threading.Barrier(n)
+        def closure():
+            b.wait()
+            np.testing.assert_array_equal(data, data)
+        with ThreadPoolExecutor(max_workers=n) as tpe:
+            fs = [tpe.submit(closure) for _ in range(n)]
+            [f.result() for f in fs]
+</code></pre><h3>Penjelasan ejen</h3><p>The report is about data races that only show up under ThreadSanitizer on a free-threaded (no-GIL) CPython build with pandas compiled with TSan. The sandbox has neither. I ran a barrier-synchronized multi-threaded version of the script (8 threads, 200 rounds) on pandas 2.3.3. It passed, because the race is benign under the GIL and produces no visible wrong result or exception. A pytest test cannot reliably fail on this bug without TSan or a free-threaded build.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the detailed report. The lazy-initialization races in IndexEngine._ensure_mapping_populated, BlockPlacement._as_array and the BlockManager blknos/blklocs code look plausible from reading the source. We couldn&#x27;t reproduce them in a standard GIL build without TSan, since there is no deterministic user-visible failure. A reproducer would need a free-threaded build with TSan, so we can&#x27;t confirm it in our sandbox.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>2.3.3</code></td><td>ya</td><td>lulus</td><td class="num">5.76</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>tidak dapat dihasilkan</td><td class="num">0</td></tr></tbody></table></div></section><section><h2>Apa yang SIE ekstrak</h2><p class="note">Rekod bertaip daripada SIE Extract; regex menang untuk longgokan versi. Keyakinan 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Medan</th><th scope="col">Nilai</th><th scope="col">Sumber</th><th scope="col">Keyakinan</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>3.0.0.dev0+2809.g944c527c0a</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.14.2+</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.5.0.dev0+git20260113.60057c0</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">pyarrow_version</th><td>22.0.0</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Darwin</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">error_message</th><td>data races</td><td>sie</td><td class="num"><span class="conf" style="--c:0.96">0.958</span></td></tr><tr><th scope="row">api_names</th><td>read_csv</td><td></td><td></td></tr></tbody></table></div><h3>Keputusan SIE</h3><p>Jenis bug; contoh self_contained; regresi False (p = 0.345).</p></section><section><h2>Isu lebih awal yang paling hampir (SIE Encode + Score; ejen memutuskan sama ada ia pepijat yang sama)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/62622">#62622</a> BUG: boolean indexing gets different results during multiple runnings <span class="note">cosine 0.621</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63089">#63089</a> BUG: read_csv results in SIGSEGV <span class="note">cosine 0.651</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/62660">#62660</a> BUG: pd.read_csv() does not work on MacOS with file, but with StringIO <span class="note">cosine 0.607</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63167">#63167</a> BUG: read_csv segmentation fault in version 2.3.3 <span class="note">cosine 0.619</span></li></ul></section><section><h2>Laporan seperti ditulis</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import threading
+
+from concurrent.futures import ThreadPoolExecutor
+from io import StringIO
+from textwrap import dedent
+
+import numpy as np
+
+from pandas import read_csv
+
+# From statsmodels.datasets.longley
+longley_csv = StringIO(
+    dedent(
+        &quot;&quot;&quot;&quot;Obs&quot;,&quot;GNPDEFL&quot;,&quot;GNP&quot;,&quot;UNEMP&quot;,&quot;ARMED&quot;,&quot;POP&quot;,&quot;YEAR&quot;
+        1,83,234289,2356,1590,107608,1947
+        2,88.5,259426,2325,1456,108632,1948
+        3,88.2,258054,3682,1616,109773,1949
+        4,89.5,284599,3351,1650,110929,1950
+        5,96.2,328975,2099,3099,112075,1951
+        6,98.1,346999,1932,3594,113270,1952
+        7,99,365385,1870,3547,115094,1953
+        8,100,363112,3578,3350,116219,1954
+        9,101.2,397469,2904,3048,117388,1955
+        10,104.6,419180,2822,2857,118734,1956
+        11,108.4,442769,2936,2798,120445,1957
+        12,110.8,444546,4681,2637,121950,1958
+        13,112.6,482704,3813,2552,123366,1959
+        14,114.2,502601,3931,2514,125368,1960
+        15,115.7,518173,4806,2572,127852,1961
+        16,116.9,554894,4007,2827,130081,1962
+        &quot;&quot;&quot;
+    )
+)
+
+data = read_csv(longley_csv).iloc[:, [1, 2, 3, 4, 5, 6]].astype(float)
+
+n_threads = 4
+b = threading.Barrier(n_threads)
+
+
+def closure():
+    b.wait()
+    np.testing.assert_array_equal(data, data)
+
+with ThreadPoolExecutor(max_workers=n_threads) as tpe:
+    futures = [tpe.submit(closure) for _ in range(n_threads)]
+    [f.result() for f in futures]
+```
+
+### Issue Description
+
+@… originally discovered this issue working on free-threaded support for statsmodels, running their test suite under [pytest-run-parallel](https://github.com/Quansight-Labs/pytest-run-parallel) - a pytest plugin that runs tests repeatedly in a thread pool to shake out thread safety issues.
+
+I built pandas and all dependencies, including CPython, using thread sanitizer. See https://py-free-threading.github.io/thread_sanitizer/ for more about using thread sanitizer with Python projects. An annoying aspect of this is that you need to use the same compiler stack to compile everything. On a Mac it&#x27;s kind of complicated to set this up for Pandas because of the dependency on SciPy, which needs OpenMP, which also means you can&#x27;t use the Apple clang compilers to build everything. I shared instructions for doing this on the [issue tracker our team uses to track ecosystem issues on the free-threaded build](https://github.com/Quansight-Labs/free-threaded-compatibility/issues/309).
+
+If you run the above script on the free-threaded build with Pandas compiled using TSan, you may see race reports like this:
+
+&lt;details&gt;
+
+```
+==================
+WARNING: ThreadSanitizer: data race (pid=56827)
+  Write of size 4 at 0x0001101d0134 by thread T3:
+    #0 __pyx_f_6pandas_5_libs_5index_11IndexEngine__ensure_mapping_populated index.pyx.c:15822 (index.cpython-314t-darwin.so:arm64+0x2416c)
+    #1 __pyx_f_6pandas_5_libs_5index_11IndexEngine_get_loc index.pyx.c:12938 (index.cpython-314t-darwin.so:arm64+0x1c238)
+    #2 __pyx_pw_6pandas_5_libs_5index_11IndexEngine_3__contains__ index.pyx.c:12430 (index.cpython-314t-darwin.so:arm64+0x454ac)
+    #3 PySequence_Contains abstract.c:2235 (libpython3.14t.dylib:arm64+0x60844)
+    #4 _PyEval_EvalFrameDefault generated_cases.c.h:5017 (libpython3.14t.dylib:arm64+0x2849fc)
+    #5 _PyEval_Vector ceval.c:2083 (libpython3.14t.dylib:arm64+0x277eac)
+    #6 _PyFunction_Vectorcall call.c (libpython3.14t.dylib:arm64+0x8c5b8)
+    #7 maybe_call_special_one_arg typeobject.c:3036 (libpython3.14t.dylib:arm64+0x1886e8)
+    #8 slot_sq_contains typeobject.c:10003 (libpython3.14t.dylib:arm64+0x1abf90)
+    #9 PySequence_Contains abstract.c:2235 (libpython3.14t.dylib:arm64+0x60844)
+    #10 _PyEval_EvalFrameDefault generated_cases.c.h:5017 (libpython3.14t.dylib:arm64+0x2849fc)
+    #11 _PyEval_Vector ceval.c:2083 (libpython3.14t.dylib:arm64+0x277eac)
+    #12 _PyFunction_Vectorcall call.c (libpython3.14t.dylib:arm64+0x8c5b8)
+    #13 PyObject_Vectorcall call.c:327 (libpython3.14t.dylib:arm64+0x8bf74)
+    #14 _Py_slot_tp_getattr_hook typeobject.c (libpython3.14t.dylib:arm64+0x196858)
+    #15 PyObject_GetOptionalAttr object.c (libpython3.14t.dylib:arm64+0x139fd0)
+    #16 PyArray_FromInterface &lt;null&gt; (_multiarray_umath.cpython-314t-darwin.so:arm64+0x1b3430)
+    #17 _array_from_array_like &lt;null&gt; (_multiarray_umath.cpython-314t-darwin.so:arm64+0x1b2bb4)
+    #18 PyArray_DiscoverDTypeAndShape_Recursive &lt;null&gt; (_multiarray_umath.cpython-314t-darwin.so:arm64+0x1854b0)
+    #19 PyArray_DiscoverDTypeAndShape &lt;null&gt; (_multiarray_umath.cpython-314t-darwin.so:arm64+0x18655c)
+    #20 PyArray_FromAny_int &lt;null&gt; (_multiarray_umath.cpython-314t-darwin.so:arm64+0x1b4cdc)
+    #21 PyArray_CheckFromAny_int &lt;null&gt; (_multiarray_umath.cpython-314t-darwin.so:arm64+0x1b5f44)
+    #22 _array_fromobject_generic &lt;null&gt; (_multiarray_umath.cpython-314t-darwin.so:arm64+0x2303ac)
+    #23 array_asanyarray &lt;null&gt; (_multiarray_umath.cpython-314t-darwin.so:arm64+0x226f98)
+    #24 cfunction_vectorcall_FASTCALL_KEYWORDS methodobject.c:465 (libpython3.14t.dylib:arm64+0x12fe90)
+    #25 PyObject_Vectorcall call.c:327 (libpython3.14t.dylib:arm64+0x8bf74)
+    #26 _PyEval_EvalFrameDefault generated_cases.c.h:1619 (libpython3.14t.dylib:arm64+0x27c1cc)
+    #27 _PyEval_Vector ceval.c:2083 (libpython3.14t.dylib:arm64+0x277eac)
+    #28 _PyFunction_Vectorcall call.c (libpython3.14t.dylib:arm64+0x8c5b8)
+    #29 method_vectorcall classobject.c:73 (libpython3.14t.dylib:arm64+0x909a4)
+    #30 context_run context.c:722 (libpython3.14t.dylib:arm64+0x2c21f8)
+    #31 method_vectorcall_FASTCALL_KEYWORDS descrobject.c:421 (libpython3.14t.dylib:arm64</pre></section>
+</main>
+<footer><p>Dijana daripada fail yang dikomit dalam eval/results/. Apache-2.0. Nama pelapor tidak dipaparkan.</p></footer>
+</body>
+</html>

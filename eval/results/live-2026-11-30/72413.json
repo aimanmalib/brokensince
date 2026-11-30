@@ -1,0 +1,247 @@
+{
+ "issue": 72413,
+ "url": "https://github.com/pandas-dev/pandas/issues/72413",
+ "title": "BUG: read_csv(engine=\"python\") drops one blank row after header when skip_blank_lines=False",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/72413-B-4a6228",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.1.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.5.4",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "from io import StringIO\nimport pandas as pd\n\ncsv = \"a,b\\n\\n1,2\\n\"\nfor engine in (\"c\", \"python\"):\n    print(engine, pd.read_csv(\n        StringIO(csv), engine=engine, skip_blank_lines=False\n    ).to_dict(\"split\"))"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "read_csv"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 981,
+    "labels": 981
+   },
+   "chars_total": 981,
+   "usage": {
+    "input_tokens": 277,
+    "credits_charged": 6,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "6.000000"
+   },
+   "entities": [
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.987
+    },
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.991
+    },
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.994
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.881,
+     "enhancement": 0.025,
+     "usage_question": 0.042,
+     "docs": 0.031,
+     "performance": 0.02
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.527,
+     "needs_file": 0.214,
+     "needs_network": 0.068,
+     "platform_specific": 0.124,
+     "needs_gui": 0.068
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.485
+   },
+   "usage": {
+    "input_tokens": 388,
+    "credits_charged": 11,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 66657,
+    "title": "BUG: read_csv (c engine) heap buffer overflow on short rows before a wide field",
+    "state": "closed",
+    "cosine": 0.732,
+    "rerank": 0.941
+   },
+   {
+    "number": 66378,
+    "title": "DOC: `read_{csv,excel}` skip rows (columns) above (before) header (index columns)",
+    "state": "closed",
+    "cosine": 0.71,
+    "rerank": 0.922
+   },
+   {
+    "number": 62635,
+    "title": "BUG: read_csv with pyarrow engine cannot handle single-line CSV files",
+    "state": "closed",
+    "cosine": 0.743,
+    "rerank": 0.869
+   },
+   {
+    "number": 66639,
+    "title": "BUG: read_csv(sep=None) raises TypeError instead of falling back to the python engine",
+    "state": "closed",
+    "cosine": 0.766,
+    "rerank": 0.821
+   },
+   {
+    "number": 71034,
+    "title": "BUG: read_csv(engine=\"pyarrow\") takes the column count from the first row, not from names",
+    "state": "open",
+    "cosine": 0.752,
+    "rerank": 0.689
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 66657,
+    "title": "BUG: read_csv (c engine) heap buffer overflow on short rows before a wide field",
+    "state": "closed",
+    "cosine": 0.732,
+    "rerank": 0.941
+   },
+   {
+    "number": 66378,
+    "title": "DOC: `read_{csv,excel}` skip rows (columns) above (before) header (index columns)",
+    "state": "closed",
+    "cosine": 0.71,
+    "rerank": 0.922
+   },
+   {
+    "number": 62635,
+    "title": "BUG: read_csv with pyarrow engine cannot handle single-line CSV files",
+    "state": "closed",
+    "cosine": 0.743,
+    "rerank": 0.869
+   },
+   {
+    "number": 66639,
+    "title": "BUG: read_csv(sep=None) raises TypeError instead of falling back to the python engine",
+    "state": "closed",
+    "cosine": 0.766,
+    "rerank": 0.821
+   },
+   {
+    "number": 71034,
+    "title": "BUG: read_csv(engine=\"pyarrow\") takes the column count from the first row, not from names",
+    "state": "open",
+    "cosine": 0.752,
+    "rerank": 0.689
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/io/parser/common/test_common_basic.py",
+    "name": "test_empty_lines",
+    "score": 0.998,
+    "source": "def test_empty_lines(all_parsers, sep, skip_blank_lines, exp_data, request):\n    parser = all_parsers\n    data = \"\"\"\\\nA,B,C\n1,2.,4.\n\n\n5.,NaN,10.0\n\n-70,.4,1\n\"\"\"\n\n    if sep == r\"\\s+\":\n        data = data.replace(\",\", \"  \")\n\n        if parser.engine == \"pyarrow\":\n            msg = \"the 'pyarrow' engine does not support regex separators\"\n            with pytest.raises(ValueError, match=msg):\n                parser.read_csv(\n                    StringIO(data), sep=sep, skip_blank_lines=skip_blank_lines\n                )\n            return\n\n    result = parser.read_csv(StringIO(data), sep=sep, skip_blank_lines=skip_blank_lines)\n    expected = DataFrame(exp_data, columns=[\"A\", \"B\", \"C\"])\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/io/parser/common/test_common_basic.py",
+    "name": "test_blank_lines_between_header_and_data_rows",
+    "score": 0.995,
+    "source": "def test_blank_lines_between_header_and_data_rows(all_parsers, nrows):\n    # GH 28071\n    ref = DataFrame(\n        [[np.nan, np.nan], [np.nan, np.nan], [1, 2], [np.nan, np.nan], [3, 4]],\n        columns=list(\"ab\"),\n    )\n    csv = \"\\nheader\\n\\na,b\\n\\n\\n1,2\\n\\n3,4\"\n    parser = all_parsers\n\n    if parser.engine == \"pyarrow\":\n        msg = \"The 'nrows' option is not supported with the 'pyarrow' engine\"\n        with pytest.raises(ValueError, match=msg):\n            parser.read_csv(\n                StringIO(csv), header=3, nrows=nrows, skip_blank_lines=False\n            )\n        return\n\n    df = parser.read_csv(StringIO(csv), header=3, nrows=nrows, skip_blank_lines=False)\n    tm.assert_frame_equal(df, ref[:nrows])"
+   },
+   {
+    "file": "pandas/tests/io/parser/common/test_common_basic.py",
+    "name": "test_malformed_second_line",
+    "score": 0.993,
+    "source": "def test_malformed_second_line(all_parsers):\n    # see GH14782\n    parser = all_parsers\n    data = \"\\na\\nb\\n\"\n    result = parser.read_csv(StringIO(data), skip_blank_lines=False, header=1)\n    expected = DataFrame({\"a\": [\"b\"]})\n    tm.assert_frame_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11565,
+  "tokens_out": 1104,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.1
+ },
+ "checks": {
+  "reported": {
+   "version": "3.1.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.1.1": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.1.1",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.1.1, read_csv(engine=\"python\", skip_blank_lines=False) on \"a,b\\n\\n1,2\\n\" returns 1 row instead of 2 (the blank record after the header is dropped). The test fails with an AssertionError (shape mismatch (1,2) vs (2,2)). None of the listed earlier issues describe this bug.",
+ "reply_draft": "Thanks for the report! I reproduced this on 3.1.1. With engine=\"python\" and skip_blank_lines=False, a single blank line right after the header is dropped. The C engine keeps it as a row of NaN. A test asserting the two-row result fails with a shape mismatch of (1, 2) against (2, 2). Contributions toward a fix are welcome.",
+ "test_code": "from io import StringIO\nimport numpy as np\nimport pandas as pd\nimport pandas._testing as tm\n\n\ndef test_python_engine_keeps_single_blank_row():\n    csv = \"a,b\\n\\n1,2\\n\"\n    expected = pd.DataFrame({\"a\": [np.nan, 1.0], \"b\": [np.nan, 2.0]})\n    result = pd.read_csv(StringIO(csv), engine=\"python\", skip_blank_lines=False)\n    tm.assert_frame_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.1.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "fe3d7d9ba919bc8c"
+  }
+ ],
+ "seconds": 39.8
+}

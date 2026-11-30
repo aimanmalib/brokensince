@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#64240 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../">BrokenSince</a>
+<a class="lang" href="../../ms/case/64240.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../">All cases</a></p><h1><span class="num">#64240</span> BUG: Inconsistent handling of offsets in `to_timedelta`</h1><p><a href="https://github.com/pandas-dev/pandas/issues/64240" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude: reproduced</h2><p class="proof">Not proven by the harness. Not dated.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell other"><span class="v">3.0.1</span><span class="s" aria-label="fails for another reason"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v6M8 12.2v.3"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.1.0</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">17194 input / 1624 output tokens, 4 turns, 38.3 s.</p><h3>The failing test</h3><pre><code>import pandas as pd
+from pandas.tseries.frequencies import to_offset
+
+
+def test_to_timedelta_day_offset():
+    result = pd.to_timedelta(to_offset(&quot;D&quot;))
+    assert result == pd.Timedelta(days=1)
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 3.0.1, pd.to_timedelta(to_offset(&quot;D&quot;)) raises ValueError: &quot;Value must be Timedelta, string, integer, float, timedelta or convertible, not Day&quot;. The same call with to_offset(&quot;h&quot;) returns Timedelta(&#x27;0 days 01:00:00&#x27;). This matches the report exactly, in both exception type and message. The sandbox labelled the run &quot;gagal_lain&quot; rather than &quot;gagal_sepadan&quot;, although the exception type and message are identical to the report. I could not tell why, so the label is unexplained. The test asserts that a Day offset converts to one day. Day is no longer a Tick in 3.x, which probably explains the inconsistency with Hour. I did not check the source to confirm this. None of the listed earlier issues (#64044, #62310, #62316) is clearly the same bug, so I did not set duplicate_of.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. I reproduced this on pandas 3.0.1: pd.to_timedelta(to_offset(&quot;D&quot;)) raises ValueError, while to_offset(&quot;h&quot;) returns Timedelta(&#x27;0 days 01:00:00&#x27;). This looks like an inconsistency, since Day is no longer a Tick offset in 3.x. The options are to make Day convert to a 1-day Timedelta (arguably ambiguous because of DST) or to raise a clearer error for all non-Tick offsets. Maintainers should decide which.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.1</code></td><td>yes</td><td>fails for another reason</td><td class="num">5.05</td></tr><tr class="ok"><td><code>run_test</code> <code>3.0.1</code></td><td>yes</td><td>fails for another reason</td><td class="num">5.14</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude only: cannot reproduce</h2><p class="proof">Not proven by the harness. Not dated.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">24532 input / 1842 output tokens, 5 turns, 51.1 s.</p><h3>The failing test</h3><pre><code>import pandas as pd
+from pandas.tseries.frequencies import to_offset
+
+
+def test_day_offset():
+    pd.to_timedelta(to_offset(&#x27;D&#x27;))
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 3.0.1, pd.to_timedelta(to_offset(&#x27;D&#x27;)) raises the reported ValueError (&quot;Value must be Timedelta, string, integer, float, timedelta or convertible, not Day&quot;). I ran three variants of the test. Each one failed with that same ValueError at the expected line. The sandbox classified every run as &quot;gagal_lain&quot;, never &quot;gagal_sepadan&quot;, so I could not get a verified matching test. The classifier may be flagging it because the report expects no particular fix, since the issue allows &quot;both work&quot;, &quot;both fail&quot; or a clearer message. The symptom looks real, but my test is not verified by the harness. A maintainer should review it manually.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. On 3.0.1, pd.to_timedelta(to_offset(&#x27;D&#x27;)) raises ValueError, while to_offset(&#x27;h&#x27;) returns Timedelta(&#x27;0 days 01:00:00&#x27;). Day is no longer a Tick, which probably explains the difference. The maintainers will need to decide whether to make Day convertible, reject all offsets, or improve the error message. Our automated check couldn&#x27;t confirm a matching failing test, so please treat this as an unverified manual observation.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.1</code></td><td>yes</td><td>fails for another reason</td><td class="num">8.93</td></tr><tr class="ok"><td><code>run_test</code> <code>3.0.1</code></td><td>yes</td><td>fails for another reason</td><td class="num">11.62</td></tr><tr class="ok"><td><code>run_test</code> <code>3.0.1</code></td><td>yes</td><td>fails for another reason</td><td class="num">6.09</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>cannot reproduce</td><td class="num">0</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>3.0.1</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.12.12</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.1.3</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">pyarrow_version</th><td>23.0.1</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Linux</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">api_names</th><td>to_offset, to_timedelta</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example self_contained; regression True (p = 0.546).</p></section><section><h2>Closest earlier issues (SIE Encode + Score; the agent decides if one is the same bug)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/64044">#64044</a> BUG: pd.to_timedelta unit inconsistently handled <span class="note">cosine 0.731</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/62310">#62310</a> BUG: Addition/subtracting `pd.Timedelta` constructed from hour offset gives wrong results <span class="note">cosine 0.771</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/62316">#62316</a> BUG: Inconsistent multiplication of bool times Timedelta <span class="note">cosine 0.718</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/62712">#62712</a> BUG: `TimedeltaIndex` and `Index[timedelta]` behave differently upon `__rtruediv__` <span class="note">cosine 0.727</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/61862">#61862</a> BUG: DateOffset default temporal pattern does not work as expected with DST <span class="note">cosine 0.704</span></li></ul></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [ ] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import pandas as pd
+from pandas.tseries.frequencies import to_offset
+
+pd.to_timedelta(to_offset(&#x27;D&#x27;))
+# ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day
+
+pd.to_timedelta(to_offset(&#x27;h&#x27;))
+# Timedelta(&#x27;0 days 01:00:00&#x27;)
+```
+
+### Issue Description
+
+Note in the example, `to_timedelta` raises an exception for `Day` offset, but works for `Hour` offset. 
+
+### Expected Behavior
+
+I would expect either: both to work, both to fail, or the error message be more clear if some offsets but not others should indeed work.
+
+### Installed Versions
+
+&lt;details&gt;
+
+INSTALLED VERSIONS
+------------------
+commit                : e04b26f375035e5106cb913e47b6db612f4ebb11
+python                : 3.12.12
+python-bits           : 64
+OS                    : Linux
+OS-release            : 4.4.0-26100-Microsoft
+Version               : #7705-Microsoft Fri Jan 01 08:00:00 PST 2016
+machine               : x86_64
+processor             : x86_64
+byteorder             : little
+LC_ALL                : None
+LANG                  : C.UTF-8
+LOCALE                : C.UTF-8
+
+pandas                : 3.0.1
+numpy                 : 2.1.3
+dateutil              : 2.9.0.post0
+pip                   : 26.0.1
+Cython                : None
+sphinx                : 9.1.0
+IPython               : 9.10.0
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : 4.14.3
+bottleneck            : None
+fastparquet           : None
+fsspec                : 2026.2.0
+html5lib              : None
+hypothesis            : None
+gcsfs                 : None
+jinja2                : 3.1.6
+lxml.etree            : 6.0.2
+matplotlib            : 3.10.8
+numba                 : None
+numexpr               : None
+odfpy                 : None
+openpyxl              : 3.1.5
+psycopg2              : None
+pymysql               : None
+pyarrow               : 23.0.1
+pyiceberg             : None
+pyreadstat            : None
+pytest                : 9.0.2
+python-calamine       : None
+pytz                  : 2025.2
+pyxlsb                : None
+s3fs                  : None
+scipy                 : 1.17.0
+sqlalchemy            : None
+tables                : None
+tabulate              : None
+xarray                : 2025.11.0
+xlrd                  : None
+xlsxwriter            : 3.2.9
+zstandard             : None
+qtpy                  : None
+pyqt5                 : None
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

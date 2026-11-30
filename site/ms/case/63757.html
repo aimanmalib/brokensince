@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#63757 · BrokenSince</title>
+<meta name="description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../ms/">BrokenSince</a>
+<a class="lang" href="../../case/63757.html" hreflang="en">English</a></header>
+<main>
+<p class="back"><a href="../">Semua kes</a></p><h1><span class="num">#63757</span> BUG: inconsistent date string conversion leads to large downstream performance degradation.  </h1><p><a href="https://github.com/pandas-dev/pandas/issues/63757" rel="noopener">Buka isu di GitHub</a></p><section class="arm-run"><h2>SIE + Claude: perlukan maklumat</h2><p class="proof">Tidak dibuktikan oleh harness. Tidak bertarikh.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">14629 token input / 1684 output, 3 giliran, 39.5 s.</p><h3>Ujian yang gagal</h3><pre><code>from io import StringIO
+import pandas as pd
+
+def test_mixed_fraction():
+    data = &quot;timestamp,v\n2026-01-18T09:54:55,1\n2026-01-18T09:55:06.003724,2\n&quot;
+    df = pd.read_csv(StringIO(data), parse_dates=[&quot;timestamp&quot;])
+    assert pd.api.types.is_datetime64_any_dtype(df[&quot;timestamp&quot;])
+</code></pre><h3>Penjelasan ejen</h3><p>The report is truncated: the &quot;broken&quot; CSV is cut off mid-row and the CSV that fails is never shown. The three rows that are shown all have the same microsecond format, so I could not tell which input triggers the problem. My best guess is a column that mixes timestamps with and without fractional seconds. On 2.2.3 that gives an object column (a minimal test fails with AssertionError). But this is documented pandas 2.x behaviour: the format is inferred from the first value, and values that don&#x27;t match leave the column as object. The fix is format=&quot;ISO8601&quot; or format=&quot;mixed&quot;. I could not confirm this is the reporter&#x27;s case, and it is probably not a bug. The matplotlib behaviour is downstream of that. I did not run the reporter&#x27;s actual data.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the report. The CSV that triggers the problem is cut off in the issue, so we can&#x27;t tell what&#x27;s different about it. Could you post a small, complete CSV (a few rows) that gives an object column, plus the output of `df.dtypes` and `df[&quot;timestamp&quot;].head()`?
+
+One possible cause is a column that mixes timestamps with and without fractional seconds. Since pandas 2.0 the format is inferred from the first value, and a column where later values don&#x27;t match stays as object strings. If that is your case, try `pd.read_csv(..., parse_dates=[&quot;timestamp&quot;], date_format=&quot;ISO8601&quot;)`, or use `pd.to_datetime(df[&quot;timestamp&quot;], format=&quot;ISO8601&quot;)` after reading. If your data is different, please share it and we can look again.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>2.2.3</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">6.01</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>perlukan maklumat</td><td class="num">0</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude sahaja: dihasilkan semula</h2><p class="proof">Gagal pada 2.2.3 dengan ralat dilaporkan. Gagal pada setiap keluaran yang diuji hingga 2.2.3.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">25185 token input / 1827 output, 4 giliran, 36.5 s.</p><h3>Ujian yang gagal</h3><pre><code>import io
+import pandas as pd
+
+CSV = &quot;&quot;&quot;timestamp,v
+2026-01-18T09:54:55.992045,1
+2026-01-19T16:08:22.997793,2
+2026-01-19T16:09:55,3
+2026-01-19T16:12:13.636429,4
+&quot;&quot;&quot;
+
+def test_parse():
+    df = pd.read_csv(io.StringIO(CSV), parse_dates=[&quot;timestamp&quot;])
+    assert pd.api.types.is_datetime64_any_dtype(df[&quot;timestamp&quot;])
+</code></pre><h3>Penjelasan ejen</h3><p>With read_csv(parse_dates=[&quot;timestamp&quot;]), ISO8601 timestamps that differ only in whether fractional seconds are present (e.g. &quot;2026-01-19T16:09:55&quot; next to &quot;...:22.997793&quot;) are not parsed to datetime64. The column stays object dtype on 2.2.3 (str dtype on 3.1.1), which is why matplotlib treats it as categorical strings. The test fails on 2.2.3 with an AssertionError and also fails on 3.1.1. The likely cause is that the format is inferred from the first row and the parse falls back to strings when later rows don&#x27;t match. Passing date_format=&quot;ISO8601&quot; would probably work around it.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the report. I reproduced this: when ISO8601 timestamps in a CSV column differ in whether they carry fractional seconds, read_csv(parse_dates=[...]) leaves the column as strings (object dtype on 2.2.3, str dtype on 3.1.1) instead of datetime64. Matplotlib then plots it as categorical data. As a workaround, try read_csv(..., parse_dates=[&quot;timestamp&quot;], date_format=&quot;ISO8601&quot;), or call pd.to_datetime(df[&quot;timestamp&quot;], format=&quot;ISO8601&quot;). A minimal test is attached.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>2.2.3</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">4.84</td></tr><tr class="ok"><td><code>run_test</code> <code>3.1.1</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">5.56</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>dihasilkan semula</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>ya</td><td>broken_before_range</td><td class="num">4.78</td></tr></tbody></table></div></section><section><h2>Apa yang SIE ekstrak</h2><p class="note">Rekod bertaip daripada SIE Extract; regex menang untuk longgokan versi. Keyakinan 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Medan</th><th scope="col">Nilai</th><th scope="col">Sumber</th><th scope="col">Keyakinan</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>2.2.3</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.12.1</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.2.6</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">pyarrow_version</th><td>19.0.0</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Linux</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">expected</th><td>handling overlapping x points</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">actual</th><td>prints string instead of dates</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">error_message</th><td>inconsistent date string conversion</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">api_names</th><td>read_csv</td><td></td><td></td></tr></tbody></table></div><h3>Keputusan SIE</h3><p>Jenis bug; contoh self_contained; regresi False (p = 0.257).</p></section><section><h2>Isu lebih awal yang paling hampir (SIE Encode + Score; ejen memutuskan sama ada ia pepijat yang sama)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/63213">#63213</a> BUG: Inconsistent str implementation for Timestamp with different units <span class="note">cosine 0.684</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/62307">#62307</a> BUG: `to_datetime` inconsistant between Series &amp; DataFrame with timestamps <span class="note">cosine 0.641</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/62111">#62111</a> BUG: to_csv uses inconsistent microsecond format for datetimes with timezones <span class="note">cosine 0.713</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63272">#63272</a> BUG: pd.to_datetime behaves strange (unexpected change to ns precision) <span class="note">cosine 0.67</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/62084">#62084</a> BUG: Pandas to_datetime parsing error with &quot;May&quot; month <span class="note">cosine 0.65</span></li></ul></section><section><h2>Laporan seperti ditulis</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+Depending on the csv format, matplot lib can&#x27;t understand the date format and prints string instead of dates. This prevent plt from properly handling overlapping x points.
+
+```python
+    import pandas as pd
+    data = pd.read_csv(outfile, parse_dates=[&quot;timestamp&quot;])
+    print(data)
+    plt.figure(figsize=(10, 6))
+    plt.plot(
+        data[&quot;timestamp&quot;], data[&quot;mean_ms&quot;], label=&quot;Mean Latency (ms)&quot;, color=&quot;blue&quot;
+    )
+    plt.plot(
+        data[&quot;timestamp&quot;], data[&quot;median_ms&quot;], label=&quot;Median Latency (ms)&quot;, color=&quot;green&quot;
+    )
+
+    plt.xlabel(&quot;Time&quot;)
+    plt.ylabel(&quot;Latency (ms)&quot;)
+    plt.yscale(&quot;log&quot;)  # &lt;-- Logarithmic Y-axis
+    plt.title(f&quot;Filesystem Latency Over Time: {name_label}&quot;)
+    plt.legend()
+    plt.grid(True, which=&quot;both&quot;, linestyle=&quot;--&quot;, linewidth=0.5)  # optional, improves log-scale grid
+    plt.tight_layout()
+    out_png = f&quot;latency_trend_{name_label}.png&quot;
+    plt.savefig(out_png)
+    plt.close()
+    print(f&quot;Plot updated -&gt; {out_png}&quot;)
+```
+
+### Actual outcome
+
+Assume two csv, one leading to a broken state:
+```
+timestamp,count,min_ms,max_ms,median_ms,q10_ms,q90_ms,mean_ms
+2026-01-18T09:54:55.992045,3,125.598282,177.849797,134.512944,127.3812144,169.1824264,145.98700766666664
+2026-01-18T09:55:06.003724,3,127.66462,177.592098,136.003603,129.3324166,169.274399,147.08677366666666
+2026-01-18T09:55:16.414701,3,127.038487,174.363733,131.508812,127.932552,165.7927488,144.30367733333333
+2026-01-18T09:55:25.994860,3,124.867563,178.87952,136.773244,127.2486992,170.45826480000002,146.840109
+2026-01-18T09:55:36.418578,3,125.242661,179.326366,134.553067,127.1047422,170.3717062,146.37403133333333
+2026-01-18T10:18:05.425304,3,127.058796,180.138256,134.612707,128.5695782,171.0331462,147.26991966666668
+2026-01-19T16:08:00.017532,3,126.138651,147.071413,136.932927,128.2975062,145.0437158,136.71433033333332
+2026-01-19T16:08:13.082541,3,127.325453,145.948022,136.355741,129.13151059999998,144.0295658,136.54307200000002
+2026-01-19T16:08:22.997793,3,131.911903,147.166113,137.220907,132.9737038,145.1770718,138.76630766666668
+2026-01-19T16:09:55,3,129.603559,147.074926,135.932547,130.8693566,144.8464502,137.53701066666667
+```
+
+Note the last line. this leads matplotlib to generate a graph like so:
+&lt;img width=&quot;1000&quot; height=&quot;600&quot; alt=&quot;Image&quot; src=&quot;https://github.com/user-attachments/assets/b534ab81-be6d-4d22-8cb4-e7fb83e65f52&quot; /&gt;
+
+### Expected outcome
+
+An other one not triggering the bug:
+```
+timestamp,count,min_ms,max_ms,median_ms,q10_ms,q90_ms,mean_ms
+2026-01-18T09:54:55.992045,3,125.598282,177.849797,134.512944,127.3812144,169.1824264,145.98700766666664
+2026-01-18T09:55:06.003724,3,127.66462,177.592098,136.003603,129.3324166,169.274399,147.08677366666666
+2026-01-18T09:55:16.414701,3,127.038487,174.363733,131.508812,127.932552,165.7927488,144.30367733333333
+2026-01-18T09:55:25.994860,3,124.867563,178.87952,136.773244,127.2486992,170.45826480000002,146.840109
+2026-01-18T09:55:36.418578,3,125.242661,179.326366,134.553067,127.1047422,170.3717062,146.37403133333333
+2026-01-18T10:18:05.425304,3,127.058796,180.138256,134.612707,128.5695782,171.0331462,147.26991966666668
+2026-01-19T16:08:00.017532,3,126.138651,147.071413,136.932927,128.2975062,145.0437158,136.71433033333332
+2026-01-19T16:08:13.082541,3,127.325453,145.948022,136.355741,129.13151059999998,144.0295658,136.54307200000002
+2026-01-19T16:08:22.997793,3,131.911903,147.166113,137.220907,132.9737038,145.1770718,138.76630766666668
+2026-01-19T16:09:55.0,3,129.603559,147.074926,135.932547,130.8693566,144.8464502,137.53701066666667
+2026-01-19T16:12:13.636429,3,128.80892,148.316719,138.636018,130.7743396,146.3805788,138.587219
+2026-01-19T16:12:23.561082,3,131.215027,148.959601,136.480908,132.2682032,146.46386239999998,138.88517866666666
+```
+
+Instead of the valid:
+&lt;img width=&quot;1000&quot; height=&quot;600&quot; alt=&quot;Image&quot; src=&quot;https://github.com/user-attachments/assets/62aa45c4-1416-43b1-8ffe-c28e1fd9c369&quot; /&gt;
+
+### Additional information
+
+_No response_
+
+### Operating system
+
+_No response_
+
+### Matplotlib Version
+
+3.10.0
+
+### Installation
+
+pip
+```
+
+### Installed Versions
+
+&lt;details&gt;
+INSTALLED VERSIONS
+------------------
+commit                : 0691c5cf90477d3503834d983f69350f250a6ff7
+python                : 3.12.1
+python-bits           : 64
+OS                    : Linux
+OS-release            : 4.18.0-553.22.1.el8_10.x86_64
+Version               : #1 SMP Wed Sep 11 18:02:00 EDT 2024
+machine               : x86_64
+processor             : x86_64
+byteorder             : little
+LC_ALL                : None
+LANG                  : en_US.UTF-8
+LOCALE                : en_US.UTF-8
+
+pandas                : 2.2.3
+numpy                 : 2.2.6
+pytz                  : 2025.2
+dateutil              : 2.8.2
+pip                   : 25.2
+Cython                : 0.29.36
+sphinx                : None
+IPython               : 8.32.0
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : 4.13.4
+blosc                 : None
+bottleneck            : None
+dataframe-api-compat  : None
+fastparquet           : None
+fsspec                : 2023.10.0
+html5lib              : None
+hypothesis            : None
+gcsfs                 : None
+jinja2                : 3.1.5
+lxml.etree            : 5.4.0
+matplotlib            : 3.10.0
+numba                 : None
+numexpr               : 2.10.2
+odfpy                 : None
+openpyxl              : None
+pandas_gbq            : None
+psycopg2              : None
+pymysql               : None
+pyarrow               : 19.0.0
+pyreadstat            : None
+pytest                : None
+python-calamine       : None
+pyxlsb              </pre></section>
+</main>
+<footer><p>Dijana daripada fail yang dikomit dalam eval/results/. Apache-2.0. Nama pelapor tidak dipaparkan.</p></footer>
+</body>
+</html>

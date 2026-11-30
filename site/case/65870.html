@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#65870 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../">BrokenSince</a>
+<a class="lang" href="../../ms/case/65870.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../">All cases</a></p><h1><span class="num">#65870</span> BUG: DataFrame constructor mutates original Index when using CoW</h1><p><a href="https://github.com/pandas-dev/pandas/issues/65870" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude: cannot reproduce</h2><p class="proof">Not proven by the harness. Not dated.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">13699 input / 1520 output tokens, 4 turns, 44.9 s.</p><h3>The failing test</h3><pre><code>import pandas as pd
+import pandas._testing as tm
+
+
+def test_dataframe_from_index_does_not_mutate_index():
+    idx = pd.Index([1, 2, 3])
+    df = pd.DataFrame(idx)
+    df.iloc[0] = 99
+    tm.assert_index_equal(idx, pd.Index([1, 2, 3]))
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 3.0.3 the reporter&#x27;s snippet does not mutate the Index; the test passes. Variants with Int64 extension-array Index, DataFrame from an EA Series, and Series from an EA Index also pass. The reported version is only &quot;CoW&quot;, so the real version is unclear. The bug may exist only on a different release or on main, or need a different dtype or setup.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. We could not reproduce this on pandas 3.0.3. After `df = pd.DataFrame(pd.Index([1, 2, 3])); df.iloc[0] = 99`, the original Index is unchanged. Int64 extension-array Index and Series variants were also unchanged. Could you share the exact pandas version from `pd.show_versions()` and, if it differs from the snippet, the dtype that triggers the mutation? Does it still happen on 3.0.3 or main?</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.3</code></td><td>yes</td><td>passes</td><td class="num">5.21</td></tr><tr class="ok"><td><code>run_test</code> <code>3.0.3</code></td><td>yes</td><td>passes</td><td class="num">5.1</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>cannot reproduce</td><td class="num">0</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude only: cannot reproduce</h2><p class="proof">Not proven by the harness. Not dated.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">12559 input / 1388 output tokens, 4 turns, 24.1 s.</p><h3>The failing test</h3><pre><code>import pandas as pd
+import pandas._testing as tm
+
+def test_index_not_mutated():
+    idx = pd.Index([1, 2, 3])
+    df = pd.DataFrame(idx)
+    df.iloc[0] = 99
+    tm.assert_index_equal(idx, pd.Index([1, 2, 3]))
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 3.0.3, the exact snippet from the report does not mutate the original Index. The test passes. Variants with a nullable Int64 Index and a nullable Int64 Series passed too. The reporter did not tick the box confirming the bug on main, and the report gives no further details such as a pyarrow or other extension dtype, or any non-default settings. More information is needed.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. I ran your snippet on pandas 3.0.3, and `idx` stays `Index([1, 2, 3], dtype=&#x27;int64&#x27;)` after `df.iloc[0] = 99`. I got the same result with an Int64 Index and an Int64 Series. Could you share the full installed versions, any non-default options, and the exact dtype that triggers this (for example a pyarrow-backed one)? A fuller example would help us reproduce it.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.3</code></td><td>yes</td><td>passes</td><td class="num">5.34</td></tr><tr class="ok"><td><code>run_test</code> <code>3.0.3</code></td><td>yes</td><td>passes</td><td class="num">4.75</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>cannot reproduce</td><td class="num">0</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>CoW</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">python_version</th><td>3.12.13.final.0</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">api_names</th><td>Index</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example self_contained; regression False (p = 0.296).</p></section><section><h2>Closest earlier issues (SIE Encode + Score; the agent decides if one is the same bug)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/65838">#65838</a> BUG: DataFrame constructor mutates original Index when created from Index <span class="note">cosine 0.846</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63899">#63899</a> BUG: DataFrame derived from Index can mutate the Index <span class="note">cosine 0.783</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/64702">#64702</a> BUG: Wrong dataframe data after `convert_dtypes` <span class="note">cosine 0.691</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63298">#63298</a> DOC: Improve text for &quot;Migrating to Copy-on-Write&quot; <span class="note">cosine 0.677</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/65315">#65315</a> BUG: DataFrame/Series.rename silently downcasts nullable index/column dtypes to NumPy dtypes <span class="note">cosine 0.689</span></li></ul></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [ ] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import pandas as pd
+
+idx = pd.Index([1, 2, 3])
+df = pd.DataFrame(idx)
+df.iloc[0] = 99
+print(idx)
+```
+
+### Issue Description
+
+When creating a DataFrame from an Index or Series containing an ExtensionArray, Copy-on-Write does not track references correctly. Causing modification to the DataFrame to unexpectedly change from the Index or Series.
+
+### Expected Behavior
+
+Index([1, 2, 3], dtype=&#x27;int64&#x27;)
+
+
+### Installed Versions
+
+&lt;details&gt;
+
+INSTALLED VERSIONS
+------------------
+commit                : d9cdd2ee5a58015ef6f4d15c7226110c9aab8140
+python                : 3.12.13.final.0
+...
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

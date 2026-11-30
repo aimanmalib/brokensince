@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#65112 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../">BrokenSince</a>
+<a class="lang" href="../../ms/case/65112.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../">All cases</a></p><h1><span class="num">#65112</span> BUG: Regression when using `.str[...]` accessor on `ArrowExtensionArray`</h1><p><a href="https://github.com/pandas-dev/pandas/issues/65112" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude: reproduced</h2><p class="proof">Proven: fails on 3.0.2 with the reported error, passes on 3.0.5. Broken since 3.0.0; 2.3.3 passes.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell pass"><span class="v">2.2.3</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">2.3.2</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell pass"><span class="v">2.3.3</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell fail edge"><span class="v">3.0.0</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.2</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.0.5</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">12351 input / 1042 output tokens, 3 turns, 85.7 s.</p><h3>The failing test</h3><pre><code>import pandas as pd
+import pandas._testing as tm
+
+
+def test_str_getitem_arrow_extension_array():
+    x = pd.Series([&quot;abc&quot;]).convert_dtypes(dtype_backend=&quot;pyarrow&quot;)
+    result = x.str[0]
+    assert result.iloc[0] == &quot;a&quot;
+</code></pre><h3>Agent&#x27;s explanation</h3><p>Reproduced on 3.0.2: Series.str[0] on a Series from convert_dtypes(dtype_backend=&quot;pyarrow&quot;) raises AttributeError because ArrowExtensionArray has no _str_getitem. It was not defined on ArrowStringArrayMixin after BaseStringArrayMethods was removed from ArrowExtensionArray. The listed earlier issues are related to different problems, so this is not marked as a duplicate.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report and the clear diagnosis. I reproduced this on 3.0.2. `Series.str[0]` on an `ArrowExtensionArray`-backed string Series raises AttributeError because `_str_getitem` is missing. Implementing it on `ArrowStringArrayMixin` or `ArrowExtensionArray` looks like the right fix. A PR would be welcome.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.2</code></td><td>yes</td><td>fails (reported error)</td><td class="num">6.56</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_since</td><td class="num">51.46</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude only: reproduced</h2><p class="proof">Proven: fails on 3.0.2 with the reported error, passes on 3.0.5. Broken since 3.0.0; 2.3.3 passes.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell pass"><span class="v">2.2.3</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">2.3.2</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell pass"><span class="v">2.3.3</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell fail edge"><span class="v">3.0.0</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.2</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.0.5</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">12293 input / 902 output tokens, 3 turns, 81.5 s.</p><h3>The failing test</h3><pre><code>import pandas as pd
+import pandas._testing as tm
+
+def test_str_getitem_arrow():
+    x = pd.Series([&quot;abc&quot;]).convert_dtypes(dtype_backend=&quot;pyarrow&quot;)
+    result = x.str[0]
+    assert result.iloc[0] == &quot;a&quot;
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 3.0.2, Series([&quot;abc&quot;]).convert_dtypes(dtype_backend=&quot;pyarrow&quot;).str[0] raises AttributeError: &#x27;ArrowExtensionArray&#x27; object has no attribute &#x27;_str_getitem&#x27;. The test fails with that error.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. I reproduced this on 3.0.2: .str[0] on an ArrowExtensionArray-backed string Series raises AttributeError because _str_getitem is not defined. Adding _str_getitem to ArrowStringArrayMixin or ArrowExtensionArray looks like the right fix.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.2</code></td><td>yes</td><td>fails (reported error)</td><td class="num">7.1</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_since</td><td class="num">52.62</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>3.0.2</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.13.9</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.4.4</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">pyarrow_version</th><td>23.0.1</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Windows</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">error_type</th><td>AttributeError</td><td>regex</td><td class="num"><span class="conf" style="--c:0.70">0.7</span></td></tr><tr><th scope="row">error_message</th><td>&#x27;ArrowExtensionArray&#x27; object has no attribute &#x27;_str_getitem&#x27;. Did you mean: &#x27;_str_istitle&#x27;?</td><td>regex</td><td class="num"><span class="conf" style="--c:0.70">0.7</span></td></tr><tr><th scope="row">api_names</th><td>BaseStringArrayMethods</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example self_contained; regression False (p = 0.479).</p></section><section><h2>Closest earlier issues (SIE Encode + Score; the agent decides if one is the same bug)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/63876">#63876</a> BUG: AttributeError: &#x27;ArrowStringArray&#x27; object has no attribute &#x27;item&#x27; <span class="note">cosine 0.739</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63221">#63221</a> BUG: PyArrow string: list indexing and negative indices fail after str.split() <span class="note">cosine 0.728</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/64889">#64889</a> BUG: `Index(ArrowExtensionArray(...))` cannot be `get_indexer`ed <span class="note">cosine 0.752</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/64968">#64968</a> BUG: pyarrow-backed string dtype addition with missing value scalar fails <span class="note">cosine 0.717</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63280">#63280</a> BUG:  `str` dtype does not return pyarrow boolean (`bool[pyarrow]`) output for elementwise checks (equality, etc.) <span class="note">cosine 0.675</span></li></ul></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [ ] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+&gt;&gt;&gt; import pandas as pd
+&gt;&gt;&gt; x = pd.Series([&quot;abc&quot;])
+&gt;&gt;&gt; x.str[0]
+0    a
+dtype: str
+&gt;&gt;&gt; x_converted = x.convert_dtypes(dtype_backend=&quot;pyarrow&quot;)
+&gt;&gt;&gt; x_converted.str[0]
+Traceback (most recent call last):
+  File &quot;&lt;python-input-4&gt;&quot;, line 1, in &lt;module&gt;
+    x_converted.str[0]
+    ~~~~~~~~~~~~~~~^^^
+  File &quot;...\pandas\core\strings\accessor.py&quot;, line 254, in __getitem__
+    result = self._data.array._str_getitem(key)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: &#x27;ArrowExtensionArray&#x27; object has no attribute &#x27;_str_getitem&#x27;. Did you mean: &#x27;_str_istitle&#x27;?
+```
+
+### Issue Description
+
+When using `.convert_dtypes(dtype_backend=&quot;pyarrow&quot;)`, the underlying array of string types is an `ArrowExtensionArray`. Previously, this class inherited string methods from `ArrowStringArrayMixin` and `BaseStringArrayMethods`. However, in 3.0.0, that was changed to remove `BaseStringArrayMethods` (#62155).
+
+Unfortunately, `BaseStringArrayMethods` does not have full parity with `ArrowStringArrayMixin`. I did a quick search of the other differences, and `_str_getitem` appears to be the only difference that causes this problem.
+
+I think `ArrowStringArrayMixin` or `ArrowExtensionArray` should implement the `_str_getitem` method, though another solution would be to have `.convert_dtypes(dtype_backend=&quot;pyarrow&quot;)` to produce an `ArrayStringArray` instead of an `ArrowExtensionArray` for string columns. I&#x27;m not familiar enough with the details of these types to know why we would prefer the latter.
+
+### Expected Behavior
+
+`x.str[0]` works for any string-typed `x`
+
+### Installed Versions
+
+&lt;details&gt;
+
+
+INSTALLED VERSIONS
+------------------
+commit                : ab90747e3dae0e69b1bdbf083820b8075689b34b
+python                : 3.13.9
+python-bits           : 64
+OS                    : Windows
+OS-release            : 11
+Version               : 
+machine               : 
+processor             : 
+byteorder             : little
+LC_ALL                : None
+LANG                  : None
+LOCALE                : 
+
+pandas                : 3.0.2
+numpy                 : 2.4.4
+dateutil              : 2.9.0.post0
+pip                   : None
+Cython                : None
+sphinx                : None
+IPython               : None
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : None
+bottleneck            : None
+fastparquet           : None
+fsspec                : None
+html5lib              : None
+hypothesis            : None
+gcsfs                 : None
+jinja2                : None
+lxml.etree            : None
+matplotlib            : None
+numba                 : None
+numexpr               : None
+odfpy                 : None
+openpyxl              : None
+psycopg2              : None
+pymysql               : None
+pyarrow               : 23.0.1
+pyiceberg             : None
+pyreadstat            : None
+pytest                : None
+python-calamine       : None
+pytz                  : None
+pyxlsb                : None
+s3fs                  : None
+scipy                 : None
+sqlalchemy            : None
+tables                : None
+tabulate              : None
+xarray                : None
+xlrd                  : None
+xlsxwriter            : None
+zstandard             : None
+qtpy                  : None
+pyqt5                 : None
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

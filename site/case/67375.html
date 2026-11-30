@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#67375 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../">BrokenSince</a>
+<a class="lang" href="../../ms/case/67375.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../">All cases</a></p><h1><span class="num">#67375</span> BUG: read_csv with usecols raises IndexError in low-memory mixed-dtype warning path</h1><p><a href="https://github.com/pandas-dev/pandas/issues/67375" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude: needs info</h2><p class="proof">Not proven by the harness. Not dated.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">0 input / 0 output tokens, None turns, 1.7 s.</p><h3>Agent&#x27;s explanation</h3><p>SIE Decide: example looks &#x27;needs_file&#x27; (self_contained p=0.36); ask for what is missing</p><h3>Every action</h3></section><section class="arm-run"><h2>Claude only: reproduced</h2><p class="proof">Proven: fails on 3.0.5 with the reported error, passes on 3.0.6. Broken since 3.0.0; 2.3.3 passes.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell pass"><span class="v">2.2.3</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">2.3.3</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell fail edge"><span class="v">3.0.0</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell fail"><span class="v">3.0.1</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.5</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell pass"><span class="v">3.0.6</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">13836 input / 1285 output tokens, 3 turns, 69.2 s.</p><h3>The failing test</h3><pre><code>import io
+import pandas as pd
+
+
+def test_usecols_lowmem_mixed():
+    n_cols = 87
+    pos = 50
+    cols = [f&quot;col_{i}&quot; for i in range(n_cols)]
+    cols[pos] = &quot;Overall_Judgment&quot;
+    lines = [&quot;,&quot;.join(cols)]
+    for i in range(20000):
+        row = [&quot;x&quot;] * n_cols
+        row[pos] = &quot;YES&quot; if i &lt; 8192 else &quot;&quot;
+        lines.append(&quot;,&quot;.join(row))
+    data = &quot;\n&quot;.join(lines) + &quot;\n&quot;
+    df = pd.read_csv(io.StringIO(data), usecols=[&quot;Overall_Judgment&quot;])
+    assert len(df) == 20000
+</code></pre><h3>Agent&#x27;s explanation</h3><p>Reproduced on pandas 3.0.5: IndexError in _concatenate_chunks at column_names[name]. The chunk dict is keyed by the original column position, but with usecols only the selected names are passed, so the index is out of range.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report and the clear repro. I reproduced the IndexError on 3.0.5 with an in-memory version of your example. In _concatenate_chunks the warning path indexes column_names by the column&#x27;s original position, but with usecols the names list only holds the selected columns. That is why position 0 works and position 50 fails. A fix should map the position to the right name, or use the chunk keys correctly, when building the DtypeWarning message.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.5</code></td><td>yes</td><td>fails (reported error)</td><td class="num">4.66</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_since</td><td class="num">43.36</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>3.0.5</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.13.12</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.5.1</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">pyarrow_version</th><td>25.0.0</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Windows</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">expected</th><td>successfully return the selected column</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">error_type</th><td>IndexError</td><td>regex</td><td class="num"><span class="conf" style="--c:0.70">0.7</span></td></tr><tr><th scope="row">error_message</th><td>list index out of range</td><td>regex</td><td class="num"><span class="conf" style="--c:0.70">0.7</span></td></tr><tr><th scope="row">api_names</th><td>read_csv</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example needs_file; regression False (p = 0.328).</p></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [ ] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import csv
+import pandas as pd
+
+file = &quot;repro.csv&quot;
+
+N_COLS = 87
+N_ROWS = 20000
+TARGET_POS = 50
+TARGET_COL = &quot;Overall_Judgment&quot;
+SWITCH_ROW = 8192
+
+columns = [f&quot;col_{i}&quot; for i in range(N_COLS)]
+columns[TARGET_POS] = TARGET_COL
+
+with open(file, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+    writer = csv.writer(f)
+    writer.writerow(columns)
+
+    for i in range(N_ROWS):
+        row = [&quot;x&quot;] * N_COLS
+
+        if i &lt; SWITCH_ROW:
+            row[TARGET_POS] = &quot;YES&quot;
+        else:
+            row[TARGET_POS] = &quot;&quot;
+
+        writer.writerow(row)
+
+pd.read_csv(file, usecols=[TARGET_COL])
+```
+
+### Issue Description
+
+On pandas 3.0.5, read_csv raises an internal IndexError when usecols selects a
+column that is not at position 0 in the original CSV and different low-memory
+chunks infer different dtypes for that column.
+
+In the reproducible example above, the selected column contains strings in the
+first low-memory chunk and only missing values in later chunks.
+
+The traceback ends with:
+
+    File &quot;pandas/io/parsers/c_parser_wrapper.py&quot;, line 361, in _concatenate_chunks
+        warning_columns.append(column_names[name])
+                               ~~~~~~~~~~~~^^^^^^
+    IndexError: list index out of range
+
+Changing only TARGET_POS from 50 to 0 makes the IndexError disappear. In that
+case, read_csv succeeds and emits the expected DtypeWarning instead.
+
+The following workarounds also succeed:
+
+- low_memory=False
+- explicitly specifying dtype for the selected column
+- engine=&quot;python&quot;
+
+This suggests that the failure occurs in the low-memory mixed-dtype warning path
+when usecols is used for a column whose original position is greater than 0.
+
+### Expected Behavior
+
+read_csv should successfully return the selected column.
+
+If different low-memory chunks cause mixed dtype inference, pandas may emit a
+DtypeWarning, as it does when the selected column is at position 0, but it
+should not raise an internal IndexError.
+
+### Installed Versions
+
+&lt;details&gt;
+
+INSTALLED VERSIONS
+------------------
+commit                : e68db09ecf6427d1b62e565bacf17f2e525a3032
+python                : 3.13.12
+python-bits           : 64
+OS                    : Windows
+OS-release            : 11
+Version               : 10.0.26200
+machine               : AMD64
+processor             : Intel64 Family 6 Model 197 Stepping 2, GenuineIntel
+byteorder             : little
+LC_ALL                : None
+LANG                  : None
+LOCALE                : Chinese (Simplified)_China.936
+
+pandas                : 3.0.5
+numpy                 : 2.5.1
+dateutil              : 2.9.0.post0
+pip                   : 25.1.1
+Cython                : None
+sphinx                : None
+IPython               : 9.15.0
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : None
+bottleneck            : None
+fastparquet           : None
+fsspec                : 2026.7.0
+html5lib              : None
+hypothesis            : None
+gcsfs                 : None
+jinja2                : 3.1.6
+lxml.etree            : 6.1.1
+matplotlib            : 3.11.1
+numba                 : None
+numexpr               : None
+odfpy                 : None
+openpyxl              : 3.1.5
+psycopg2              : None
+pymysql               : None
+pyarrow               : 25.0.0
+pyiceberg             : None
+pyreadstat            : None
+pytest                : None
+python-calamine       : None
+pytz                  : None
+pyxlsb                : None
+s3fs                  : None
+scipy                 : 1.18.0
+sqlalchemy            : 2.0.52
+tables                : None
+tabulate              : None
+xarray                : None
+xlrd                  : 2.0.2
+xlsxwriter            : None
+zstandard             : None
+qtpy                  : None
+pyqt5                 : None
+
+&lt;/details&gt;</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

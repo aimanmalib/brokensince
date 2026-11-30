@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#65676 · BrokenSince</title>
+<meta name="description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../ms/">BrokenSince</a>
+<a class="lang" href="../../case/65676.html" hreflang="en">English</a></header>
+<main>
+<p class="back"><a href="../">Semua kes</a></p><h1><span class="num">#65676</span> ENH/API: Architectural Audit - Are other inplace=True methods bypassing CoW reference tracking?</h1><p><a href="https://github.com/pandas-dev/pandas/issues/65676" rel="noopener">Buka isu di GitHub</a></p><section class="arm-run"><h2>SIE + Claude: tidak dapat dihasilkan</h2><p class="proof">Tidak dibuktikan oleh harness. Tidak bertarikh.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">15899 token input / 1608 output, 4 giliran, 37.9 s.</p><h3>Ujian yang gagal</h3><pre><code>import pandas as pd
+
+def test_eval_inplace_new_col_not_shared():
+    df = pd.DataFrame({&quot;old&quot;: [1.0, 2.0, 3.0]})
+    alias = df[&quot;old&quot;]
+    df.eval(&quot;new = old&quot;, inplace=True)
+    alias.iloc[0] = 100.0
+    assert df[&quot;new&quot;].iloc[0] == 1.0
+    assert df[&quot;old&quot;].iloc[0] == 1.0
+</code></pre><h3>Penjelasan ejen</h3><p>The issue is an audit and feature request, not a concrete bug report. Its reporter code is pseudocode: `column_name` and `modified_value` are undefined. The one concrete case, `df.eval(&quot;new=old&quot;, inplace=True)`, passes on pandas 3.0.3 when I mutate an alias afterwards. I tried float and int columns, and neither leaked the change into the DataFrame. The other methods listed (clip, fillna, mask, query, replace, where) have no concrete failing example. Nothing reproduces on the reported release.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the audit proposal. I couldn&#x27;t reproduce the eval case on pandas 3.0.3. After `df.eval(&quot;new=old&quot;, inplace=True)`, mutating an alias of `old` did not change `df`. The example in the issue is pseudocode, so I can&#x27;t run it as written. Could you give a runnable example for each method you think is affected, with the exact output you see and the output you expected? Otherwise this is better handled as a general audit task, for example by adding copy_view tests for each inplace method.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.3</code></td><td>ya</td><td>lulus</td><td class="num">6.21</td></tr><tr class="ok"><td><code>run_test</code> <code>3.0.3</code></td><td>ya</td><td>lulus</td><td class="num">7.7</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>tidak dapat dihasilkan</td><td class="num">0</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude sahaja: perlukan maklumat</h2><p class="proof">Tidak dibuktikan oleh harness. Tidak bertarikh.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">13120 token input / 1256 output, 3 giliran, 20.4 s.</p><h3>Ujian yang gagal</h3><pre><code>import pandas as pd
+
+def test_eval_inplace_alias():
+    df = pd.DataFrame({&quot;old&quot;: [1, 2, 3]})
+    alias = df[&quot;old&quot;]
+    df.eval(&quot;new = old&quot;, inplace=True)
+    expected = df.copy()
+    alias.iloc[0] = 100
+    pd.testing.assert_frame_equal(df, expected)
+</code></pre><h3>Penjelasan ejen</h3><p>This issue is an audit/enhancement proposal, not a concrete bug report. It has no reproducer for query, where, mask, fillna, replace or clip. I ran the eval(inplace=True) alias scenario from the linked #65664 on 3.0.3 and it passes, so I could not reproduce corruption there. A failing test needs a specific method and example that corrupts an alias.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the thorough write-up. This is a broad audit proposal, so there is nothing for us to reproduce yet. I tried the DataFrame.eval(&quot;new = old&quot;, inplace=True) alias scenario on pandas 3.0.3 and the alias mutation did not leak into the frame. If you find a specific method (e.g. query(inplace=True), where, mask, fillna, replace or clip) where mutating an alias changes the original frame, please open a separate issue with a minimal reproducer. A copy_view test for each case you find would also be welcome as a PR.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.3</code></td><td>ya</td><td>lulus</td><td class="num">5.16</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>perlukan maklumat</td><td class="num">0</td></tr></tbody></table></div></section><section><h2>Apa yang SIE ekstrak</h2><p class="note">Rekod bertaip daripada SIE Extract; regex menang untuk longgokan versi. Keyakinan 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Medan</th><th scope="col">Nilai</th><th scope="col">Sumber</th><th scope="col">Keyakinan</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>Pandas 3.0</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">api_names</th><td>clip, copy, eval, fillna, mask, query, replace, where</td><td></td><td></td></tr></tbody></table></div><h3>Keputusan SIE</h3><p>Jenis bug; contoh self_contained; regresi False (p = 0.37).</p></section><section><h2>Isu lebih awal yang paling hampir (SIE Encode + Score; ejen memutuskan sama ada ia pepijat yang sama)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/65664">#65664</a> BUG: Data corruption after `.eval(..., inplace=True)`. <span class="note">cosine 0.665</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63215">#63215</a> API: provide (advanced) utility to update (swap) the underlying array of a Series in-place <span class="note">cosine 0.626</span></li></ul></section><section><h2>Laporan seperti ditulis</h2><pre class="orig">### Feature Type
+
+- [x] Adding new functionality to pandas
+
+- [ ] Changing existing functionality in pandas
+
+- [ ] Removing existing functionality in pandas
+
+
+### Problem Description
+
+### Background
+While investigating a memory corruption issue yesterday (reported in #65664  and patched in PR #65675 ), I found a structural vulnerability in how the computation engine interacts with Pandas 3.0&#x27;s Copy-on-Write (CoW) architecture. 
+
+Specifically, `df.eval(&quot;new=old&quot;, inplace=True)` was bypassing CoW protections. The `eval` engine reached into the `BlockManager`, extracted the raw data arrays, evaluated them, and handed them back. Because the data took a detour through the external computation engine, the CoW reference tracking metadata was stripped. The DataFrame assumed the returned array was unshared memory, leading to silent memory corruption when the alias was later modified.
+
+### The Architectural Question
+My patch forces an explicit `.copy()` before assignment if `inplace=True` inside `pandas.core.computation.eval`. However, this raises a much larger architectural question: **Are there other C-engine, Cython, or NumExpr-routed methods that are secretly leaking CoW tracking data when `inplace=True` is invoked?**
+
+### Proposed Audit Targets
+We know that standard `__setitem__` handles CoW perfectly. But any method that extracts raw arrays, computes externally, and attempts to write back `inplace` is at risk. I propose a systematic audit of the following `inplace=True` methods to ensure they aren&#x27;t making the same tracking error:
+
+1. **`DataFrame.query(inplace=True)`:** Since this relies on the exact same underlying `pandas.core.computation` engines (`numexpr` / `python`) as `eval`, it is the most likely candidate for a parallel vulnerability.
+2. **`DataFrame.where()` &amp; `DataFrame.mask()`:** When backed by external engines or fast-path Cython blocks.
+3. **`DataFrame.fillna()` &amp; `DataFrame.replace()`:** Specifically when operating on mixed dtypes that might force a block consolidation or split during the inplace write.
+4. **`DataFrame.clip()`**
+
+### Action Items
+Rather than playing whack-a-mole with memory bugs, I suggest we:
+1. Identify all `inplace=True` paths that route through `numexpr` or bypass the standard `NDFrame.__setitem__` API.
+2. Implement a standardized CoW &quot;alias corruption&quot; test suite specifically targeting these external engine routes.
+3. Determine if we need a centralized validation wrapper that explicitly checks reference counts when C-engines return data for inplace assignment.
+
+I am happy to lead the audit on `.query()` and `.where()` to start, but wanted to bring this to the core team&#x27;s attention to see if there is already a broader strategy for validating `inplace` safety under CoW. Thoughts?
+
+### Feature Description
+
+I propose implementing a two-phase solution to secure the CoW perimeter:
+
+**1. A Centralized Testing Utility:**
+Introduce a new test utility in `pandas/tests/copy_view/` specifically designed to test external-engine mutations. 
+Pseudocode:
+```python
+def assert_cow_inplace_safe(df, operation_func):
+    &quot;&quot;&quot;
+    Ensures that an inplace operation does not corrupt aliases 
+    if it routes through an external engine.
+    &quot;&quot;&quot;
+    df_copy = df.copy()
+    alias = df[&quot;column_name&quot;]
+    
+    # Perform inplace operation that might strip CoW tracking
+    operation_func(df) 
+    
+    # Mutate the alias
+    alias.iloc[0] = modified_value
+    
+    # If the original dataframe was mutated, the CoW perimeter failed.
+    assert_frame_equal(df, df_copy) 
+```
+
+.........
+2. A C-Engine Return Wrapper:
+If the audit finds multiple leaks in .query(), .where(), etc., rather than patching them individually, we should implement a validation layer inside BlockManager.setitem_inplace (or the equivalent API) that explicitly asserts: if pd.options.mode.copy_on_write: assert result.refs is safe before mapping the C-engine memory back to the dataframe.
+
+
+
+### **Alternative Solutions**
+**Alternative 1: The &quot;Whack-a-Mole&quot; Approach (Status Quo)**
+We do nothing structurally, and wait for users to report data corruption bugs one by one as they upgrade to Pandas 3.0. This risks user trust in the new CoW architecture.
+
+**Alternative 2: Do nothing and wait for PDEP-8**
+Since `inplace=True` is broadly slated for deprecation and removal in Pandas 4.0 (PDEP-8), we could argue that investing in `inplace` infrastructure isn&#x27;t worth the time. *However*, because users will be relying on Pandas 3.x during the CoW transition period, allowing silent data corruption to exist during this window is highly dangerous. We need to secure the perimeter until `inplace` is officially removed.
+
+### Additional Context
+
+This architectural concern was triggered by my investigation into Issue #65664, where I successfully patched a live CoW tracking bypass in `DataFrame.eval(inplace=True)` via PR #65675. 
+</pre></section>
+</main>
+<footer><p>Dijana daripada fail yang dikomit dalam eval/results/. Apache-2.0. Nama pelapor tidak dipaparkan.</p></footer>
+</body>
+</html>

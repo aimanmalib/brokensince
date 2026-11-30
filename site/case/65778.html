@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#65778 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../">BrokenSince</a>
+<a class="lang" href="../../ms/case/65778.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../">All cases</a></p><h1><span class="num">#65778</span> BUG: `DataFrame.to_dict(orient=&quot;index&quot;, into=...)` does not apply `into` to nested mappings</h1><p><a href="https://github.com/pandas-dev/pandas/issues/65778" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude: reproduced</h2><p class="proof">Proven: fails on 3.0.3 with the reported error, passes on 3.1.0. Fails on every release tested back to 2.2.3.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.1.0</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">12555 input / 915 output tokens, 3 turns, 39.9 s.</p><h3>The failing test</h3><pre><code>import pandas as pd
+
+
+class MyDict(dict):
+    pass
+
+
+def test_to_dict_index_into_nested():
+    df = pd.DataFrame({&quot;A&quot;: [1, 2], &quot;B&quot;: [&quot;x&quot;, &quot;y&quot;]})
+    out = df.to_dict(&quot;index&quot;, into=MyDict)
+    assert isinstance(out, MyDict)
+    assert isinstance(out[0], MyDict)
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 3.0.3, df.to_dict(&quot;index&quot;, into=MyDict) returns a MyDict for the outer mapping, but the nested row mappings are plain dicts. The test fails with AssertionError on the nested isinstance check.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report! I can reproduce this on 3.0.3. With orient=&quot;index&quot;, `into` is applied only to the outer mapping, and the inner row mappings are plain dicts. Other orients, such as &quot;records&quot;, apply `into` to each row. Applying it to the nested mappings for &quot;index&quot; looks like the more consistent behaviour. A PR would be welcome.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.3</code></td><td>yes</td><td>fails (reported error)</td><td class="num">5.4</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_before_range</td><td class="num">9.6</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude only: reproduced</h2><p class="proof">Proven: fails on 3.0.3 with the reported error, passes on 3.1.0. Fails on every release tested back to 2.2.3.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.1.0</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">15289 input / 1061 output tokens, 3 turns, 40.9 s.</p><h3>The failing test</h3><pre><code>import pandas as pd
+
+
+class MyDict(dict):
+    pass
+
+
+def test_index_into_nested():
+    df = pd.DataFrame({&quot;A&quot;: [1, 2], &quot;B&quot;: [&quot;x&quot;, &quot;y&quot;]})
+    out = df.to_dict(&quot;index&quot;, into=MyDict)
+    assert isinstance(out, MyDict)
+    assert isinstance(out[0], MyDict)
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 3.0.3, DataFrame.to_dict(&quot;index&quot;, into=MyDict) returns a MyDict for the outer mapping, but the nested row mappings are plain dicts. The test fails with an AssertionError on the nested isinstance check, which matches the report.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report and the detailed analysis. I reproduced this on 3.0.3: with orient=&quot;index&quot;, `into` is applied only to the outer mapping, and the row mappings are plain dicts. Your suggested fix of building the nested rows with `into_c` looks reasonable, and a PR is welcome. Please include a test that covers each return path in the &quot;index&quot; branch.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.3</code></td><td>yes</td><td>fails (reported error)</td><td class="num">5.71</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_before_range</td><td class="num">10.93</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>3.0.3</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.14.4</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.4.3</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">pyarrow_version</th><td>21.0.0</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Windows</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">error_type</th><td>AssertionError</td><td>sie</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">error_message</th><td>```</td><td>regex</td><td class="num"><span class="conf" style="--c:0.70">0.7</span></td></tr><tr><th scope="row">api_names</th><td>DataFrame, itertuples, to_dict</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example self_contained; regression False (p = 0.284).</p></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import pandas as pd
+
+
+class MyDict(dict):
+    pass
+
+
+df = pd.DataFrame(
+    {&quot;A&quot;: [1, 2], 
+    &quot;B&quot;: [&quot;x&quot;, &quot;y&quot;]}
+)
+
+out = df.to_dict(&quot;index&quot;, into=MyDict)
+
+print(out)
+print(type(out))
+print(type(out[0]))
+
+assert isinstance(out, MyDict)
+assert isinstance(out[0], MyDict)  # fails
+```
+
+### Issue Description
+
+Running the code above raises an `AssertionError` like below.
+
+```python
+{0: {&#x27;A&#x27;: 1, &#x27;B&#x27;: &#x27;x&#x27;}, 1: {&#x27;A&#x27;: 2, &#x27;B&#x27;: &#x27;y&#x27;}}
+&lt;class &#x27;__main__.MyDict&#x27;&gt;
+&lt;class &#x27;dict&#x27;&gt;
+---------------------------------------------------------------------------
+AssertionError                            Traceback (most recent call last)
+Cell In[19], line 22
+     18 print(type(out))
+     19 print(type(out[0]))
+     20 
+     21 assert isinstance(out, MyDict)
+---&gt; 22 assert isinstance(out[0], MyDict)  # fails
+
+AssertionError:
+```
+
+This suggests `DataFrame.to_dict(..., into=...)` applying `into` only to the outer mapping when `orient=&quot;index&quot;`.
+
+In the example above, the outer returned object is `MyDict`, but each nested row mapping is a plain `dict`.
+
+I checked whether this behavior is intended, but the docstrings of both functions
+```python
+pandas.core.frame.DataFrame.to_dict()
+pandas.core.methods.to_dict.to_dict()
+```
+
+describe the result as `dict-like`, but do not clarify whether nested mappings should also respect `into`:
+```
+    Parameters
+    ----------
+    orient : str {&#x27;dict&#x27;, &#x27;list&#x27;, &#x27;series&#x27;, &#x27;split&#x27;, &#x27;tight&#x27;, &#x27;records&#x27;, &#x27;index&#x27;}
+        Determines the type of the values of the dictionary.
+    ...
+    - &#x27;index&#x27; : dict like {index -&gt; {column -&gt; value}}
+```
+
+I also inspected the `to_dict` implementation in `pandas.core.methods.to_dict`.
+I believe this behavior comes from the following three return paths in the `elif orient == &quot;index&quot;` branch:
+- plain dict is used directly:
+```python
+            return into_c(
+                (t[0], dict(zip(df.columns, map(maybe_box_native, t[1:]), strict=True)))
+                for t in df.itertuples(name=None)
+            )
+```
+```python
+            return into_c(
+                (t[0], dict(zip(columns, t[1:], strict=True)))
+                for t in df.itertuples(name=None)
+            )
+```
+- a dict comprehension is used directly, bypassing `into_c` for the nested mapping:
+```python
+            return into_c(
+                (
+                    t[0],
+                    {
+                        column: maybe_box_native(v)
+                        if i in object_dtype_indices_as_set
+                        else v
+                        for i, (column, v) in enumerate(
+                            zip(columns, t[1:], strict=True)
+                        )
+                    },
+                )
+                for t in df.itertuples(name=None)
+            )
+```
+
+This could be fixed by using the standardized mapping constructor `into_c` for the nested row mappings as well. For example, the dict-comprehension branch could be changed to:
+```python
+            return into_c(
+                (
+                    t[0],
+                    into_c(
+                        (
+                            column,
+                            maybe_box_native(v)
+                            if i in object_dtype_indices_as_set
+                            else v,
+                        )
+                        for i, (column, v) in enumerate(
+                            zip(columns, t[1:], strict=True)
+                        )
+                    ),
+                )
+                for t in df.itertuples(name=None)
+            )
+```
+
+
+With this change, the following code passes:
+```python
+
+class MyDict(dict):
+    pass
+
+
+df = pd.DataFrame(
+    {
+        &quot;A&quot;: [1, 2],
+        &quot;B&quot;: [&quot;x&quot;, &quot;y&quot;],
+    }
+)
+
+
+out = to_dict(df, &quot;index&quot;, into=MyDict)
+
+
+print(out)
+print(type(out))
+print(type(out[0]))
+
+assert isinstance(out, MyDict)
+assert isinstance(out[0], MyDict)  # success
+```
+
+```
+{0: {&#x27;A&#x27;: 1, &#x27;B&#x27;: &#x27;x&#x27;}, 1: {&#x27;A&#x27;: 2, &#x27;B&#x27;: &#x27;y&#x27;}}
+&lt;class &#x27;__main__.MyDict&#x27;&gt;
+&lt;class &#x27;__main__.MyDict&#x27;&gt;
+```
+
+I would be happy to open a pull request for this.
+
+### Expected Behavior
+
+Expected behavior:
+```python
+result = df.to_dict(orient=&quot;index&quot;, into=MyDict)
+
+type(result)
+# &lt;class &#x27;__main__.MyDict&#x27;&gt;
+
+type(result[0])
+# &lt;class &#x27;__main__.MyDict&#x27;&gt;
+```
+
+In other words, the result should be equivalent to:
+```
+MyDict(
+    {
+        0: MyDict({&quot;A&quot;: 1, &quot;B&quot;: &quot;x&quot;}),
+        1: MyDict({&quot;A&quot;: 2, &quot;B&quot;: &quot;y&quot;}),
+    }
+)
+```
+
+### Installed Versions
+
+&lt;details&gt;
+
+
+INSTALLED VERSIONS
+------------------
+commit                : 72f2fea91530b5abb3cf2100cb22d84e504695c0
+python                : 3.14.4
+python-bits           : 64
+OS                    : Windows
+OS-release            : 11
+Version               : 10.0.26200
+machine               : AMD64
+processor             : Intel64 Family 6 Model 198 Stepping 2, GenuineIntel
+byteorder             : little
+LC_ALL                : None
+LANG                  : None
+LOCALE                : Korean_Korea.utf8
+
+pandas                : 3.0.3
+numpy                 : 2.4.3
+dateutil              : 2.9.0.post0
+pip                   : 26.0.1
+Cython                : None
+sphinx                : None
+IPython               : 9.12.0
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : 4.14.3
+bottleneck            : None
+fastparquet           : 2025.12.0
+fsspec                : 2026.4.0
+html5lib              : None
+hypothesis            : None
+gcsfs                 : None
+jinja2                : 3.1.6
+lxml.etree            : 6.0.2
+matplotlib            : 3.10.8
+numba                 : 0.65.1
+numexpr               : None
+odfpy                 : None
+open</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

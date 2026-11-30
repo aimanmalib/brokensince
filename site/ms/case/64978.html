@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#64978 · BrokenSince</title>
+<meta name="description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../ms/">BrokenSince</a>
+<a class="lang" href="../../case/64978.html" hreflang="en">English</a></header>
+<main>
+<p class="back"><a href="../">Semua kes</a></p><h1><span class="num">#64978</span> BUG: read_parquet fails with tz aware data</h1><p><a href="https://github.com/pandas-dev/pandas/issues/64978" rel="noopener">Buka isu di GitHub</a></p><section class="arm-run"><h2>SIE + Claude: perlukan maklumat</h2><p class="proof">Tidak dibuktikan oleh harness. Tidak bertarikh.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">0 token input / 0 output, None giliran, 1.6 s.</p><h3>Penjelasan ejen</h3><p>SIE Decide: example looks &#x27;needs_file&#x27; (self_contained p=0.34); ask for what is missing</p><h3>Setiap tindakan</h3></section><section class="arm-run"><h2>Claude sahaja: tidak dapat dihasilkan</h2><p class="proof">Tidak dibuktikan oleh harness. Tidak bertarikh.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">12743 token input / 1246 output, 3 giliran, 17.7 s.</p><h3>Ujian yang gagal</h3><pre><code>import pandas as pd
+import pandas._testing as tm
+
+
+def test_roundtrip_tz_index(tmp_path):
+    idx = pd.date_range(&quot;2024-01-01&quot;, periods=5, freq=&quot;D&quot;, tz=&quot;Europe/Berlin&quot;)
+    df = pd.DataFrame({&quot;value&quot;: range(5, 10)}, index=idx)
+    path = tmp_path / &quot;a.parquet&quot;
+    df.to_parquet(path)
+    result = pd.read_parquet(path)
+    tm.assert_frame_equal(result, df)
+</code></pre><h3>Penjelasan ejen</h3><p>The sandbox has neither pyarrow nor fastparquet, so to_parquet fails with ImportError before the reported bug can be reached. The report lists both pyarrow 18.1.0 and fastparquet 2026.3.0 as installed. The AttributeError may come from one engine or from the interaction between them. The report doesn&#x27;t say which engine was used, and it has no full traceback. I could not reproduce it.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the report. I couldn&#x27;t reproduce this in my environment, which has no parquet engine (neither pyarrow nor fastparquet). Could you please tell us which engine read_parquet used? Please also say whether engine=&quot;pyarrow&quot; and engine=&quot;fastparquet&quot; each fail, and include the full traceback. You have both installed, so the error may come from only one of them. It would also help to know whether pandas 3.0.2 reads files written by pandas 2.x with a specific engine.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.2</code></td><td>ya</td><td>gagal kerana sebab lain</td><td class="num">4.94</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>tidak dapat dihasilkan</td><td class="num">0</td></tr></tbody></table></div></section><section><h2>Apa yang SIE ekstrak</h2><p class="note">Rekod bertaip daripada SIE Extract; regex menang untuk longgokan versi. Keyakinan 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Medan</th><th scope="col">Nilai</th><th scope="col">Sumber</th><th scope="col">Keyakinan</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>3.0.2</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.11.11</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.3.4</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">pyarrow_version</th><td>18.1.0</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Windows</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">expected</th><td>Read in dataframe</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">api_names</th><td>DataFrame, date_range, read_parquet</td><td></td><td></td></tr></tbody></table></div><h3>Keputusan SIE</h3><p>Jenis bug; contoh needs_file; regresi False (p = 0.294).</p></section><section><h2>Laporan seperti ditulis</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import pandas as pd
+
+# Create datetime ranges
+date_range_naive = pd.date_range(start=&#x27;2024-01-01&#x27;, periods=5, freq=&#x27;D&#x27;)
+date_range_aware = pd.date_range(start=&#x27;2024-01-01&#x27;, periods=5, freq=&#x27;D&#x27;, tz=&#x27;Europe/Berlin&#x27;)
+
+# Create DataFrames
+df_naive = pd.DataFrame({
+    &#x27;value&#x27;: range(5)
+}, index=date_range_naive)
+
+df_aware = pd.DataFrame({
+    &#x27;value&#x27;: range(5, 10)
+}, index=date_range_aware)
+
+
+df_naive.to_parquet(&#x27;df_naive.parquet&#x27;)
+df_aware.to_parquet(&#x27;df_aware.parquet&#x27;)
+
+# Read DataFrames back from Parquet files
+df_naive_read = pd.read_parquet(&#x27;df_naive.parquet&#x27;)
+df_aware_read = pd.read_parquet(&#x27;df_aware.parquet&#x27;)
+```
+
+### Issue Description
+
+Loading data with tz aware Datetime Index from parquet seems to fail. I have a lot of data saved this way with pandas 2.x where loading does work. Using pandas 3, loading fails. Same goes for data newly created. Writing completes, reading fails. See Sample above yields
+`AttributeError: &#x27;NoneType&#x27; object has no attribute &#x27;timezone&#x27;`
+
+### Expected Behavior
+
+Read in dataframe the same manner as it was written, especially with a tz aware `DateTimeIndex`
+
+### Installed Versions
+
+&lt;details&gt;
+
+```
+INSTALLED VERSIONS
+------------------
+commit                : ab90747e3dae0e69b1bdbf083820b8075689b34b
+python                : 3.11.11
+python-bits           : 64
+OS                    : Windows
+OS-release            : 10
+Version               : 10.0.26100
+machine               : AMD64
+processor             : Intel64 Family 6 Model 140 Stepping 1, GenuineIntel
+byteorder             : little
+LC_ALL                : None
+LANG                  : en
+LOCALE                : de_DE.cp1252
+
+pandas                : 3.0.2
+numpy                 : 2.3.4
+dateutil              : 2.9.0.post0
+pip                   : 24.3.1
+Cython                : None
+sphinx                : 8.1.3
+IPython               : 8.31.0
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : 4.12.3
+bottleneck            : None
+fastparquet           : 2026.3.0
+fsspec                : 2026.3.0
+html5lib              : None
+hypothesis            : None
+gcsfs                 : None
+jinja2                : 3.1.5
+lxml.etree            : 5.3.0
+matplotlib            : 3.10.0
+numba                 : 0.62.1
+numexpr               : 2.10.2
+odfpy                 : None
+openpyxl              : 3.1.5
+psycopg2              : None
+pymysql               : None
+pyarrow               : 18.1.0
+pyiceberg             : None
+pyreadstat            : None
+pytest                : None
+python-calamine       : None
+pytz                  : None
+pyxlsb                : None
+s3fs                  : None
+scipy                 : 1.15.1
+sqlalchemy            : None
+tables                : None
+tabulate              : 0.9.0
+xarray                : None
+xlrd                  : 2.0.1
+xlsxwriter            : 3.2.0
+zstandard             : 0.23.0
+qtpy                  : 2.4.2
+pyqt5                 : None
+```
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Dijana daripada fail yang dikomit dalam eval/results/. Apache-2.0. Nama pelapor tidak dipaparkan.</p></footer>
+</body>
+</html>

@@ -38,3 +38,29 @@ def write(path=None) -> list[dict]:
                                 "self-contained code (dataset.exclusion), not Needs Info/Closing Candidate/Usage Question; "
                                 f"demo tries the first {MAX_TRIES} in this order", "issues": rows}, indent=1))
     return rows
+
+
+def run_demo(tries: int = MAX_TRIES) -> dict:
+    """PRD §10 case 3: arm B on the latest release for the frozen candidate list, in order, until one is reproduced with the
+    harness check on that release (no fixing release exists yet). Every attempt is kept."""
+    from . import evaluate, pipeline, versions
+    data = json.loads((config.ROOT / "eval" / "live-candidates.json").read_text())
+    latest = versions.releases()[-1]
+    out_dir = config.ROOT / "eval" / "results" / f"live-{data['built']}"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    attempts = []
+    for row in data["issues"][:tries]:
+        path = out_dir / f"{row['number']}.json"
+        if path.exists():
+            res = json.loads(path.read_text())
+        else:
+            res = pipeline.triage_issue(row["number"], "B", fixed_in=None, reported=latest)
+            path.write_text(json.dumps(evaluate._slim(res), indent=1, default=str))
+            evaluate.collect(out_dir)
+        attempts.append({"issue": row["number"], "verdict": res.get("verdict"), "proof": (res.get("checks") or {}).get("proof")})
+        if res.get("verdict") == "reproduced" and (res.get("checks") or {}).get("proof"):
+            break
+    summary = {"latest_release": latest, "attempts": attempts,
+               "picked": next((a["issue"] for a in attempts if a["proof"]), None)}
+    (out_dir / "demo.json").write_text(json.dumps(summary, indent=1))
+    return summary

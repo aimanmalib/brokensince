@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#66100 · BrokenSince</title>
+<meta name="description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../ms/">BrokenSince</a>
+<a class="lang" href="../../case/66100.html" hreflang="en">English</a></header>
+<main>
+<p class="back"><a href="../">Semua kes</a></p><h1><span class="num">#66100</span> BUG: Assignment on negative slice gives error</h1><p><a href="https://github.com/pandas-dev/pandas/issues/66100" rel="noopener">Buka isu di GitHub</a></p><section class="arm-run"><h2>SIE + Claude: dihasilkan semula</h2><p class="proof">Terbukti: gagal pada 3.0.3 dengan ralat dilaporkan, lulus pada 3.1.0. Gagal pada setiap keluaran yang diuji hingga 2.2.3.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.3</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.1.0</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">10764 token input / 1244 output, 3 giliran, 44.3 s.</p><h3>Ujian yang gagal</h3><pre><code>import pandas as pd
+import pandas._testing as tm
+
+
+def test_iloc_negative_step_slice_setitem():
+    s = pd.Series([2, 13, 7, 9, 3], index=list(&quot;abcde&quot;))
+    s.iloc[::-2] = [11, 5, 15]
+    expected = pd.Series([15, 13, 5, 9, 11], index=list(&quot;abcde&quot;))
+    tm.assert_series_equal(s, expected)
+</code></pre><h3>Penjelasan ejen</h3><p>On pandas 3.0.3, s.iloc[::-2] = [11, 5, 15] raises ValueError &quot;cannot set using a slice indexer with a different length than the value&quot;. The slice selects 3 elements (positions 4, 2, 0), so the lengths match. The error comes from check_setitem_lengths in pandas/core/indexers/utils.py, called from Block.setitem. The length check appears to mishandle negative-step slices. The test fails with the reported ValueError.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the report. I can reproduce this on pandas 3.0.3. The slice ::-2 selects 3 elements, so the lengths match and the ValueError is incorrect. The length check in check_setitem_lengths (pandas/core/indexers/utils.py) seems to mishandle negative-step slices. I&#x27;ve attached a minimal failing test. A PR that fixes the length computation for negative steps would be welcome.
+
+Note that the expected output in your report has the values reversed in position. With positions 4, 2, 0 receiving 11, 5, 15, the result is a=15, b=13, c=5, d=9, e=11, which is what you wrote.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.3</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">6.4</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>dihasilkan semula</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>ya</td><td>broken_before_range</td><td class="num">10.99</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude sahaja: dihasilkan semula</h2><p class="proof">Terbukti: gagal pada 3.0.3 dengan ralat dilaporkan, lulus pada 3.1.0. Gagal pada setiap keluaran yang diuji hingga 2.2.3.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.3</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.1.0</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">14757 token input / 1061 output, 3 giliran, 41.8 s.</p><h3>Ujian yang gagal</h3><pre><code>import pandas as pd
+import pandas._testing as tm
+
+
+def test_iloc_negative_step_setitem():
+    s = pd.Series([2, 13, 7, 9, 3], index=list(&quot;abcde&quot;))
+    s.iloc[::-2] = [11, 5, 15]
+    expected = pd.Series([15, 13, 5, 9, 11], index=list(&quot;abcde&quot;))
+    tm.assert_series_equal(s, expected)
+</code></pre><h3>Penjelasan ejen</h3><p>On pandas 3.0.3, s.iloc[::-2] = [11, 5, 15] raises ValueError &quot;cannot set using a slice indexer with a different length than the value&quot;, although the slice selects 3 elements. The test fails with that error. It should pass once length_of_indexer handles negative-step slices with no explicit start or stop.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the report. I reproduced this on pandas 3.0.3. `s.iloc[::-2] = [11, 5, 15]` selects 3 elements but raises a ValueError saying the lengths differ. The length computation for a negative-step slice with no start or stop looks wrong, probably in `length_of_indexer` or `check_setitem_lengths`. A fix should make the assignment work as you expected: a=15, c=5, e=11.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.3</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">5.33</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>dihasilkan semula</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>ya</td><td>broken_before_range</td><td class="num">13.12</td></tr></tbody></table></div></section><section><h2>Apa yang SIE ekstrak</h2><p class="note">Rekod bertaip daripada SIE Extract; regex menang untuk longgokan versi. Keyakinan 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Medan</th><th scope="col">Nilai</th><th scope="col">Sumber</th><th scope="col">Keyakinan</th></tr></thead><tbody><tr><th scope="row">expected</th><td>a    15</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">error_type</th><td>ValueError</td><td>regex</td><td class="num"><span class="conf" style="--c:0.70">0.7</span></td></tr><tr><th scope="row">error_message</th><td>cannot set using a slice indexer with a different length than the value</td><td>regex</td><td class="num"><span class="conf" style="--c:0.70">0.7</span></td></tr><tr><th scope="row">api_names</th><td>print</td><td></td><td></td></tr></tbody></table></div><h3>Keputusan SIE</h3><p>Jenis bug; contoh self_contained; regresi False (p = 0.238).</p></section><section><h2>Isu lebih awal yang paling hampir (SIE Encode + Score; ejen memutuskan sama ada ia pepijat yang sama)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/63311">#63311</a> BUG: Inconsistent behavior for `step` with slice for label-based indexing <span class="note">cosine 0.664</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/62562">#62562</a> DOC: check_array_indexer also accepts an int or a slice <span class="note">cosine 0.684</span></li></ul></section><section><h2>Laporan seperti ditulis</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import pandas as pd
+s=pd.Series([2, 13, 7, 9, 3], index=[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;, &#x27;e&#x27;])
+
+s.iloc[::-2]= [11, 5, 15]
+print(s)
+```
+
+### Issue Description
+
+The negative slice has 3 elements and should be assigned three values but it gives 
+ValueError: cannot set using a slice indexer with a different length than the value
+
+Either the error message should be changed that &quot;this feature is currently not supported&quot; as the current error message is clearly wrong or this feature should be included as it is intutively correct
+
+### Expected Behavior
+
+a    15
+b    13
+c    5
+d   9
+e   11
+dtype: int64
+
+### Installed Versions
+
+&lt;details&gt;
+
+Python 3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]
+Type &quot;copyright&quot;, &quot;credits&quot; or &quot;license&quot; for more information.
+
+IPython 8.30.0 -- An enhanced Interactive Python. Type &#x27;?&#x27; for help.
+
+%runfile &#x27;I:/BAK1/Python Programs/2021 XII IP/Unit 1 Data Handling using Pandas/2 Series/untitled5.py&#x27; --wdir
+---------------------------------------------------------------------------
+ValueError                                Traceback (most recent call last)
+File i:\bak1\python programs\2021 xii ip\unit 1 data handling using pandas\2 series\untitled5.py:4
+      1 import pandas as pd
+      2 s=pd.Series([2, 13, 7, 9, 3], index=[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;, &#x27;e&#x27;])
+----&gt; 4 s.iloc[::-2]= [11, 5, 15]
+      5 print(s)
+
+File C:\ProgramData\anaconda3\Lib\site-packages\pandas\core\indexing.py:911, in _LocationIndexer.__setitem__(self, key, value)
+    908 self._has_valid_setitem_indexer(key)
+    910 iloc = self if self.name == &quot;iloc&quot; else self.obj.iloc
+--&gt; 911 iloc._setitem_with_indexer(indexer, value, self.name)
+
+File C:\ProgramData\anaconda3\Lib\site-packages\pandas\core\indexing.py:1944, in _iLocIndexer._setitem_with_indexer(self, indexer, value, name)
+   1942     self._setitem_with_indexer_split_path(indexer, value, name)
+   1943 else:
+-&gt; 1944     self._setitem_single_block(indexer, value, name)
+
+File C:\ProgramData\anaconda3\Lib\site-packages\pandas\core\indexing.py:2218, in _iLocIndexer._setitem_single_block(self, indexer, value, name)
+   2215 self.obj._check_is_chained_assignment_possible()
+   2217 # actually do the set
+-&gt; 2218 self.obj._mgr = self.obj._mgr.setitem(indexer=indexer, value=value)
+   2219 self.obj._maybe_update_cacher(clear=True, inplace=True)
+
+File C:\ProgramData\anaconda3\Lib\site-packages\pandas\core\internals\managers.py:415, in BaseBlockManager.setitem(self, indexer, value, warn)
+    411     # No need to split if we either set all columns or on a single block
+    412     # manager
+    413     self = self.copy()
+--&gt; 415 return self.apply(&quot;setitem&quot;, indexer=indexer, value=value)
+
+File C:\ProgramData\anaconda3\Lib\site-packages\pandas\core\internals\managers.py:363, in BaseBlockManager.apply(self, f, align_keys, **kwargs)
+    361         applied = b.apply(f, **kwargs)
+    362     else:
+--&gt; 363         applied = getattr(b, f)(**kwargs)
+    364     result_blocks = extend_blocks(applied, result_blocks)
+    366 out = type(self).from_blocks(result_blocks, self.axes)
+
+File C:\ProgramData\anaconda3\Lib\site-packages\pandas\core\internals\blocks.py:1403, in Block.setitem(self, indexer, value, using_cow)
+   1400     values = values.T
+   1402 # length checking
+-&gt; 1403 check_setitem_lengths(indexer, value, values)
+   1405 if self.dtype != _dtype_obj:
+   1406     # GH48933: extract_array would convert a pd.Series value to np.ndarray
+   1407     value = extract_array(value, extract_numpy=True)
+
+File C:\ProgramData\anaconda3\Lib\site-packages\pandas\core\indexers\utils.py:177, in check_setitem_lengths(indexer, value, values)
+    174 if is_list_like(value):
+    175     if len(value) != length_of_indexer(indexer, values) and values.ndim == 1:
+    176         # In case of two dimensional value is used row-wise and broadcasted
+--&gt; 177         raise ValueError(
+    178             &quot;cannot set using a slice indexer with a &quot;
+    179             &quot;different length than the value&quot;
+    180         )
+    181     if not len(value):
+    182         no_op = True
+
+ValueError: cannot set using a slice indexer with a different length than the value
+
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Dijana daripada fail yang dikomit dalam eval/results/. Apache-2.0. Nama pelapor tidak dipaparkan.</p></footer>
+</body>
+</html>

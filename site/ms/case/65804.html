@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#65804 · BrokenSince</title>
+<meta name="description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../ms/">BrokenSince</a>
+<a class="lang" href="../../case/65804.html" hreflang="en">English</a></header>
+<main>
+<p class="back"><a href="../">Semua kes</a></p><h1><span class="num">#65804</span> BUG: pd.array does not preserve missing values when converting NumPy masked arrays</h1><p><a href="https://github.com/pandas-dev/pandas/issues/65804" rel="noopener">Buka isu di GitHub</a></p><section class="arm-run"><h2>SIE + Claude: dihasilkan semula</h2><p class="proof">Gagal pada 3.0.3 dengan ralat dilaporkan. Gagal pada setiap keluaran yang diuji hingga 2.2.3.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.3</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">11328 token input / 1157 output, 3 giliran, 38.7 s.</p><p>Ejen menamakan #65518 sebagai pepijat yang sama.</p><h3>Ujian yang gagal</h3><pre><code>import numpy as np
+import pandas as pd
+import pandas._testing as tm
+
+
+def test_pd_array_masked_array_preserves_mask():
+    arr = np.ma.array([1, 2, 3, 4], mask=[False, True, False, True])
+    result = pd.array(arr)
+    expected = pd.array([1, None, 3, None], dtype=&quot;Int64&quot;)
+    tm.assert_extension_array_equal(result, expected)
+</code></pre><h3>Penjelasan ejen</h3><p>On pandas 3.0.3, pd.array(np.ma.array([1,2,3,4], mask=[F,T,F,T])) returns an IntegerArray whose NA mask is all False, so the mask is ignored. The test fails with an AssertionError (NA mask differs). Earlier issues #65518 and #63879 describe the same bug.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the report! I can reproduce this on pandas 3.0.3: pd.array(np.ma.array(...)) drops the mask and returns the underlying values instead of &lt;NA&gt;. It looks like the same problem as #65518 (and #63879), so this may be a duplicate. A fix would need pd.array to honour the mask of np.ma.MaskedArray inputs.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.3</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">5.86</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>dihasilkan semula</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>ya</td><td>broken_before_range</td><td class="num">10.1</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude sahaja: dihasilkan semula</h2><p class="proof">Gagal pada 3.0.3 dengan ralat dilaporkan. Gagal pada setiap keluaran yang diuji hingga 2.2.3.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.3</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">10093 token input / 1043 output, 3 giliran, 28.7 s.</p><h3>Ujian yang gagal</h3><pre><code>import numpy as np
+import pandas as pd
+import pandas._testing as tm
+
+
+def test_pd_array_masked():
+    arr = np.ma.array([1, 2, 3, 4], mask=[False, True, False, True])
+    result = pd.array(arr)
+    expected = pd.array([1, None, 3, None], dtype=&quot;Int64&quot;)
+    tm.assert_extension_array_equal(result, expected)
+</code></pre><h3>Penjelasan ejen</h3><p>On pandas 3.0.3, pd.array(np.ma.array([1,2,3,4], mask=[F,T,F,T])) returns an IntegerArray with no NA values; the mask is ignored. The test fails with an NA mask mismatch.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the report! I reproduced this on pandas 3.0.3. pd.array ignores the mask of a numpy.ma.MaskedArray and returns [1, 2, 3, 4] instead of [1, &lt;NA&gt;, 3, &lt;NA&gt;]. A test is attached. It would probably be fixed by handling MaskedArray input in pd.array, for example by using the mask to build the masked extension array.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.3</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">4.62</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>dihasilkan semula</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>ya</td><td>broken_before_range</td><td class="num">8.85</td></tr></tbody></table></div></section><section><h2>Apa yang SIE ekstrak</h2><p class="note">Rekod bertaip daripada SIE Extract; regex menang untuk longgokan versi. Keyakinan 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Medan</th><th scope="col">Nilai</th><th scope="col">Sumber</th><th scope="col">Keyakinan</th></tr></thead><tbody><tr><th scope="row">api_names</th><td>Series, array, show_versions</td><td></td><td></td></tr></tbody></table></div><h3>Keputusan SIE</h3><p>Jenis bug; contoh self_contained; regresi False (p = 0.256).</p></section><section><h2>Isu lebih awal yang paling hampir (SIE Encode + Score; ejen memutuskan sama ada ia pepijat yang sama)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/65518">#65518</a> BUG: Conversion from np.ma.masked_array to pd.array does not preserve missing values <span class="note">cosine 0.929</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63879">#63879</a> BUG: Conversion from numpy masked arrays to pandas array does not preserve missing values <span class="note">cosine 0.921</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63567">#63567</a> BUG: `pd.array([float(&quot;nan&quot;)], str)` does not convert to `pd.NA` <span class="note">cosine 0.704</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63328">#63328</a> BUG: inconsistency with missing values comparison <span class="note">cosine 0.726</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/65458">#65458</a> BUG: `Series.values` returns inconsistent type (`ndarray` vs `MaskedArray`) depending on whether DataFrame rows are pre-sorted by groupby key <span class="note">cosine 0.724</span></li></ul></section><section><h2>Laporan seperti ditulis</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import numpy as np
+import pandas as pd
+
+arr = np.ma.array(
+    [1, 2, 3, 4],
+    mask=[False, True, False, True]
+)
+
+pd.array(arr)
+
+Current output:
+
+&lt;IntegerArray&gt;
+[1, 2, 3, 4]
+
+Expected output:
+
+&lt;IntegerArray&gt;
+[1, &lt;NA&gt;, 3, &lt;NA&gt;]
+```
+
+### Issue Description
+
+When converting NumPy masked arrays to pd.array, masked values are not preserved as missing values. Instead, the mask information is ignored and the resulting pandas array contains original values, leading to inconsistent behavior compared to expected missing value handling.
+
+### Expected Behavior
+
+# BUG: `pd.array` does not preserve missing values when converting NumPy masked arrays
+
+## Description
+
+Converting NumPy masked arrays into `pd.array` does not correctly preserve masked values as missing values. The mask information is ignored during conversion, which results in arrays containing original values instead of missing entries.
+
+Additionally, behavior is inconsistent compared to conversion using `pd.Series`.
+
+## Expected Behavior
+
+When converting a NumPy masked array, masked elements should be preserved as pandas missing values (`&lt;NA&gt;`), and conversion behavior should remain consistent.
+
+
+
+### Installed Versions
+
+&lt;details&gt;
+
+Replace this line with the output of pd.show_versions()
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Dijana daripada fail yang dikomit dalam eval/results/. Apache-2.0. Nama pelapor tidak dipaparkan.</p></footer>
+</body>
+</html>

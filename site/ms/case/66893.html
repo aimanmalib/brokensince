@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#66893 · BrokenSince</title>
+<meta name="description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../ms/">BrokenSince</a>
+<a class="lang" href="../../case/66893.html" hreflang="en">English</a></header>
+<main>
+<p class="back"><a href="../">Semua kes</a></p><h1><span class="num">#66893</span> BUG: `groupby(...).indices` / `get_group()` return the wrong group with `sort=False` + Categorical key + multiple keys</h1><p><a href="https://github.com/pandas-dev/pandas/issues/66893" rel="noopener">Buka isu di GitHub</a></p><section class="arm-run"><h2>SIE + Claude: dihasilkan semula</h2><p class="proof">Terbukti: gagal pada 3.0.5 dengan ralat dilaporkan, lulus pada 3.1.0. Rosak sejak 3.0.0; 2.3.3 lulus.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell pass"><span class="v">2.2.3</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">2.3.3</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell fail edge"><span class="v">3.0.0</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell fail"><span class="v">3.0.1</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.5</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.1.0</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">13838 token input / 1342 output, 3 giliran, 109.1 s.</p><h3>Ujian yang gagal</h3><pre><code>import pandas as pd
+
+def test_indices_match_groups():
+    cats = [&quot;low&quot;, &quot;mid&quot;]
+    rows = [(x, g, f&quot;{g}@{x}&quot;) for x in [0, 1, 2] for g in [&quot;mid&quot;, &quot;low&quot;]]
+    df = pd.DataFrame(rows, columns=[&quot;x&quot;, &quot;g&quot;, &quot;tag&quot;])
+    df[&quot;g&quot;] = pd.Categorical(df[&quot;g&quot;], categories=cats, ordered=True)
+    gb = df.groupby([&quot;x&quot;, &quot;g&quot;], sort=False, observed=False)
+    for k, v in gb.indices.items():
+        assert df[&quot;tag&quot;].iloc[v].item() == f&quot;{k[1]}@{k[0]}&quot;
+    for cat in cats:
+        assert gb.get_group((0, cat))[&quot;tag&quot;].item() == f&quot;{cat}@0&quot;
+</code></pre><h3>Penjelasan ejen</h3><p>Reproduced on pandas 3.0.5. With sort=False, observed=False, multiple keys including a Categorical, GroupBy.indices pairs labels (category order) with row positions (first-appearance order), so indices and get_group return the wrong group&#x27;s rows. The test fails with AssertionError: &#x27;mid@0&#x27; != &#x27;low@0&#x27;. Earlier issues listed are related to sort=False or categorical but not clearly the same bug.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the clear report! I can reproduce this on 3.0.5: with sort=False, observed=False and multiple keys including a Categorical, GroupBy.indices zips labels in category order with row positions in first-appearance order, so indices and get_group return the wrong group&#x27;s rows (.groups is correct). A minimal test is attached; a fix would need to make the indices labels and positions use the same ordering.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.5</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">6.4</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>dihasilkan semula</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>ya</td><td>broken_since</td><td class="num">53.95</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude sahaja: dihasilkan semula</h2><p class="proof">Terbukti: gagal pada 3.0.5 dengan ralat dilaporkan, lulus pada 3.1.0. Rosak sejak 3.0.0; 2.3.3 lulus.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell pass"><span class="v">2.2.3</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">2.3.3</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell fail edge"><span class="v">3.0.0</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell fail"><span class="v">3.0.1</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.5</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.1.0</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">13367 token input / 1222 output, 3 giliran, 69.2 s.</p><h3>Ujian yang gagal</h3><pre><code>import pandas as pd
+
+def test_get_group():
+    cats = [&quot;low&quot;, &quot;mid&quot;]
+    rows = [(x, g, f&quot;{g}@{x}&quot;) for x in [0, 1, 2] for g in [&quot;mid&quot;, &quot;low&quot;]]
+    df = pd.DataFrame(rows, columns=[&quot;x&quot;, &quot;g&quot;, &quot;tag&quot;])
+    df[&quot;g&quot;] = pd.Categorical(df[&quot;g&quot;], categories=cats, ordered=True)
+    gb = df.groupby([&quot;x&quot;, &quot;g&quot;], sort=False, observed=False)
+    for cat in cats:
+        assert gb.get_group((0, cat))[&quot;tag&quot;].item() == f&quot;{cat}@0&quot;
+    for k, v in gb.indices.items():
+        assert df.loc[v, &quot;tag&quot;].item() == f&quot;{k[1]}@{k[0]}&quot;
+</code></pre><h3>Penjelasan ejen</h3><p>On pandas 3.0.5, get_group((0, &quot;low&quot;)) returns the row for &quot;mid&quot; (assert &#x27;mid@0&#x27; == &#x27;low@0&#x27;). With sort=False, observed=False and a Categorical key among several keys, .indices pairs labels in category order with row positions in first-appearance order.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the clear report. I reproduced this on pandas 3.0.5. With sort=False, observed=False and a Categorical key among multiple keys, gb.get_group((0, &quot;low&quot;)) returns the &quot;mid&quot; row. GroupBy.indices pairs labels in category order with row groups in first-appearance order, whereas .groups stays correct. A fix would need to make .indices use the same ordering as .groups. The attached test fails now and should pass once that is fixed.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.5</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">5.14</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>dihasilkan semula</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>ya</td><td>broken_since</td><td class="num">42.55</td></tr></tbody></table></div></section><section><h2>Apa yang SIE ekstrak</h2><p class="note">Rekod bertaip daripada SIE Extract; regex menang untuk longgokan versi. Keyakinan 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Medan</th><th scope="col">Nilai</th><th scope="col">Sumber</th><th scope="col">Keyakinan</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>3.0.5</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.13.2</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.5.2</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Windows</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">api_names</th><td>Categorical, groupby, tag</td><td></td><td></td></tr></tbody></table></div><h3>Keputusan SIE</h3><p>Jenis bug; contoh self_contained; regresi False (p = 0.327).</p></section><section><h2>Isu lebih awal yang paling hampir (SIE Encode + Score; ejen memutuskan sama ada ia pepijat yang sama)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/63920">#63920</a> BUG: groupby with observed=False assigns rows with NaN categorical keys to wrong groups <span class="note">cosine 0.774</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/62213">#62213</a> BUG: Using unstacking with `sort=False` after grouping with `sort=False` incorrectly shuffles data <span class="note">cosine 0.713</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/61943">#61943</a> BUG: series.groupby(level=0) and series.groupby(pd.Grouper(level=0)) produce different orders <span class="note">cosine 0.77</span></li></ul></section><section><h2>Laporan seperti ditulis</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [ ] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import pandas as pd
+
+cats = [&quot;low&quot;, &quot;mid&quot;]
+
+def tag(value, group):
+    return f&quot;{group}@{value}&quot;
+
+# first-appearance order in the data (mid, low) differs from the category order
+rows = [(x, g, tag(x, g)) for x in [0, 1, 2] for g in [&quot;mid&quot;, &quot;low&quot;]]
+
+df = pd.DataFrame(rows, columns=[&quot;x&quot;, &quot;g&quot;, &quot;tag&quot;])
+df[&quot;g&quot;] = pd.Categorical(df[&quot;g&quot;], categories=cats, ordered=True)
+
+gb = df.groupby([&quot;x&quot;, &quot;g&quot;], sort=False, observed=False)
+
+print(&quot;====== gb.get_group((0, cat))\n&quot;)
+for cat in cats:
+    print(f&quot;{cat}: {gb.get_group((0, cat))[&quot;tag&quot;].item()} (should be &#x27;{tag(0, cat)}&#x27;)&quot;)
+
+# This fails
+print(&quot;\n====== gb.indices.items()\n&quot;)
+for k, v in gb.indices.items():
+    print(f&quot;{df.loc[v, &quot;tag&quot;].item():&lt;7} | {tag(*k)}&quot;)
+
+# This works as expected
+print(&quot;\n====== gb.groups.items()\n&quot;)
+for k, v in gb.groups.items():
+    print(f&quot;{df.loc[v, &quot;tag&quot;].item():&lt;7} | {tag(*k)}&quot;)
+```
+
+### Issue Description
+
+With two or more grouping keys, at least one of them a `Categorical`, and `sort=False`, `observed=False`, `GroupBy.indices` pairs the group labels with the wrong row positions: the labels come out in category order while the row groups are in first-appearance order, and the two are zipped together. `get_group()` is built on `._get_index()` which in turn relies on `.indices`, so it silently returns another group&#x27;s rows.
+
+`.groups` is computed on a different path and stays correct, so `.groups` and `.indices` disagree for the same `GroupBy` object.
+
+This silently mis-renders seaborn figures. `seaborn/_base.py::VectorPlotter.iter_data` groups with exactly this combination:
+
+```
+grouped_data = data.groupby(grouping_vars, sort=False, as_index=False, observed=False)
+...
+data_subset = grouped_data.get_group(pd_key)
+```
+
+So `sns.catplot(..., col=&lt;categorical&gt;, kind=&quot;violin&quot;|&quot;strip&quot;|&quot;swarm&quot;|&quot;boxen&quot;)` draws each facet&#x27;s data under another facet&#x27;s title whenever the facet column&#x27;s first-appearance order differs from its category order (e.g. any column built with `pd.cut`).
+
+### Expected Behavior
+
+`gb.get_group((0, &quot;low&quot;))` returns the rows whose `g == &quot;low&quot;`, and `gb.indices` agrees with `gb.groups`.
+
+### Installed Versions
+
+&lt;details&gt;
+INSTALLED VERSIONS
+------------------
+commit                : e68db09ecf6427d1b62e565bacf17f2e525a3032
+python                : 3.13.2
+python-bits           : 64
+OS                    : Windows
+OS-release            : 11
+Version               : 10.0.26200
+machine               : AMD64
+processor             : AMD64 Family 23 Model 49 Stepping 0, AuthenticAMD
+byteorder             : little
+LC_ALL                : None
+LANG                  : None
+LOCALE                : English_Germany.utf8
+
+pandas                : 3.0.5
+numpy                 : 2.5.2
+dateutil              : 2.9.0.post0
+pip                   : None
+Cython                : None
+sphinx                : None
+IPython               : 9.16.1
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : None
+bottleneck            : None
+fastparquet           : None
+fsspec                : None
+html5lib              : None
+hypothesis            : None
+gcsfs                 : None
+jinja2                : None
+lxml.etree            : None
+matplotlib            : None
+numba                 : None
+numexpr               : None
+odfpy                 : None
+openpyxl              : None
+psycopg2              : None
+pymysql               : None
+pyarrow               : None
+pyiceberg             : None
+pyreadstat            : None
+pytest                : None
+python-calamine       : None
+pytz                  : None
+pyxlsb                : None
+s3fs                  : None
+scipy                 : None
+sqlalchemy            : None
+tables                : None
+tabulate              : None
+xarray                : None
+xlrd                  : None
+xlsxwriter            : None
+zstandard             : None
+qtpy                  : None
+pyqt5                 : None
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Dijana daripada fail yang dikomit dalam eval/results/. Apache-2.0. Nama pelapor tidak dipaparkan.</p></footer>
+</body>
+</html>

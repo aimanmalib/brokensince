@@ -14,7 +14,7 @@ from pathlib import Path
 from . import config, metrics, versions
 
 LANGS = ("en", "ms")
-ORDER = {"set": 0, "control": 1, "dev": 2}
+ORDER = {"live": 0, "set": 1, "control": 2, "dev": 3}
 
 
 def esc(x) -> str:
@@ -30,7 +30,7 @@ def load_locale(lang: str) -> dict:
 
 
 def latest_stamp() -> Path:
-    stamps = sorted(p for p in (config.ROOT / "eval" / "results").iterdir() if p.is_dir() and not p.name.startswith("_"))
+    stamps = sorted(p for p in (config.ROOT / "eval" / "results").iterdir() if p.is_dir() and p.name.startswith("eval-"))
     return stamps[-1]
 
 
@@ -230,9 +230,31 @@ def demo_cases(results: dict, items: dict[int, dict]) -> dict[str, int]:
     return out
 
 
+def live_pick() -> tuple[int | None, Path | None]:
+    folders = sorted(p for p in (config.ROOT / "eval" / "results").glob("live-*") if (p / "demo.json").exists())
+    if not folders:
+        return None, None
+    return json.loads((folders[-1] / "demo.json").read_text()).get("picked"), folders[-1]
+
+
+def load_live(results: dict) -> None:
+    n, folder = live_pick()
+    if n is None:
+        return
+    r = json.loads((folder / f"{n}.json").read_text())
+    log = folder / f"{n}.actions.jsonl"
+    r["_actions"] = [json.loads(x) for x in log.read_text().splitlines()] if log.exists() else []
+    r["_key"] = "live-B"
+    results.setdefault(n, {})["live-B"] = r
+
+
 def demo_html(results: dict, loc: dict) -> str:
     items = {i["number"]: i for i in json.loads((config.ROOT / "eval" / "set.json").read_text())}
     picks = demo_cases(results, items)
+    n, _ = live_pick()
+    if n is not None and n in results:
+        items[n] = {"title": results[n]["live-B"].get("title", "")}
+        picks["live"] = n
     if not picks:
         return ""
     lis = "".join(f'<li>{t(loc, "demo_" + k)}: <a href="case/{n}.html">#{n}</a> {esc(items[n]["title"])}</li>'
@@ -318,7 +340,7 @@ def case(n: int, runs: dict[str, dict], releases: list[str], loc: dict) -> str:
     for key in sorted(runs, key=lambda k: not k.endswith("-B")):
         x = runs[key]
         ag = x.get("agent") or {}
-        parts.append(f'<section class="arm-run"><h2>{t(loc, "arm_" + key.rsplit("-", 1)[1])}: {verdict(x, loc)}</h2>'
+        parts.append(f'<section class="arm-run"><h2>{t(loc, "arm_live" if key.startswith("live") else "arm_" + key.rsplit("-", 1)[1])}: {verdict(x, loc)}</h2>'
                      f'<p class="proof">{proof_text(x, loc)} {since_text(x, loc)}</p>{strip(x, releases, loc)}'
                      f'<p class="note">{t(loc, "cost_line", tin=ag.get("tokens_in", 0), tout=ag.get("tokens_out", 0), turns=ag.get("turns"), secs=x.get("seconds"))}</p>'
                      + (f'<p>{t(loc, "dup_named", n=x["duplicate_of"])}</p>' if x.get("duplicate_of") else "")
@@ -342,6 +364,7 @@ def build(stamp: Path | None = None, out: Path | None = None) -> Path:
     out = out or config.ROOT / "site"
     m = metrics.write_summary(stamp)
     results = load_results(stamp)
+    load_live(results)
     releases = versions.releases()
     (out / "assets").mkdir(parents=True, exist_ok=True)
     shutil.copy(config.ROOT / "brokensince" / "templates" / "style.css", out / "assets" / "style.css")

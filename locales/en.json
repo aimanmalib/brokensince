@@ -70,7 +70,7 @@
  "test_title": "The failing test",
  "reply_title": "Reply draft (not posted)",
  "explain_title": "Agent's explanation",
- "dups_title": "Possible earlier duplicates (SIE Encode + Score)",
+ "dups_title": "Closest earlier issues (SIE Encode + Score; the agent decides if one is the same bug)",
  "dup_named": "The agent named #{n} as the same bug.",
  "log_title": "Every action",
  "col_tool": "Tool",
@@ -82,7 +82,9 @@
  "cost_line": "{tin} input / {tout} output tokens, {turns} turns, {secs} s.",
  "footer": "Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.",
  "demo_title": "Demo cases, picked by rule",
- "demo_rule": "Chosen by fixed rules from the eval set, not by hand: the smallest-numbered regression from the newest fixing release that SIE + Claude proved with an adjacent pair, and the longest report it proved.",
+ "demo_rule": "Chosen by fixed rules, not by hand: the smallest-numbered regression from the newest fixing release that SIE + Claude proved with an adjacent pair; the longest other report it proved; and the first open bug report from the last 30 days that it reproduced on the latest release.",
  "demo_regression": "Regression",
- "demo_messy": "Messiest report"
+ "demo_messy": "Messiest report",
+ "demo_live": "Open issue, this week",
+ "arm_live": "SIE + Claude, open issue on the latest release"
 }

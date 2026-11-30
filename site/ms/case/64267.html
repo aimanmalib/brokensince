@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#64267 · BrokenSince</title>
+<meta name="description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../ms/">BrokenSince</a>
+<a class="lang" href="../../case/64267.html" hreflang="en">English</a></header>
+<main>
+<p class="back"><a href="../">Semua kes</a></p><h1><span class="num">#64267</span> BUG: Error message when using pd.col() and power operator ** in new expression syntax</h1><p><a href="https://github.com/pandas-dev/pandas/issues/64267" rel="noopener">Buka isu di GitHub</a></p><section class="arm-run"><h2>SIE + Claude: perlukan maklumat</h2><p class="proof">Tidak dibuktikan oleh harness. Tidak bertarikh.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">0 token input / 0 output, None giliran, 2.2 s.</p><h3>Penjelasan ejen</h3><p>SIE Decide: example looks &#x27;platform_specific&#x27; (self_contained p=0.28); ask for what is missing</p><h3>Setiap tindakan</h3></section><section class="arm-run"><h2>Claude sahaja: dihasilkan semula</h2><p class="proof">Terbukti: gagal pada 3.0.1 dengan ralat dilaporkan, lulus pada 3.0.2. Tidak bertarikh.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell other"><span class="v">2.2.3</span><span class="s" aria-label="gagal kerana sebab lain"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v6M8 12.2v.3"/></svg></span></li><li class="cell other"><span class="v">2.3.0</span><span class="s" aria-label="gagal kerana sebab lain"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v6M8 12.2v.3"/></svg></span></li><li class="cell other"><span class="v">2.3.1</span><span class="s" aria-label="gagal kerana sebab lain"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v6M8 12.2v.3"/></svg></span></li><li class="cell other"><span class="v">2.3.2</span><span class="s" aria-label="gagal kerana sebab lain"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v6M8 12.2v.3"/></svg></span></li><li class="cell other"><span class="v">2.3.3</span><span class="s" aria-label="gagal kerana sebab lain"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v6M8 12.2v.3"/></svg></span></li><li class="cell fail"><span class="v">3.0.0</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell fail"><span class="v">3.0.1</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell pass"><span class="v">3.0.2</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">12783 token input / 1053 output, 3 giliran, 69.9 s.</p><h3>Ujian yang gagal</h3><pre><code>import pandas as pd
+import pandas._testing as tm
+
+
+def test_col_pow():
+    df = pd.DataFrame({&#x27;height&#x27;: [170, 180], &#x27;weight&#x27;: [70, 80]})
+    result = df.assign(bmi=pd.col(&#x27;weight&#x27;) / (pd.col(&#x27;height&#x27;) / 100) ** 2)
+    expected = df.assign(bmi=df[&#x27;weight&#x27;] / (df[&#x27;height&#x27;] / 100) ** 2)
+    tm.assert_frame_equal(result, expected)
+</code></pre><h3>Penjelasan ejen</h3><p>On pandas 3.0.1, `Expression ** int` raises TypeError because Expression does not implement __pow__ (and likely __rpow__). The test fails with the reported TypeError.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the report! I reproduced this on 3.0.1: pd.col(...) ** 2 raises &quot;TypeError: unsupported operand type(s) for ** or pow(): &#x27;Expression&#x27; and &#x27;int&#x27;&quot; because Expression doesn&#x27;t define the power operator. Supporting __pow__/__rpow__ would be a reasonable enhancement. PRs welcome.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.1</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">5.33</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>dihasilkan semula</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>ya</td><td>broken_since_bounded</td><td class="num">40.38</td></tr></tbody></table></div></section><section><h2>Apa yang SIE ekstrak</h2><p class="note">Rekod bertaip daripada SIE Extract; regex menang untuk longgokan versi. Keyakinan 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Medan</th><th scope="col">Nilai</th><th scope="col">Sumber</th><th scope="col">Keyakinan</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>3.0.1</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.13.12</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.3.3</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">pyarrow_version</th><td>21.0.0</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Windows</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">error_type</th><td>TypeError</td><td>regex</td><td class="num"><span class="conf" style="--c:0.70">0.7</span></td></tr><tr><th scope="row">error_message</th><td>unsupported operand type(s) for ** or pow(): &#x27;Expression&#x27; and &#x27;int&#x27;</td><td>regex</td><td class="num"><span class="conf" style="--c:0.70">0.7</span></td></tr><tr><th scope="row">api_names</th><td>DataFrame, assign, col</td><td></td><td></td></tr></tbody></table></div><h3>Keputusan SIE</h3><p>Jenis bug; contoh platform_specific; regresi False (p = 0.332).</p></section><section><h2>Laporan seperti ditulis</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [ ] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+# My environment is Win11, Python 3.13.12 and pandas 3.0.1.
+
+import pandas as pd
+
+df = pd.DataFrame({&#x27;height&#x27;: [170, 180], &#x27;weight&#x27;: [70, 80]})
+df = df.assign(bmi = pd.col(&#x27;weight&#x27;) / (pd.col(&#x27;height&#x27;)/100)**2)
+df
+```
+
+### Issue Description
+
+When this is run in cmd.exe console of Win11, the result is
+
+C:\Users\IsoPomo&gt;py
+Python 3.13.12 (tags/v3.13.12:1cbe481, Feb  3 2026, 18:22:25) [MSC v.1944 64 bit (AMD64)] on win32
+Type &quot;help&quot;, &quot;copyright&quot;, &quot;credits&quot; or &quot;license&quot; for more information.
+&gt;&gt;&gt; # My environment is Win11, Python 3.13.12 and pandas 3.0.1.
+...
+... import pandas as pd
+...
+... df = pd.DataFrame({&#x27;height&#x27;: [170, 180], &#x27;weight&#x27;: [70, 80]})
+... df = df.assign(bmi = pd.col(&#x27;weight&#x27;) / (pd.col(&#x27;height&#x27;)/100)**2)
+... df
+...
+Traceback (most recent call last):
+  File &quot;&lt;python-input-0&gt;&quot;, line 6, in &lt;module&gt;
+    df = df.assign(bmi = pd.col(&#x27;weight&#x27;) / (pd.col(&#x27;height&#x27;)/100)**2)
+                                            ~~~~~~~~~~~~~~~~~~~~~~^^~
+TypeError: unsupported operand type(s) for ** or pow(): &#x27;Expression&#x27; and &#x27;int&#x27;
+&gt;&gt;&gt;
+
+### Expected Behavior
+
+C:\Users\IsoPomo&gt;py
+Python 3.13.12 (tags/v3.13.12:1cbe481, Feb  3 2026, 18:22:25) [MSC v.1944 64 bit (AMD64)] on win32
+Type &quot;help&quot;, &quot;copyright&quot;, &quot;credits&quot; or &quot;license&quot; for more information.
+&gt;&gt;&gt; import pandas as pd
+...
+... df = pd.DataFrame({&#x27;height&#x27;: [170, 180], &#x27;weight&#x27;: [70, 80]})
+... df = df.assign(bmi = pd.col(&#x27;weight&#x27;) / ((pd.col(&#x27;height&#x27;)/100)*(pd.col(&#x27;height&#x27;)/100)))
+... df
+...
+   height  weight        bmi
+0     170      70  24.221453
+1     180      80  24.691358
+&gt;&gt;&gt;
+
+
+### Installed Versions
+
+&lt;details&gt;
+
+INSTALLED VERSIONS
+------------------
+commit                : e04b26f375035e5106cb913e47b6db612f4ebb11
+python                : 3.13.12
+python-bits           : 64
+OS                    : Windows
+OS-release            : 11
+Version               : 10.0.26100
+machine               : AMD64
+processor             : AMD64 Family 26 Model 36 Stepping 0, AuthenticAMD
+byteorder             : little
+LC_ALL                : None
+LANG                  : None
+LOCALE                : English_United Kingdom.1252
+
+pandas                : 3.0.1
+numpy                 : 2.3.3
+dateutil              : 2.9.0.post0
+pip                   : 26.0.1
+Cython                : None
+sphinx                : None
+IPython               : 8.31.0
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : 4.12.3
+bottleneck            : None
+fastparquet           : None
+fsspec                : None
+html5lib              : None
+hypothesis            : None
+gcsfs                 : None
+jinja2                : 3.1.6
+lxml.etree            : None
+matplotlib            : 3.10.0
+numba                 : 0.62.1
+numexpr               : None
+odfpy                 : None
+openpyxl              : None
+psycopg2              : None
+pymysql               : None
+pyarrow               : 21.0.0
+pyiceberg             : None
+pyreadstat            : None
+pytest                : None
+python-calamine       : None
+pytz                  : 2025.2
+pyxlsb                : None
+s3fs                  : None
+scipy                 : 1.15.2
+sqlalchemy            : None
+tables                : None
+tabulate              : 0.9.0
+xarray                : None
+xlrd                  : None
+xlsxwriter            : None
+zstandard             : None
+qtpy                  : None
+pyqt5                 : None
+
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Dijana daripada fail yang dikomit dalam eval/results/. Apache-2.0. Nama pelapor tidak dipaparkan.</p></footer>
+</body>
+</html>

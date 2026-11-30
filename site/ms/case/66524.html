@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#66524 · BrokenSince</title>
+<meta name="description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../ms/">BrokenSince</a>
+<a class="lang" href="../../case/66524.html" hreflang="en">English</a></header>
+<main>
+<p class="back"><a href="../">Semua kes</a></p><h1><span class="num">#66524</span> BUG: read_csv c engine silently truncates integer and boolean fields at an embedded NUL byte</h1><p><a href="https://github.com/pandas-dev/pandas/issues/66524" rel="noopener">Buka isu di GitHub</a></p><section class="arm-run"><h2>SIE + Claude: dihasilkan semula</h2><p class="proof">Terbukti: gagal pada 3.0.5 dengan ralat dilaporkan, lulus pada 3.1.0. Gagal pada setiap keluaran yang diuji hingga 2.2.3.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.5</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.1.0</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">12858 token input / 1178 output, 3 giliran, 61.0 s.</p><h3>Ujian yang gagal</h3><pre><code>import pandas as pd
+from io import BytesIO
+
+
+def test_int_nul():
+    s = pd.read_csv(BytesIO(b&#x27;a\n1\n&quot;1\x00xyz&quot;\n3\n&#x27;))[&quot;a&quot;]
+    assert s.tolist() == [&quot;1&quot;, &quot;1\x00xyz&quot;, &quot;3&quot;]
+
+
+def test_bool_nul():
+    s = pd.read_csv(BytesIO(b&#x27;a\nTrue\n&quot;True\x00xyz&quot;\nFalse\n&#x27;))[&quot;a&quot;]
+    assert s.tolist() == [&quot;True&quot;, &quot;True\x00xyz&quot;, &quot;False&quot;]
+</code></pre><h3>Penjelasan ejen</h3><p>On pandas 3.0.5 the c engine parses &quot;1\x00xyz&quot; as int 1 (column [1, 1, 3], int64) instead of leaving the strings. The test fails with an AssertionError matching the report. I only ran the integer test, which stopped the run after the first failure (-x style). The bool test was not run separately.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the report. I reproduced this on pandas 3.0.5. The c engine reads b&#x27;a\n1\n&quot;1\x00xyz&quot;\n3\n&#x27; as [1, 1, 3] (int64), while the python engine keeps the values as strings. The trailing bytes after the NUL are silently dropped. The parser likely needs to check that the whole token was consumed. A PR would be welcome.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.5</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">8.96</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>dihasilkan semula</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>ya</td><td>broken_before_range</td><td class="num">14.16</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude sahaja: dihasilkan semula</h2><p class="proof">Terbukti: gagal pada 3.0.5 dengan ralat dilaporkan, lulus pada 3.1.0. Gagal pada setiap keluaran yang diuji hingga 2.2.3.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.5</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.1.0</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">11660 token input / 879 output, 3 giliran, 35.2 s.</p><h3>Ujian yang gagal</h3><pre><code>import pandas as pd
+from io import BytesIO
+
+def test_int_nul():
+    s = pd.read_csv(BytesIO(b&#x27;a\n1\n&quot;1\x00xyz&quot;\n3\n&#x27;))[&quot;a&quot;]
+    assert s.tolist() == [&#x27;1&#x27;, &#x27;1\x00xyz&#x27;, &#x27;3&#x27;]
+</code></pre><h3>Penjelasan ejen</h3><p>On pandas 3.0.5 the c engine parses &quot;1\x00xyz&quot; as integer 1, giving [1, 1, 3] instead of leaving the column as strings like the python engine. The test fails with an AssertionError that matches the report. I did not separately test the bool and nullable boolean cases.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the detailed report. I reproduced this on 3.0.5: read_csv with the c engine reads b&#x27;a\n1\n&quot;1\x00xyz&quot;\n3\n&#x27; as [1, 1, 3] (int64), where the python engine keeps the strings. The integer converters should check that the whole token was consumed, using the token length that is already available. As you noted, to_boolean and _bool_numeric_literal need to be fixed together.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.5</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">5.06</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>dihasilkan semula</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>ya</td><td>broken_before_range</td><td class="num">9.48</td></tr></tbody></table></div></section><section><h2>Apa yang SIE ekstrak</h2><p class="note">Rekod bertaip daripada SIE Extract; regex menang untuk longgokan versi. Keyakinan 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Medan</th><th scope="col">Nilai</th><th scope="col">Sumber</th><th scope="col">Keyakinan</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>c engine</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">api_names</th><td>read_csv</td><td></td><td></td></tr></tbody></table></div><h3>Keputusan SIE</h3><p>Jenis bug; contoh self_contained; regresi False (p = 0.37).</p></section><section><h2>Isu lebih awal yang paling hampir (SIE Encode + Score; ejen memutuskan sama ada ia pepijat yang sama)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/64655">#64655</a> BUG: C engine of `read_csv` converts `1 ,` to an integer <span class="note">cosine 0.774</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63599">#63599</a> ENH: read_csv raises ParserError or hangs on certain malformed inputs <span class="note">cosine 0.685</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/66382">#66382</a> BUG: read_csv(dtype=&quot;category&quot;) ignores dtype_backend for the c and python engines <span class="note">cosine 0.717</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/62617">#62617</a> BUG: incorrect string parsing leads to segfault <span class="note">cosine 0.684</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63167">#63167</a> BUG: read_csv segmentation fault in version 2.3.3 <span class="note">cosine 0.676</span></li></ul></section><section><h2>Laporan seperti ditulis</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+- [x] I have confirmed this bug exists on the main branch of pandas.
+
+### Reproducible Example
+
+```python
+import pandas as pd
+from io import BytesIO
+
+# integer converter stops at the NUL and accepts the truncated prefix
+pd.read_csv(BytesIO(b&#x27;a\n1\n&quot;1\x00xyz&quot;\n3\n&#x27;))[&quot;a&quot;].tolist()
+# c engine:      [1, 1, 3]                       dtype int64
+# python engine: [&#x27;1&#x27;, &#x27;1\x00xyz&#x27;, &#x27;3&#x27;]          dtype str
+
+# same for bool
+pd.read_csv(BytesIO(b&#x27;a\nTrue\n&quot;True\x00xyz&quot;\nFalse\n&#x27;))[&quot;a&quot;].tolist()
+# c engine:      [True, True, False]             dtype bool
+# python engine: [&#x27;True&#x27;, &#x27;True\x00xyz&#x27;, &#x27;False&#x27;] dtype str
+
+# and for the nullable boolean path
+pd.read_csv(BytesIO(b&#x27;a\n1\x00x\nTrue\n&#x27;), dtype=&quot;boolean&quot;)[&quot;a&quot;].tolist()
+# c engine:      [True, True]
+# python engine: raises ValueError: 1\x00x cannot be cast to bool
+```
+
+### Issue Description
+
+A field containing an embedded NUL byte is parsed only up to that NUL by the `c` engine&#x27;s numeric and boolean converters, so `&quot;1\x00xyz&quot;` is accepted as the integer `1` and `&quot;True\x00xyz&quot;` as `True`. The trailing bytes are silently discarded and no error is raised, so a column of junk can be read as a clean numeric or boolean column.
+
+`engine=&quot;python&quot;` rejects these values, leaving the column as strings (or raising, for `dtype=&quot;boolean&quot;`), so the two engines disagree.
+
+The cause is that `str_to_int64` / `str_to_uint64` in `pandas/_libs/src/parser/tokenizer.c` finish on `*endptr` rather than checking that the parse consumed the whole token, `to_boolean` compares with `strcasecmp`, and `_bool_numeric_literal` in `pandas/_libs/parsers.pyx` makes the same NUL-terminated assumption. Each token&#x27;s exact length is already available at all of these call sites via `_token_len`.
+
+Note these are entangled and should be fixed together: `to_boolean` backs the default `bool` path while `_bool_numeric_literal` backs `dtype=&quot;boolean&quot;`, so fixing only one leaves the two disagreeing with each other. In particular `_bool_numeric_literal` lives in `parsers.pyx`, not `tokenizer.c`, so a fix scoped to the C tokenizer alone would miss it.
+
+**Not affected:** the float path. `&quot;1.5\x00xyz&quot;` reads as `1.5` on *both* engines, because `lib.maybe_convert_numeric` truncates the same way, so there is no divergence to fix there.
+
+This is a sibling of GH-19886 and GH-34551 (same root cause: values handled as NUL-terminated C strings). It was deliberately left out of GH-66511 / GH-66512 / GH-66513 to keep those focused.
+
+### Expected Behavior
+
+`&quot;1\x00xyz&quot;` should not parse as an integer and `&quot;True\x00xyz&quot;` should not parse as `True`. The `c` engine should agree with `engine=&quot;python&quot;`.
+
+### Installed Versions
+
+&lt;details&gt;
+
+Reproduced on main at `7986b42596f` (3.1.0.dev0).
+
+&lt;/details&gt;</pre></section>
+</main>
+<footer><p>Dijana daripada fail yang dikomit dalam eval/results/. Apache-2.0. Nama pelapor tidak dipaparkan.</p></footer>
+</body>
+</html>

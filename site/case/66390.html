@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#66390 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../">BrokenSince</a>
+<a class="lang" href="../../ms/case/66390.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../">All cases</a></p><h1><span class="num">#66390</span> BUG: ArrowDtype timestamp comparison with datetime.date scalar loses null propagation</h1><p><a href="https://github.com/pandas-dev/pandas/issues/66390" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude: reproduced</h2><p class="proof">Fails on 3.0.3 with the reported error. Broken since 3.0.0; 2.3.3 passes.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell pass"><span class="v">2.2.3</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">2.3.3</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell fail edge"><span class="v">3.0.0</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell fail"><span class="v">3.0.1</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">12239 input / 1033 output tokens, 3 turns, 70.2 s.</p><h3>The failing test</h3><pre><code>import datetime
+import pandas as pd
+import pandas._testing as tm
+
+
+def test_ts_eq_date():
+    ts = pd.Series(
+        [pd.Timestamp(&quot;2024-01-01&quot;), None, pd.Timestamp(&quot;2024-06-15&quot;)],
+        dtype=&quot;timestamp[ns][pyarrow]&quot;,
+    )
+    result = ts == datetime.date(2024, 1, 1)
+    expected = pd.Series([True, None, False], dtype=&quot;bool[pyarrow]&quot;)
+    tm.assert_series_equal(result, expected)
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 3.0.3, comparing a timestamp[ns][pyarrow] Series with a datetime.date returns no NA for the null row. The NA mask differs: the result is [False, False, False] and the expected one is [False, True, False]. This matches the report. I did not separately test `!=` or a date32 Series.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. I reproduced this on pandas 3.0.3. `ts == datetime.date(...)` on a timestamp[ns][pyarrow] Series returns False for the null row instead of &lt;NA&gt;. A test is attached. The comparison should probably be delegated to pyarrow, which handles it correctly.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.3</code></td><td>yes</td><td>fails (reported error)</td><td class="num">6.05</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_since</td><td class="num">45.72</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude only: reproduced</h2><p class="proof">Fails on 3.0.3 with the reported error. Broken since 3.0.0; 2.3.3 passes.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell pass"><span class="v">2.2.3</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">2.3.3</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell fail edge"><span class="v">3.0.0</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell fail"><span class="v">3.0.1</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">11598 input / 1139 output tokens, 3 turns, 68.8 s.</p><h3>The failing test</h3><pre><code>import datetime
+import pandas as pd
+import pandas._testing as tm
+
+
+def test_ts_eq_date():
+    ts = pd.Series(
+        [pd.Timestamp(&quot;2024-01-01&quot;), None, pd.Timestamp(&quot;2024-06-15&quot;)],
+        dtype=&quot;timestamp[ns][pyarrow]&quot;,
+    )
+    result = ts == datetime.date(2024, 1, 1)
+    expected = pd.Series([True, None, False], dtype=&quot;bool[pyarrow]&quot;)
+    tm.assert_series_equal(result, expected)
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 3.0.3, comparing a timestamp[ns][pyarrow] Series with a datetime.date fails. The result has no NA at the null position and does not match the expected [True, &lt;NA&gt;, False]. The test fails with an AssertionError: &quot;Series NA mask are different&quot;.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. I reproduced this on pandas 3.0.3. `ts == datetime.date(...)` on a timestamp[ns][pyarrow] Series does not propagate nulls, and the equal value does not compare as True. The comparison appears to fall back to object-level comparison instead of using pyarrow compute. A fix could cast the date scalar to the timestamp type, or pass it to pc.equal as a date32 scalar. A PR would be welcome.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.3</code></td><td>yes</td><td>fails (reported error)</td><td class="num">4.7</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_since</td><td class="num">46.98</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>3.0.3</td><td>regex</td><td class="num"><span class="conf" style="--c:0.60">0.6</span></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example self_contained; regression False (p = 0.266).</p></section><section><h2>Closest earlier issues (SIE Encode + Score; the agent decides if one is the same bug)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/62157">#62157</a> BUG/API: comparison datetime64-vs-dates <span class="note">cosine 0.686</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/62343">#62343</a> BUG: _get_common_dtype with date32[pyarrow] and null[pyarrow] <span class="note">cosine 0.736</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63527">#63527</a> BUG: PyArrow-backed datetime index missing numpy-like attributes <span class="note">cosine 0.676</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/61780">#61780</a> BUG: tz_localize(None) with Arrow timestamp <span class="note">cosine 0.685</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/61926">#61926</a> BUG: Merge fails on pyarrow datetime columns <span class="note">cosine 0.711</span></li></ul></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import pandas as pd
+import datetime
+
+ts = pd.Series(
+    [pd.Timestamp(&quot;2024-01-01&quot;), None, pd.Timestamp(&quot;2024-06-15&quot;)],
+    dtype=&quot;timestamp[ns][pyarrow]&quot;,
+)
+
+# Cross-type comparison: timestamp vs datetime.date
+result_eq = ts == datetime.date(2024, 1, 1)
+print(result_eq)
+# 0    False   ← should be True (values are equal)
+# 1    False   ← should be &lt;NA&gt; (null propagation)
+# 2    False
+# dtype: bool[pyarrow]
+
+# Same-type comparison works correctly
+result_same = ts == pd.Timestamp(&quot;2024-01-01&quot;)
+print(result_same)
+# 0     True
+# 1     &lt;NA&gt;
+# 2    False
+# dtype: bool[pyarrow]
+```
+
+### Issue Description
+
+When comparing a Series with ArrowDtype timestamp type against a `datetime.date` scalar (or `date32[day][pyarrow]` Series), pandas falls back to object-level comparison instead of delegating to pyarrow&#x27;s `pc.equal()`. This causes two problems:
+
+1. **Null values return `False` instead of `&lt;NA&gt;`** — null propagation is lost
+2. **Equal values return `False`** — because at the Python object level, `Timestamp(&quot;2024-01-01&quot;) == datetime.date(2024, 1, 1)` evaluates to `False`
+
+The same issue affects `!=` (`ne`), where nulls return `True` instead of `&lt;NA&gt;`.
+
+pyarrow handles this correctly natively:
+
+```python
+import pyarrow as pa
+import pyarrow.compute as pc
+
+arr = pa.array([pd.Timestamp(&quot;2024-01-01&quot;), None, pd.Timestamp(&quot;2024-06-15&quot;)], type=pa.timestamp(&quot;ns&quot;))
+scalar = pa.scalar(datetime.date(2024, 1, 1), type=pa.date32())
+print(pc.equal(arr, scalar))  # [true, null, false]
+```
+
+### Expected Behavior
+
+pandas should cast `datetime.date` to the Series&#x27; timestamp type (or delegate to `pc.equal()` which handles cross-type timestamp/date32 comparison natively) and propagate nulls:
+
+```
+0     True
+1     &lt;NA&gt;
+2    False
+dtype: bool[pyarrow]
+```
+
+### Installed Versions
+
+Tested and reproduced on:
+
+- pandas 3.0.3 + pyarrow 23.0.1
+- pandas 3.0.3 + pyarrow 25.0.0
+- pandas main (3.1.0.dev0+1362.g54d39de0d9) + pyarrow 25.0.0
+</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

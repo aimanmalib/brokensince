@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#63935 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../">BrokenSince</a>
+<a class="lang" href="../../ms/case/63935.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../">All cases</a></p><h1><span class="num">#63935</span> BUG: 3.0.0 Regression - can no longer shuffle `Series[string]` with numpy</h1><p><a href="https://github.com/pandas-dev/pandas/issues/63935" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude: cannot reproduce</h2><p class="proof">Not proven by the harness. Not dated.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">15116 input / 2082 output tokens, 5 turns, 39.1 s.</p><h3>The failing test</h3><pre><code>import numpy as np
+import pandas as pd
+
+
+def test_shuffle_string_series():
+    s = pd.Series([&quot;foo&quot;, &quot;bar&quot;, &quot;baz&quot;])
+    rng = np.random.default_rng(0)
+    result = rng.permutation(s)
+    assert sorted(result) == [&quot;bar&quot;, &quot;baz&quot;, &quot;foo&quot;]
+</code></pre><h3>Agent&#x27;s explanation</h3><p>The reporter&#x27;s snippet, rng.permutation(Series([&quot;foo&quot;,&quot;bar&quot;,&quot;baz&quot;])), passes on both 2.3.3 (the reported release, where the issue says it works) and 3.0.0 in the sandbox. I could not trigger &quot;ValueError: array is read-only&quot; with it. The sandbox numpy version may differ from the reporter&#x27;s 2.4.1, and permutation may copy the input there. np.random.default_rng().shuffle(np.asarray(s)) does raise &quot;array is read-only&quot; on 3.0.0. That is the expected 3.0 Copy-on-Write behaviour (read-only arrays from np.asarray), related to #63099, not the reported call. I did not write a failing test for the reported call. I also saw no failure on the reported version 2.3.3.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. With the snippet as written (rng.permutation(s) on a string Series), I couldn&#x27;t reproduce the &quot;array is read-only&quot; error on 3.0.0 in my environment, and it works on 2.3.3 as you describe. Could you share the full traceback and the output of pd.show_versions(), especially the numpy version? Note that in 3.0, np.asarray(s) / s.to_numpy() return read-only arrays under Copy-on-Write, so in-place calls like rng.shuffle(np.asarray(s)) do raise &quot;array is read-only&quot;. That is tracked in #63099. If your error comes from an in-place shuffle, use s.to_numpy().copy() or s.sample(frac=1) instead.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>2.3.3</code></td><td>yes</td><td>passes</td><td class="num">5.57</td></tr><tr class="ok"><td><code>run_test</code> <code>3.0.0</code></td><td>yes</td><td>passes</td><td class="num">5.87</td></tr><tr class="ok"><td><code>run_test</code> <code>3.0.0</code></td><td>yes</td><td>fails for another reason</td><td class="num">6.69</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>cannot reproduce</td><td class="num">0</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude only: cannot reproduce</h2><p class="proof">Not proven by the harness. Not dated.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">13285 input / 1488 output tokens, 5 turns, 27.2 s.</p><h3>The failing test</h3><pre><code>import numpy as np
+import pandas as pd
+
+def test_shuffle():
+    s = pd.Series([&quot;foo&quot;, &quot;bar&quot;, &quot;baz&quot;])
+    rng = np.random.default_rng()
+    rng.permutation(s)
+</code></pre><h3>Agent&#x27;s explanation</h3><p>The report says 2.3.3 works and 3.0.0 fails with &quot;array is read-only&quot;. In the sandbox the reported snippet passes on both 2.3.3 and 3.0.0. I also tried a str dtype and an object dtype Series on 3.0.0, and both passed. The error probably depends on the numpy version (the report uses 2.4.1), and the sandbox numpy is likely different. I could not test other releases or a numpy 2.4.1 setup.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. We couldn&#x27;t reproduce this: rng.permutation(pd.Series([&quot;foo&quot;,&quot;bar&quot;,&quot;baz&quot;])) runs without error on pandas 2.3.3 and 3.0.0 in our sandbox. It may depend on the numpy version (you used 2.4.1). Could you share the full traceback and the output of pd.show_versions()? Does it still fail on a clean environment with only pandas 3.0.0 and numpy 2.4.1?</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>2.3.3</code></td><td>yes</td><td>passes</td><td class="num">4.54</td></tr><tr class="ok"><td><code>run_test</code> <code>3.0.0</code></td><td>yes</td><td>passes</td><td class="num">4.56</td></tr><tr class="ok"><td><code>run_test</code> <code>3.0.0</code></td><td>yes</td><td>passes</td><td class="num">4.14</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>cannot reproduce</td><td class="num">0</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>2.3.3</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">error_message</th><td>ValueError: array is read-only</td><td>sie</td><td class="num"><span class="conf" style="--c:0.68">0.684</span></td></tr><tr><th scope="row">api_names</th><td>Series</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example self_contained; regression True (p = 0.615).</p></section><section><h2>Closest earlier issues (SIE Encode + Score; the agent decides if one is the same bug)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/63306">#63306</a> BUG: Series stealing references from CategoricalIndex is invalid for read-only arrays <span class="note">cosine 0.673</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63099">#63099</a> API: reconsider returning read-only arrays from DataFrame/Series .array/.values/__array__ <span class="note">cosine 0.646</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/62200">#62200</a> BUG: Behavior change in pandas 3.x with `Series.resample` and `closed=&quot;right&quot;, how=&quot;right&quot;` <span class="note">cosine 0.635</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63371">#63371</a> BUG: (pandas 3.0rc0) `str.cat` is not retaining `index` dtype <span class="note">cosine 0.634</span></li></ul></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [ ] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+# tested with cpython-3.14.2-linux-x86_64-gnu
+import pandas as pd
+import numpy as np
+print(np.__version__)  # 2.4.1
+print(pd.__version__)  # 2.3.3 / 3.0.0
+
+s = pd.Series([&quot;foo&quot;, &quot;bar&quot;, &quot;baz&quot;])
+rng = np.random.default_rng()
+rng.permutation(s)  # OK with 2.3.3, fails with 3.0.0
+```
+
+### Issue Description
+
+With 3.0.0 the code results in `ValueError: array is read-only`.
+
+### Installed Versions
+
+&lt;details&gt;
+
+numpy: 2.4.1
+pandas: 2.3.3 / 3.0.0
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

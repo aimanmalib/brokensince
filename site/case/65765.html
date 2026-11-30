@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#65765 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../">BrokenSince</a>
+<a class="lang" href="../../ms/case/65765.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../">All cases</a></p><h1><span class="num">#65765</span> BUG: pivot_table with multiple values and margins=True return result of margins not correct</h1><p><a href="https://github.com/pandas-dev/pandas/issues/65765" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude: needs info</h2><p class="proof">Not proven by the harness. Not dated.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">0 input / 0 output tokens, None turns, 1.7 s.</p><h3>Agent&#x27;s explanation</h3><p>SIE Decide: example looks &#x27;needs_file&#x27; (self_contained p=0.34); ask for what is missing</p><h3>Every action</h3></section><section class="arm-run"><h2>Claude only: reproduced</h2><p class="proof">Fails on 3.0.3 with the reported error. Fails on every release tested back to 2.2.3.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">10551 input / 1804 output tokens, 3 turns, 35.1 s.</p><h3>The failing test</h3><pre><code>import numpy as np
+import pandas as pd
+
+
+def test_pivot_margins_multiple_values_nan():
+    df = pd.DataFrame({
+        &quot;Country&quot;: [&quot;France&quot;, &quot;Spain&quot;, &quot;Germany&quot;, &quot;Spain&quot;, &quot;Germany&quot;, &quot;France&quot;, &quot;Spain&quot;, &quot;France&quot;, &quot;Germany&quot;, &quot;France&quot;],
+        &quot;Age&quot;: [44, 27, 30, 38, 40, 35, np.nan, 48, 50, 37],
+        &quot;Salary&quot;: [72000, 48000, 54000, 61000, np.nan, 58000, 52000, 79000, 83000, 67000],
+        &quot;Purchased&quot;: [&quot;No&quot;, &quot;Yes&quot;, &quot;No&quot;, &quot;No&quot;, &quot;Yes&quot;, &quot;Yes&quot;, &quot;No&quot;, &quot;Yes&quot;, &quot;No&quot;, &quot;Yes&quot;],
+    })
+    res = pd.pivot_table(df, index=&quot;Country&quot;, columns=&quot;Purchased&quot;, values=[&quot;Salary&quot;, &quot;Age&quot;],
+                         aggfunc={&quot;Salary&quot;: &quot;sum&quot;, &quot;Age&quot;: &quot;mean&quot;}, margins=True)
+    assert res.loc[&quot;Spain&quot;, (&quot;Salary&quot;, &quot;All&quot;)] == 161000.0
+</code></pre><h3>Agent&#x27;s explanation</h3><p>Reproduced on 3.0.3. I assumed the attachment is the standard Data.csv (Country, Age, Salary, Purchased), because I could not open it. The Spain/Salary margin comes out as 109000 instead of 161000. The Spain row with NaN Age (Salary 52000) is dropped when margins are computed, even though Salary is present. The margin calculation seems to drop rows with NaN in any of the values columns, instead of per column.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. I reproduced this on pandas 3.0.3 with inline data that matches the usual Data.csv layout. A Spain row has NaN in Age but a valid Salary (52000). That row is left out of the Salary margin, so you get 109000 instead of 161000. It looks like the margin computation drops rows with NaN in any of the values columns, rather than handling each column separately. A minimal failing test is attached.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.3</code></td><td>yes</td><td>fails (reported error)</td><td class="num">5.74</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_before_range</td><td class="num">8.39</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">api_names</th><td>pivot_table, read_csv</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example needs_file; regression False (p = 0.282).</p></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import pandas as pd
+dataset = pd.read_csv(&#x27;my_dataset.csv&#x27;)
+pd.pivot_table(dataset, index=&#x27;Country&#x27;, columns=&#x27;Purchased&#x27;,  values=[&#x27;Salary&#x27;, &#x27;Age&#x27;], aggfunc={&#x27;Salary&#x27;: &#x27;sum&#x27;, &#x27;Age&#x27;: &#x27;mean&#x27;}, margins=True)
+```
+
+### Issue Description
+
+[Data.csv](https://github.com/user-attachments/files/28437274/Data.csv) Here my dataset.
+
+The margins column for Salary of Spain is not correct.
+
+### Expected Behavior
+
+The margins of Salary sum of Spain should be 161000.0 not 109000.0
+
+&lt;img width=&quot;1005&quot; height=&quot;838&quot; alt=&quot;Image&quot; src=&quot;https://github.com/user-attachments/assets/f6fc096f-191e-400d-85dd-52447d5be7f0&quot; /&gt;
+
+### Installed Versions
+
+&lt;details&gt;
+
+2.3.3
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

@@ -34,11 +34,11 @@ footer { max-width: 68rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; color: var
   border-top: 1px solid var(--rule); }
 
 h1 { font-size: clamp(1.6rem, 1.1rem + 2.2vw, 2.6rem); line-height: 1.15; letter-spacing: -.02em; margin: 1.5rem 0 .75rem;
-  max-width: 24em; text-wrap: balance; }
+  max-width: 24em; text-wrap: balance; overflow-wrap: anywhere; }
 h1 .num { font-family: var(--mono); font-weight: 600; color: var(--muted); }
 h2 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -.01em; margin: 2.75rem 0 .6rem; text-wrap: balance; }
 h3 { font-size: 1.02rem; margin: 1.75rem 0 .4rem; }
-p, li { max-width: 70ch; }
+p, li { max-width: 70ch; overflow-wrap: break-word; }
 .lede { font-size: 1.12rem; color: var(--muted); }
 .note { color: var(--muted); font-size: .92rem; }
 .headline { font-size: clamp(1.15rem, 1rem + .8vw, 1.5rem); line-height: 1.4; font-weight: 600; max-width: 40em;

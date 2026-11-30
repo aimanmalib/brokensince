@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#64834 · BrokenSince</title>
+<meta name="description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../ms/">BrokenSince</a>
+<a class="lang" href="../../case/64834.html" hreflang="en">English</a></header>
+<main>
+<p class="back"><a href="../">Semua kes</a></p><h1><span class="num">#64834</span> BUG: bdate_range returns one less days when end and periods are given</h1><p><a href="https://github.com/pandas-dev/pandas/issues/64834" rel="noopener">Buka isu di GitHub</a></p><section class="arm-run"><h2>SIE + Claude: dihasilkan semula</h2><p class="proof">Terbukti: gagal pada 3.0.1 dengan ralat dilaporkan, lulus pada 3.0.3. Rosak sejak 3.0.0; 2.3.3 lulus.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell pass"><span class="v">2.2.3</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">2.3.2</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell pass"><span class="v">2.3.3</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell fail edge"><span class="v">3.0.0</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell fail"><span class="v">3.0.1</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.0.3</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">10864 token input / 1016 output, 3 giliran, 77.6 s.</p><h3>Ujian yang gagal</h3><pre><code>import pandas as pd
+
+def test_bdate_range_end_weekend():
+    r = pd.bdate_range(end=&#x27;20260321&#x27;, periods=3)
+    assert len(r) == 3
+    assert list(r.strftime(&#x27;%Y-%m-%d&#x27;)) == [&#x27;2026-03-18&#x27;, &#x27;2026-03-19&#x27;, &#x27;2026-03-20&#x27;]
+    assert len(pd.bdate_range(end=&#x27;20260322&#x27;, periods=3)) == 3
+</code></pre><h3>Penjelasan ejen</h3><p>On pandas 3.0.1, bdate_range(end=&#x27;20260321&#x27;, periods=3) (a Saturday) returns only 2 dates (2026-03-19, 2026-03-20) instead of 3. The test fails with AssertionError (2 == 3), matching the report. The earlier candidate issues are about different problems, so none is a duplicate.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the report. I reproduced this on 3.0.1: bdate_range(end=&#x27;2026-03-21&#x27;, periods=3) returns only 2 dates, where I&#x27;d expect [&#x27;2026-03-18&#x27;, &#x27;2026-03-19&#x27;, &#x27;2026-03-20&#x27;]. The same happens with end on a Sunday. Marking this as a confirmed bug. A PR with a fix and a test would be welcome.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.1</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">5.73</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>dihasilkan semula</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>ya</td><td>broken_since</td><td class="num">45.48</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude sahaja: dihasilkan semula</h2><p class="proof">Terbukti: gagal pada 3.0.1 dengan ralat dilaporkan, lulus pada 3.0.3. Rosak sejak 3.0.0; 2.3.3 lulus.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell pass"><span class="v">2.2.3</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">2.3.2</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell pass"><span class="v">2.3.3</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell fail edge"><span class="v">3.0.0</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell fail"><span class="v">3.0.1</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.0.3</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">12422 token input / 1172 output, 4 giliran, 95.2 s.</p><h3>Ujian yang gagal</h3><pre><code>import pandas as pd
+
+def test_bdate_range_end_weekend():
+    for end in [&quot;20260320&quot;, &quot;20260321&quot;, &quot;20260322&quot;]:
+        assert len(pd.bdate_range(end=end, periods=3)) == 3
+    r = pd.bdate_range(end=&quot;20260321&quot;, periods=3)
+    assert list(r.strftime(&quot;%Y-%m-%d&quot;)) == [&quot;2026-03-18&quot;, &quot;2026-03-19&quot;, &quot;2026-03-20&quot;]
+</code></pre><h3>Penjelasan ejen</h3><p>On pandas 3.0.1, bdate_range(end=&#x27;20260321&#x27;, periods=3) returns only 2 dates (2026-03-19, 2026-03-20) instead of 3. The same test passes on 2.3.3, so this is a regression in 3.0.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the report. I reproduced this on 3.0.1: bdate_range(end=&#x27;20260321&#x27;, periods=3) returns 2 elements. The same call returns 3 on 2.3.3, so this is a regression in 3.0. A failing test is attached.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.1</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">6.55</td></tr><tr class="ok"><td><code>run_test</code> <code>2.3.3</code></td><td>ya</td><td>lulus</td><td class="num">5.09</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>dihasilkan semula</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>ya</td><td>broken_since</td><td class="num">62.83</td></tr></tbody></table></div></section><section><h2>Apa yang SIE ekstrak</h2><p class="note">Rekod bertaip daripada SIE Extract; regex menang untuk longgokan versi. Keyakinan 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Medan</th><th scope="col">Nilai</th><th scope="col">Sumber</th><th scope="col">Keyakinan</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>3.0.1</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.13.7</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.4.3</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Linux</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">api_names</th><td>bdate_range</td><td></td><td></td></tr></tbody></table></div><h3>Keputusan SIE</h3><p>Jenis bug; contoh self_contained; regresi False (p = 0.312).</p></section><section><h2>Isu lebih awal yang paling hampir (SIE Encode + Score; ejen memutuskan sama ada ia pepijat yang sama)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/61922">#61922</a> BUG: `date_range` gives different output ends for fixed `end` and varying `start` when `freq=&quot;B&quot;` <span class="note">cosine 0.766</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/62849">#62849</a> BUG: bdate_range with cbh fails <span class="note">cosine 0.734</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/62200">#62200</a> BUG: Behavior change in pandas 3.x with `Series.resample` and `closed=&quot;right&quot;, how=&quot;right&quot;` <span class="note">cosine 0.677</span></li></ul></section><section><h2>Laporan seperti ditulis</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import pandas as pd
+assert len(pd.bdate_range(end=&#x27;20260320&#x27;, periods=3)) == 3
+assert len(pd.bdate_range(end=&#x27;20260321&#x27;, periods=3)) == 3  # fail
+assert len(pd.bdate_range(end=&#x27;20260322&#x27;, periods=3)) == 3  # fail
+```
+
+### Issue Description
+
+As of pandas 3.0.0, `bdate_range` returns one fewer element than expected when `end` falls on a weekend.
+
+For example, `pd.bdate_range(end=&quot;20260320&quot;, periods=3)` correctly returns:
+
+`[&#x27;2026-03-18&#x27;, &#x27;2026-03-19&#x27;, &#x27;2026-03-20&#x27;]`
+
+However, `pd.bdate_range(end=&quot;20260321&quot;, periods=3)` returns:
+
+`[&#x27;2026-03-19&#x27;, &#x27;2026-03-20&#x27;]`
+
+I would expect this call to still return 3 business dates, ending at the last business day before the weekend.
+
+### Expected Behavior
+
+`pd.bdate_range(end=&quot;20260321&quot;, periods=3)` should return `[&#x27;2026-03-18&#x27;, &#x27;2026-03-19&#x27;, &#x27;2026-03-20&#x27;]`.
+
+### Installed Versions
+
+&lt;details&gt;
+
+INSTALLED VERSIONS
+------------------
+commit                : e04b26f375035e5106cb913e47b6db612f4ebb11
+python                : 3.13.7
+python-bits           : 64
+OS                    : Linux
+OS-release            : 5.14.0-570.37.1.el9_6.x86_64
+Version               : #1 SMP PREEMPT_DYNAMIC Thu Aug 28 10:41:06 UTC 2025
+machine               : x86_64
+processor             : x86_64
+byteorder             : little
+LC_ALL                : None
+LANG                  : en_US.UTF-8
+LOCALE                : en_US.UTF-8
+
+pandas                : 3.0.1
+numpy                 : 2.4.3
+dateutil              : 2.9.0.post0
+pip                   : None
+Cython                : None
+sphinx                : None
+IPython               : None
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : None
+bottleneck            : None
+fastparquet           : None
+fsspec                : None
+html5lib              : None
+hypothesis            : None
+gcsfs                 : None
+jinja2                : None
+lxml.etree            : None
+matplotlib            : None
+numba                 : None
+numexpr               : None
+odfpy                 : None
+openpyxl              : None
+psycopg2              : None
+pymysql               : None
+pyarrow               : None
+pyiceberg             : None
+pyreadstat            : None
+pytest                : None
+python-calamine       : None
+pytz                  : None
+pyxlsb                : None
+s3fs                  : None
+scipy                 : None
+sqlalchemy            : None
+tables                : None
+tabulate              : None
+xarray                : None
+xlrd                  : None
+xlsxwriter            : None
+zstandard             : None
+qtpy                  : None
+pyqt5                 : None
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Dijana daripada fail yang dikomit dalam eval/results/. Apache-2.0. Nama pelapor tidak dipaparkan.</p></footer>
+</body>
+</html>

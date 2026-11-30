@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#62816 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../">BrokenSince</a>
+<a class="lang" href="../../ms/case/62816.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../">All cases</a></p><h1><span class="num">#62816</span> BUG: `.unstack(sort=False)` reorders columns labels without the column values</h1><p><a href="https://github.com/pandas-dev/pandas/issues/62816" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude: reproduced</h2><p class="proof">Proven: fails on 2.3.0 with the reported error, passes on 3.1.0. Fails on every release tested back to 2.2.3.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell fail"><span class="v">2.3.0</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.1.0</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">12903 input / 1577 output tokens, 3 turns, 47.6 s.</p><p>The agent named #62213 as the same bug.</p><h3>The failing test</h3><pre><code>import pandas as pd
+import pandas._testing as tm
+
+
+def test_unstack_sort_false_keeps_labels_with_values():
+    df = pd.DataFrame({
+        &quot;Department&quot;: [&quot;HR&quot;, &quot;HR&quot;, &quot;Finance&quot;, &quot;Finance&quot;, &quot;IT&quot;, &quot;IT&quot;, &quot;Finance&quot;, &quot;HR&quot;, &quot;IT&quot;, &quot;Finance&quot;],
+        &quot;Gender&quot;: [&quot;F&quot;, &quot;M&quot;, &quot;M&quot;, &quot;F&quot;, &quot;M&quot;, &quot;F&quot;, &quot;M&quot;, &quot;F&quot;, &quot;M&quot;, &quot;F&quot;],
+        &quot;Location&quot;: [&quot;NY&quot;, &quot;CA&quot;, &quot;CA&quot;, &quot;NY&quot;, &quot;CA&quot;, &quot;NY&quot;, &quot;CA&quot;, &quot;CA&quot;, &quot;CA&quot;, &quot;NY&quot;],
+    })
+    counts = df.value_counts(subset=[&quot;Department&quot;, &quot;Gender&quot;, &quot;Location&quot;])
+    result = counts.unstack(fill_value=0, sort=False)
+    expected = counts.unstack(fill_value=0)
+    result = result.reindex(index=expected.index, columns=expected.columns)
+    tm.assert_frame_equal(result, expected, check_names=False)
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 2.3.0, Series.unstack(sort=False) on a 3-level MultiIndex gives column labels that don&#x27;t match their values. After reindexing to the sorted result&#x27;s labels, the values differ (e.g. CA column [2,0,0,1,0,1] vs the correct [0,2,1,1,0,2]). The test fails with an AssertionError, which matches the reported wrong values. The earlier issue #62213 looks like the same bug (unstack with sort=False shuffles data), so it is marked as the duplicate.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. I reproduced this on pandas 2.3.0. With sort=False, unstack gives column labels that don&#x27;t match their values. Compared with the default sorted unstack, the CA column&#x27;s values come out as [2,0,0,1,0,1] instead of [0,2,1,1,0,2]. This looks related to #62213. I&#x27;ve attached a minimal test that compares the sort=False result with the sorted one after reindexing.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>2.3.0</code></td><td>yes</td><td>fails (reported error)</td><td class="num">6.38</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_before_range</td><td class="num">11.26</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude only: reproduced</h2><p class="proof">Proven: fails on 2.3.0 with the reported error, passes on 3.1.0. Fails on every release tested back to 2.2.3.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell fail"><span class="v">2.3.0</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.1.0</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">13789 input / 1487 output tokens, 3 turns, 39.4 s.</p><h3>The failing test</h3><pre><code>import pandas as pd
+
+def test_unstack_sort_false():
+    df = pd.DataFrame({
+        &quot;Department&quot;: [&quot;HR&quot;, &quot;HR&quot;, &quot;Finance&quot;, &quot;Finance&quot;, &quot;IT&quot;, &quot;IT&quot;, &quot;Finance&quot;, &quot;HR&quot;, &quot;IT&quot;, &quot;Finance&quot;],
+        &quot;Gender&quot;: [&quot;F&quot;, &quot;M&quot;, &quot;M&quot;, &quot;F&quot;, &quot;M&quot;, &quot;F&quot;, &quot;M&quot;, &quot;F&quot;, &quot;M&quot;, &quot;F&quot;],
+        &quot;Location&quot;: [&quot;NY&quot;, &quot;CA&quot;, &quot;CA&quot;, &quot;NY&quot;, &quot;CA&quot;, &quot;NY&quot;, &quot;CA&quot;, &quot;CA&quot;, &quot;CA&quot;, &quot;NY&quot;],
+    })
+    s = df.value_counts(subset=[&quot;Department&quot;, &quot;Gender&quot;, &quot;Location&quot;])
+    expected = s.unstack(fill_value=0)
+    result = s.unstack(fill_value=0, sort=False)
+    result = result.loc[expected.index, expected.columns]
+    assert result.values.tolist() == expected.values.tolist()
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 2.3.0, Series.unstack(sort=False) on a 3-level MultiIndex returns column labels (NY, CA) that don&#x27;t match the values in those columns. After aligning by label to the sorted result, the cell values differ, so the test fails with an AssertionError.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. I reproduced this on pandas 2.3.0. With sort=False, unstack returns the column labels in order (NY, CA), but the values in those columns don&#x27;t match the labels. For example, Finance/F shows CA=2 and NY=0 when it should be CA=0 and NY=2. The default sort=True result is correct. The test I used compares the sort=False result, aligned by label, with the sort=True result. Marking this as a bug.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>2.3.0</code></td><td>yes</td><td>fails (reported error)</td><td class="num">4.38</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_before_range</td><td class="num">10.94</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>2.3.0</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.12.7</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.2.6</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Linux</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">error_message</th><td>reorders columns labels without the column values</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example self_contained; regression False (p = 0.346).</p></section><section><h2>Closest earlier issues (SIE Encode + Score; the agent decides if one is the same bug)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/62213">#62213</a> BUG: Using unstacking with `sort=False` after grouping with `sort=False` incorrectly shuffles data <span class="note">cosine 0.765</span></li></ul></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import pandas as pd
+
+# Sample DataFrame
+df = pd.DataFrame({
+    &quot;Department&quot;: [&quot;HR&quot;, &quot;HR&quot;, &quot;Finance&quot;, &quot;Finance&quot;, &quot;IT&quot;, &quot;IT&quot;, &quot;Finance&quot;, &quot;HR&quot;, &quot;IT&quot;, &quot;Finance&quot;],
+    &quot;Gender&quot;: [&quot;F&quot;, &quot;M&quot;, &quot;M&quot;, &quot;F&quot;, &quot;M&quot;, &quot;F&quot;, &quot;M&quot;, &quot;F&quot;, &quot;M&quot;, &quot;F&quot;],
+    &quot;Location&quot;: [&quot;NY&quot;, &quot;CA&quot;, &quot;CA&quot;, &quot;NY&quot;, &quot;CA&quot;, &quot;NY&quot;, &quot;CA&quot;, &quot;CA&quot;, &quot;CA&quot;, &quot;NY&quot;]
+})
+
+# Counts combinations of three columns, but wrong column labels assigned:
+print(
+    df
+    .value_counts(subset=[&quot;Department&quot;, &quot;Gender&quot;, &quot;Location&quot;])
+    .unstack(fill_value=0, sort=False)
+)
+
+# output:
+Location           CA  NY
+Department Gender        
+Finance    F        0   2
+           M        2   0
+HR         F        1   1
+           M        1   0
+IT         F        0   1
+           M        2   0
+```
+
+### Issue Description
+
+In Pandas (v2.3), I have noticed an issue with `.unstack(fill_value=0, sort=False)` where incorrect column labels are assigned to column values.
+
+For example, if you add the `sort=False`, the counts are not correct:
+```python
+print(
+    df
+    .value_counts(subset=[&quot;Department&quot;, &quot;Gender&quot;, &quot;Location&quot;])
+    .unstack(fill_value=0, sort=False)
+)
+```
+
+The output is:
+```
+Location           NY  CA
+Department Gender        
+Finance    F        0   2
+           M        2   0
+IT         M        2   1
+HR         F        1   0
+           M        0   1
+IT         F        1   0
+```
+
+Note that the dataframe contains no female in the Finnance department in CA.
+
+I have seen related bug reports (#55516 and #53910) where this argument is supposed to be deprecated. But it seems that no warning is being issued for the deprecation.
+
+### Expected Behavior
+
+The following works as expected:
+```python
+# note: use the above &quot;reproducible&quot; code to generate the `df`
+print(
+    df
+    .value_counts(subset=[&quot;Department&quot;, &quot;Gender&quot;, &quot;Location&quot;])
+    .unstack(fill_value=0) # without sort argument
+)
+```
+
+output:
+```
+Location           CA  NY
+Department Gender        
+Finance    F        0   2
+           M        2   0
+HR         F        1   1
+           M        1   0
+IT         F        0   1
+           M        2   0
+```
+
+### Installed Versions
+
+&lt;details&gt;
+
+INSTALLED VERSIONS
+------------------
+commit                : 2cc37625532045f4ac55b27176454bbbc9baf213
+python                : 3.12.7
+python-bits           : 64
+OS                    : Linux
+OS-release            : 4.18.0-372.32.1.el8_6.x86_64
+Version               : #1 SMP Thu Oct 27 15:18:36 UTC 2022
+machine               : x86_64
+processor             : x86_64
+byteorder             : little
+LC_ALL                : en_US.UTF-8
+LANG                  : en_US.UTF-8
+LOCALE                : en_US.UTF-8
+
+pandas                : 2.3.0
+numpy                 : 2.2.6
+pytz                  : 2025.2
+dateutil              : 2.9.0.post0
+pip                   : 25.2
+Cython                : None
+sphinx                : None
+IPython               : 9.3.0
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : 4.13.4
+blosc                 : None
+bottleneck            : None
+dataframe-api-compat  : None
+fastparquet           : None
+fsspec                : None
+html5lib              : None
+hypothesis            : None
+gcsfs                 : None
+jinja2                : 3.1.6
+lxml.etree            : None
+matplotlib            : 3.10.3
+numba                 : 0.61.2
+numexpr               : None
+odfpy                 : None
+openpyxl              : 3.1.5
+pandas_gbq            : None
+psycopg2              : None
+pymysql               : None
+pyarrow               : None
+pyreadstat            : None
+pytest                : None
+python-calamine       : None
+pyxlsb                : None
+s3fs                  : None
+scipy                 : 1.15.3
+sqlalchemy            : None
+tables                : None
+tabulate              : None
+xarray                : None
+xlrd                  : 2.0.2
+xlsxwriter            : None
+zstandard             : None
+tzdata                : 2025.2
+qtpy                  : None
+pyqt5                 : None
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

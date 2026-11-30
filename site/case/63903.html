@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#63903 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../">BrokenSince</a>
+<a class="lang" href="../../ms/case/63903.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../">All cases</a></p><h1><span class="num">#63903</span> BUG: Pandas converts nullable int to float, even when this loses data</h1><p><a href="https://github.com/pandas-dev/pandas/issues/63903" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude: reproduced</h2><p class="proof">Proven: fails on 3.0.0 with the reported error, passes on 3.1.0. Fails on every release tested back to 2.2.3.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.0</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.1.0</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">10839 input / 1008 output tokens, 3 turns, 42.3 s.</p><h3>The failing test</h3><pre><code>import pandas as pd
+
+def add_two(x):
+    if pd.isna(x):
+        return pd.NA
+    return x + 2
+
+def test_apply_preserves_int_precision():
+    df1 = pd.DataFrame([10000000000000001, None], dtype=&#x27;Int64&#x27;)
+    df1[0] = df1[0].apply(add_two).astype(&#x27;Int64&#x27;)
+    assert int(df1[0][0]) == 10000000000000003
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 3.0.0, Series.apply on an Int64 series containing NA returns float64 (through the object/NaN path), so precision is lost above 2**53. The result is 10000000000000002 instead of 10000000000000003. The test fails with an AssertionError that matches the report. None of the listed earlier issues is clearly the same bug.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. I reproduced this on pandas 3.0.0. Series.apply on an Int64 series containing NA goes through a float64 intermediate, so values above 2**53 lose precision (10000000000000001 + 2 gives ...002 instead of ...003). I have attached a minimal failing test.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.0</code></td><td>yes</td><td>fails (reported error)</td><td class="num">5.29</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_before_range</td><td class="num">11.72</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude only: reproduced</h2><p class="proof">Proven: fails on 3.0.0 with the reported error, passes on 3.1.0. Fails on every release tested back to 2.2.3.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.0</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.1.0</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">11163 input / 1011 output tokens, 3 turns, 34.6 s.</p><h3>The failing test</h3><pre><code>import pandas as pd
+
+def add_two(x):
+    if pd.isna(x):
+        return pd.NA
+    return x + 2
+
+def test_apply_keeps_int():
+    df1 = pd.DataFrame([10000000000000001, None], dtype=&#x27;Int64&#x27;)
+    df1[0] = df1[0].apply(add_two).astype(&#x27;Int64&#x27;)
+    assert int(df1[0][0]) == 10000000000000003
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 3.0.0, Series.apply on an Int64 series containing NA returns a float intermediate, so 10000000000000001 + 2 becomes 10000000000000002 after astype(&#x27;Int64&#x27;). The test fails with an AssertionError that matches the reported wrong value.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. I reproduced this on pandas 3.0.0. Series.apply on an Int64 series with NA goes through a float intermediate, so 10000000000000001 + 2 comes back as 10000000000000002 after astype(&#x27;Int64&#x27;). A minimal failing test is attached. Preserving the nullable integer dtype in the apply result would fix it.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.0</code></td><td>yes</td><td>fails (reported error)</td><td class="num">4.34</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_before_range</td><td class="num">9.35</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>3.0.0</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.14.2</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.4.1</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Windows</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">api_names</th><td>add_two, dataframe, isna</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example self_contained; regression False (p = 0.383).</p></section><section><h2>Closest earlier issues (SIE Encode + Score; the agent decides if one is the same bug)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/63255">#63255</a> BUG: `pd.Series.where` incorrectly casts `&lt;NA&gt;` to float `NaN` <span class="note">cosine 0.702</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63879">#63879</a> BUG: Conversion from numpy masked arrays to pandas array does not preserve missing values <span class="note">cosine 0.704</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/61856">#61856</a> BUG: Inconsistent .values NA/NaN <span class="note">cosine 0.719</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/61951">#61951</a> BUG: Implicit upcast to float64 for large series (more than 1000000 rows) <span class="note">cosine 0.703</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/62800">#62800</a> BUG: dtype and NA mask not preserved when applying numpy ufuncs to an ArrowDtype Series <span class="note">cosine 0.686</span></li></ul></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import pandas as pd
+def add_two(x):
+    if pd.isna(x):
+        return pd.NA
+    return x+2
+
+sequence = [10000000000000001,None] #above the float integer precision limit
+df1 = pd.DataFrame(sequence, dtype=&#x27;Int64&#x27;)
+df1[0] = df1[0].apply(add_two).astype(&#x27;Int64&#x27;)
+print(int(df1[0][0])) # 002, not 003
+```
+
+### Issue Description
+
+Anytime there&#x27;s a null value in a series when using .apply() (or creating a dataframe with no dtype specified), it will be converted to a float, even if the data type it already is can support null values, and is a better fit for the data, and this results in loss of precision compared to not converting
+
+Possibly related to https://github.com/pandas-dev/pandas/issues/62710
+
+### Expected Behavior
+
+Pandas should not convert data types to a float when this loses data and is a worse fit for the data. 
+
+### Installed Versions
+
+&lt;details&gt;
+
+INSTALLED VERSIONS
+------------------
+commit                : 366ccdfcd8ed1e5543bfb6d4ee0c9bc519898670
+python                : 3.14.2
+python-bits           : 64
+OS                    : Windows
+OS-release            : 11
+Version               : 10.0.26200
+machine               : AMD64
+processor             : Intel64 Family 6 Model 165 Stepping 2, GenuineIntel
+byteorder             : little
+LC_ALL                : None
+LANG                  : en_US.UTF-8
+LOCALE                : English_Canada.1252
+
+pandas                : 3.0.0
+numpy                 : 2.4.1
+dateutil              : 2.9.0.post0
+pip                   : 25.3
+Cython                : None
+sphinx                : None
+IPython               : None
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : None
+bottleneck            : None
+fastparquet           : None
+fsspec                : None
+html5lib              : None
+hypothesis            : None
+gcsfs                 : None
+jinja2                : None
+lxml.etree            : None
+matplotlib            : None
+numba                 : None
+numexpr               : None
+odfpy                 : None
+openpyxl              : None
+psycopg2              : None
+pymysql               : None
+pyarrow               : None
+pyiceberg             : None
+pyreadstat            : None
+pytest                : None
+python-calamine       : None
+pytz                  : None
+pyxlsb                : None
+s3fs                  : None
+scipy                 : None
+sqlalchemy            : None
+tables                : None
+tabulate              : None
+xarray                : None
+xlrd                  : None
+xlsxwriter            : None
+zstandard             : None
+qtpy                  : None
+pyqt5                 : None
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

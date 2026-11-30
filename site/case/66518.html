@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#66518 — BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../">BrokenSince</a>
+<a class="lang" href="../../ms/case/66518.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../">All cases</a></p><h1><span class="num">#66518</span> BUG: IntervalArray silently builds interval[int64] with an object-dtype right side</h1><p><a href="https://github.com/pandas-dev/pandas/issues/66518" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>Claude only — reproduced</h2><p class="proof">Not proven by the harness. Fails on every release tested back to 2.2.3.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.5</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.1.0</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">11978 input / 919 output tokens, 3 turns, 39.5 s.</p><h3>The failing test</h3><pre><code>import pandas as pd
+
+def test_consistent():
+    arr = pd.arrays.IntervalArray([pd.Interval(0, 2**64)])
+    assert arr.dtype.subtype == arr.left.dtype == arr.right.dtype
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 3.0.5, IntervalArray([Interval(0, 2**64)]) has dtype interval[int64, right] and left.dtype int64, but right.dtype is object. The test fails with an AssertionError (int64 vs object), matching the report.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. I reproduced this on pandas 3.0.5. IntervalArray([Interval(0, 2**64)]) reports subtype int64, but right.dtype is object. _ensure_simple_new_inputs only checks left.dtype. Putting the oversized value on the left raises a TypeError instead. The two sides should be handled consistently, either by rejecting an unsupported right dtype or by deriving the subtype from both endpoints.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.5</code></td><td>yes</td><td>fails (reported error)</td><td class="num">7.58</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_before_range</td><td class="num">10.86</td></tr></tbody></table></div></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import pandas as pd
+
+arr = pd.arrays.IntervalArray([pd.Interval(0, 2**64)])
+
+arr.dtype          # interval[int64, right]
+arr.dtype.subtype  # int64
+arr.left.dtype     # int64
+arr.right.dtype    # object     &lt;- contradicts the advertised subtype
+arr.length.dtype   # object
+arr.mid.dtype      # object
+
+# the mirror image, with the oversized value on the left, is rejected
+pd.arrays.IntervalArray([pd.Interval(-(2**64), 0)])
+# TypeError: category, object, and string subtypes are not supported for IntervalArray
+```
+
+`pd.IntervalIndex([pd.Interval(0, 2**64)])` produces the same inconsistent state.
+
+### Issue Description
+
+When only the *right* endpoint falls outside the `int64` range, `IntervalArray` builds an array
+whose declared dtype disagrees with its own data: `dtype` says `interval[int64, right]` while
+`right.dtype` is `object`. Every derived quantity inherits the inconsistency (`length`, `mid`),
+and `arr.astype(arr.dtype)` does not repair it.
+
+`IntervalArray._ensure_simple_new_inputs` only ever consults `left.dtype`:
+
+- the object/category/string rejection checks `left.dtype` alone
+  ([interval.py:324](https://github.com/pandas-dev/pandas/blob/main/pandas/core/arrays/interval.py#L324)), so an object
+  *right* side passes;
+- the dtype is then derived from `left.dtype` alone
+  ([interval.py:365](https://github.com/pandas-dev/pandas/blob/main/pandas/core/arrays/interval.py#L365));
+- the signed/unsigned mismatch check
+  ([interval.py:370-378](https://github.com/pandas-dev/pandas/blob/main/pandas/core/arrays/interval.py#L370-L378))
+  requires *both* `left_dtype.kind` and `right_dtype.kind` to be in `&quot;iu&quot;`, so an `object` right
+  side (kind `&quot;O&quot;`) skips that guard too.
+
+The asymmetry is the clearest symptom: putting the oversized value on the left raises a clean
+`TypeError`, while putting it on the right silently produces a corrupt array.
+
+### Expected Behavior
+
+Either outcome would be consistent; the current side-dependent behavior is not:
+
+- raise the same `TypeError` regardless of which endpoint has the unsupported dtype, or
+- derive the subtype from both endpoints so the resulting `dtype` actually describes the data.
+
+At minimum `arr.dtype.subtype` should never disagree with `arr.left.dtype` / `arr.right.dtype`.
+
+### Installed Versions
+
+&lt;details&gt;
+
+```
+INSTALLED VERSIONS
+------------------
+commit                : e68db09ecf6427d1b62e565bacf17f2e525a3032
+python                : 3.13.11
+python-bits           : 64
+OS                    : Darwin
+OS-release            : 23.3.0
+pandas                : 3.0.5
+numpy                 : 2.5.1
+dateutil              : 2.9.0.post0
+```
+
+Also reproduced on main at 7986b42596f.
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

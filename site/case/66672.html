@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#66672 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../">BrokenSince</a>
+<a class="lang" href="../../ms/case/66672.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../">All cases</a></p><h1><span class="num">#66672</span> BUG: Series.unstack(sort=False) puts the NaN column first while its values stay in place</h1><p><a href="https://github.com/pandas-dev/pandas/issues/66672" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude: reproduced</h2><p class="proof">Proven: fails on 3.0.5 with the reported error, passes on 3.1.0. Not dated.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell other"><span class="v">2.2.3</span><span class="s" aria-label="fails for another reason"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v6M8 12.2v.3"/></svg></span></li><li class="cell other"><span class="v">2.3.0</span><span class="s" aria-label="fails for another reason"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v6M8 12.2v.3"/></svg></span></li><li class="cell other"><span class="v">2.3.1</span><span class="s" aria-label="fails for another reason"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v6M8 12.2v.3"/></svg></span></li><li class="cell other"><span class="v">2.3.2</span><span class="s" aria-label="fails for another reason"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v6M8 12.2v.3"/></svg></span></li><li class="cell other"><span class="v">2.3.3</span><span class="s" aria-label="fails for another reason"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v6M8 12.2v.3"/></svg></span></li><li class="cell fail"><span class="v">3.0.0</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.5</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.1.0</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">12660 input / 1356 output tokens, 3 turns, 85.5 s.</p><h3>The failing test</h3><pre><code>import numpy as np
+import pandas as pd
+import pandas._testing as tm
+
+
+def test_series_unstack_sort_false_nan():
+    ser = pd.Series(
+        [1.0, 2.0, 3.0],
+        index=pd.MultiIndex.from_tuples(
+            [(&quot;r&quot;, 8.0), (&quot;r&quot;, 7.0), (&quot;r&quot;, np.nan)], names=[&quot;x&quot;, &quot;z&quot;]
+        ),
+    )
+    result = ser.unstack(1, sort=False)
+    expected = ser.to_frame(&quot;v&quot;).unstack(1, sort=False)[&quot;v&quot;]
+    expected.columns.name = &quot;z&quot;
+    tm.assert_frame_equal(result, expected)
+</code></pre><h3>Agent&#x27;s explanation</h3><p>Reproduced on 3.0.5. Series.unstack(sort=False) puts the NaN column first (columns [nan, 8.0, 7.0]) while the values stay in original order, so the labels are wrong. The DataFrame path gives [8.0, 7.0, nan]. The test compares the two and fails on the columns. No exact duplicate among the listed issues; #62816 is related but is about a different symptom.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report! I can reproduce this on 3.0.5. Series.unstack(sort=False) with a NaN in the unstacked level puts the NaN column first, while the values keep their original positions, so the columns are mislabelled. DataFrame.unstack gives the correct order. Your pointer to the unconditional removed_level.insert(0, ...) in _Unstacker.get_new_columns looks like the right place. A PR is welcome.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.5</code></td><td>yes</td><td>fails (reported error)</td><td class="num">6.42</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_since_bounded</td><td class="num">41.4</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude only: reproduced</h2><p class="proof">Proven: fails on 3.0.5 with the reported error, passes on 3.1.0. Not dated.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell other"><span class="v">2.2.3</span><span class="s" aria-label="fails for another reason"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v6M8 12.2v.3"/></svg></span></li><li class="cell other"><span class="v">2.3.0</span><span class="s" aria-label="fails for another reason"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v6M8 12.2v.3"/></svg></span></li><li class="cell other"><span class="v">2.3.1</span><span class="s" aria-label="fails for another reason"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v6M8 12.2v.3"/></svg></span></li><li class="cell other"><span class="v">2.3.2</span><span class="s" aria-label="fails for another reason"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v6M8 12.2v.3"/></svg></span></li><li class="cell other"><span class="v">2.3.3</span><span class="s" aria-label="fails for another reason"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v6M8 12.2v.3"/></svg></span></li><li class="cell fail"><span class="v">3.0.0</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.5</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.1.0</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">11438 input / 1261 output tokens, 3 turns, 62.7 s.</p><h3>The failing test</h3><pre><code>import numpy as np
+import pandas as pd
+import pandas._testing as tm
+
+
+def test_unstack_sort_false_nan_column():
+    ser = pd.Series(
+        [1.0, 2.0, 3.0],
+        index=pd.MultiIndex.from_tuples(
+            [(&quot;r&quot;, 8.0), (&quot;r&quot;, 7.0), (&quot;r&quot;, np.nan)], names=[&quot;x&quot;, &quot;z&quot;]
+        ),
+    )
+    result = ser.unstack(1, sort=False)
+    expected = ser.to_frame(&quot;v&quot;).unstack(1, sort=False)
+    expected.columns = expected.columns.droplevel(0)
+    tm.assert_frame_equal(result, expected)
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 3.0.5, Series.unstack(sort=False) returns columns [nan, 8.0, 7.0], but DataFrame.unstack gives [8.0, 7.0, nan]. The values are not moved, so they end up under the wrong labels. The test compares the two results and fails with an AssertionError on the columns.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the clear report. I reproduced this on pandas 3.0.5. Series.unstack(sort=False) puts the NaN column first, while DataFrame.unstack gives [8.0, 7.0, NaN]. This matches your analysis of the value_columns-is-None branch in _Unstacker.get_new_columns. A PR that only lifts NaN to position 0 when sort=True would be welcome.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.5</code></td><td>yes</td><td>fails (reported error)</td><td class="num">5.72</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_since_bounded</td><td class="num">34.46</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">api_names</th><td>to_frame, unstack</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example self_contained; regression False (p = 0.295).</p></section><section><h2>Closest earlier issues (SIE Encode + Score; the agent decides if one is the same bug)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/62816">#62816</a> BUG: `.unstack(sort=False)` reorders columns labels without the column values <span class="note">cosine 0.747</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/62213">#62213</a> BUG: Using unstacking with `sort=False` after grouping with `sort=False` incorrectly shuffles data <span class="note">cosine 0.74</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/64150">#64150</a> BUG: DataFrame.unstack(0, sort=False) creates fake column names <span class="note">cosine 0.698</span></li></ul></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+### Reproducible Example
+
+```python
+import numpy as np
+import pandas as pd
+
+ser = pd.Series(
+    [1.0, 2.0, 3.0],
+    index=pd.MultiIndex.from_tuples(
+        [(&quot;r&quot;, 8.0), (&quot;r&quot;, 7.0), (&quot;r&quot;, np.nan)], names=[&quot;x&quot;, &quot;z&quot;]
+    ),
+)
+print(ser.unstack(1, sort=False))
+print(ser.to_frame(&quot;v&quot;).unstack(1, sort=False))
+```
+
+### Issue Description
+
+With `sort=False`, `Series.unstack` places the `NaN` column of the unstacked level at position 0,
+but the *values* stay at the position where `NaN` first appeared. Every column ends up mislabelled:
+
+```
+z  NaN  8.0  7.0
+x
+r  1.0  2.0  3.0
+```
+
+`1.0` belongs to `8.0`, `2.0` to `7.0` and `3.0` to `NaN`, so each value is shifted one column left.
+Nothing raises and nothing warns.
+
+`DataFrame.unstack` on the same data is correct, so the two paths disagree:
+
+```
+     v
+z  8.0  7.0  NaN
+x
+r  1.0  2.0  3.0
+```
+
+The divergence is in `_Unstacker.get_new_columns`: the `value_columns is None` branch (used by
+`Series.unstack` with a numpy dtype) does `self.removed_level.insert(0, ...)` unconditionally,
+while the `value_columns is not None` branch derives the position from `self._repeater`, which
+honours `self.unique_nan_index`. Only the `sort=True` case wants position 0 (that is what
+`self.lift` does); with `sort=False` the values are never lifted.
+
+Note an extension-dtype `Series` routes through `_unstack_extension_series` -&gt; `DataFrame.unstack`,
+so it takes the correct branch — only the numpy-dtype `Series` path is affected.
+
+### Expected Behavior
+
+`ser.unstack(1, sort=False)` should give columns `[8.0, 7.0, NaN]`, matching the values and matching
+`DataFrame.unstack`.
+
+### Installed Versions
+
+&lt;details&gt;
+
+Reproduced on main at `ff1d39bbdf4` (`3.1.0.dev0+1512.gff1d39bbdf4`). Also present in 2.x.
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

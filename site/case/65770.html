@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#65770 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../">BrokenSince</a>
+<a class="lang" href="../../ms/case/65770.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../">All cases</a></p><h1><span class="num">#65770</span> BUG: assert_series_equal ignores check_series_type=False for ndarray subclass-backed Series on exact comparison path</h1><p><a href="https://github.com/pandas-dev/pandas/issues/65770" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude: reproduced</h2><p class="proof">Not proven by the harness. Fails on every release tested back to 2.2.3.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">2.3.1</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.1.0</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">11374 input / 1075 output tokens, 3 turns, 49.2 s.</p><h3>The failing test</h3><pre><code>import numpy as np
+import pandas as pd
+
+
+class OtherArray(np.ndarray):
+    pass
+
+
+def test_series_type_ignored():
+    arr = np.array([1])
+    left = pd.Series(arr)
+    right = pd.Series(arr.view(OtherArray))
+    pd.testing.assert_series_equal(left, right, check_series_type=False)
+</code></pre><h3>Agent&#x27;s explanation</h3><p>Reproduced on pandas 2.3.1: assert_series_equal with check_series_type=False still raises &quot;Series classes are different [left]: ndarray [right]: OtherArray&quot; for an ndarray vs ndarray-subclass backed Series. The exact-comparison path checks the backing array class regardless of check_series_type. The earlier candidates (#63205, #62008, #63904) are different bugs.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report! I can reproduce this on pandas 2.3.1. With check_series_type=False, assert_series_equal still fails for a plain ndarray-backed Series versus an ndarray-subclass-backed one. The error comes from the array class check on the exact comparison path, and the message &quot;Series classes are different&quot; is misleading because it shows ndarray and OtherArray. A fix should skip that class check when check_series_type=False. PRs are welcome.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>2.3.1</code></td><td>yes</td><td>fails (reported error)</td><td class="num">6.69</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_before_range</td><td class="num">10.5</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude only: reproduced</h2><p class="proof">Not proven by the harness. Fails on every release tested back to 2.2.3.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">2.3.1</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.1.0</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">12990 input / 965 output tokens, 3 turns, 38.8 s.</p><h3>The failing test</h3><pre><code>import numpy as np
+import pandas as pd
+
+
+class OtherArray(np.ndarray):
+    pass
+
+
+def test_check_series_type_false_ndarray_subclass():
+    arr = np.array([1])
+    left = pd.Series(arr)
+    right = pd.Series(arr.view(OtherArray))
+    assert left.equals(right)
+    pd.testing.assert_series_equal(left, right, check_series_type=False)
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 2.3.1, assert_series_equal with check_series_type=False still raises &quot;Series classes are different&quot; (ndarray vs OtherArray), because the backing-array class check in assert_numpy_array_equal on the exact path isn&#x27;t skipped.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report! I reproduced this on 2.3.1: assert_series_equal(..., check_series_type=False) still fails when one Series is backed by a plain ndarray and the other by an ndarray subclass, and the message is misleading, since it reports the array classes. Passing the check_series_type setting through to assert_numpy_array_equal looks like a reasonable fix.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>2.3.1</code></td><td>yes</td><td>fails (reported error)</td><td class="num">5.04</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_before_range</td><td class="num">12.48</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>2.3.1</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.13.12</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.2.5</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">pyarrow_version</th><td>22.0.0</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Linux</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">error_type</th><td>AssertionError</td><td>regex</td><td class="num"><span class="conf" style="--c:0.70">0.7</span></td></tr><tr><th scope="row">error_message</th><td>Series classes are different</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">api_names</th><td>Series</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example self_contained; regression False (p = 0.312).</p></section><section><h2>Closest earlier issues (SIE Encode + Score; the agent decides if one is the same bug)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/63205">#63205</a> BUG: Unexpected `TypeError` for subclasses of `np.ndarray` in `comparison_op` <span class="note">cosine 0.715</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/62008">#62008</a> BUG: `assert_series_equal` broken with `check_category_order=False` for arrays with null values <span class="note">cosine 0.82</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63904">#63904</a> BUG: assert_frame_equal changes behavior in 3.0 for nested arrays without documentation <span class="note">cosine 0.681</span></li></ul></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import pandas as pd 
+import numpy as np
+
+class OtherArray(np.ndarray):
+    pass 
+
+arr = np.array([1])
+
+left = pd.Series(arr)
+right = pd.Series(arr.view(OtherArray))
+
+assert left.equals(right) 
+pd.testing.assert_series_equal(left, right, check_series_type=False)
+```
+
+### Issue Description
+
+`pd.testing.assert_series_equal` fails when comparing two equal `Series` objects if one is backed by a plain `np.ndarray` and the other is backed by an `np.ndarray` subclass, even when `check_series_type=False` is passed.
+
+In the reproduction, you can observe that the two Series have the same dtype, values, index, and compare equal via `Series.equals`, but `assert_series_equal` still fails because it checks the concrete class of the internal backing arrays.
+
+The error message is also misleading: it reports “Series classes are different”, but the classes shown are the backing array classes (`ndarray` vs `OtherArray`), not the `Series` classes.
+
+ Full error:
+
+```
+---------------------------------------------------------------------------
+AssertionError                            Traceback (most recent call last)
+Cell In[3], line 13
+     10 right = pd.Series(arr.view(OtherArray))
+     12 assert left.equals(right) 
+---&gt; 13 pd.testing.assert_series_equal(left, right, check_series_type=False)
+
+    [... skipping hidden 3 frame]
+
+File &lt;hidden_path&gt;/lib/python3.13/site-packages/pandas/_testing/asserters.py:620, in raise_assert_detail(obj, message, left, right, diff, first_diff, index_values)
+    617 if first_diff is not None:
+    618     msg += f&quot;\n{first_diff}&quot;
+--&gt; 620 raise AssertionError(msg)
+
+AssertionError: Series are different
+
+Series classes are different
+[left]:  ndarray
+[right]: OtherArray
+```
+
+### Expected Behavior
+
+The assertion should pass, since both objects are Series, their values are equal, their dtype is equal, and `check_series_type=False` indicates that concrete Series type differences should not be checked.
+
+I suspect the right fix is for the `check_series_type` check to propogate into `assert_numpy_array_equal`
+
+### Installed Versions
+
+&lt;details&gt;
+
+INSTALLED VERSIONS
+------------------
+commit                : c888af6d0bb674932007623c0867e1fbd4bdc2c6
+python                : 3.13.12
+python-bits           : 64
+OS                    : Linux
+OS-release            : 6.1.169
+Version               : #1 SMP PREEMPT_DYNAMIC Fri May 15 08:05:15 EDT 2026
+machine               : x86_64
+processor             : x86_64
+byteorder             : little
+LC_ALL                : None
+LANG                  : en_US.utf8
+LOCALE                : en_US.UTF-8
+
+pandas                : 2.3.1
+numpy                 : 2.2.5
+pytz                  : 2025.2
+dateutil              : 2.9.0.post0
+pip                   : 25.0.1
+Cython                : None
+sphinx                : None
+IPython               : 8.38.0
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : 4.14.3
+blosc                 : None
+bottleneck            : None
+dataframe-api-compat  : None
+fastparquet           : None
+fsspec                : 2025.10.0
+html5lib              : None
+hypothesis            : None
+gcsfs                 : None
+jinja2                : 3.1.6
+lxml.etree            : 6.0.2
+matplotlib            : 3.10.8
+numba                 : 0.63.1
+numexpr               : 2.14.1
+odfpy                 : None
+openpyxl              : None
+pandas_gbq            : None
+psycopg2              : 2.9.11
+pymysql               : None
+pyarrow               : 22.0.0
+pyreadstat            : None
+pytest                : 8.4.2
+python-calamine       : None
+pyxlsb                : None
+s3fs                  : None
+scipy                 : 1.15.3
+sqlalchemy            : 2.0.46
+tables                : None
+tabulate              : 0.9.0
+xarray                : 2025.11.0
+xlrd                  : None
+xlsxwriter            : None
+zstandard             : 0.25.0
+tzdata                : 2025.3
+qtpy                  : None
+pyqt5                 : None
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#62200 · BrokenSince</title>
+<meta name="description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../ms/">BrokenSince</a>
+<a class="lang" href="../../case/62200.html" hreflang="en">English</a></header>
+<main>
+<p class="back"><a href="../">Semua kes</a></p><h1><span class="num">#62200</span> BUG: Behavior change in pandas 3.x with `Series.resample` and `closed=&quot;right&quot;, how=&quot;right&quot;`</h1><p><a href="https://github.com/pandas-dev/pandas/issues/62200" rel="noopener">Buka isu di GitHub</a></p><section class="arm-run"><h2>SIE + Claude: dihasilkan semula</h2><p class="proof">Tidak dibuktikan oleh harness. Tidak bertarikh.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">2.3.2</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.1.0</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">20600 token input / 1852 output, 4 giliran, 50.7 s.</p><h3>Ujian yang gagal</h3><pre><code>import pandas as pd
+import pandas.testing
+
+
+def test_resample_D_vs_24h_closed_right():
+    index = pd.date_range(&quot;1-1-2000&quot;, &quot;2-15-2000&quot;, freq=&quot;h&quot;).union(
+        pd.date_range(&quot;4-15-2000&quot;, &quot;5-15-2000&quot;, freq=&quot;h&quot;)
+    )
+    s = pd.Series(range(len(index)), index=index)
+    left = s.resample(&quot;D&quot;, label=&quot;right&quot;, closed=&quot;right&quot;).count()
+    right = s.resample(&quot;24h&quot;, label=&quot;right&quot;, closed=&quot;right&quot;).count()
+    pandas.testing.assert_series_equal(left, right)
+</code></pre><h3>Penjelasan ejen</h3><p>The test passes on 2.3.2, which is the release I was told to test. The report says the same: 2.3.2 is the last good version and the failure is on 3.0.x. On 3.0.0 the test fails with &quot;Series are different&quot;. `resample(&quot;D&quot;, closed=&quot;right&quot;, label=&quot;right&quot;)` returns 137 bins, while `resample(&quot;24h&quot;, ...)` returns 136. This matches the reporter&#x27;s output. So this is a regression between 2.3.2 and 3.0, not a bug in 2.3.2. I did not set duplicate_of: #61922 is about date_range with freq=&quot;B&quot;, and I could not confirm it is the same bug.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the report. I reproduced this on pandas 3.0.0. `s.resample(&quot;D&quot;, label=&quot;right&quot;, closed=&quot;right&quot;).count()` returns 137 bins, while the same call with &quot;24h&quot; returns 136. On 2.3.2 both calls give identical results. The data has a gap in the index (Feb 15 to Apr 15). The &quot;D&quot; and &quot;24h&quot; results differ at the end of the series (last label 2000-05-16 vs 2000-05-15). This looks like a regression in how the bin edges are computed for closed=&quot;right&quot; in 3.x. A bisect would help narrow down the cause. The minimal test is in the report.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>2.3.2</code></td><td>ya</td><td>lulus</td><td class="num">6.07</td></tr><tr class="ok"><td><code>run_test</code> <code>3.0.0</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">7.29</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>dihasilkan semula</td><td class="num">0</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude sahaja: tidak dapat dihasilkan</h2><p class="proof">Tidak dibuktikan oleh harness. Tidak bertarikh.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">15363 token input / 1696 output, 4 giliran, 23.2 s.</p><h3>Ujian yang gagal</h3><pre><code>import pandas as pd
+import pandas.testing
+
+
+def test_resample_D_vs_24h_right():
+    index = pd.date_range(&quot;1-1-2000&quot;, &quot;2-15-2000&quot;, freq=&quot;h&quot;).union(
+        pd.date_range(&quot;4-15-2000&quot;, &quot;5-15-2000&quot;, freq=&quot;h&quot;)
+    )
+    s = pd.Series(range(len(index)), index=index)
+    left = s.resample(&quot;D&quot;, label=&quot;right&quot;, closed=&quot;right&quot;).count()
+    right = s.resample(&quot;24h&quot;, label=&quot;right&quot;, closed=&quot;right&quot;).count()
+    pandas.testing.assert_series_equal(left, right, check_freq=False)
+</code></pre><h3>Penjelasan ejen</h3><p>The test passes on pandas 2.3.2, the release given as reported, so the bug cannot be reproduced there. This matches the issue text, which says 2.3.2 passes and only 3.0.0.dev fails. On 3.0.0 the same test fails with the reported AssertionError: the &quot;D&quot; result has 137 rows and the &quot;24h&quot; result has 136. So this is a 3.x regression, probably related to #35248 / PR #61985. I did not test 3.0.1 or later.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the report. I ran your example on 2.3.2 and it passes. On 3.0.0 it fails as you describe: closed=&quot;right&quot;, label=&quot;right&quot; with &quot;D&quot; gives 137 bins and &quot;24h&quot; gives 136. So this looks like a regression in 3.x, perhaps from the change in #61985 for #35248. I did not check whether it still happens on later releases.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>2.3.2</code></td><td>ya</td><td>lulus</td><td class="num">4.49</td></tr><tr class="ok"><td><code>run_test</code> <code>3.0.0</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">4.71</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>tidak dapat dihasilkan</td><td class="num">0</td></tr></tbody></table></div></section><section><h2>Apa yang SIE ekstrak</h2><p class="note">Rekod bertaip daripada SIE Extract; regex menang untuk longgokan versi. Keyakinan 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Medan</th><th scope="col">Nilai</th><th scope="col">Sumber</th><th scope="col">Keyakinan</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>3.0.0.dev0+2339.g1af0a95e94</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.12.8</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.4.0.dev0+git20250808.622f874</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">pyarrow_version</th><td>21.0.0</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Darwin</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">error_type</th><td>AssertionError</td><td>sie</td><td class="num"><span class="conf" style="--c:0.91">0.914</span></td></tr><tr><th scope="row">error_message</th><td>Series are different</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">api_names</th><td>Series, date_range, resample</td><td></td><td></td></tr></tbody></table></div><h3>Keputusan SIE</h3><p>Jenis bug; contoh self_contained; regresi False (p = 0.315).</p></section><section><h2>Isu lebih awal yang paling hampir (SIE Encode + Score; ejen memutuskan sama ada ia pepijat yang sama)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/61922">#61922</a> BUG: `date_range` gives different output ends for fixed `end` and varying `start` when `freq=&quot;B&quot;` <span class="note">cosine 0.637</span></li></ul></section><section><h2>Laporan seperti ditulis</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import pandas as pd
+import pandas.testing
+
+index = pd.date_range(&quot;1-1-2000&quot;, &quot;2-15-2000&quot;, freq=&quot;h&quot;).union(pd.date_range(&quot;4-15-2000&quot;, &quot;5-15-2000&quot;, freq=&quot;h&quot;))
+s = pd.Series(range(len(index)), index=index)
+left = s.resample(&quot;D&quot;, label=&quot;right&quot;, closed=&quot;right&quot;).count()
+right = s.resample(&quot;24h&quot;, label=&quot;right&quot;, closed=&quot;right&quot;).count()
+
+pandas.testing.assert_series_equal(left, right)
+```
+
+### Issue Description
+
+That program passes without error with pandas==2.3.2, but fails with `3.0.0.dev0+2339.g1af0a95e94`. The failure is
+
+```
+AssertionError: Series are different
+
+Series length are different
+[left]:  137, DatetimeIndex([&#x27;2000-01-01&#x27;, &#x27;2000-01-02&#x27;, &#x27;2000-01-03&#x27;, &#x27;2000-01-04&#x27;,
+               &#x27;2000-01-05&#x27;, &#x27;2000-01-06&#x27;, &#x27;2000-01-07&#x27;, &#x27;2000-01-08&#x27;,
+               &#x27;2000-01-09&#x27;, &#x27;2000-01-10&#x27;,
+               ...
+               &#x27;2000-05-07&#x27;, &#x27;2000-05-08&#x27;, &#x27;2000-05-09&#x27;, &#x27;2000-05-10&#x27;,
+               &#x27;2000-05-11&#x27;, &#x27;2000-05-12&#x27;, &#x27;2000-05-13&#x27;, &#x27;2000-05-14&#x27;,
+               &#x27;2000-05-15&#x27;, &#x27;2000-05-16&#x27;],
+              dtype=&#x27;datetime64[ns]&#x27;, length=137, freq=&#x27;D&#x27;)
+[right]: 136, DatetimeIndex([&#x27;2000-01-01&#x27;, &#x27;2000-01-02&#x27;, &#x27;2000-01-03&#x27;, &#x27;2000-01-04&#x27;,
+               &#x27;2000-01-05&#x27;, &#x27;2000-01-06&#x27;, &#x27;2000-01-07&#x27;, &#x27;2000-01-08&#x27;,
+               &#x27;2000-01-09&#x27;, &#x27;2000-01-10&#x27;,
+               ...
+               &#x27;2000-05-06&#x27;, &#x27;2000-05-07&#x27;, &#x27;2000-05-08&#x27;, &#x27;2000-05-09&#x27;,
+               &#x27;2000-05-10&#x27;, &#x27;2000-05-11&#x27;, &#x27;2000-05-12&#x27;, &#x27;2000-05-13&#x27;,
+               &#x27;2000-05-14&#x27;, &#x27;2000-05-15&#x27;],
+              dtype=&#x27;datetime64[ns]&#x27;, length=136, freq=&#x27;24h&#x27;)
+
+```
+
+### Expected Behavior
+
+Uncertain. I think this is related to https://github.com/pandas-dev/pandas/issues/35248 and the fix from https://github.com/pandas-dev/pandas/pull/61985. I&#x27;m not 100% sure whether the old behavior was buggy and this was a deliberate change. But #35248 mentions &quot;24h&quot; and &quot;1D&quot; behaving differently, so perhaps this is a regresssion.
+
+### Installed Versions
+
+&lt;details&gt;
+
+```
+INSTALLED VERSIONS
+------------------
+commit                : 1af0a95e946bfbba814bc5b395cf65047fcac5df
+python                : 3.12.8
+python-bits           : 64
+OS                    : Darwin
+OS-release            : 24.6.0
+Version               : Darwin Kernel Version 24.6.0: Mon Jul 14 11:30:40 PDT 2025; root:xnu-11417.140.69~1/RELEASE_ARM64_T6041
+machine               : arm64
+processor             : arm
+byteorder             : little
+LC_ALL                : None
+LANG                  : en_US.UTF-8
+LOCALE                : en_US.UTF-8
+
+pandas                : 3.0.0.dev0+2339.g1af0a95e94
+numpy                 : 2.4.0.dev0+git20250808.622f874
+dateutil              : 2.9.0.post0
+pip                   : None
+Cython                : None
+sphinx                : None
+IPython               : 9.4.0
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : None
+bottleneck            : None
+fastparquet           : None
+fsspec                : 2025.3.2
+html5lib              : None
+hypothesis            : 6.136.1
+gcsfs                 : None
+jinja2                : 3.1.6
+lxml.etree            : None
+matplotlib            : 3.10.3
+numba                 : None
+numexpr               : None
+odfpy                 : None
+openpyxl              : None
+psycopg2              : None
+pymysql               : None
+pyarrow               : 21.0.0
+pyiceberg             : None
+pyreadstat            : None
+pytest                : 8.4.1
+python-calamine       : None
+pytz                  : 2025.2
+pyxlsb                : None
+s3fs                  : 2025.7.0
+scipy                 : None
+sqlalchemy            : 2.0.41
+tables                : None
+tabulate              : None
+xarray                : None
+xlrd                  : None
+xlsxwriter            : None
+zstandard             : None
+qtpy                  : None
+pyqt5                 : None
+
+
+```
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Dijana daripada fail yang dikomit dalam eval/results/. Apache-2.0. Nama pelapor tidak dipaparkan.</p></footer>
+</body>
+</html>

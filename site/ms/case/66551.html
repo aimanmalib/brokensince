@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#66551 — BrokenSince</title>
+<meta name="description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../ms/">BrokenSince</a>
+<a class="lang" href="../../case/66551.html" hreflang="en">English</a></header>
+<main>
+<p class="back"><a href="../">Semua kes</a></p><h1><span class="num">#66551</span> BUG: datetimelike arithmetic landing on the NaT sentinel returns NaT, plus float64 precision loss in timedelta64 arithmetic/reductions</h1><p><a href="https://github.com/pandas-dev/pandas/issues/66551" rel="noopener">Buka isu di GitHub</a></p><section class="arm-run"><h2>Claude sahaja — dihasilkan semula</h2><p class="proof">Terbukti: gagal pada 3.0.5 dengan ralat dilaporkan, lulus pada 3.1.0. Gagal pada setiap keluaran yang diuji hingga 2.2.3.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.5</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.1.0</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">16022 token input / 1095 output, 3 giliran, 37.1 s.</p><h3>Ujian yang gagal</h3><pre><code>import pandas as pd
+from pandas import Series, Timedelta
+
+
+def test_sum_single_min():
+    result = Series([Timedelta.min]).sum()
+    assert result == Timedelta.min
+
+
+def test_sum_precision():
+    result = Series([Timedelta(2**53 + 1, &quot;ns&quot;), Timedelta(0, &quot;ns&quot;)]).sum()
+    assert result._value == 2**53 + 1
+</code></pre><h3>Penjelasan ejen</h3><p>On pandas 3.0.5, Series([Timedelta.min]).sum() returns NaT instead of Timedelta.min. This matches section 2b of the report: nansum accumulates timedelta64 in float64, so the value is lost. The test fails with an AssertionError on 3.0.5. The second test (2**53+1 precision) is in the file but run_test stopped after the first failure, so I did not see it run. Only this 2b symptom was checked; the other sections of the report were not run.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the detailed report. I reproduced section 2b on 3.0.5: Series([Timedelta.min]).sum() returns NaT instead of Timedelta.min, because nansum accumulates timedelta64 in float64. I did not check the other sections. Since the report covers several separate root causes, splitting it into separate issues (sentinel handling, float64 in Timedelta mul/div, sum/cumsum) would make triage easier.</blockquote><h3>Setiap tindakan</h3></section><section><h2>Laporan seperti ditulis</h2><pre class="orig">Follow-up to GH-66510 / GH-66520, which fixed the *parsing and construction* half of the &quot;value lands on the `NaT` sentinel&quot; problem (`parsers.pyx`, `conversion.pyx`, `strptime.pyx`, `Timestamp.replace`). The *arithmetic* half is still open, and while investigating it I found an adjacent family of `float64` precision bugs in `timedelta64` arithmetic and reductions.
+
+All reproducers below are against `082e77392bd` (main as of 2026-07-29).
+
+Two distinct root causes, filed together because they were found together and overlap in the code they touch — happy to split into separate issues if that&#x27;s easier to triage.
+
+---
+
+## 1. `NPY_NAT` is `int64.min`, so arithmetic landing on it silently becomes `NaT`
+
+A computed value equal to `NPY_NAT` is perfectly representable in `int64`, but is indistinguishable from `NaT` once stored. Today it is silently read back as `NaT` rather than raising. This affects scalars and arrays across all four datetimelike types.
+
+The scalar and vectorized paths also disagree about *which* error to raise one step further out, so you can&#x27;t paper over it with a `try/except`.
+
+```python
+import pandas as pd
+from pandas import Timedelta, Timestamp
+from pandas.core.dtypes.dtypes import PeriodDtype
+
+# one ns past the bound -&gt; NaT; two ns past -&gt; raises
+Timedelta.min - Timedelta(1, &quot;ns&quot;)                  # NaT          &lt;- should raise
+Timedelta.min - Timedelta(2, &quot;ns&quot;)                  # OverflowError
+
+pd.array([Timedelta.min]) - Timedelta(1, &quot;ns&quot;)      # &lt;TimedeltaArray&gt; [NaT]   &lt;- should raise
+
+Timestamp.min.as_unit(&quot;ns&quot;) - Timedelta(1, &quot;ns&quot;)    # NaT          &lt;- should raise
+pd.to_datetime([Timestamp.min]).as_unit(&quot;ns&quot;) - Timedelta(1, &quot;ns&quot;)
+                                                    # DatetimeIndex([&#x27;NaT&#x27;])   &lt;- should raise
+
+per = pd.Period._from_ordinal(-(2**63) + 1, PeriodDtype(&quot;ns&quot;))
+per - 1                                             # NaT          &lt;- should raise
+pd.PeriodIndex([per]) - 1                           # PeriodIndex([&#x27;NaT&#x27;])     &lt;- should raise
+```
+
+Notes on the vectorized side: `mul_overflowsafe` got an explicit sentinel check in GH-43178 / GH-65515, but `add_overflowsafe` never did — which is why the `timedelta64`, `datetime64` and Period-ordinal array paths above all still return `NaT`.
+
+### 1b. The same condition surfaces as a message-less `AssertionError`
+
+`_timedelta_from_value_and_reso` guards with a bare `assert value != NPY_NAT`, so a user hitting this gets an `AssertionError` with no message (and nothing at all under `python -O`):
+
+```python
+Timestamp.min - Timestamp(1)      # AssertionError:
+Timedelta(2, &quot;ns&quot;) * (-(2**62))   # AssertionError:
+```
+
+---
+
+## 2. `float64` precision loss in `timedelta64` arithmetic and reductions
+
+Separate root cause: several paths round-trip `int64` values through `float64`, which only has a 53-bit mantissa. This produces wrong answers well away from the bounds, not just at them.
+
+### 2a. Scalar `Timedelta.__mul__` / `__truediv__`
+
+Integral operands are applied in `float64`, so an exactly-representable result comes back wrong, or wrongly raises:
+
+```python
+Timedelta.min / 1      # AssertionError    &lt;- should be Timedelta.min
+Timedelta.max / 1      # OverflowError     &lt;- should be Timedelta.max
+Timedelta.min * 1.0    # AssertionError    &lt;- should be Timedelta.min
+
+# off-by-one above 2**53; numpy and Series/2 both give ...983
+Timedelta(36028797018963967, &quot;ns&quot;) / 2                          # 18014398509481984 ns
+np.timedelta64(36028797018963967, &quot;ns&quot;) / 2                     # 18014398509481983 ns
+```
+
+`__mul__` also never normalizes numpy integer scalars, so the product stays an `int64` multiply and **wraps silently** — while the Python-`int` and vectorized forms both raise:
+
+```python
+Timedelta(2**62, &quot;ns&quot;) * np.int64(4)   # Timedelta(&#x27;0 days&#x27;)   &lt;- silent wrap (RuntimeWarning only)
+Timedelta(2**62, &quot;ns&quot;) * 4             # OverflowError
+pd.Series([Timedelta(2**62, &quot;ns&quot;)]) * np.int64(4)
+                                       # OutOfBoundsTimedelta: Overflow in int64 multiplication
+```
+
+`__truediv__` already does `if isinstance(other, cnp.integer): other = int(other)`; `__mul__` does not.
+
+### 2b. `Series.sum` / `DataFrame.sum` accumulate in `float64`
+
+`nansum` sets `dtype_sum = np.float64` for `kind == &quot;m&quot;`, so every `timedelta64` sum loses precision above `2**53`. A *single representable value* does not survive a round trip:
+
+```python
+Series([Timedelta.min]).sum()
+# NaT                       &lt;- should be Timedelta.min
+
+Series([Timedelta(2**62 + 1, &quot;ns&quot;), Timedelta(-(2**62), &quot;ns&quot;)]).sum()
+# Timedelta(&#x27;0 days&#x27;)       &lt;- should be 1 ns
+
+Series([Timedelta(2**53 + 1, &quot;ns&quot;), Timedelta(0, &quot;ns&quot;)]).sum()._value
+# 9007199254740992          &lt;- should be 9007199254740993
+```
+
+The existing `np.fabs(result) &gt; lib.i8max` guard in `_wrap_results` cannot catch a sum of exactly `int64.min`, because `fabs(-2**63)` and `float(i8max)` are the *same* `float64`.
+
+### 2c. `Series.cumsum` / `DataFrame.cumsum` have no overflow check at all
+
+`_cum_func` runs `np.cumsum` straight on the `i8` view, so a running total past the bounds **wraps silently** to an unrelated value:
+
+```python
+Series([Timedelta.max] * 2).cumsum()
+# [Timedelta(&#x27;106751 days 23:47:16.854775807&#x27;), Timedelta(&#x27;-1 days +23:59:59.999999998&#x27;)]
+
+Series([Timedelta(2**62, &quot;ns&quot;)] * 3).cumsum()
+# [Timedelta(&#x27;53375 days ...&#x27;), NaT, Timedelta(&#x27;-53376 days ...&#x27;)]
+```
+
+---
+
+## Expected behaviour
+
+For (1): reject the sentinel rather than returning `NaT`, in both the scalar and vectorized paths, and replace the bare `assert` with a real exception carrying a message.
+
+Worth deciding explicitly: the scalar `Timedelta` add/sub path should probably raise `OverflowError` rather than `OutOfBoundsTimedelta`, since `OutOfBoundsTimedelta` is a `ValueError` subclass and so would *not* actually make the scalar and array paths agree — which is the point of the change.
+
+For (2): compute exactly in `int64` and raise on genuine overflow, instead of round-tripping through `float64`.
+
+## Not covered</pre></section>
+</main>
+<footer><p>Dijana daripada fail yang dikomit dalam eval/results/. Apache-2.0. Nama pelapor tidak dipaparkan.</p></footer>
+</body>
+</html>

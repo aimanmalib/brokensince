@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#70748 · BrokenSince</title>
+<meta name="description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../ms/">BrokenSince</a>
+<a class="lang" href="../../case/70748.html" hreflang="en">English</a></header>
+<main>
+<p class="back"><a href="../">Semua kes</a></p><h1><span class="num">#70748</span> BUG: describe() raises for numeric ExtensionArrays whose scalars can&#x27;t be cast to float (e.g. pint-pandas)</h1><p><a href="https://github.com/pandas-dev/pandas/issues/70748" rel="noopener">Buka isu di GitHub</a></p><section class="arm-run"><h2>SIE + Claude: dihasilkan semula</h2><p class="proof">Gagal pada 3.0.1 dengan ralat dilaporkan. Gagal pada setiap keluaran yang diuji hingga 2.2.3.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.1</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">46280 token input / 5599 output, 6 giliran, 94.0 s.</p><h3>Ujian yang gagal</h3><pre><code>import numpy as np
+import pandas as pd
+from pandas.api.extensions import ExtensionDtype, register_extension_dtype
+from pandas.core.arrays import ExtensionArray
+
+
+class Q:
+    def __init__(self, v):
+        self.v = float(v)
+
+    def __float__(self):
+        raise ValueError(&quot;cannot convert Quantity with units to float&quot;)
+
+    def __lt__(self, o):
+        return self.v &lt; o.v
+
+    def __eq__(self, o):
+        return isinstance(o, Q) and self.v == o.v
+
+    def __hash__(self):
+        return hash(self.v)
+
+
+@register_extension_dtype
+class QDtype(ExtensionDtype):
+    name = &quot;qty&quot;
+    type = Q
+    na_value = np.nan
+
+    @classmethod
+    def construct_array_type(cls):
+        return QArray
+
+    @property
+    def _is_numeric(self):
+        return True
+
+
+class QArray(ExtensionArray):
+    def __init__(self, vals):
+        d = np.empty(len(vals), dtype=object)
+        for i, v in enumerate(vals):
+            d[i] = v if isinstance(v, Q) else Q(v)
+        self._d = d
+
+    @classmethod
+    def _from_sequence(cls, scalars, *, dtype=None, copy=False):
+        return cls(list(scalars))
+
+    @property
+    def dtype(self):
+        return QDtype()
+
+    def __len__(self):
+        return len(self._d)
+
+    def __getitem__(self, i):
+        if isinstance(i, (int, np.integer)):
+            return self._d[i]
+        return QArray(list(self._d[i]))
+
+    def isna(self):
+        return np.zeros(len(self), dtype=bool)
+
+    def take(self, idx, allow_fill=False, fill_value=None):
+        return QArray(list(self._d[np.asarray(idx)]))
+
+    def copy(self):
+        return QArray(list(self._d))
+
+    @classmethod
+    def _concat_same_type(cls, to_concat):
+        return cls([v for x in to_concat for v in x._d])
+
+    def _reduce(self, name, *, skipna=True, keepdims=False, **kw):
+        vals = [q.v for q in self._d]
+        fn = {&quot;mean&quot;: np.mean, &quot;std&quot;: lambda x: np.std(x, ddof=1),
+              &quot;min&quot;: np.min, &quot;max&quot;: np.max, &quot;median&quot;: np.median}[name]
+        return Q(fn(vals))
+
+    def _quantile(self, qs, interpolation):
+        vals = [q.v for q in self._d]
+        return QArray([Q(np.quantile(vals, q)) for q in qs])
+
+
+def test_describe_ea():
+    s = pd.Series(QArray([1.0, 2.0, 3.0]))
+    s.describe()
+</code></pre><h3>Penjelasan ejen</h3><p>pint-pandas isn&#x27;t installed in the sandbox, so I used a stand-in numeric ExtensionArray. Its reductions (mean/std/min/max/quantile) return a scalar object that can&#x27;t be cast to float, as pint.Quantity can&#x27;t be with units. On pandas 3.0.1, Series.describe() fails in describe_numeric_1d. It builds Series(d, dtype=Float64Dtype()) for every non-Arrow EA, and that cast raises ValueError. The failure is the same forced Float64 cast as in the report. It is not the exact pint traceback, and I did not run it against real pint-pandas.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the report. I reproduced the failure on 3.0.1 with a minimal numeric ExtensionArray whose reductions return non-float-castable scalars, standing in for pint-pandas. describe_numeric_1d forces dtype=Float64Dtype() for every non-Arrow ExtensionDtype, so the final Series construction raises. One possible fix is to keep the Float64 cast only for masked numeric dtypes and otherwise fall back to dtype=None (object output), as is already done for Arrow timedeltas. A PR with a test would be welcome.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.1</code></td><td>ya</td><td>gagal kerana sebab lain</td><td class="num">5.65</td></tr><tr class="ok"><td><code>run_test</code> <code>3.0.1</code></td><td>ya</td><td>gagal kerana sebab lain</td><td class="num">5.87</td></tr><tr class="ok"><td><code>run_test</code> <code>3.0.1</code></td><td>ya</td><td>gagal kerana sebab lain</td><td class="num">5.47</td></tr><tr class="ok"><td><code>run_test</code> <code>3.0.1</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">5.51</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>dihasilkan semula</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>ya</td><td>broken_before_range</td><td class="num">22.77</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude sahaja: dihasilkan semula</h2><p class="proof">Gagal pada 3.0.1 dengan ralat dilaporkan. Gagal pada setiap keluaran yang diuji hingga 2.2.3.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.1</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">16352 token input / 2936 output, 3 giliran, 45.0 s.</p><h3>Ujian yang gagal</h3><pre><code>import numpy as np
+import pandas as pd
+from pandas.api.extensions import ExtensionArray, ExtensionDtype
+
+
+class Q:
+    def __init__(self, v):
+        self.v = v
+
+    def __float__(self):
+        raise TypeError(&quot;cannot convert&quot;)
+
+    def __len__(self):
+        return 1
+
+    def __getitem__(self, i):
+        return self.v
+
+    def __repr__(self):
+        return f&quot;{self.v} meter&quot;
+
+
+class UDtype(ExtensionDtype):
+    name = &quot;u&quot;
+    type = Q
+    _is_numeric = True
+
+    @classmethod
+    def construct_array_type(cls):
+        return UArray
+
+
+class UArray(ExtensionArray):
+    def __init__(self, data):
+        self._d = np.asarray(data, dtype=float)
+
+    @classmethod
+    def _from_sequence(cls, scalars, *, dtype=None, copy=False):
+        return cls([float(getattr(x, &quot;v&quot;, x)) for x in scalars])
+
+    @property
+    def dtype(self):
+        return UDtype()
+
+    def __len__(self):
+        return len(self._d)
+
+    def __getitem__(self, i):
+        if isinstance(i, (int, np.integer)):
+            return Q(self._d[i])
+        return UArray(self._d[i])
+
+    def isna(self):
+        return np.isnan(self._d)
+
+    def take(self, indices, allow_fill=False, fill_value=None):
+        return UArray(self._d.take(indices))
+
+    def copy(self):
+        return UArray(self._d.copy())
+
+    @classmethod
+    def _concat_same_type(cls, to_concat):
+        return cls(np.concatenate([x._d for x in to_concat]))
+
+    def _reduce(self, name, *, skipna=True, keepdims=False, **kw):
+        if name == &quot;count&quot;:
+            return len(self._d)
+        r = Q(getattr(np, name)(self._d))
+        return type(self)([r.v]) if keepdims else r
+
+    def _quantile(self, qs, interpolation):
+        return UArray(np.quantile(self._d, qs, method=interpolation))
+
+    def to_numpy(self, dtype=None, copy=False, na_value=None):
+        return np.array([Q(x) for x in self._d], dtype=object)
+
+
+def test_describe_non_float_ea():
+    s = pd.Series(UArray([1.0, 2.0, 3.0]))
+    res = s.describe()
+    assert len(res) == 8
+</code></pre><h3>Penjelasan ejen</h3><p>Reproduced on pandas 3.0.1 without pint, using a minimal numeric ExtensionArray whose reductions return non-float scalars. describe_numeric_1d forces Float64Dtype for every non-Arrow EA, so Series(d, dtype=Float64Dtype()) raises ValueError (&quot;setting an array element with a sequence&quot;) in _coerce_to_data_and_mask. This is the same failure the report shows.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the detailed report. I reproduced this on 3.0.1 with a minimal numeric ExtensionArray whose reductions return non-float scalars. describe_numeric_1d forces Float64Dtype for every non-Arrow ExtensionDtype, and that cast fails. Restricting Float64Dtype to masked dtypes (your option 1) and using dtype=None for other EAs looks reasonable. A PR would be welcome.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.1</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">5.5</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>dihasilkan semula</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>ya</td><td>broken_before_range</td><td class="num">10.57</td></tr></tbody></table></div></section><section><h2>Apa yang SIE ekstrak</h2><p class="note">Rekod bertaip daripada SIE Extract; regex menang untuk longgokan versi. Keyakinan 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Medan</th><th scope="col">Nilai</th><th scope="col">Sumber</th><th scope="col">Keyakinan</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>3.0.1</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.13.5</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.4.2</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">pyarrow_version</th><td>23.0.1</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Windows</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">error_type</th><td>ValueError</td><td>regex</td><td class="num"><span class="conf" style="--c:0.70">0.7</span></td></tr><tr><th scope="row">error_message</th><td>setting an array element with a sequence.</td><td>regex</td><td class="num"><span class="conf" style="--c:0.70">0.7</span></td></tr><tr><th scope="row">api_names</th><td>describe</td><td></td><td></td></tr></tbody></table></div><h3>Keputusan SIE</h3><p>Jenis bug; contoh self_contained; regresi False (p = 0.389).</p></section><section><h2>Isu lebih awal yang paling hampir (SIE Encode + Score; ejen memutuskan sama ada ia pepijat yang sama)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/63404">#63404</a> BUG: `Series([], dtype=&quot;datetime/timedelta64[non-nano]&quot;).quantile()` raises instead of returning NaT <span class="note">cosine 0.678</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/61866">#61866</a> BUG:  Operations not implemented for non-1D ExtensionArrays  <span class="note">cosine 0.686</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/69436">#69436</a> BUG: Series arithmetic ops with PyArrow dtypes and scalars can upcast <span class="note">cosine 0.677</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/64280">#64280</a> BUG: pandas.array accepts multidimensional arguments <span class="note">cosine 0.709</span></li></ul></section><section><h2>Laporan seperti ditulis</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+- [x] I have confirmed this bug exists on the latest version of pandas (3.0.1).
+- [x] I have confirmed this bug exists on the main branch of pandas (the relevant code in `pandas/core/methods/describe.py` is unchanged on main).
+
+### Reproducible Example
+
+```python
+import pandas as pd
+import pint_pandas  # registers the &quot;pint[...]&quot; ExtensionDtype
+
+s = pd.Series([1.0, 2.0, 3.0], dtype=&quot;pint[m]&quot;)
+s.describe()
+```
+
+```
+pint.errors.DimensionalityError: Cannot convert from &#x27;meter&#x27; to &#x27;dimensionless&#x27;
+
+The above exception was the direct cause of the following exception:
+...
+  File &quot;.../pandas/core/methods/describe.py&quot;, line 267, in describe_numeric_1d
+    return Series(d, index=stat_index, name=series.name, dtype=dtype)
+  ...
+  File &quot;.../pandas/core/arrays/numeric.py&quot;, line 164, in _coerce_to_data_and_mask
+    values = np.asarray(values)
+ValueError: setting an array element with a sequence.
+```
+
+`DataFrame.describe()` fails the same way for any frame with a pint column.
+
+### Issue Description
+
+`describe_numeric_1d` collects `[count, mean, std, min, *quantiles, max]` and then forces the result dtype. Every non-Arrow `ExtensionDtype` gets `Float64Dtype()` (added for GH#48340 / GH#48778):
+
+```python
+if isinstance(series.dtype, ExtensionDtype):
+    if isinstance(series.dtype, ArrowDtype):
+        ...
+    else:
+        dtype = Float64Dtype()
+```
+
+That fits the masked numeric dtypes (`Int64`, `Float32`, …). It doesn&#x27;t fit third-party numeric EAs whose reductions return non-float scalars. For pint-pandas, `mean`, `std`, `min` and so on return `pint.Quantity` objects, and `count` is a plain int. pint refuses to convert a Quantity with units to a bare float, so `describe()` raises. Stripping the units to make the cast succeed would silently lose information.
+
+pandas already has a carve-out for the same situation: Arrow timedeltas use `dtype=None` and so get object output (GH#53001).
+
+### Expected Behavior
+
+`describe()` should return a result instead of raising. For example, with `dtype=None` in `describe_numeric_1d` the result would be:
+
+```
+count            3
+mean     2.0 meter
+std      1.0 meter
+min      1.0 meter
+25%      1.5 meter
+50%      2.0 meter
+75%      2.5 meter
+max      3.0 meter
+dtype: object
+```
+
+Possible fixes:
+
+1. Use `Float64Dtype()` only for `BaseMaskedDtype`, and `dtype=None` (inference, so object here) for other extension dtypes.
+2. Try `Float64Dtype()` and fall back to `dtype=None` if the cast fails.
+3. Let the dtype choose: add an `ExtensionDtype` hook for the describe result dtype, defaulting to option 1&#x27;s behaviour.
+
+I&#x27;m happy to open a PR for option 1 (or whichever approach is preferred).
+
+### Installed Versions
+
+&lt;details&gt;
+
+```
+INSTALLED VERSIONS
+------------------
+commit                : e04b26f375035e5106cb913e47b6db612f4ebb11
+python                : 3.13.5
+python-bits           : 64
+OS                    : Windows
+OS-release            : 10
+Version               : 10.0.19045
+machine               : AMD64
+byteorder             : little
+LOCALE                : English_United Kingdom.1252
+
+pandas                : 3.0.1
+numpy                 : 2.4.2
+dateutil              : 2.9.0.post0
+pyarrow               : 23.0.1
+pint                  : 0.25.2
+pint-pandas           : 0.8.1.dev1+gfc51c5a3e
+```
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Dijana daripada fail yang dikomit dalam eval/results/. Apache-2.0. Nama pelapor tidak dipaparkan.</p></footer>
+</body>
+</html>

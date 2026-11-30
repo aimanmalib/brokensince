@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#64037 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../">BrokenSince</a>
+<a class="lang" href="../../ms/case/64037.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../">All cases</a></p><h1><span class="num">#64037</span> BUG: wrong type nan values series</h1><p><a href="https://github.com/pandas-dev/pandas/issues/64037" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude: not a bug</h2><p class="proof">Not proven by the harness. Not dated.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">11729 input / 1370 output tokens, 3 turns, 26.9 s.</p><h3>The failing test</h3><pre><code>import pandas as pd
+
+def test_iter():
+    s = pd.Series([&#x27;100A&#x27;, None, &#x27;300C&#x27;])
+    assert all(isinstance(x, str) for x in s)
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On 3.0.0, iterating a str-dtype Series yields str, float NaN, str; Int64 yields numpy.int64, pd.NA, numpy.int64. This is documented: a missing value is not an instance of the element type. The default str dtype uses NaN as its missing-value marker, and Int64 uses pd.NA. Nothing wrong is stored. The Series dtype describes the valid values only, and missing values are represented by a sentinel. My test asserting all elements are str fails only because it asks for missing values to be str, which pandas does not promise.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. This is expected behaviour rather than a bug. The dtype describes the non-missing values, and missing entries are represented by a sentinel: NaN for the default `str` dtype, and `pd.NA` for nullable dtypes such as `Int64`. Iterating therefore yields the sentinel for missing entries. Functions passed to `apply` or used in loops should check for missing values first, for example with `pd.isna(x)`, or use `Series.dropna()` or `Series.map(func, na_action=&quot;ignore&quot;)`. Closing as not a bug; please reopen if you think I have missed something.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.0</code></td><td>yes</td><td>fails (reported error)</td><td class="num">6.6</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>not a bug</td><td class="num">0</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude only: not a bug</h2><p class="proof">Not proven by the harness. Not dated.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">11238 input / 1109 output tokens, 3 turns, 17.3 s.</p><h3>The failing test</h3><pre><code>import pandas as pd
+
+def test_it():
+    s = pd.Series([&#x27;100A&#x27;, None, &#x27;300C&#x27;])
+    assert all(isinstance(x, str) for x in s)
+</code></pre><h3>Agent&#x27;s explanation</h3><p>The behaviour is real but documented. In pandas 3.0 the default string dtype (&quot;str&quot;) uses NaN as its missing-value marker, so iterating yields float nan for missing entries. Int64 uses pd.NA, which is not an int. A missing-value marker is not an element of the dtype&#x27;s value type. The same holds for the Int64 case. Iterating over a Series returns scalars, and missing ones are the dtype&#x27;s NA sentinel.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. This is expected behaviour in 3.0. The default `str` dtype uses `NaN` as its missing-value marker (see the 3.0 migration guide on the string dtype). Nullable dtypes such as Int64 use `pd.NA`. Missing entries therefore aren&#x27;t instances of the element type, in iteration or in `apply`. To handle them, check with `pd.isna(x)` or use `Series.map(func, na_action=&quot;ignore&quot;)`. Closing as not a bug, but feel free to follow up if the docs could be clearer.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.0</code></td><td>yes</td><td>fails (reported error)</td><td class="num">4.81</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>not a bug</td><td class="num">0</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>3.0.0</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.13.5</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.4.1</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Linux</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">error_message</th><td>wrong type nan values series</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">api_names</th><td>Series, apply</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example self_contained; regression False (p = 0.298).</p></section><section><h2>Closest earlier issues (SIE Encode + Score; the agent decides if one is the same bug)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/63255">#63255</a> BUG: `pd.Series.where` incorrectly casts `&lt;NA&gt;` to float `NaN` <span class="note">cosine 0.76</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63732">#63732</a> BUG: Inconsistent NaN detection based on Series dtype, to_numeric dtype_backend, None vs np.nan, strings in orig list <span class="note">cosine 0.75</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/61856">#61856</a> BUG: Inconsistent .values NA/NaN <span class="note">cosine 0.777</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/61915">#61915</a> BUG: Cannot interpret string dtype as a valid data type <span class="note">cosine 0.73</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/62196">#62196</a> BUG: divmod(pd.NA, s) returns single Series instead of tuple <span class="note">cosine 0.73</span></li></ul></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [ ] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import pandas as pd 
+
+
+serie = pd.Series([&#x27;100A&#x27;, None, &#x27;300C&#x27;])
+print(serie)
+
+for s in serie:
+    print(f&quot;Processing: {s}&quot;)
+    print(f&quot;{type(s)=}&quot;)
+
+import pandas as pd 
+
+
+serie = pd.Series([1, None, 3], dtype=&quot;Int64&quot;)
+print(serie)
+
+for s in serie:
+    print(f&quot;Processing: {s}&quot;)
+    print(f&quot;{type(s)=}&quot;)
+```
+
+### Issue Description
+
+Since 3.0.0, series claim to have a type, but when you iterate on the series, you fiind a different type.
+
+### Expected Behavior
+
+I would like to have every eleemnt of a serie of the same dtype. 
+
+For example if I use a function with apply and it cannot apply for float but only to strings, I get a problem.
+
+### Installed Versions
+
+&lt;details&gt;
+
+INSTALLED VERSIONS
+------------------
+commit                : 366ccdfcd8ed1e5543bfb6d4ee0c9bc519898670
+python                : 3.13.5
+python-bits           : 64
+OS                    : Linux
+OS-release            : 5.14.0-592.el9.x86_64
+Version               : #1 SMP PREEMPT_DYNAMIC Fri Jun 6 09:58:38 UTC 2025
+machine               : x86_64
+processor             : x86_64
+byteorder             : little
+LC_ALL                : None
+LANG                  : en_CA.UTF-8
+LOCALE                : en_CA.UTF-8
+
+pandas                : 3.0.0
+numpy                 : 2.4.1
+dateutil              : 2.9.0.post0
+pip                   : 25.1.1
+Cython                : None
+sphinx                : None
+IPython               : 9.9.0
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : None
+bottleneck            : None
+fastparquet           : None
+fsspec                : None
+html5lib              : None
+hypothesis            : None
+gcsfs                 : None
+jinja2                : None
+lxml.etree            : None
+matplotlib            : 3.10.8
+numba                 : None
+numexpr               : None
+odfpy                 : None
+openpyxl              : 3.1.5
+psycopg2              : None
+pymysql               : None
+pyarrow               : None
+pyiceberg             : None
+pyreadstat            : None
+pytest                : 9.0.2
+python-calamine       : None
+pytz                  : 2025.2
+pyxlsb                : None
+s3fs                  : None
+scipy                 : None
+sqlalchemy            : None
+tables                : None
+tabulate              : None
+xarray                : None
+xlrd                  : None
+xlsxwriter            : None
+zstandard             : None
+qtpy                  : None
+pyqt5                 : None
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

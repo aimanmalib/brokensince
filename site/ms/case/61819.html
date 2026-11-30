@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#61819 · BrokenSince</title>
+<meta name="description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../ms/">BrokenSince</a>
+<a class="lang" href="../../case/61819.html" hreflang="en">English</a></header>
+<main>
+<p class="back"><a href="../">Semua kes</a></p><h1><span class="num">#61819</span> BUG: Series created from pre-2.1 legacy pickles lose their names during .copy operations</h1><p><a href="https://github.com/pandas-dev/pandas/issues/61819" rel="noopener">Buka isu di GitHub</a></p><section class="arm-run"><h2>SIE + Claude: dihasilkan semula</h2><p class="proof">Terbukti: gagal pada 2.3.0 dengan ralat dilaporkan, lulus pada 3.1.0. Gagal pada setiap keluaran yang diuji hingga 2.2.3.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell fail"><span class="v">2.3.0</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.1.0</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">13931 token input / 1600 output, 3 giliran, 48.1 s.</p><h3>Ujian yang gagal</h3><pre><code>import pandas as pd
+import pandas._testing as tm
+
+
+def test_legacy_state_copy_keeps_name():
+    ser0 = pd.Series([&quot;a&quot;], name=&quot;hi&quot;)
+    state = ser0.__getstate__()
+    # legacy (&lt;2.1) pickles stored the name under &quot;name&quot; rather than &quot;_name&quot;
+    state = dict(state)
+    state[&quot;_metadata&quot;] = [&quot;name&quot;]
+    state[&quot;name&quot;] = state.pop(&quot;_name&quot;, &quot;hi&quot;)
+    ser = pd.Series.__new__(pd.Series)
+    ser.__setstate__(state)
+    tm.assert_series_equal(ser, ser0)
+    tm.assert_series_equal(ser, ser.copy())
+</code></pre><h3>Penjelasan ejen</h3><p>Simulated a pre-2.1 pickle state (name stored under &quot;name&quot;, _metadata=[&quot;name&quot;]) and restored it via __setstate__ on 2.3.0. The Series equals the original, but .copy() drops the name (None). Fails with AssertionError on 2.3.0 as reported. Likely cause: the legacy state sets &quot;name&quot; in __dict__, shadowing the property, so _name is never set. The earlier issue #61763 concerns StringDtype unpickling, which is a different bug.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the report. We reproduced this on 2.3.0 by restoring a pre-2.1 style pickle state (name stored as &quot;name&quot; instead of &quot;_name&quot;). The restored Series compares equal to the original, but .copy() drops the name. The legacy state appears not to populate _name in __setstate__. We&#x27;ll look into mapping the legacy &quot;name&quot; key to _name when unpickling.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>2.3.0</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">6.11</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>dihasilkan semula</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>ya</td><td>broken_before_range</td><td class="num">10.36</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude sahaja: dihasilkan semula</h2><p class="proof">Terbukti: gagal pada 2.3.0 dengan ralat dilaporkan, lulus pada 3.1.0. Gagal pada setiap keluaran yang diuji hingga 2.2.3.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell fail"><span class="v">2.3.0</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">3.1.0</span><span class="s" aria-label="lulus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">14098 token input / 1451 output, 3 giliran, 43.1 s.</p><h3>Ujian yang gagal</h3><pre><code>import pandas as pd
+
+def test_legacy_copy_keeps_name():
+    s = pd.Series([&#x27;a&#x27;], name=&#x27;hi&#x27;)
+    state = dict(s.__getstate__())
+    state.pop(&#x27;_name&#x27;, None)
+    state[&#x27;name&#x27;] = &#x27;hi&#x27;
+    state[&#x27;_metadata&#x27;] = [&#x27;name&#x27;]
+    ser = pd.Series.__new__(pd.Series)
+    ser.__setstate__(state)
+    assert ser.name == &#x27;hi&#x27;
+    assert ser.copy().name == &#x27;hi&#x27;
+</code></pre><h3>Penjelasan ejen</h3><p>Simulated a pre-2.1 pickle state (name stored under &#x27;name&#x27;, _metadata=[&#x27;name&#x27;]) and restored it via __setstate__. The Series shows name &#x27;hi&#x27;, but .copy() returns a Series with name None on 2.3.0 (AssertionError). The cause is that the legacy _metadata overrides the instance&#x27;s _metadata, so __finalize__ copies &#x27;name&#x27; instead of &#x27;_name&#x27;.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the report. We reproduced this on 2.3.0 by restoring a Series from a legacy-style pickle state (name stored as &#x27;name&#x27;, _metadata=[&#x27;name&#x27;]). The name is lost on .copy(). Our guess is that the legacy _metadata is restored on the instance, so __finalize__ no longer propagates _name. A fix could remap the legacy &#x27;name&#x27; to &#x27;_name&#x27; in __setstate__. A PR is welcome.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>2.3.0</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">5.3</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>dihasilkan semula</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>ya</td><td>broken_before_range</td><td class="num">10.04</td></tr></tbody></table></div></section><section><h2>Apa yang SIE ekstrak</h2><p class="note">Rekod bertaip daripada SIE Extract; regex menang untuk longgokan versi. Keyakinan 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Medan</th><th scope="col">Nilai</th><th scope="col">Sumber</th><th scope="col">Keyakinan</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>2.3.0</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.11.12</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.2.6</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">pyarrow_version</th><td>19.0.1</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Windows</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">expected</th><td>unpickled Series</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">api_names</th><td>Series, assert_series_equal, copy, read_pickle, to_pickle</td><td></td><td></td></tr></tbody></table></div><h3>Keputusan SIE</h3><p>Jenis bug; contoh self_contained; regresi False (p = 0.488).</p></section><section><h2>Isu lebih awal yang paling hampir (SIE Encode + Score; ejen memutuskan sama ada ia pepijat yang sama)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/61763">#61763</a> BUG: StringDtype objects from pandas &lt;2.3.0 cannot be reliably unpickled in 2.3.0. <span class="note">cosine 0.687</span></li></ul></section><section><h2>Laporan seperti ditulis</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+On pandas &lt; 2.1 (e.g. 1.5.3, 2.0.3):
+
+```python3
+
+import pandas as pd
+pd.Series([&#x27;a&#x27;], name=&#x27;hi&#x27;).to_pickle(&#x27;G:/temp/test.pkl&#x27;)
+```
+
+On pandas 2.3.0 and main:
+
+```python3
+import pandas as pd
+ser = pd.read_pickle(&#x27;G:/temp/test.pkl&#x27;)        # appears to work
+ser2 = pd.Series([&#x27;a&#x27;], name=&#x27;hi&#x27;)              # works
+pd.testing.assert_series_equal(ser, ser2)       # works
+pd.testing.assert_series_equal(ser, ser.copy()) # Attribute &quot;name&quot; are different
+```
+
+### Issue Description
+
+In doing a migration from 1.5.3 to the 2.x series we hit an issue where copying an unpickled Series drops its name (the actual operation was a `.reindex_like`, which called `.copy` under the hood). The bug begins with the pandas 2.1 series; I believe this may have been introduced in #51784 when the Series metadata was changed from name to _name.
+
+### Expected Behavior
+
+It seems like an unpickled Series and its copy should be equal in all attributes, since that&#x27;s what .copy does. However anything which does a copy (including implicit copies, such as calling `.reindex()`) currently causes the name to be dropped inadvertently.
+
+Now I&#x27;m not sure to what extent `read_pickle` guarantees that all actions on an unpickled legacy object work the same way on a newly-created object. That said, one reason this may be worth fixing is that the problem seems to persist in new versions, i.e. rewriting the pickle with the new version directly doesn&#x27;t mitigate the problem:
+
+```python3
+# using version 2.3.0
+# read legacy pickle
+ser = pd.read_pickle(&#x27;G:/temp/test.pkl&#x27;)
+# write out new pickle of the object
+ser.to_pickle(&#x27;G:/temp/ser_copy.pkl&#x27;)
+# read in new pickle
+ser_copy = pd.read_pickle(&#x27;G:/temp/ser_copy.pkl&#x27;)
+pd.testing.assert_series_equal(ser, ser_copy)             # works
+pd.testing.assert_series_equal(ser_copy, ser_copy.copy()) # fails, even though ser_copy is read in from a pickle created in 2.3.0)
+```
+
+And of course obviously calling ser.copy() to get a new pandas 2.3 object also does not work.
+
+Thus it seems the only workaround to:
+1) Read in the legacy pickle
+2) Serialize the legacy pickle to some other format
+3) Deserialize the other format
+4) Serialize the newly-created object as a replacement pickle
+
+
+### Installed Versions
+
+&lt;details&gt;
+
+INSTALLED VERSIONS
+------------------
+
+commit                : 2cc37625532045f4ac55b27176454bbbc9baf213
+python                : 3.11.12
+python-bits           : 64
+OS                    : Windows
+OS-release            : 10
+Version               : 10.0.19045
+machine               : AMD64
+processor             : Intel64 Family 6 Model 158 Stepping 10, GenuineIntel
+byteorder             : little
+LC_ALL                : None
+LANG                  : None
+LOCALE                : English_United States.1252
+
+pandas                : 2.3.0
+numpy                 : 2.2.6
+pytz                  : 2025.2
+dateutil              : 2.9.0.post0
+pip                   : 25.1.1
+Cython                : None
+sphinx                : None
+IPython               : 9.3.0
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : 4.13.4
+blosc                 : None
+bottleneck            : 1.5.0
+dataframe-api-compat  : None
+fastparquet           : None
+fsspec                : 2025.5.1
+html5lib              : None
+hypothesis            : None
+gcsfs                 : None
+jinja2                : 3.1.6
+lxml.etree            : 5.4.0
+matplotlib            : 3.10.3
+numba                 : 0.61.2+0.g1e70d8ceb.dirty
+numexpr               : 2.10.2
+odfpy                 : None
+openpyxl              : 3.1.5
+pandas_gbq            : None
+psycopg2              : None
+pymysql               : None
+pyarrow               : 19.0.1
+pyreadstat            : None
+pytest                : 8.4.1
+python-calamine       : None
+pyxlsb                : None
+s3fs                  : 2025.5.1
+scipy                 : 1.15.2
+sqlalchemy            : 2.0.41
+tables                : None
+tabulate              : 0.9.0
+xarray                : 2025.6.1
+xlrd                  : None
+xlsxwriter            : 3.2.5
+zstandard             : 0.23.0
+tzdata                : 2025.2
+qtpy                  : None
+pyqt5                 : None
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Dijana daripada fail yang dikomit dalam eval/results/. Apache-2.0. Nama pelapor tidak dipaparkan.</p></footer>
+</body>
+</html>

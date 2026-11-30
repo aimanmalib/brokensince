@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#64044 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../">BrokenSince</a>
+<a class="lang" href="../../ms/case/64044.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../">All cases</a></p><h1><span class="num">#64044</span> BUG: pd.to_timedelta unit inconsistently handled</h1><p><a href="https://github.com/pandas-dev/pandas/issues/64044" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude: reproduced</h2><p class="proof">Proven: fails on 3.0.0 with the reported error, passes on 3.0.1. Broken since 3.0.0; 2.3.3 passes.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell pass"><span class="v">2.2.3</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">2.3.1</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell pass"><span class="v">2.3.2</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell pass"><span class="v">2.3.3</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell fail edge"><span class="v">3.0.0</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell pass"><span class="v">3.0.1</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">11956 input / 1385 output tokens, 3 turns, 72.5 s.</p><h3>The failing test</h3><pre><code>import pandas as pd
+import pandas._testing as tm
+
+
+def test_to_timedelta_unit_m_mixed():
+    result = pd.to_timedelta([0.5, 2], unit=&quot;m&quot;)
+    expected = pd.TimedeltaIndex([&quot;0 days 00:00:30&quot;, &quot;0 days 00:02:00&quot;])
+    tm.assert_index_equal(result, expected, exact=False)
+    assert (result.asi8 if result.dtype == &quot;m8[ns]&quot; else result.as_unit(&quot;ns&quot;).asi8).tolist() == [30_000_000_000, 120_000_000_000]
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 3.0.0, pd.to_timedelta([0.5, 2], unit=&quot;m&quot;) returns [&#x27;0 days 00:00:30&#x27;, &#x27;0 days 00:00:00.000000120&#x27;] instead of 30s and 2 minutes. The float 0.5 is converted correctly, but the 2 is treated as 120 ns, so the unit is applied inconsistently in a mixed float/int list. The test fails with an AssertionError on this release.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report! I reproduced this on 3.0.0. pd.to_timedelta([0.5, 2], unit=&quot;m&quot;) gives [&#x27;0 days 00:00:30&#x27;, &#x27;0 days 00:00:00.000000120&#x27;], where 2.3.3 gave 30s and 2 minutes. The 0.5 is scaled by the unit correctly, but the 2 is not, so it looks like a bug in the mixed float/int path. The single-element cases behave as expected. A fix and a test would be welcome.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.0</code></td><td>yes</td><td>fails (reported error)</td><td class="num">4.88</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_since</td><td class="num">41.56</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude only: reproduced</h2><p class="proof">Proven: fails on 3.0.0 with the reported error, passes on 3.0.1. Broken since 3.0.0; 2.3.3 passes.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell pass"><span class="v">2.2.3</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell pass"><span class="v">2.3.1</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell pass"><span class="v">2.3.2</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell pass"><span class="v">2.3.3</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell fail edge"><span class="v">3.0.0</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell pass"><span class="v">3.0.1</span><span class="s" aria-label="passes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">12203 input / 1096 output tokens, 3 turns, 75.9 s.</p><h3>The failing test</h3><pre><code>import pandas as pd
+
+
+def test_to_timedelta_mixed_float_int_unit_minutes():
+    result = pd.to_timedelta([0.5, 2], unit=&quot;m&quot;)
+    expected = pd.to_timedelta([&quot;0 days 00:00:30&quot;, &quot;0 days 00:02:00&quot;])
+    assert (result.as_unit(&quot;ns&quot;) == expected.as_unit(&quot;ns&quot;)).all()
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 3.0.0, pd.to_timedelta([0.5, 2], unit=&quot;m&quot;) gives 30s for 0.5 but 120 ns for 2, instead of 2 minutes. The test fails with an AssertionError at index 1 (120 != 120000000000 ns). I ran an equivalent test on 3.0.0 and it failed. I did not re-run the simplified version below. I did not run 2.3.3 either.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. I reproduced this on 3.0.0. pd.to_timedelta([0.5, 2], unit=&quot;m&quot;) returns 30 seconds for 0.5 but 120 nanoseconds for 2, where it should be 2 minutes. Each value gives the right result when converted on its own, so the problem appears when floats and ints are mixed in one list. A minimal test is attached.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.0</code></td><td>yes</td><td>fails (reported error)</td><td class="num">5.29</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_since</td><td class="num">47.17</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>3.1.0.dev0+111.gef8c35dcb0</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.12.3</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.4.2</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Darwin</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">error_message</th><td>pd.to_timedelta unit inconsistently handled</td><td>sie</td><td class="num"><span class="conf" style="--c:0.97">0.973</span></td></tr><tr><th scope="row">api_names</th><td>TimedeltaIndex, to_timedelta</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example self_contained; regression False (p = 0.342).</p></section><section><h2>Closest earlier issues (SIE Encode + Score; the agent decides if one is the same bug)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/62316">#62316</a> BUG: Inconsistent multiplication of bool times Timedelta <span class="note">cosine 0.657</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/64012">#64012</a> BUG: to_datetime does not recast units when passing a DatetimeIndex <span class="note">cosine 0.655</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63236">#63236</a> BUG/API: to_json with non-nano TimedeltaIndex <span class="note">cosine 0.67</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63272">#63272</a> BUG: pd.to_datetime behaves strange (unexpected change to ns precision) <span class="note">cosine 0.692</span></li></ul></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import pandas as pd
+print(pd.__version__)
+print(pd.to_timedelta([0.5, 2], unit=&quot;m&quot;))
+print(pd.to_timedelta([0.5], unit=&quot;m&quot;))
+print(pd.to_timedelta([2], unit=&quot;m&quot;))
+```
+
+### Issue Description
+
+In the latest version, the unit argument of `pd.to_timedelta` seems to be inconsistently handled.
+When I pass 0.5 and 2 with unit =&#x27;m&#x27;  together I get 30 seconds and 120 nanos.
+When I pass 0.5 alone with unit = &#x27;m&#x27;  I get 30 seconds.
+When I pass 2 alone with unit =&#x27;m&#x27; I get 2 minutes.
+
+### Expected Behavior
+
+Using version 2.3.3 of `pandas`, get the expected result:
+```
+TimedeltaIndex([&#x27;0 days 00:00:30&#x27;, &#x27;0 days 00:02:00&#x27;], dtype=&#x27;timedelta64[ns]&#x27;, freq=None)
+TimedeltaIndex([&#x27;0 days 00:00:30&#x27;], dtype=&#x27;timedelta64[ns]&#x27;, freq=None)
+TimedeltaIndex([&#x27;0 days 00:02:00&#x27;], dtype=&#x27;timedelta64[ns]&#x27;, freq=None)
+```
+
+
+### Installed Versions
+
+&lt;details&gt;
+
+INSTALLED VERSIONS
+------------------
+commit                : ef8c35dcb05b8ee2ca357ce087c618f1c237647f
+python                : 3.12.3
+python-bits           : 64
+OS                    : Darwin
+OS-release            : 24.6.0
+Version               : Darwin Kernel Version 24.6.0: Mon Jul 14 11:30:40 PDT 2025; root:xnu-11417.140.69~1/RELEASE_ARM64_T6041
+machine               : arm64
+processor             : arm
+byteorder             : little
+LC_ALL                : None
+LANG                  : None
+LOCALE                : en_US.UTF-8
+pandas                : 3.1.0.dev0+111.gef8c35dcb0
+numpy                 : 2.4.2
+dateutil              : 2.9.0.post0
+pip                   : 25.1.1
+Cython                : None
+sphinx                : None
+IPython               : None
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : None
+bottleneck            : None
+fastparquet           : None
+fsspec                : None
+html5lib              : None
+hypothesis            : None
+gcsfs                 : None
+jinja2                : None
+lxml.etree            : None
+matplotlib            : None
+numba                 : None
+numexpr               : None
+odfpy                 : None
+openpyxl              : None
+psycopg2              : None
+pymysql               : None
+pyarrow               : None
+pyiceberg             : None
+pyreadstat            : None
+pytest                : None
+python-calamine       : None
+pytz                  : 2025.2
+pyxlsb                : None
+s3fs                  : None
+scipy                 : None
+sqlalchemy            : None
+tables                : None
+tabulate              : None
+xarray                : None
+xlrd                  : None
+xlsxwriter            : None
+zstandard             : None
+qtpy                  : None
+pyqt5                 : None
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

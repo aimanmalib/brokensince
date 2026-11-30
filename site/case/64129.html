@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#64129 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../">BrokenSince</a>
+<a class="lang" href="../../ms/case/64129.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../">All cases</a></p><h1><span class="num">#64129</span> BUG: unique().item() query no longer possible since unique() method no longer returns array</h1><p><a href="https://github.com/pandas-dev/pandas/issues/64129" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude: not a bug</h2><p class="proof">Not proven by the harness. Not dated.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">11993 input / 1647 output tokens, 3 turns, 30.4 s.</p><h3>The failing test</h3><pre><code>import pandas as pd
+
+def test_unique_item():
+    df = pd.DataFrame([{&quot;person&quot;: &quot;John&quot;, &quot;userName&quot;: &quot;Johnny1234&quot;}, {&quot;person&quot;: &quot;Jane&quot;, &quot;userName&quot;: &quot;Jane3&quot;}])
+    assert df.query(&quot;userName == &#x27;Johnny1234&#x27;&quot;)[&#x27;person&#x27;].unique().item() == &quot;John&quot;
+</code></pre><h3>Agent&#x27;s explanation</h3><p>The AttributeError reproduces on 3.0.0, but it is documented behaviour. Series.unique() returns a numpy ndarray or an ExtensionArray, never a Series. In 3.0 the default string dtype is the new &quot;str&quot; dtype, which is backed by an ExtensionArray (ArrowStringArray, or StringArray without pyarrow). Extension arrays have no .item(). Before 3.0 the object-dtype column returned an ndarray, which happened to have .item(). That worked only by accident of the dtype, and unique() itself did not change. The sandbox raised the same error with &#x27;StringArray&#x27;, since pyarrow was not installed there. Neither array type provides .item().</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. Series.unique() is documented to return an ndarray or an ExtensionArray, not a Series. In pandas 3.0 string columns use the new str dtype, which is backed by an ExtensionArray, and extension arrays have no .item(). Earlier object-dtype columns returned an ndarray, which does have .item(). That is why your code worked before. This is a consequence of the string dtype change, not a regression in unique(). Two alternatives that work: wrap the result as you did, pd.Series(...).item(), or use the Series directly with df.loc[df.userName == &#x27;Johnny1234&#x27;, &#x27;person&#x27;].item(), which raises ValueError unless exactly one row matches. For duplicate-removing semantics, .drop_duplicates().item() also works. Closing as not a bug unless maintainers want to add .item() to extension arrays as a feature request.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.0</code></td><td>yes</td><td>fails for another reason</td><td class="num">6.49</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>not a bug</td><td class="num">0</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude only: not a bug</h2><p class="proof">Not proven by the harness. Not dated.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">13242 input / 1781 output tokens, 4 turns, 25.3 s.</p><h3>The failing test</h3><pre><code>import pandas as pd
+
+def test_unique_item():
+    df = pd.DataFrame([{&quot;person&quot;: &quot;John&quot;, &quot;userName&quot;: &quot;Johnny1234&quot;}, {&quot;person&quot;: &quot;Jane&quot;, &quot;userName&quot;: &quot;Jane3&quot;}])
+    assert df.query(&quot;userName == &#x27;Johnny1234&#x27;&quot;)[&#x27;person&#x27;].unique().item() == &quot;John&quot;
+</code></pre><h3>Agent&#x27;s explanation</h3><p>The AttributeError happens on 3.0.0 and passes on 2.3.3. The cause is the new default string dtype in pandas 3.0. Series.unique() is documented to return a numpy ndarray or an ExtensionArray. With the string dtype it returns a string ExtensionArray, and ExtensionArray has no .item() method. unique() never returned a Series, and .item() only worked because object-dtype unique() returned an ndarray. The sandbox reported &quot;gagal_lain&quot; for my test, so it did not match the reported symptom. The sandbox ran a StringArray where the report shows ArrowStringArray. I did not write a passing &quot;reproduced&quot; test, because this is an intended API and dtype change and not a defect.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. In pandas 3.0 the default string dtype is `str`, so `Series.unique()` returns an ExtensionArray for string columns instead of a numpy object ndarray. `unique()` is documented to return &quot;ndarray or ExtensionArray&quot;, and ExtensionArrays don&#x27;t have `.item()`. It never returned a Series. `.item()` only worked before because object-dtype data gave an ndarray. A supported way to get the single value is `Series.squeeze()` or `Series.item()` on the filtered column, for example `df.query(...)[&#x27;person&#x27;].drop_duplicates().item()`, or wrap the array in a Series as you did. Adding `.item()` to ExtensionArray would be an API request and belongs in a separate feature issue. I suggest closing this as not a bug.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.0</code></td><td>yes</td><td>fails for another reason</td><td class="num">4.94</td></tr><tr class="ok"><td><code>run_test</code> <code>2.3.3</code></td><td>yes</td><td>passes</td><td class="num">5.23</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>not a bug</td><td class="num">0</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>3.0.0</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.12.4</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>1.26.4</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">pyarrow_version</th><td>18.0.0</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Linux</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">api_names</th><td>query</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example self_contained; regression False (p = 0.255).</p></section><section><h2>Closest earlier issues (SIE Encode + Score; the agent decides if one is the same bug)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/63876">#63876</a> BUG: AttributeError: &#x27;ArrowStringArray&#x27; object has no attribute &#x27;item&#x27; <span class="note">cosine 0.794</span></li></ul></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import pandas as pd
+pd.__version__
+# &#x27;3.0.0&#x27;
+df = pd.DataFrame([
+  {&quot;person&quot;: &quot;John&quot;, &quot;userName&quot;: &quot;Johnny1234&quot;}, 
+  {&quot;person&quot;: &quot;Jane&quot;, &quot;userName&quot;: &quot;Jane3&quot;}
+])
+person = df.query(&quot;userName == &#x27;Johnny1234&#x27;&quot;)[&#x27;person&#x27;].unique().item()
+
+# Traceback (most recent call last):
+#   File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+# AttributeError: &#x27;ArrowStringArray&#x27; object has no attribute &#x27;item
+```
+
+### Issue Description
+
+`unique` series method now returns array type rather than a series of unique items, breaking the use of .unique().item(), see discussions https://github.com/pandas-dev/pandas/issues/18262#issuecomment-546746982 and https://github.com/pandas-dev/pandas/issues/29250
+
+Previously the use of the method would allow one to query a column with the expectation that only one result was returned. If none or more were returned, .item() would return a value error. 
+
+The workaround for now is to do rewrap the array in a series object
+
+```
+person = pd.Series(df.query(&quot;userName == &#x27;Johnny1234&#x27;&quot;)[&#x27;person&#x27;].unique()).item()
+```
+
+### Expected Behavior
+
+We would expect the following response
+```
+# &#x27;John&#x27;
+```
+
+### Installed Versions
+
+&lt;details&gt;
+
+&lt;summary&gt;Installed Versions&lt;/summary&gt;
+
+```
+INSTALLED VERSIONS
+------------------
+commit                : 366ccdfcd8ed1e5543bfb6d4ee0c9bc519898670
+python                : 3.12.4
+python-bits           : 64
+OS                    : Linux
+OS-release            : 6.17.0-14-generic
+Version               : #14~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Thu Jan 15 15:52:10 UTC 2
+machine               : x86_64
+processor             : x86_64
+byteorder             : little
+LC_ALL                : None
+LANG                  : en_US.UTF-8
+LOCALE                : en_US.UTF-8
+
+pandas                : 3.0.0
+numpy                 : 1.26.4
+dateutil              : 2.8.2
+pip                   : 24.2
+Cython                : None
+sphinx                : 7.4.7
+IPython               : 8.29.0
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : 4.12.3
+bottleneck            : None
+fastparquet           : None
+fsspec                : None
+html5lib              : None
+hypothesis            : 6.116.0
+gcsfs                 : None
+jinja2                : None
+lxml.etree            : 5.3.0
+matplotlib            : None
+numba                 : None
+numexpr               : None
+odfpy                 : None
+openpyxl              : 3.1.5
+psycopg2              : None
+pymysql               : None
+pyarrow               : 18.0.0
+pyiceberg             : None
+pyreadstat            : None
+pytest                : 8.3.4
+python-calamine       : None
+pytz                  : 2024.2
+pyxlsb                : None
+s3fs                  : None
+scipy                 : None
+sqlalchemy            : 2.0.37
+tables                : None
+tabulate              : 0.9.0
+xarray                : None
+xlrd                  : 2.0.1
+xlsxwriter            : None
+zstandard             : 0.23.0
+qtpy                  : None
+pyqt5                 : None
+```
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>
