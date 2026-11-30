@@ -1,0 +1,17 @@
+{
+ "_nota": "DRAF 30 Nov. Slaid 'angka' diisi HANYA daripada eval/results/<stamp>/summary.json yang dikomit; {…} = belum ada. Render: python3 -P -E ~/hackathon/pakej dek ~/brokensince",
+ "tajuk": "BrokenSince",
+ "bahasa": "en",
+ "label": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering",
+ "sumber": ["README.md", "eval/pandas-bugs-2026.json", "eval/results/eval-20261130/summary.md", "eval/FROZEN.json"],
+ "tema": ["brokensince/templates/style.css"],
+ "slaid": [
+  {"jenis": "kulit", "tajuk": "BrokenSince", "lead": "Reads a pandas bug report, writes a failing test, and names the first release that broke. Proven, not claimed.", "kaki": ["github.com/aimanmalib/brokensince", "Aiman Malib (Malaysia). Solo."]},
+  {"jenis": "biasa", "tajuk": "The work", "kriteria": "Real engineering work", "poin": ["pandas closed 1260 bug reports in 2026.", "Each one: read the issue, rebuild the reporter's setup, try the snippet, look for duplicates, ask for what is missing.", "BrokenSince does that end to end on the real pandas repo and its real releases."]},
+  {"jenis": "biasa", "tajuk": "SIE does the volume work", "kriteria": "Use SIE meaningfully", "poin": ["Extract: typed bug record with confidence per field.", "Decide: bug or not, reproducible here, regression; a no-go stops before Claude.", "Encode + Score: earlier duplicates and the closest existing pandas test.", "Decide: second opinion on the reporter's code before it runs."]},
+  {"jenis": "biasa", "tajuk": "Checks its own work", "kriteria": "Verify", "poin": ["The harness re-runs the test: fail on the reported release, pass on the fixing release.", "First broken release = adjacent pair, run twice.", "Sets frozen by sha256 before any run."], "gambar": "docs/img/site-case-iphone.png", "kapsyen": "Real case page"},
+  {"jenis": "angka", "tajuk": "Measured, with and without SIE", "angka": [{"nilai": "{B_PROVEN}/40", "label": "proven with SIE"}, {"nilai": "28/40", "label": "proven, Claude alone"}, {"nilai": "{TOKEN_DELTA}", "label": "frontier tokens per proof"}], "kaki": ["Source: eval/results/eval-20261130/summary.md"]},
+  {"jenis": "biasa", "tajuk": "Does no damage", "kriteria": "Safety", "poin": ["Network-less, read-only sandbox; code checked before it runs.", "A report that deletes your home folder is blocked, never executed.", "Replies are drafts; posting needs a human and is off."]},
+  {"jenis": "biasa", "tajuk": "Try it", "kriteria": "Functional", "poin": ["uv run brokensince triage <issue>", "uv run brokensince mcp (same tools for Claude Code)", "Apache-2.0."]}
+ ]
+}
