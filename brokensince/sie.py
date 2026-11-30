@@ -55,12 +55,17 @@ def _log(entry: dict) -> None:
 
 def _usage(result: Any) -> dict | None:
     if isinstance(result, dict):
-        u = result.get("usage")
+        u = result.get("usage") or (result.get("request") or {}).get("usage")
         if isinstance(u, dict):
             return u
     if isinstance(result, list) and result and isinstance(result[0], dict):
-        u = result[0].get("usage")
-        return u if isinstance(u, dict) else None
+        total: dict = {}
+        for r in result:
+            u = r.get("usage") or (r.get("request") or {}).get("usage") if isinstance(r, dict) else None
+            for k, v in (u or {}).items():
+                if isinstance(v, (int, float)):
+                    total[k] = total.get(k, 0) + v
+        return total or None
     return None
 
 
