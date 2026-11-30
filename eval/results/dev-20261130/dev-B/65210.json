@@ -1,0 +1,237 @@
+{
+ "issue": 65210,
+ "url": "https://github.com/pandas-dev/pandas/issues/65210",
+ "title": "API: Index.take discards fill_value and raises unnecessarily",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65210-B-a4ad68",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "# Note: we discard fill_value and use self._na_value, only relevant\n#  in the case where allow_fill is True and fill_value is not None\ntaken = algos.take(\n    values, indices, allow_fill=allow_fill, fill_value=self._na_value\n)"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": {
+    "value": "ValueError",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "error_message": {
+    "value": "Unable to fill values because Index cannot contain NA",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "api_names": [
+    "Index",
+    "take"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1000,
+    "labels": 1000
+   },
+   "chars_total": 2077,
+   "usage": {
+    "input_tokens": 298,
+    "credits_charged": 6,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "6.000000"
+   },
+   "entities": [
+    {
+     "text": "Index.take",
+     "label": "pandas function or method",
+     "score": 0.756
+    },
+    {
+     "text": "Index.take",
+     "label": "pandas function or method",
+     "score": 0.763
+    },
+    {
+     "text": "pd.Index",
+     "label": "pandas function or method",
+     "score": 0.732
+    },
+    {
+     "text": "ValueError",
+     "label": "exception name",
+     "score": 0.972
+    },
+    {
+     "text": "Index.take",
+     "label": "pandas function or method",
+     "score": 0.736
+    },
+    {
+     "text": "Index.take",
+     "label": "pandas function or method",
+     "score": 0.756
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.865,
+     "enhancement": 0.027,
+     "usage_question": 0.046,
+     "docs": 0.044,
+     "performance": 0.018
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.511,
+     "needs_file": 0.262,
+     "needs_network": 0.056,
+     "platform_specific": 0.092,
+     "needs_gui": 0.08
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.292
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [
+   {
+    "number": 64047,
+    "title": "BUG: Reindexing with fill_value",
+    "state": "closed",
+    "cosine": 0.644,
+    "rerank": 0.126
+   },
+   {
+    "number": 62448,
+    "title": "BUG: NumpyEA[uint8].take([-1], allow_fill=True) nonsense result",
+    "state": "closed",
+    "cosine": 0.624,
+    "rerank": 0.089
+   },
+   {
+    "number": 63189,
+    "title": "DOC: `Index.take` can have `axis=\"index\"`, in contrast to the claims `int` and `always 0`",
+    "state": "closed",
+    "cosine": 0.663,
+    "rerank": 0.067
+   },
+   {
+    "number": 63993,
+    "title": "BUG: `DataFrame.reindex` with multiple `columns` and a string `fill_value` raises `AssertionError` with `3.0.0`",
+    "state": "closed",
+    "cosine": 0.64,
+    "rerank": 0.017
+   },
+   {
+    "number": 62704,
+    "title": "ENH: Prevent filling in `unstack()`",
+    "state": "open",
+    "cosine": 0.618,
+    "rerank": 0.002
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/indexes/multi/test_take.py",
+    "name": "test_take_fill_value",
+    "score": 0.998,
+    "source": "def test_take_fill_value():\n    # GH 12631\n    vals = [[\"A\", \"B\"], [pd.Timestamp(\"2011-01-01\"), pd.Timestamp(\"2011-01-02\")]]\n    idx = pd.MultiIndex.from_product(vals, names=[\"str\", \"dt\"])\n\n    result = idx.take(np.array([1, 0, -1]))\n    exp_vals = [\n        (\"A\", pd.Timestamp(\"2011-01-02\")),\n        (\"A\", pd.Timestamp(\"2011-01-01\")),\n        (\"B\", pd.Timestamp(\"2011-01-02\")),\n    ]\n    expected = pd.MultiIndex.from_tuples(exp_vals, names=[\"str\", \"dt\"])\n    tm.assert_index_equal(result, expected)\n\n    # fill_value\n    result = idx.take(np.array([1, 0, -1]), fill_value=True)\n    exp_vals = [\n        (\"A\", pd.Timestamp(\"2011-01-02\")),\n        (\"A\", pd.Timestamp(\"2011-01-01\")),\n        (np.nan, pd.NaT),\n    ]\n    expected = pd.MultiIndex.from_tuples(exp_vals, names=[\"str\", \"dt\"])\n    tm.assert_index_equal(result, expected)\n\n    # allow_fill=False\n    result = idx.take(np.array([1, 0, -1]), allow_fill=False, fill_value=True)\n    exp_vals = [\n        (\"A\", pd.Timestamp(\"2011-01-02\")),\n        (\"A\", pd.Timestamp(\"2011-01-01\")),\n        (\"B\", pd.Timestamp(\"2011-01-02\")),\n    ]\n    expected = pd.MultiIndex.from_tuples(exp_vals, names=[\"str\", \"dt\"])\n    tm.assert_index_equal(result, expected)\n\n    msg = \"When allow_fill=True and fill_value is not None, all indices must be >= -1\"\n    with pytest.raises(ValueError, match=msg):\n        idx.take(np.array([1, 0, -2]), fill_value=True)\n    with pytest.raises(ValueError, match=msg):\n        idx.take(np.array([1, 0, -5]), fill_value=True)\n\n    msg = \"index -5 is out of bounds for( axis 0 with)? size 4\"\n    with pytest.raises(IndexError, match=msg):\n        idx.take(np.array([1, -5]))"
+   },
+   {
+    "file": "pandas/tests/arrays/categorical/test_take.py",
+    "name": "test_take_fill_value",
+    "score": 0.94,
+    "source": "def test_take_fill_value(self):\n        # https://github.com/pandas-dev/pandas/issues/23296\n        cat = Categorical([\"a\", \"b\", \"c\"])\n        result = cat.take([0, 1, -1], fill_value=\"a\", allow_fill=True)\n        expected = Categorical([\"a\", \"b\", \"a\"], categories=[\"a\", \"b\", \"c\"])\n        tm.assert_categorical_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/arrays/categorical/test_take.py",
+    "name": "test_take_fill_value_new_raises",
+    "score": 0.936,
+    "source": "def test_take_fill_value_new_raises(self):\n        # https://github.com/pandas-dev/pandas/issues/23296\n        cat = Categorical([\"a\", \"b\", \"c\"])\n        xpr = r\"Cannot setitem on a Categorical with a new category \\(d\\)\"\n        with pytest.raises(TypeError, match=xpr):\n            cat.take([0, 1, -1], fill_value=\"d\", allow_fill=True)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12321,
+  "tokens_out": 1126,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.3
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.2": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.2",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.2, pd.Index([1,2,3]).take([0,-1], allow_fill=True, fill_value=99) raises ValueError \"Unable to fill values because Index cannot contain NA\" from _maybe_disallow_fill, even though 99 is a valid value for an int Index. The test expects Index([1, 99]) and fails with that ValueError.",
+ "reply_draft": "Thanks for the report. I reproduced the second problem on 3.0.2: pd.Index([1, 2, 3]).take([0, -1], allow_fill=True, fill_value=99) raises \"ValueError: Unable to fill values because Index cannot contain NA\". The explicit fill_value is a valid int, so the call should return Index([1, 99]). A minimal failing test is attached. The _can_hold_na gate in _maybe_disallow_fill and the substitution of self._na_value for fill_value both look like the cause.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_take_fill_value_int_index():\n    idx = pd.Index([1, 2, 3])\n    result = idx.take([0, -1], allow_fill=True, fill_value=99)\n    expected = pd.Index([1, 99])\n    tm.assert_index_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError",
+   "code_sha256": "ded5ce20026097c4"
+  }
+ ],
+ "seconds": 43.3,
+ "sie_calls": {
+  "calls": 9,
+  "seconds": 4.0,
+  "by_task": {
+   "extract": 4,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 2,
+  "credits": 70,
+  "usd": 0.0007
+ }
+}

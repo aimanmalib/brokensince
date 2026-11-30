@@ -47,5 +47,53 @@
    "sie_usd": 0,
    "harness_errors": 0
   }
+ },
+ "dev-B": {
+  "n": 15,
+  "ran": 15,
+  "M1": {
+   "proven": 10,
+   "rate_pct": 66.7,
+   "claimed_reproduced": 14,
+   "issues": [
+    61204,
+    63071,
+    63993,
+    64188,
+    65210,
+    65833,
+    65894,
+    66443,
+    66697,
+    69037
+   ]
+  },
+  "M2": {
+   "failed_on_reported": 14,
+   "wrong_symptom": 0,
+   "rate_pct": 0.0
+  },
+  "M3": {
+   "tokens_total": 208510,
+   "per_proven": 20851
+  },
+  "M5": {
+   "regressions_proven": 2,
+   "adjacent_pair": 2,
+   "rate_pct": 100.0,
+   "regressions_in_set": 3
+  },
+  "M6": {
+   "stopped_before_frontier": 0,
+   "rate_pct": 0.0,
+   "wrongly_stopped": 0
+  },
+  "M7": {
+   "median_seconds": 47.4,
+   "sie_calls": 118,
+   "sie_seconds": 509.2,
+   "sie_usd": 0.0112,
+   "harness_errors": 0
+  }
  }
 }

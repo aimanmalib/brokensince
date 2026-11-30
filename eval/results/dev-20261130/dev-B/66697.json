@@ -1,0 +1,269 @@
+{
+ "issue": 66697,
+ "url": "https://github.com/pandas-dev/pandas/issues/66697",
+ "title": "BUG: tz_localize with a timedelta `nonexistent` silently wraps int64 when the shift leaves the representable range",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66697-B-9e1713",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import pandas as pd\n\ndti = pd.DatetimeIndex([\"2011-03-13 02:30\"]).as_unit(\"ns\")  # a nonexistent time in US/Eastern\n\n# shifting past Timestamp.max wraps int64 instead of raising\ndti.tz_localize(\"US/Eastern\", nonexistent=pd.Timedelta.max)\n# DatetimeIndex(['1718-12-02 02:46:41.145224191-04:56:02'],\n#               dtype='datetime64[ns, US/Eastern]', freq=None)\n\npd.Timestamp(\"2011-03-13 02:30\").as_unit(\"ns\").tz_localize(\n    \"US/Eastern\", nonexistent=pd.Timedelta.max\n)\n# Timestamp('1718-12-02 02:46:41.145224191-0456', tz='US/Eastern')",
+    "dti.tz_localize(\"US/Eastern\", nonexistent=pd.Timedelta(days=100_000))\n# DatetimeIndex(['1700-06-07 02:59:24.290448384-04:56:02'], ...)   # should be ~2284",
+    "dti.tz_localize(\"US/Eastern\", nonexistent=pd.Timedelta(days=1))\n# DatetimeIndex(['2011-03-14 03:30:00-04:00'], ...)               # correct",
+    "pd.Timestamp(\"2262-04-11 21:47:16.854775807\").tz_localize(\"America/New_York\")\n# OutOfBoundsDatetime: Converting ... overflows past 2262-04-11 23:47:16.854775807\n\npd.DatetimeIndex([\"2262-04-11 21:47:16.854775807\"]).tz_localize(\"Etc/GMT+5\")\n# OutOfBoundsDatetime: Converting ... overflows past 2262-04-11 23:47:16.854775807",
+    "dti.tz_localize(\"US/Eastern\", nonexistent=pd.Timedelta.max)\n# OutOfBoundsDatetime: Converting ... overflows past 2262-04-11 23:47:16.854775807"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "DatetimeIndex",
+    "tz_localize"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1000,
+    "labels": 1000
+   },
+   "chars_total": 2500,
+   "usage": {
+    "input_tokens": 327,
+    "credits_charged": 7,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "7.000000"
+   },
+   "entities": [
+    {
+     "text": "tz_localize",
+     "label": "pandas function or method",
+     "score": 0.691
+    },
+    {
+     "text": "DatetimeIndex",
+     "label": "pandas function or method",
+     "score": 0.71
+    },
+    {
+     "text": "tz_localize",
+     "label": "pandas function or method",
+     "score": 0.72
+    },
+    {
+     "text": "DatetimeIndex",
+     "label": "pandas function or method",
+     "score": 0.783
+    },
+    {
+     "text": "tz_localize",
+     "label": "pandas function or method",
+     "score": 0.722
+    },
+    {
+     "text": "tz_localize",
+     "label": "pandas function or method",
+     "score": 0.638
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.793,
+     "enhancement": 0.045,
+     "usage_question": 0.048,
+     "docs": 0.053,
+     "performance": 0.061
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.461,
+     "needs_file": 0.221,
+     "needs_network": 0.098,
+     "platform_specific": 0.125,
+     "needs_gui": 0.095
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.415
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 66550,
+    "title": "BUG: tz_localize misreports wall times whose UTC value is unrepresentable (NaT sentinel, int64 wrap, OOB read)",
+    "state": "closed",
+    "cosine": 0.795,
+    "rerank": 0.999
+   },
+   {
+    "number": 62602,
+    "title": "BUG: `pandas.date_range()` raises `NonExistentTimeError` despite `nonexistent=\"shift_forward\"` when crossing DST boundaries",
+    "state": "open",
+    "cosine": 0.71,
+    "rerank": 0.988
+   },
+   {
+    "number": 62936,
+    "title": "BUG: timeseries (tz-aware) .plot() fails if timeseries begin is at edge of DST change-over",
+    "state": "closed",
+    "cosine": 0.69,
+    "rerank": 0.883
+   },
+   {
+    "number": 61780,
+    "title": "BUG: tz_localize(None) with Arrow timestamp",
+    "state": "closed",
+    "cosine": 0.7,
+    "rerank": 0.546
+   },
+   {
+    "number": 62601,
+    "title": "BUG: `DataFrame.resample()` fails across DST transitions with `NonExistentTimeError` in timezone-aware data",
+    "state": "closed",
+    "cosine": 0.678,
+    "rerank": 0.533
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 66550,
+    "title": "BUG: tz_localize misreports wall times whose UTC value is unrepresentable (NaT sentinel, int64 wrap, OOB read)",
+    "state": "closed",
+    "cosine": 0.795,
+    "rerank": 0.999
+   },
+   {
+    "number": 62602,
+    "title": "BUG: `pandas.date_range()` raises `NonExistentTimeError` despite `nonexistent=\"shift_forward\"` when crossing DST boundaries",
+    "state": "open",
+    "cosine": 0.71,
+    "rerank": 0.988
+   },
+   {
+    "number": 62936,
+    "title": "BUG: timeseries (tz-aware) .plot() fails if timeseries begin is at edge of DST change-over",
+    "state": "closed",
+    "cosine": 0.69,
+    "rerank": 0.883
+   },
+   {
+    "number": 61780,
+    "title": "BUG: tz_localize(None) with Arrow timestamp",
+    "state": "closed",
+    "cosine": 0.7,
+    "rerank": 0.546
+   },
+   {
+    "number": 62601,
+    "title": "BUG: `DataFrame.resample()` fails across DST transitions with `NonExistentTimeError` in timezone-aware data",
+    "state": "closed",
+    "cosine": 0.678,
+    "rerank": 0.533
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/indexes/datetimes/methods/test_tz_localize.py",
+    "name": "test_dti_tz_localize_nonexistent_shift",
+    "score": 0.999,
+    "source": "def test_dti_tz_localize_nonexistent_shift(\n        self, start_ts, tz, end_ts, shift, tz_type, unit\n    ):\n        # GH#8917\n        tz = tz_type + tz\n        if isinstance(shift, str):\n            shift = \"shift_\" + shift\n        dti = DatetimeIndex([Timestamp(start_ts)]).as_unit(unit)\n        result = dti.tz_localize(tz, nonexistent=shift)\n        expected = DatetimeIndex([Timestamp(end_ts)]).tz_localize(tz).as_unit(unit)\n        tm.assert_index_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/indexes/datetimes/methods/test_tz_localize.py",
+    "name": "test_dti_tz_localize_nonexistent_shift_invalid",
+    "score": 0.999,
+    "source": "def test_dti_tz_localize_nonexistent_shift_invalid(self, offset, warsaw):\n        # GH#8917\n        tz = warsaw\n        dti = DatetimeIndex([Timestamp(\"2015-03-29 02:20:00\")])\n        msg = \"The provided timedelta will relocalize on a nonexistent time\"\n        with pytest.raises(ValueError, match=msg):\n            dti.tz_localize(tz, nonexistent=timedelta(seconds=offset))"
+   },
+   {
+    "file": "pandas/tests/scalar/timestamp/methods/test_tz_localize.py",
+    "name": "test_timestamp_tz_localize_nonexistent_shift_invalid",
+    "score": 0.999,
+    "source": "def test_timestamp_tz_localize_nonexistent_shift_invalid(self, offset, warsaw):\n        # GH 8917, 24466\n        tz = warsaw\n        ts = Timestamp(\"2015-03-29 02:20:00\")\n        msg = \"The provided timedelta will relocalize on a nonexistent time\"\n        with pytest.raises(ValueError, match=msg):\n            ts.tz_localize(tz, nonexistent=timedelta(seconds=offset))"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13569,
+  "tokens_out": 1464,
+  "model": "claude-sonnet-5-5",
+  "seconds": 19.8
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.5": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "Reproduced on 3.0.5. With nonexistent=Timedelta(days=100_000) on a nonexistent 2011 US/Eastern time at ns resolution, the result wraps to 1700-06-07 instead of raising an out-of-bounds error. The test accepts a raised OverflowError/OutOfBounds error as the fixed behaviour, or a correct future result. Related to #66550 (unrepresentable UTC values in tz_localize) but that issue is about different paths and is closed, so it is not marked as a duplicate.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.5. With a timedelta `nonexistent`, tz_localize shifts the wall time and converts to UTC with unchecked int64 arithmetic. A shift past the ns bounds (e.g. Timedelta(days=100_000)) wraps to 1700-06-07 instead of raising OutOfBoundsDatetime. This looks related to #66550, but that one covers different code paths. A fix would add an overflow check on the shift before the UTC conversion.",
+ "test_code": "import pandas as pd\nimport pytest\n\n\ndef test_tz_localize_nonexistent_timedelta_overflow():\n    dti = pd.DatetimeIndex([\"2011-03-13 02:30\"]).as_unit(\"ns\")\n    with_delta = pd.Timedelta(days=100_000)\n    try:\n        result = dti.tz_localize(\"US/Eastern\", nonexistent=with_delta)\n    except (OverflowError, pd.errors.OutOfBoundsDatetime, pd.errors.OutOfBoundsTimedelta):\n        return\n    # if no error, the result must be in the future (not wrapped)\n    assert result[0].year > 2011\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "e79b70a5e8a15978"
+  }
+ ],
+ "seconds": 45.8,
+ "sie_calls": {
+  "calls": 9,
+  "seconds": 4.2,
+  "by_task": {
+   "extract": 4,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 2,
+  "credits": 90,
+  "usd": 0.0009
+ }
+}

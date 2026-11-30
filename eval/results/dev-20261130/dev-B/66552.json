@@ -1,0 +1,228 @@
+{
+ "issue": 66552,
+ "url": "https://github.com/pandas-dev/pandas/issues/66552",
+ "title": "BUG: datetimelike arithmetic landing on the NaT sentinel silently returns NaT",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66552-B-aaeb07",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "GH-66510 / GH-66520",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import numpy as np\nimport pandas as pd\nfrom pandas import Period, PeriodDtype, Timedelta, Timestamp\nfrom pandas._libs.tslibs import iNaT\n\n# 1. scalar Timestamp: one step out raises, landing on the sentinel does not\nTimestamp.min - Timedelta(1, \"ns\")     # -> NaT\nTimestamp.min - Timedelta(2, \"ns\")     # -> OutOfBoundsDatetime\n\n# 2. same for the array forms\npd.DatetimeIndex([Timestamp.min]) - Timedelta(1, \"ns\")   # -> [NaT]\npd.DatetimeIndex([Timestamp.min]) - Timedelta(2, \"ns\")   # -> OverflowError\n\n# 3. Timestamp +/- ndarray[timedelta64] wraps on the promotion to the finer unit\nTimestamp(\"2500-01-01\").as_unit(\"s\") + np.array([1], \"m8[ns]\")   # -> 1915-06-14\n# ... and in the addition itself\nTimestamp(\"2000-01-01\") + np.array([9 * 10**18], \"m8[ns]\")       # -> 1700-08-23\n\n# 4. Timestamp - Timestamp trips a bare assert. Under `python -O` the assert\n#    vanishes and you get a Timedelta whose _value is iNaT but which is not NaT,\n#    and for which isna() is False.\nTimestamp(iNaT + 1) - Timestamp(1)     # -> AssertionError\nTimestamp(iNaT + 1) - Timestamp(2)     # -> OutOfBoundsDatetime(\"Result is too large...\")\n\n# 5. Timedelta, scalar and array\nTimedelta.min - Timedelta(1, \"ns\")                  # -> NaT\nTimedelta.min + np.array([-1], \"m8[ns]\")            # -> [NaT]\nTimedelta(1, \"ns\") * (-(2**63))                     # -> AssertionError\nTimedelta(1, \"ns\") * np.array([-(2**63)])           # -> [NaT]\n\n# 6. Period ordinals\nper = Period._from_ordinal(iNaT + 1, PeriodDtype(\"ns\"))\nper - 1                                             # -> NaT\nper - Timedelta(1, \"ns\")                            # -> NaT\n\n# 7. vectorized offsets\npd.Series([Timestamp(iNaT + 1)]) + pd.offsets.DateOffset(nanoseconds=-1)   # -> NaT\npd.DatetimeIndex([Timestamp(iNaT + 7 * 86400 * 10**9)]) + pd.offsets.Week(-1)      # -> [NaT]\npd.DatetimeIndex([Timestamp(iNaT + 86400 * 10**9)]) + pd.offsets.BusinessDay(-1)   # -> [NaT]"
+   ],
+   "expected": {
+    "value": "datetimelike\naddition",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "assert"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1000,
+    "labels": 1000
+   },
+   "chars_total": 2500,
+   "usage": {
+    "input_tokens": 253,
+    "credits_charged": 5,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "5.000000"
+   },
+   "entities": [
+    {
+     "text": "assert",
+     "label": "pandas function or method",
+     "score": 0.565
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.911,
+     "enhancement": 0.02,
+     "usage_question": 0.025,
+     "docs": 0.026,
+     "performance": 0.018
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.545,
+     "needs_file": 0.248,
+     "needs_network": 0.056,
+     "platform_specific": 0.082,
+     "needs_gui": 0.07
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.268
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 66549,
+    "title": "BUG: remaining NaT-sentinel and out-of-bounds gaps in datetimelike arithmetic (GH-66510 follow-ups)",
+    "state": "closed",
+    "cosine": 0.763,
+    "rerank": 1.0
+   },
+   {
+    "number": 66551,
+    "title": "BUG: datetimelike arithmetic landing on the NaT sentinel returns NaT, plus float64 precision loss in timedelta64 arithmetic/reductions",
+    "state": "closed",
+    "cosine": 0.771,
+    "rerank": 1.0
+   },
+   {
+    "number": 63404,
+    "title": "BUG: `Series([], dtype=\"datetime/timedelta64[non-nano]\").quantile()` raises instead of returning NaT",
+    "state": "closed",
+    "cosine": 0.608,
+    "rerank": 0.991
+   },
+   {
+    "number": 66510,
+    "title": "BUG: Timestamp.replace(nanosecond=...) can produce a Timestamp whose value is the NaT sentinel",
+    "state": "closed",
+    "cosine": 0.661,
+    "rerank": 0.988
+   },
+   {
+    "number": 63420,
+    "title": "BUG: Failing to set list of `pd.NaT` on column of dataframe of type datetime64[us]",
+    "state": "closed",
+    "cosine": 0.573,
+    "rerank": 0.985
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 66549,
+    "title": "BUG: remaining NaT-sentinel and out-of-bounds gaps in datetimelike arithmetic (GH-66510 follow-ups)",
+    "state": "closed",
+    "cosine": 0.763,
+    "rerank": 1.0
+   },
+   {
+    "number": 66551,
+    "title": "BUG: datetimelike arithmetic landing on the NaT sentinel returns NaT, plus float64 precision loss in timedelta64 arithmetic/reductions",
+    "state": "closed",
+    "cosine": 0.771,
+    "rerank": 1.0
+   },
+   {
+    "number": 63404,
+    "title": "BUG: `Series([], dtype=\"datetime/timedelta64[non-nano]\").quantile()` raises instead of returning NaT",
+    "state": "closed",
+    "cosine": 0.608,
+    "rerank": 0.991
+   },
+   {
+    "number": 66510,
+    "title": "BUG: Timestamp.replace(nanosecond=...) can produce a Timestamp whose value is the NaT sentinel",
+    "state": "closed",
+    "cosine": 0.661,
+    "rerank": 0.988
+   },
+   {
+    "number": 63420,
+    "title": "BUG: Failing to set list of `pd.NaT` on column of dataframe of type datetime64[us]",
+    "state": "closed",
+    "cosine": 0.573,
+    "rerank": 0.985
+   }
+  ],
+  "similar_tests": []
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13913,
+  "tokens_out": 1137,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.8
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "gagal",
+   "exc_type": "AssertionError"
+  },
+  "proof": false,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.5": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.5, Timestamp.min - Timedelta(1, \"ns\") silently returns NaT, because the result lands exactly on INT64_MIN, the NaT sentinel. One step further out raises OutOfBoundsDatetime. The test asserts the result is not NaT (it should raise OutOfBoundsDatetime) and fails with an AssertionError. I only checked case 1 of the report, not the other cases. The report looks like the same bug as the closed #66551, which has a near-identical title, and also overlaps with #66549.",
+ "reply_draft": "Thanks for the detailed report. I reproduced case 1 on pandas 3.0.5: Timestamp.min - Timedelta(1, \"ns\") returns NaT instead of raising OutOfBoundsDatetime, because the result lands on the INT64_MIN sentinel. I haven't checked the other cases. This looks like the same bug as the closed #66551 (and related to #66549), so it may be worth checking whether those fixes already cover these sites.",
+ "test_code": "import pandas as pd\nfrom pandas import Timedelta, Timestamp\n\n\ndef test_min_minus_1ns_not_nat():\n    res = Timestamp.min - Timedelta(1, \"ns\")\n    assert res is not pd.NaT\n",
+ "duplicate_of": 66551,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "04334cc7c170c5d4"
+  }
+ ],
+ "seconds": 41.3,
+ "sie_calls": {
+  "calls": 8,
+  "seconds": 3.7,
+  "by_task": {
+   "extract": 4,
+   "decide": 2,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 2,
+  "credits": 43,
+  "usd": 0.00043
+ }
+}

@@ -1,0 +1,260 @@
+{
+ "issue": 66443,
+ "url": "https://github.com/pandas-dev/pandas/issues/66443",
+ "title": "BUG: Series.dt.to_pydatetime() returns a Series with a reset RangeIndex instead of preserving the parent index",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66443-B-975146",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.13",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.5.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\ns = pd.Series(pd.to_datetime([\"2026-01-01\", \"2026-02-01\", \"2026-03-01\"]), index=[10, 11, 12])\n\nprint(s.dt.to_pydatetime().index)  # RangeIndex(start=0, stop=3, step=1)\nprint(s.dt.date.index)             # Index([10, 11, 12], dtype='int64')\nprint(s.dt.normalize().index)      # Index([10, 11, 12], dtype='int64')\n\n practical consequence is silent misalignment whenever the result is combined\nwith anything carrying the original index \u2014 for example a `groupby` slice, whose\nindex does not start at zero for any group after the first:\n\nimport pandas as pd\n\ndf = pd.DataFrame({\n    \"g\": [\"a\", \"a\", \"b\", \"b\"],\n    \"ts\": pd.to_datetime([\"2026-01-01\", \"2026-01-02\", \"2026-01-03\", \"2026-01-04\"]),\n    \"x\": [1.0, 2.0, 3.0, 4.0],\n})\n\nfor key, sub in df.groupby(\"g\"):\n    out = pd.DataFrame({\"ts\": sub[\"ts\"].dt.to_pydatetime(), \"x\": sub[\"x\"]})\n    print(key, len(sub), \"->\", len(out))\n\n\nOutput:\n\n\na 2 -> 2\nb 2 -> 4\n\n\nGroup `b` is silently doubled and half-NaN:\n\n\n                    ts    x\n0  2026-01-03 00:00:00  NaN\n1  2026-01-04 00:00:00  NaN\n2                  NaN  3.0\n3                  NaN  4.0",
+    "def to_pydatetime(self) -> Series:\n    # GH#20306\n    from pandas import Series\n\n    return Series(self._get_values().to_pydatetime(), dtype=object)"
+   ],
+   "expected": {
+    "value": "preserving the parent index",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "DataFrame",
+    "groupby",
+    "to_datetime",
+    "to_pydatetime"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1000,
+    "labels": 1000
+   },
+   "chars_total": 2500,
+   "usage": {
+    "input_tokens": 400,
+    "credits_charged": 8,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "8.000000"
+   },
+   "entities": [
+    {
+     "text": "Series.dt.to_pydatetime",
+     "label": "pandas function or method",
+     "score": 0.655
+    },
+    {
+     "text": "pd.to_datetime",
+     "label": "pandas function or method",
+     "score": 0.63
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.675
+    },
+    {
+     "text": "pd.to_datetime",
+     "label": "pandas function or method",
+     "score": 0.687
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.681
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.873,
+     "enhancement": 0.025,
+     "usage_question": 0.042,
+     "docs": 0.038,
+     "performance": 0.023
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.508,
+     "needs_file": 0.233,
+     "needs_network": 0.061,
+     "platform_specific": 0.093,
+     "needs_gui": 0.105
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.326
+   },
+   "usage": {
+    "input_tokens": 401,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 65894,
+    "title": "BUG: Series.dt.isocalendar() does not align index when using pyarrow dates",
+    "state": "closed",
+    "cosine": 0.743,
+    "rerank": 0.985
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 65894,
+    "title": "BUG: Series.dt.isocalendar() does not align index when using pyarrow dates",
+    "state": "closed",
+    "cosine": 0.743,
+    "rerank": 0.985
+   },
+   {
+    "number": 62307,
+    "title": "BUG: `to_datetime` inconsistant between Series & DataFrame with timestamps",
+    "state": "closed",
+    "cosine": 0.696,
+    "rerank": 0.36
+   },
+   {
+    "number": 64012,
+    "title": "BUG: to_datetime does not recast units when passing a DatetimeIndex",
+    "state": "closed",
+    "cosine": 0.743,
+    "rerank": 0.322
+   },
+   {
+    "number": 64252,
+    "title": "BUG: inconsitant parsing of dates with us to ns resolution",
+    "state": "open",
+    "cosine": 0.695,
+    "rerank": 0.165
+   },
+   {
+    "number": 62277,
+    "title": "BUG: DatetimeIndex.get_indexer(timestamp[pyarrow])",
+    "state": "closed",
+    "cosine": 0.702,
+    "rerank": 0.091
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/groupby/aggregate/test_aggregate.py",
+    "name": "test_group_mean_datetime64_nat",
+    "score": 0.945,
+    "source": "def test_group_mean_datetime64_nat(input_data, expected_output):\n    # GH43132\n    data = to_datetime(Series(input_data))\n    expected = to_datetime(Series(expected_output, index=np.array([0])))\n\n    result = data.groupby([0, 0, 0]).mean()\n    tm.assert_series_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/groupby/transform/test_transform.py",
+    "name": "test_groupby_transform_with_datetimes",
+    "score": 0.941,
+    "source": "def test_groupby_transform_with_datetimes(func, values):\n    # GH 15306\n    dates = date_range(\"1/1/2011\", periods=10, freq=\"D\", unit=\"ns\")\n\n    stocks = DataFrame({\"price\": np.arange(10.0)}, index=dates)\n    stocks[\"week_id\"] = dates.isocalendar().week\n\n    result = stocks.groupby(stocks[\"week_id\"])[\"price\"].transform(func)\n\n    expected = Series(\n        data=pd.to_datetime(values).as_unit(\"ns\"), index=dates, name=\"price\"\n    )\n\n    tm.assert_series_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/groupby/test_cumulative.py",
+    "name": "test_cummin_datetime",
+    "score": 0.938,
+    "source": "def test_cummin_datetime():\n    # GH 15561\n    df = DataFrame({\"a\": [1], \"b\": pd.to_datetime([\"2001\"])})\n    expected = Series(pd.to_datetime(\"2001\"), index=[0], name=\"b\")\n\n    result = df.groupby(\"a\")[\"b\"].cummin()\n    tm.assert_series_equal(expected, result)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13435,
+  "tokens_out": 1061,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.0
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since_bounded",
+   "first_broken": "3.0.0",
+   "bound": "2.3.3",
+   "runs": {
+    "3.0.3": "gagal",
+    "2.2.3": "lain",
+    "2.3.0": "lain",
+    "2.3.1": "lain",
+    "2.3.2": "lain",
+    "2.3.3": "lain",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.3, Series.dt.to_pydatetime() returns a Series with a fresh RangeIndex(0..3) instead of the parent's index [10, 11, 12]. The test fails with an AssertionError (Index are different). The cause is that the Series is built without index=self._parent.index, unlike other .dt accessors such as date and normalize. #65894 concerns isocalendar with pyarrow dates, which is a different method, so this is not marked as a duplicate.",
+ "reply_draft": "Thanks for the report. I can reproduce this on 3.0.3. Series.dt.to_pydatetime() returns a Series with a RangeIndex rather than the parent's index, so results misalign when combined with the original data (for example in groupby slices). The fix is probably to pass index=self._parent.index, and name=self._parent.name, when constructing the Series. A PR with a regression test would be welcome.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_to_pydatetime_preserves_index():\n    s = pd.Series(\n        pd.to_datetime([\"2026-01-01\", \"2026-02-01\", \"2026-03-01\"]), index=[10, 11, 12]\n    )\n    result = s.dt.to_pydatetime()\n    tm.assert_index_equal(result.index, s.index)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "b650b806ddc7b839"
+  }
+ ],
+ "seconds": 73.1,
+ "sie_calls": {
+  "calls": 9,
+  "seconds": 4.7,
+  "by_task": {
+   "extract": 4,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 2,
+  "credits": 96,
+  "usd": 0.00096
+ }
+}

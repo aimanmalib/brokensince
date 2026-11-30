@@ -1,0 +1,275 @@
+{
+ "issue": 66518,
+ "url": "https://github.com/pandas-dev/pandas/issues/66518",
+ "title": "BUG: IntervalArray silently builds interval[int64] with an object-dtype right side",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66518-B-f819af",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.5",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.13.11",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.5.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Darwin",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\narr = pd.arrays.IntervalArray([pd.Interval(0, 2**64)])\n\narr.dtype          # interval[int64, right]\narr.dtype.subtype  # int64\narr.left.dtype     # int64\narr.right.dtype    # object     <- contradicts the advertised subtype\narr.length.dtype   # object\narr.mid.dtype      # object\n\n# the mirror image, with the oversized value on the left, is rejected\npd.arrays.IntervalArray([pd.Interval(-(2**64), 0)])\n# TypeError: category, object, and string subtypes are not supported for IntervalArray"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "Interval",
+    "IntervalArray"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1000,
+    "labels": 1000
+   },
+   "chars_total": 2368,
+   "usage": {
+    "input_tokens": 286,
+    "credits_charged": 6,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "6.000000"
+   },
+   "entities": [
+    {
+     "text": "IntervalArray",
+     "label": "exception name",
+     "score": 0.751
+    },
+    {
+     "text": "IntervalArray",
+     "label": "pandas function or method",
+     "score": 0.644
+    },
+    {
+     "text": "IntervalArray",
+     "label": "exception name",
+     "score": 0.581
+    },
+    {
+     "text": "IntervalArray",
+     "label": "pandas function or method",
+     "score": 0.623
+    },
+    {
+     "text": "IntervalArray",
+     "label": "exception name",
+     "score": 0.648
+    },
+    {
+     "text": "pd.Interval",
+     "label": "pandas function or method",
+     "score": 0.501
+    },
+    {
+     "text": "IntervalArray",
+     "label": "exception name",
+     "score": 0.766
+    },
+    {
+     "text": "pd.Interval",
+     "label": "pandas function or method",
+     "score": 0.503
+    },
+    {
+     "text": "IntervalArray",
+     "label": "exception name",
+     "score": 0.712
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.838,
+     "enhancement": 0.035,
+     "usage_question": 0.042,
+     "docs": 0.056,
+     "performance": 0.028
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.504,
+     "needs_file": 0.231,
+     "needs_network": 0.066,
+     "platform_specific": 0.108,
+     "needs_gui": 0.091
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.332
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 66517,
+    "title": "BUG: convert_dtypes raises OverflowError for integers outside the int64 range",
+    "state": "closed",
+    "cosine": 0.691,
+    "rerank": 0.973
+   },
+   {
+    "number": 64844,
+    "title": "BUG: numpy array type is not being respected in `Index` constructor",
+    "state": "closed",
+    "cosine": 0.68,
+    "rerank": 0.527
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 66517,
+    "title": "BUG: convert_dtypes raises OverflowError for integers outside the int64 range",
+    "state": "closed",
+    "cosine": 0.691,
+    "rerank": 0.973
+   },
+   {
+    "number": 64844,
+    "title": "BUG: numpy array type is not being respected in `Index` constructor",
+    "state": "closed",
+    "cosine": 0.68,
+    "rerank": 0.527
+   },
+   {
+    "number": 62004,
+    "title": "BUG: `IntervalArray.overlaps()` documents that it accepts another `IntervalArray`, but it is not implemented",
+    "state": "closed",
+    "cosine": 0.683,
+    "rerank": 0.286
+   },
+   {
+    "number": 64969,
+    "title": "BUG: dtype check fails for `object` due to being `NumpyEADtype` in `frame.to_series`",
+    "state": "closed",
+    "cosine": 0.699,
+    "rerank": 0.067
+   },
+   {
+    "number": 61778,
+    "title": "BUG?: creating Categorical from pandas Index/Series with \"object\" dtype infers string",
+    "state": "closed",
+    "cosine": 0.694,
+    "rerank": 0.063
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/series/test_constructors.py",
+    "name": "test_constructor_interval_mixed_closed",
+    "score": 0.994,
+    "source": "def test_constructor_interval_mixed_closed(self, data_constructor):\n        # GH 23563: mixed closed results in object dtype (not interval dtype)\n        data = [Interval(0, 1, closed=\"both\"), Interval(0, 2, closed=\"neither\")]\n        result = Series(data_constructor(data))\n        assert result.dtype == object\n        assert result.tolist() == data"
+   },
+   {
+    "file": "pandas/tests/util/test_assert_series_equal.py",
+    "name": "test_assert_series_equal_interval_dtype_mismatch",
+    "score": 0.992,
+    "source": "def test_assert_series_equal_interval_dtype_mismatch():\n    # https://github.com/pandas-dev/pandas/issues/32747\n    left = Series([pd.Interval(0, 1)], dtype=\"interval\")\n    right = left.astype(object)\n\n    msg = \"\"\"Attributes of Series are different\n\nAttribute \"dtype\" are different\n\\\\[left\\\\]:  interval\\\\[int64, right\\\\]\n\\\\[right\\\\]: object\"\"\"\n\n    tm.assert_series_equal(left, right, check_dtype=False)\n\n    with pytest.raises(AssertionError, match=msg):\n        tm.assert_series_equal(left, right, check_dtype=True)"
+   },
+   {
+    "file": "pandas/tests/series/test_constructors.py",
+    "name": "test_constructor_infer_interval",
+    "score": 0.992,
+    "source": "def test_constructor_infer_interval(self, data_constructor):\n        # GH 23563: consistent closed results in interval dtype\n        data = [Interval(0, 1), Interval(0, 2), None]\n        result = Series(data_constructor(data))\n        expected = Series(IntervalArray(data))\n        assert result.dtype == \"interval[float64, right]\"\n        tm.assert_series_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12187,
+  "tokens_out": 972,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.5
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "gagal",
+   "exc_type": "TypeError"
+  },
+  "proof": false,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.5": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.5, IntervalArray([Interval(0, 2**64)]) reports dtype interval[int64, right] but its right side is object dtype. _ensure_simple_new_inputs only checks left.dtype. The test fails with an AssertionError: dtype('O') != dtype('int64'). Neither earlier candidate (#66517, #64844) is the same bug.",
+ "reply_draft": "Thanks for the report. I reproduced this on 3.0.5: IntervalArray([Interval(0, 2**64)]) has dtype interval[int64, right], but its right side is object dtype. The constructor only validates left.dtype, so an object right side slips through. A fix would be to validate both sides, and either reject or consistently handle a mismatch, as is already done for the mirrored left-side case. A minimal test is attached.",
+ "test_code": "import pandas as pd\n\ndef test_right_dtype_matches_subtype():\n    arr = pd.arrays.IntervalArray([pd.Interval(0, 2**64)])\n    assert arr.right.dtype == arr.dtype.subtype\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "b377a3b213d51c6d"
+  }
+ ],
+ "seconds": 47.4,
+ "sie_calls": {
+  "calls": 9,
+  "seconds": 4.7,
+  "by_task": {
+   "extract": 4,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 2,
+  "credits": 71,
+  "usd": 0.00071
+ }
+}

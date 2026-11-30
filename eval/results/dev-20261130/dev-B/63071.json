@@ -1,0 +1,188 @@
+{
+ "issue": 63071,
+ "url": "https://github.com/pandas-dev/pandas/issues/63071",
+ "title": "BUG: DataFrame.loc[] returns object type instead of float",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/63071-B-8c0e3f",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "array-based column selection",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "from pandas import DataFrame\n\n\ndf_e = DataFrame([[\"x\", 10.0, 20.0], [\"y\", 30.0, 40.0]])\nprint(df_e.loc[0, slice(1, 3)])"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": []
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 773,
+    "labels": 773
+   },
+   "chars_total": 773,
+   "usage": {
+    "input_tokens": 217,
+    "credits_charged": 5,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "5.000000"
+   },
+   "entities": []
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.846,
+     "enhancement": 0.026,
+     "usage_question": 0.053,
+     "docs": 0.053,
+     "performance": 0.023
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.497,
+     "needs_file": 0.243,
+     "needs_network": 0.063,
+     "platform_specific": 0.099,
+     "needs_gui": 0.097
+    }
+   },
+   "is_regression": {
+    "answer": true,
+    "p_yes": 0.569
+   },
+   "usage": {
+    "input_tokens": 327,
+    "credits_charged": 10,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "10.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62926,
+    "title": "BUG: indexing a MultiIndex-ed DataFrame (only) with a scalar on a level and a slice on another doesn't drop a level",
+    "state": "open",
+    "cosine": 0.694,
+    "rerank": 0.851
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62926,
+    "title": "BUG: indexing a MultiIndex-ed DataFrame (only) with a scalar on a level and a slice on another doesn't drop a level",
+    "state": "open",
+    "cosine": 0.694,
+    "rerank": 0.851
+   },
+   {
+    "number": 61856,
+    "title": "BUG: Inconsistent .values NA/NaN",
+    "state": "open",
+    "cosine": 0.699,
+    "rerank": 0.065
+   },
+   {
+    "number": 61980,
+    "title": "BUG: Boolean Column Indexing Issue in Pandas",
+    "state": "open",
+    "cosine": 0.664,
+    "rerank": 0.026
+   },
+   {
+    "number": 61916,
+    "title": "String dtype: backwards compatibility of selecting \"object\" vs \"str\" columns in `select_dtypes`",
+    "state": "closed",
+    "cosine": 0.715,
+    "rerank": 0.017
+   },
+   {
+    "number": 61812,
+    "title": "BUG: Dataframe.aggregate drops pyarrow backend for lambda aggregation functions",
+    "state": "closed",
+    "cosine": 0.681,
+    "rerank": 0.01
+   }
+  ],
+  "similar_tests": []
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 9296,
+  "tokens_out": 926,
+  "model": "claude-sonnet-5-5",
+  "seconds": 16.1
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.3": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "2.3.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.3.3, df.loc[0, slice(1, 3)] on a mixed-dtype frame returns an object Series, even though the selected columns are both float64. The test fails with an AssertionError (dtype('O') != float64). The earlier candidate #62926 is about MultiIndex level dropping, so it is a different bug.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 2.3.3. df.loc[0, slice(1, 3)] on a mixed-dtype DataFrame returns dtype object, although the selected columns are all float64. Selecting with an array of columns already preserves the dtype (#60600), so the slice path looks like it needs the same fix. A minimal test is attached.",
+ "test_code": "from pandas import DataFrame\n\n\ndef test_loc_slice_dtype():\n    df = DataFrame([[\"x\", 10.0, 20.0], [\"y\", 30.0, 40.0]])\n    result = df.loc[0, slice(1, 3)]\n    assert result.dtype == \"float64\"\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "95229755d9d4aff2"
+  }
+ ],
+ "seconds": 39.2,
+ "sie_calls": {
+  "calls": 6,
+  "seconds": 2.6,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 42,
+  "usd": 0.00042
+ }
+}

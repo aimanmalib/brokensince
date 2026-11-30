@@ -1,0 +1,277 @@
+{
+ "issue": 65894,
+ "url": "https://github.com/pandas-dev/pandas/issues/65894",
+ "title": "BUG: Series.dt.isocalendar() does not align index when using pyarrow dates",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65894-B-5665a9",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.13.14",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.6",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "24.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\ndf = pd.DataFrame(\n    pd.Series(\n        [\"2026-01-01\", \"2026-06-17\", \"2026-12-31\"], \n        dtype=\"date32[day][pyarrow]\",\n        index=[\"a\", \"b\", \"c\"]\n    ), \n    columns =[\"paDate\"]\n)\nprint(df)\nprint(df['paDate'].dt.isocalendar()) # produces index of 0, 1, 2\ndf['failed_assign'] = df['paDate'].dt.isocalendar().week.astype(int)\nprint(df['failed_assign'])\n\n# the below works as intended\ndf = pd.DataFrame(\n    pd.Series(\n        [\"2026-01-01\", \"2026-06-17\", \"2026-12-31\"], \n        dtype=object,\n        index=[\"a\", \"b\", \"c\"]\n    ), \n    columns =[\"strDate\"]\n)\ndf['pdDate'] = pd.to_datetime(df['strDate'])\nprint(df)\nprint(df['pdDate'].dt.isocalendar()) # produces index of a, b, c"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "DataFrame",
+    "isocalendar",
+    "read_parquet",
+    "to_datetime"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1000,
+    "labels": 1000
+   },
+   "chars_total": 2045,
+   "usage": {
+    "input_tokens": 380,
+    "credits_charged": 8,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "8.000000"
+   },
+   "entities": [
+    {
+     "text": "Series.dt.isocalendar()",
+     "label": "pandas function or method",
+     "score": 0.69
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.537
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.553
+    },
+    {
+     "text": "Series.dt.isocalendar()",
+     "label": "pandas function or method",
+     "score": 0.655
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.834,
+     "enhancement": 0.033,
+     "usage_question": 0.058,
+     "docs": 0.045,
+     "performance": 0.03
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.482,
+     "needs_file": 0.229,
+     "needs_network": 0.068,
+     "platform_specific": 0.106,
+     "needs_gui": 0.115
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.413
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62277,
+    "title": "BUG: DatetimeIndex.get_indexer(timestamp[pyarrow])",
+    "state": "closed",
+    "cosine": 0.703,
+    "rerank": 0.994
+   },
+   {
+    "number": 63526,
+    "title": "BUG: `.loc` slicing fails on PyArrow-backed date index",
+    "state": "closed",
+    "cosine": 0.709,
+    "rerank": 0.985
+   },
+   {
+    "number": 61926,
+    "title": "BUG: Merge fails on pyarrow datetime columns",
+    "state": "closed",
+    "cosine": 0.767,
+    "rerank": 0.943
+   },
+   {
+    "number": 65308,
+    "title": "BUG: pyarrow engine timestamp conversion fails when doing pd.read_csv",
+    "state": "closed",
+    "cosine": 0.705,
+    "rerank": 0.892
+   },
+   {
+    "number": 65524,
+    "title": "BUG: read_excel with index_col and parse_dates=True fails to create a DatetimeIndex when used with the pyarrow backend",
+    "state": "open",
+    "cosine": 0.738,
+    "rerank": 0.858
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62277,
+    "title": "BUG: DatetimeIndex.get_indexer(timestamp[pyarrow])",
+    "state": "closed",
+    "cosine": 0.703,
+    "rerank": 0.994
+   },
+   {
+    "number": 63526,
+    "title": "BUG: `.loc` slicing fails on PyArrow-backed date index",
+    "state": "closed",
+    "cosine": 0.709,
+    "rerank": 0.985
+   },
+   {
+    "number": 61926,
+    "title": "BUG: Merge fails on pyarrow datetime columns",
+    "state": "closed",
+    "cosine": 0.767,
+    "rerank": 0.943
+   },
+   {
+    "number": 65308,
+    "title": "BUG: pyarrow engine timestamp conversion fails when doing pd.read_csv",
+    "state": "closed",
+    "cosine": 0.705,
+    "rerank": 0.892
+   },
+   {
+    "number": 65524,
+    "title": "BUG: read_excel with index_col and parse_dates=True fails to create a DatetimeIndex when used with the pyarrow backend",
+    "state": "open",
+    "cosine": 0.738,
+    "rerank": 0.858
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/indexes/datetimes/methods/test_isocalendar.py",
+    "name": "test_dti_timestamp_isocalendar_fields",
+    "score": 0.984,
+    "source": "def test_dti_timestamp_isocalendar_fields():\n    idx = date_range(\"2020-01-01\", periods=10)\n    expected = tuple(idx.isocalendar().iloc[-1].to_list())\n    result = idx[-1].isocalendar()\n    assert result == expected"
+   },
+   {
+    "file": "pandas/tests/indexes/datetimes/methods/test_isocalendar.py",
+    "name": "test_isocalendar_returns_correct_values_close_to_new_year_with_tz",
+    "score": 0.951,
+    "source": "def test_isocalendar_returns_correct_values_close_to_new_year_with_tz():\n    # GH#6538: Check that DatetimeIndex and its TimeStamp elements\n    # return the same weekofyear accessor close to new year w/ tz\n    dates = [\"2013/12/29\", \"2013/12/30\", \"2013/12/31\"]\n    dates = DatetimeIndex(dates, tz=\"Europe/Brussels\")\n    result = dates.isocalendar()\n    expected_data_frame = DataFrame(\n        [[2013, 52, 7], [2014, 1, 1], [2014, 1, 2]],\n        columns=[\"year\", \"week\", \"day\"],\n        index=dates,\n        dtype=\"UInt32\",\n    )\n    tm.assert_frame_equal(result, expected_data_frame)"
+   },
+   {
+    "file": "pandas/tests/tools/test_to_datetime.py",
+    "name": "test_to_datetime_arrow",
+    "score": 0.938,
+    "source": "def test_to_datetime_arrow(self, tz, utc, index_or_series):\n        pa = pytest.importorskip(\"pyarrow\")\n\n        dti = date_range(\"1965-04-03\", periods=19, freq=\"2W\", tz=tz)\n        dti = index_or_series(dti)\n\n        dti_arrow = dti.astype(pd.ArrowDtype(pa.timestamp(unit=\"ns\", tz=tz)))\n\n        result = to_datetime(dti_arrow, utc=utc)\n        expected = to_datetime(dti, utc=utc).astype(\n            pd.ArrowDtype(pa.timestamp(unit=\"ns\", tz=tz if not utc else \"UTC\"))\n        )\n        if not utc and index_or_series is not Series:\n            # Doesn't hold for utc=True, since that will astype\n            # to_datetime also returns a new object for series\n            assert result is dti_arrow\n        if index_or_series is Series:\n            tm.assert_series_equal(result, expected)\n        else:\n            tm.assert_index_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13058,
+  "tokens_out": 1180,
+  "model": "claude-sonnet-5-5",
+  "seconds": 21.7
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.3": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.3, Series.dt.isocalendar() on a date32[pyarrow] Series returns a RangeIndex/integer index instead of the Series' index (a, b, c). The test fails with an AssertionError on the index. The earlier issues listed concern different bugs (get_indexer, loc slicing, merge), so this is not a duplicate.",
+ "reply_draft": "Thanks for the report! I can reproduce this on 3.0.3. Series.dt.isocalendar() on a date32[pyarrow] Series drops the original index and returns a default integer index. The same call on a datetime64 Series keeps the index. This looks like the ArrowTemporalProperties isocalendar path not passing the Series index through. A fix PR would be welcome.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_isocalendar_pyarrow_date_keeps_index():\n    ser = pd.Series(\n        [\"2026-01-01\", \"2026-06-17\", \"2026-12-31\"],\n        dtype=\"date32[day][pyarrow]\",\n        index=[\"a\", \"b\", \"c\"],\n    )\n    result = ser.dt.isocalendar()\n    tm.assert_index_equal(result.index, pd.Index([\"a\", \"b\", \"c\"]))\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "7694ea0fe2097e06"
+  }
+ ],
+ "seconds": 497.5,
+ "sie_calls": {
+  "calls": 9,
+  "seconds": 453.3,
+  "by_task": {
+   "extract": 4,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 2,
+  "credits": 85,
+  "usd": 0.00085
+ }
+}

@@ -1,0 +1,283 @@
+{
+ "issue": 69037,
+ "url": "https://github.com/pandas-dev/pandas/issues/69037",
+ "title": "BUG: rolling().skew()/.kurt() return NaN once an earlier window's nobs hits 0",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/69037-B-3e902d",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.1.0.dev0+1498.g09d9b62ca8",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.11.15",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.6",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "23.0.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Darwin",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import numpy as np\nimport pandas as pd\n\ns = pd.Series([5, np.nan, np.nan, 2, 4, 6])\ns.rolling(3).skew()\n# last value is NaN, window is [2, 4, 6] (no nulls)\n\nk = pd.Series([5, np.nan, np.nan, np.nan, 2, 4, 6, 9])\nk.rolling(4).kurt()\n# last value is NaN, window is [2, 4, 6, 9] (no nulls)",
+    "pd.Series([2, 4, 6]).rolling(3).skew()\n# 0.0 at the last position\n\npd.Series([2, 4, 6, 9]).rolling(4).kurt()\n# -0.416106 at the last position"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "Series",
+    "rolling"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 835,
+    "labels": 835
+   },
+   "chars_total": 835,
+   "usage": {
+    "input_tokens": 312,
+    "credits_charged": 6,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "6.000000"
+   },
+   "entities": [
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.745
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.824
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.788
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.755
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.855,
+     "enhancement": 0.028,
+     "usage_question": 0.041,
+     "docs": 0.035,
+     "performance": 0.041
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.536,
+     "needs_file": 0.185,
+     "needs_network": 0.07,
+     "platform_specific": 0.112,
+     "needs_gui": 0.097
+    }
+   },
+   "is_regression": {
+    "answer": true,
+    "p_yes": 0.571
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62864,
+    "title": "BUG: Wrong skewness and kurtosis for degenerate distributions",
+    "state": "closed",
+    "cosine": 0.805,
+    "rerank": 1.0
+   },
+   {
+    "number": 62946,
+    "title": "BUG: `Rolling.skew` and `Rolling.kurt` return NaN for low-variance windows",
+    "state": "closed",
+    "cosine": 0.833,
+    "rerank": 1.0
+   },
+   {
+    "number": 63180,
+    "title": "BUG: Wrong Results for `Rolling.sem`",
+    "state": "closed",
+    "cosine": 0.655,
+    "rerank": 0.848
+   },
+   {
+    "number": 62490,
+    "title": "BUG: rolling().first() and rolling().last() don't work",
+    "state": "closed",
+    "cosine": 0.69,
+    "rerank": 0.82
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62864,
+    "title": "BUG: Wrong skewness and kurtosis for degenerate distributions",
+    "state": "closed",
+    "cosine": 0.805,
+    "rerank": 1.0
+   },
+   {
+    "number": 62946,
+    "title": "BUG: `Rolling.skew` and `Rolling.kurt` return NaN for low-variance windows",
+    "state": "closed",
+    "cosine": 0.833,
+    "rerank": 1.0
+   },
+   {
+    "number": 63180,
+    "title": "BUG: Wrong Results for `Rolling.sem`",
+    "state": "closed",
+    "cosine": 0.655,
+    "rerank": 0.848
+   },
+   {
+    "number": 62490,
+    "title": "BUG: rolling().first() and rolling().last() don't work",
+    "state": "closed",
+    "cosine": 0.69,
+    "rerank": 0.82
+   },
+   {
+    "number": 61841,
+    "title": "BUG: .rolling().mean() returns all NaNs on re-execution, despite .copy() use",
+    "state": "closed",
+    "cosine": 0.666,
+    "rerank": 0.37
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/window/test_rolling.py",
+    "name": "test_rolling_skew_kurt_floating_artifacts",
+    "score": 0.999,
+    "source": "def test_rolling_skew_kurt_floating_artifacts():\n    # GH 42064 46431\n\n    sr = Series([1 / 3, 4, 0, 0, 0, 0, 0])\n    r = sr.rolling(4)\n    result = r.skew()\n    expected = Series([np.nan, np.nan, np.nan, 1.9619045191072484, 2.0, 0.0, 0.0])\n    tm.assert_series_equal(result, expected)\n    result = r.kurt()\n    expected = Series([np.nan, np.nan, np.nan, 3.8636048803878786, 4.0, -3.0, -3.0])\n    tm.assert_series_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/window/test_rolling_skew_kurt.py",
+    "name": "test_rolling_skew_edge_cases",
+    "score": 0.997,
+    "source": "def test_rolling_skew_edge_cases(step):\n    expected = Series([np.nan] * 4 + [0.0])[::step]\n    # yields all NaN (0 variance)\n    d = Series([1] * 5)\n    x = d.rolling(window=5, step=step).skew()\n    # index 4 should be 0 as it contains 5 same obs\n    tm.assert_series_equal(expected, x)\n\n    expected = Series([np.nan] * 5)[::step]\n    # yields all NaN (window too small)\n    d = Series(np.random.default_rng(2).standard_normal(5))\n    x = d.rolling(window=2, step=step).skew()\n    tm.assert_series_equal(expected, x)\n\n    # yields [NaN, NaN, NaN, 0.177994, 1.548824]\n    d = Series([-1.50837035, -0.1297039, 0.19501095, 1.73508164, 0.41941401])\n    expected = Series([np.nan, np.nan, np.nan, 0.177994, 1.548824])[::step]\n    x = d.rolling(window=4, step=step).skew()\n    tm.assert_series_equal(expected, x)"
+   },
+   {
+    "file": "pandas/tests/window/test_rolling_skew_kurt.py",
+    "name": "test_rolling_kurt_edge_cases",
+    "score": 0.993,
+    "source": "def test_rolling_kurt_edge_cases(step):\n    expected = Series([np.nan] * 4 + [-3.0])[::step]\n\n    # yields all NaN (0 variance)\n    d = Series([1] * 5)\n    x = d.rolling(window=5, step=step).kurt()\n    tm.assert_series_equal(expected, x)\n\n    # yields all NaN (window too small)\n    expected = Series([np.nan] * 5)[::step]\n    d = Series(np.random.default_rng(2).standard_normal(5))\n    x = d.rolling(window=3, step=step).kurt()\n    tm.assert_series_equal(expected, x)\n\n    # yields [NaN, NaN, NaN, 1.224307, 2.671499]\n    d = Series([-1.50837035, -0.1297039, 0.19501095, 1.73508164, 0.41941401])\n    expected = Series([np.nan, np.nan, np.nan, 1.224307, 2.671499])[::step]\n    x = d.rolling(window=4, step=step).kurt()\n    tm.assert_series_equal(expected, x)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12138,
+  "tokens_out": 1307,
+  "model": "claude-sonnet-5-5",
+  "seconds": 21.6
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.6",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.6": "gagal",
+    "2.2.3": "lulus",
+    "3.0.0": "gagal",
+    "2.3.1": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus"
+   }
+  }
+ },
+ "reported_version": "3.0.6",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.6 the skew test fails with an AssertionError: the last value is NaN, where 0.0 is expected for the window [2, 4, 6]. The run stopped after that first failure, so the kurt test was not executed. The report says kurt is affected in the same way. The earlier duplicate candidates (#62864, #62946) are about degenerate or low-variance windows, not nobs resetting to 0, so I did not mark this as a duplicate.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.6. `Series([5, nan, nan, 2, 4, 6]).rolling(3).skew()` returns NaN at the last position, where 0.0 is expected. The skew run stopped at its first failure, so I did not run the kurt case separately. The skew/kurt incremental update looks like it mishandles the state after a window with nobs == 0. A fix would likely need to reset the accumulated sums when nobs reaches 0.",
+ "test_code": "import numpy as np\nimport pandas as pd\nimport pandas._testing as tm\n\n\ndef test_skew_after_nobs_zero():\n    s = pd.Series([5, np.nan, np.nan, 2, 4, 6])\n    result = s.rolling(3).skew()\n    assert result.iloc[-1] == 0.0\n\n\ndef test_kurt_after_nobs_zero():\n    k = pd.Series([5, np.nan, np.nan, np.nan, 2, 4, 6, 9])\n    result = k.rolling(4).kurt()\n    np.testing.assert_allclose(result.iloc[-1], -0.416106, atol=1e-6)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.6",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "566a4d198203d999"
+  }
+ ],
+ "seconds": 86.8,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 4.1,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 82,
+  "usd": 0.00082
+ }
+}
