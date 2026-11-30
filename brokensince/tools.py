@@ -87,7 +87,7 @@ def bisect_releases(ctx: RunContext, code: str) -> dict:
     return out
 
 
-VERDICTS = {"reproduced", "cannot_reproduce", "needs_info", "not_a_bug"}
+VERDICTS = {"reproduced", "cannot_reproduce", "needs_info", "not_a_bug", "duplicate"}
 
 
 def write_report(ctx: RunContext, verdict: str, test_code: str = "", explanation: str = "", reply_draft: str = "") -> dict:

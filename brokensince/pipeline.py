@@ -14,7 +14,7 @@ import time
 import uuid
 from pathlib import Path
 
-from . import agent, config, dataset, issues, record, sandbox, test_index, tools, triage, versions
+from . import agent, config, dataset, duplicates, issues, record, sandbox, test_index, tools, triage, versions
 
 
 def _prompt_a(pub: dict, reported: str, pyarrow: bool) -> str:
@@ -32,11 +32,18 @@ def _templates(similar: list[dict]) -> str:
     return f"\n\nClosest existing pandas test (style template, ranked by SIE Score):\n```python\n{body}\n```"
 
 
+def _dups(dups: list[dict] | None) -> str:
+    if not dups:
+        return ""
+    lines = "\n".join(f"- #{d['number']} ({d['state']}, cosine {d['cosine']}): {d['title']}" for d in dups[:3])
+    return f"Possible earlier duplicates found by SIE Encode + Score:\n{lines}\n\n"
+
+
 def _prompt_b(pub: dict, rec: record.BugRecord, decision: dict, reported: str, pyarrow: bool,
-              similar: list[dict] | None = None) -> str:
+              similar: list[dict] | None = None, similar_dups: list[dict] | None = None) -> str:
     fields = {k: v for k, v in rec.to_dict().items() if k != "snippets" and v}
     snippets = "\n\n".join(f"```python\n{s[:3000]}\n```" for s in rec.snippets[:3])
-    return (f"GitHub issue pandas-dev/pandas#{pub['number']}: {pub['title']}\n\n"
+    return (f"GitHub issue pandas-dev/pandas#{pub['number']}: {pub['title']}\n\n{_dups(similar_dups)}"
             f"Typed record extracted by SIE (value, source, confidence):\n{json.dumps(fields, indent=0)[:2500]}\n\n"
             f"SIE decision: kind={decision['kind']['answer']}, example={decision['reproducible_here']['answer']}, "
             f"regression={decision['is_regression']['answer']} (p={decision['is_regression']['p_yes']}).\n\n"
@@ -69,6 +76,12 @@ def triage_issue(number: int, arm: str = "B", fixed_in: str | None = None, repor
         result["sie"] = {"record": rec.to_dict(), "extract": meta, "decision": decision, "gate": {"go": go, "reason": why}}
         if go:
             try:
+                dups = duplicates.find(number, pub["title"], pub["body"], pub["created_at"])
+                thr = config.load()["thresholds"]["duplicate_min_score"]
+                result["sie"]["duplicates"] = [d for d in dups if d["cosine"] >= thr]
+            except Exception as exc:
+                result["sie"]["duplicates_error"] = f"{type(exc).__name__}: {exc}"[:200]
+            try:
                 q = f"{pub['title']}\n{rec.value('error_type') or ''} {rec.value('error_message') or ''}"
                 result["sie"]["similar_tests"] = test_index.similar_tests(q, rec.api_names)
             except Exception as exc:  # templates are a help, not a requirement
@@ -86,7 +99,7 @@ def triage_issue(number: int, arm: str = "B", fixed_in: str | None = None, repor
     expected = truth.value("error_type") or (rec.value("error_type") if arm == "B" else None)
     ctx = tools.RunContext(number, arm, run_dir, reported, expected, pyarrow)
     prompt = _prompt_b(pub, rec, result["sie"]["decision"], reported, pyarrow,
-                                result["sie"].get("similar_tests")) if arm == "B" else _prompt_a(pub, reported, pyarrow)
+                                result["sie"].get("similar_tests"), result["sie"].get("duplicates")) if arm == "B" else _prompt_a(pub, reported, pyarrow)
     result["agent"] = agent.run(ctx, prompt)
     final = ctx.final or {"verdict": "no_report", "test_code": ""}
     result.update({"verdict": final["verdict"], "explanation": final.get("explanation", ""),

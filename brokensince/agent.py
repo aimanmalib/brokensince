@@ -25,7 +25,8 @@ Rules:
 - The sandbox has no network and only pandas, numpy and pytest (plus pyarrow when stated). Inline all data.
 - If the report needs a data file, network, another platform or a package you do not have, or you cannot reproduce it after a few
   honest tries, call write_report with verdict "cannot_reproduce" or "needs_info" and say exactly what is missing. If the report
-  describes documented behaviour, use "not_a_bug". Never invent a test that fails for an unrelated reason.
+  describes documented behaviour, use "not_a_bug". If an earlier issue listed in the prompt is clearly the same bug,
+  you may still reproduce it, but say so; use "duplicate" only when you cannot reproduce and the earlier issue covers it. Never invent a test that fails for an unrelated reason.
 - Finish by calling write_report exactly once. For "reproduced", include the final test code and a short, polite reply draft for a
   maintainer to review (it will not be posted automatically)."""
 
@@ -41,7 +42,7 @@ def build_server(ctx: tools.RunContext):
         res = await anyio.to_thread.run_sync(lambda: tools.run_test(ctx, args["code"], args.get("version") or None))
         return _text(res)
 
-    @tool("write_report", "Finish: verdict (reproduced|cannot_reproduce|needs_info|not_a_bug), test code, explanation, reply draft.",
+    @tool("write_report", "Finish: verdict (reproduced|cannot_reproduce|needs_info|not_a_bug|duplicate), test code, explanation, reply draft.",
           {"verdict": str, "test_code": str, "explanation": str, "reply_draft": str})
     async def write_report(args):
         return _text(tools.write_report(ctx, args["verdict"], args.get("test_code", ""), args.get("explanation", ""),
