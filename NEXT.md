@@ -1,6 +1,6 @@
 # NEXT — BrokenSince
 
-H1–H4 done (1 Dec 01:00 MYT). Owner review material due 2 Dec night; owner away 4–5 Dec; safe full version ≤ 6 Dec 22:00.
+H1–H4 done (1 Dec 00:38 MYT, commit 7cbae27). Owner review material due 2 Dec night; owner away 4–5 Dec; safe full version ≤ 6 Dec 22:00.
 
 ## Done (numbers: `eval/results/eval-20261130/summary.md`, mode S)
 - Fixed bugs proven: A 28/40, B 24/40 · control correct: A 9/20, B 14/20 (3 duplicates named) · 0 harness errors (run 3; runs
