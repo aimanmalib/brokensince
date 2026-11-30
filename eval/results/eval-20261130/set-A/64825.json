@@ -1,0 +1,59 @@
+{
+ "issue": 64825,
+ "url": "https://github.com/pandas-dev/pandas/issues/64825",
+ "title": "BUG: concatenating Series with overlapping Interval names fails",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64825-A-dabf95",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 22992,
+  "tokens_out": 2137,
+  "model": "claude-sonnet-5-5",
+  "seconds": 29.8
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "InvalidIndexError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": false
+ },
+ "reported_version": "3.0.1",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.1, pd.concat with keys/levels given as an overlapping IntervalIndex raises InvalidIndexError from level.get_indexer in _make_concat_multiindex (concat.py:975). The traceback and message match the report exactly. Note: run_test labelled the symptom \"gagal_lain\" even though the exception type and message are identical to the report; I could not find a different cause, so I'm treating this as a classifier quirk.",
+ "reply_draft": "Thanks for the report and for working on a fix. I reproduced this on pandas 3.0.1: pd.concat with keys/levels set to an overlapping IntervalIndex raises InvalidIndexError at level.get_indexer in _make_concat_multiindex. Looking forward to your PR; please include the example as a regression test.",
+ "test_code": "import pandas as pd\n\ndef test_concat_interval_levels():\n    value_index = pd.IntervalIndex.from_tuples([(0.0, 1.0), (1.0, 2.0)], name=\"foo\")\n    level_index = pd.IntervalIndex.from_tuples([(0.0, 10.0), (0.0, 20.0)], name=\"bar\")\n    values = [\n        pd.Series([1.0, 3.0], name=pd.Interval(0.0, 10.0), index=value_index),\n        pd.Series([5.0, 7.0], name=pd.Interval(0.0, 20.0), index=value_index),\n    ]\n    result = pd.concat(values, keys=level_index, levels=[level_index], names=[\"bar\"])\n    expected = pd.Series(\n        [1.0, 3.0, 5.0, 7.0],\n        index=pd.MultiIndex.from_product([level_index, value_index]),\n    )\n    pd.testing.assert_series_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "InvalidIndexError",
+   "code_sha256": "cb9354ce6ecb4279"
+  },
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "InvalidIndexError",
+   "code_sha256": "46b62946fb6bd7c6"
+  }
+ ],
+ "seconds": 43.4,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

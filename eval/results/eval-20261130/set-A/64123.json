@@ -1,0 +1,46 @@
+{
+ "issue": 64123,
+ "url": "https://github.com/pandas-dev/pandas/issues/64123",
+ "title": "BUG: Different result from str.find depending on dtype",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64123-A-c436f0",
+ "fixed_in": "3.0.2",
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 16860,
+  "tokens_out": 1400,
+  "model": "claude-sonnet-5-5",
+  "seconds": 26.3
+ },
+ "checks": {},
+ "reported_version": "3.0.0",
+ "verdict": "cannot_reproduce",
+ "explanation": "On pandas 3.0.0 in the sandbox, dtype=str gives find results of 1 for all four strings, matching Python. The sandbox has no pyarrow, so str uses the Python-backed StringDtype, which is correct. Requesting string[pyarrow] raised ImportError. The reporter's pyarrow 23.0.0 install most likely uses the pyarrow-backed str dtype, and the byte-offset result probably comes from pyarrow's find_substring. That path can't be tested here.",
+ "reply_draft": "Thanks for the report. Without pyarrow, str.find on dtype=str returns character offsets on pandas 3.0.0, so I couldn't reproduce this. The bug looks specific to the pyarrow-backed string dtype, probably because pyarrow's find_substring returns byte offsets. Could you confirm that pd.Series(['\u00c1a'], dtype='string[pyarrow]').str.find('a') returns 2 while dtype='string[python]' returns 1? A test needs pyarrow in the environment.",
+ "test_code": "import pandas as pd\nimport pytest\n\n@pytest.mark.parametrize(\"t\", [\"ga\", \"\u00c1a\", \"\u6c38a\", \"\ud83d\udc0da\"])\ndef test_find(t):\n    strs = pd.Series([t], dtype=str)\n    assert strs.str.find(\"a\")[0] == t.find(\"a\")\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "0774a4610b9b048a"
+  },
+  {
+   "version": "3.0.0",
+   "status": "lain",
+   "symptom": "lain",
+   "exc_type": "ImportError",
+   "code_sha256": "1ecb83ba0bb79148"
+  }
+ ],
+ "seconds": 26.3,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

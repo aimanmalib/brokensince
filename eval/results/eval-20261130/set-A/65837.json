@@ -1,0 +1,81 @@
+{
+ "issue": 65837,
+ "url": "https://github.com/pandas-dev/pandas/issues/65837",
+ "title": "PERF: Big slowdown of searchsorted on pd.Series",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65837-A-91c02b",
+ "fixed_in": "3.0.5",
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 15150,
+  "tokens_out": 1542,
+  "model": "claude-sonnet-5-5",
+  "seconds": 29.0
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.0.5",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.3": "gagal",
+    "2.2.3": "lulus",
+    "2.3.3": "lulus",
+    "3.0.1": "gagal",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.3",
+ "verdict": "reproduced",
+ "explanation": "Performance regression. Series.searchsorted on a 2M-element string Series takes about 80ms per call on 3.0.3. On 2.3.3 the same test passes, with the call under 5ms. The cost looks linear in the Series length, where a binary search should be logarithmic. The test is timing-based, so the threshold may need adjusting on other hardware.",
+ "reply_draft": "Thanks for the report. I reproduced this: Series.searchsorted on a large string Series takes about 80ms per call on 3.0.3, and it is under 5ms on 2.3.3. The cost seems to scale with the Series length rather than log(n), which suggests the values are being converted or copied on every call. A fix would likely avoid that O(n) work. I attached a timing-based test.",
+ "test_code": "import time\nimport pandas as pd\n\ndef test_searchsorted_str_fast():\n    vals = [\"A%07d\" % i for i in range(2000) for _ in range(1000)]\n    s = pd.Series(vals)\n    s.searchsorted(\"A0000100\", \"left\")\n    t = time.perf_counter()\n    for _ in range(5):\n        res = s.searchsorted(\"A0000100\", \"left\")\n    el = (time.perf_counter() - t) / 5\n    assert res == 100000\n    assert el < 0.005, el\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "f0bd48dc63921d33"
+  },
+  {
+   "version": "2.3.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "f0bd48dc63921d33"
+  }
+ ],
+ "seconds": 100.7,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

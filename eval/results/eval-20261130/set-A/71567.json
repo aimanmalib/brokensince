@@ -1,0 +1,75 @@
+{
+ "issue": 71567,
+ "url": "https://github.com/pandas-dev/pandas/issues/71567",
+ "title": "BUG: pd.Series.map on dtype: datetime64[us] makes underlying data values array read-only - .transform does not",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/71567-A-756846",
+ "fixed_in": "3.1.1",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 19491,
+  "tokens_out": 1013,
+  "model": "claude-sonnet-5-5",
+  "seconds": 15.2
+ },
+ "checks": {
+  "reported": {
+   "version": "3.1.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError"
+  },
+  "fixed": {
+   "version": "3.1.1",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.1.0",
+   "last_good": "3.0.6",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.1.0": "gagal",
+    "2.2.3": "lulus",
+    "3.0.0": "lulus",
+    "3.0.3": "lulus",
+    "3.0.5": "lulus",
+    "3.0.6": "lulus"
+   }
+  }
+ },
+ "reported_version": "3.1.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.1.0, Series.map on a datetime64 Series returns a Series whose backing DatetimeArray is flagged read-only. A later iloc assignment then raises ValueError: Cannot modify read-only array. The test fails with that error on 3.1.0.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.1.0. After Series.map on a datetime64 Series, the result's underlying array is read-only, so s.iloc[-1] = s.iloc[-1] raises \"ValueError: Cannot modify read-only array\". The result of map should be writable, as it is with transform. A minimal test is attached.",
+ "test_code": "import pandas as pd\n\ndef test_map_setitem():\n    dtindex = pd.date_range(\"2026-10-24 23:56\", \"2026-10-25 00:56\", freq=\"10min\")\n    s = pd.Series(dtindex)\n    s = s.map(lambda dt: dt.replace(year=2067))\n    s.iloc[-1] = s.iloc[-1]\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.1.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError",
+   "code_sha256": "6b3a96d5fe8dca7e"
+  }
+ ],
+ "seconds": 73.5,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

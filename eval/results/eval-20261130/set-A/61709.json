@@ -1,0 +1,61 @@
+{
+ "issue": 61709,
+ "url": "https://github.com/pandas-dev/pandas/issues/61709",
+ "title": "BUG: Index[Float64].insert(1, False) casts False to 0",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61709-A-793e89",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 9003,
+  "tokens_out": 945,
+  "model": "claude-sonnet-5-5",
+  "seconds": 16.5
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.0": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "2.3.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.3.0, Index[Float64].insert(1, False) returns Index([1.0, 0.0, 2.0, 3.0, 4.0], dtype='Float64'). The False is cast to 0.0 instead of keeping False and casting to object. The test fails with an AssertionError on the dtype check.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 2.3.0. Index[Float64].insert(1, False) casts False to 0.0 and keeps the Float64 dtype. The expected result is an object-dtype Index that keeps False as a bool. I've attached a minimal test.",
+ "test_code": "import pandas as pd\n\ndef test_insert_false_float64():\n    idx = pd.Index(pd.array([1., 2., 3., 4]))\n    result = idx.insert(1, False)\n    assert result.dtype == object\n    assert result[1] is False or result[1] == False and type(result[1]) is bool\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "a2f12fa7e7a5a68a"
+  }
+ ],
+ "seconds": 39.7,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

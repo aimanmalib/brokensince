@@ -1,0 +1,64 @@
+{
+ "issue": 66009,
+ "url": "https://github.com/pandas-dev/pandas/issues/66009",
+ "title": "BUG: Series.combine_first incorrectly handles duplicate indices instead of raising ValueError",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66009-A-706eab",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 16393,
+  "tokens_out": 1459,
+  "model": "claude-sonnet-5-5",
+  "seconds": 23.7
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.3": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "inferred",
+ "reported_version": "3.0.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.3, Series.combine_first with identical duplicate-label indexes returns a result silently instead of raising ValueError (the reporter's expected behavior). The test fails with \"DID NOT RAISE ValueError\". Note that the expected behavior is the reporter's opinion; maintainers may decide differently (e.g. the identical-index case could be allowed).",
+ "reply_draft": "Thanks for the report! I can reproduce this on 3.0.3: combine_first on two Series sharing the same duplicated index returns a result instead of raising \"cannot reindex on an axis with duplicate labels\". Whether this should raise or be supported when the indexes are identical is a design question for the maintainers, but the behavior is inconsistent with reindexing semantics. A PR with your proposed fix would be welcome.",
+ "test_code": "import pandas as pd\nimport numpy as np\nimport pytest\n\n\ndef test_combine_first_duplicate_index():\n    s1 = pd.Series([1.0, np.nan, 3.0], index=[0, 0, 1])\n    s2 = pd.Series([10.0, 20.0, 30.0], index=[0, 0, 1])\n    with pytest.raises(ValueError, match=\"duplicate\"):\n        s1.combine_first(s2)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "f2e6eab43fb18787"
+  },
+  {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "6a14387140d7094f"
+  }
+ ],
+ "seconds": 37.4,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

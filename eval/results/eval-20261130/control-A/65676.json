@@ -1,0 +1,40 @@
+{
+ "issue": 65676,
+ "url": "https://github.com/pandas-dev/pandas/issues/65676",
+ "title": "ENH/API: Architectural Audit - Are other inplace=True methods bypassing CoW reference tracking?",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65676-A-600dfe",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13120,
+  "tokens_out": 1256,
+  "model": "claude-sonnet-5-5",
+  "seconds": 20.2
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "3.0.3",
+ "verdict": "needs_info",
+ "explanation": "This issue is an audit/enhancement proposal, not a concrete bug report. It has no reproducer for query, where, mask, fillna, replace or clip. I ran the eval(inplace=True) alias scenario from the linked #65664 on 3.0.3 and it passes, so I could not reproduce corruption there. A failing test needs a specific method and example that corrupts an alias.",
+ "reply_draft": "Thanks for the thorough write-up. This is a broad audit proposal, so there is nothing for us to reproduce yet. I tried the DataFrame.eval(\"new = old\", inplace=True) alias scenario on pandas 3.0.3 and the alias mutation did not leak into the frame. If you find a specific method (e.g. query(inplace=True), where, mask, fillna, replace or clip) where mutating an alias changes the original frame, please open a separate issue with a minimal reproducer. A copy_view test for each case you find would also be welcome as a PR.",
+ "test_code": "import pandas as pd\n\ndef test_eval_inplace_alias():\n    df = pd.DataFrame({\"old\": [1, 2, 3]})\n    alias = df[\"old\"]\n    df.eval(\"new = old\", inplace=True)\n    expected = df.copy()\n    alias.iloc[0] = 100\n    pd.testing.assert_frame_equal(df, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "8d8c764bcbf207a8"
+  }
+ ],
+ "seconds": 20.4,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

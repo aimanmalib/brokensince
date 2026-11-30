@@ -1,0 +1,65 @@
+{
+ "issue": 63939,
+ "url": "https://github.com/pandas-dev/pandas/issues/63939",
+ "title": "BUG: unary operators not supported with `pd.col`",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/63939-A-eba0cf",
+ "fixed_in": "3.0.1",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 10851,
+  "tokens_out": 977,
+  "model": "claude-sonnet-5-5",
+  "seconds": 15.0
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError"
+  },
+  "fixed": {
+   "version": "3.0.1",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since_bounded",
+   "first_broken": "3.0.0",
+   "bound": "2.3.3",
+   "runs": {
+    "3.0.0": "gagal",
+    "2.2.3": "lain",
+    "2.3.0": "lain",
+    "2.3.1": "lain",
+    "2.3.2": "lain",
+    "2.3.3": "lain"
+   }
+  }
+ },
+ "reported_version": "3.0.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.0, -pd.col(\"A\") raises TypeError: bad operand type for unary -: 'Expression', because Expression does not implement __neg__ (and likely __pos__/__invert__/__abs__).",
+ "reply_draft": "Thanks for the report! I reproduced this on pandas 3.0.0: `pd.col(\"A\")` returns an Expression that doesn't define unary operators, so `-pd.col(\"A\")` raises TypeError. Adding __neg__ (and probably __pos__, __invert__, __abs__) to Expression should fix it. A PR is welcome.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_unary_neg_col():\n    df = pd.DataFrame({\"A\": [1, 2, 3]})\n    result = df.assign(B=-pd.col(\"A\"))\n    expected = pd.DataFrame({\"A\": [1, 2, 3], \"B\": [-1, -2, -3]})\n    tm.assert_frame_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError",
+   "code_sha256": "34b1a9ac07449d63"
+  }
+ ],
+ "seconds": 74.3,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

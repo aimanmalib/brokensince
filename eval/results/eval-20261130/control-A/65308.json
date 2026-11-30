@@ -1,0 +1,57 @@
+{
+ "issue": 65308,
+ "url": "https://github.com/pandas-dev/pandas/issues/65308",
+ "title": "BUG: pyarrow engine timestamp conversion fails when doing pd.read_csv",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65308-A-48e3a8",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 10722,
+  "tokens_out": 1541,
+  "model": "claude-sonnet-5-5",
+  "seconds": 19.9
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.2": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "inferred",
+ "reported_version": "3.0.2",
+ "verdict": "reproduced",
+ "explanation": "On 3.0.2 the test fails with an AssertionError: the round trip gives 1970-01-01 values instead of 2026-04-20. Likely cause: the pyarrow engine returns a different datetime resolution (e.g. seconds), so astype('int64') yields seconds and unit='ns' misreads them. I did not check this against the python engine.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.2. With engine=\"pyarrow\", the to_datetime \u2192 astype(\"int64\") \u2192 to_datetime(unit=\"ns\") round trip gives 1970 dates. This is probably because the integer values depend on the datetime resolution (seconds vs. nanoseconds), which differs between the engines. A workaround is to use astype(\"datetime64[ns]\") or to pass the matching unit. We'll look into whether the resolution should be consistent.",
+ "test_code": "import io\nimport pandas as pd\nimport pandas._testing as tm\n\n\ndef test_pyarrow_roundtrip():\n    csv_data = \"time\\n2026-04-20 10:00:00\\n2026-04-20 10:05:00\\n2026-04-20 10:10:00\\n\"\n    df = pd.read_csv(io.StringIO(csv_data), engine=\"pyarrow\")\n    df[\"time\"] = pd.to_datetime(df[\"time\"])\n    df[\"time\"] = df[\"time\"].astype(\"int64\")\n    df[\"time\"] = pd.to_datetime(df[\"time\"], unit=\"ns\")\n    expected = pd.DataFrame(\n        {\"time\": pd.to_datetime([\"2026-04-20 10:00:00\", \"2026-04-20 10:05:00\", \"2026-04-20 10:10:00\"])}\n    )\n    assert (df[\"time\"].values.astype(\"datetime64[ns]\") == expected[\"time\"].values.astype(\"datetime64[ns]\")).all()\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "960828572b3dfd18"
+  }
+ ],
+ "seconds": 35.3,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "issue": 64978,
+ "url": "https://github.com/pandas-dev/pandas/issues/64978",
+ "title": "BUG: read_parquet fails with tz aware data",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64978-A-ae481c",
+ "fixed_in": "3.0.3",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12743,
+  "tokens_out": 1246,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.7
+ },
+ "checks": {},
+ "reported_version": "3.0.2",
+ "verdict": "cannot_reproduce",
+ "explanation": "The sandbox has neither pyarrow nor fastparquet, so to_parquet fails with ImportError before the reported bug can be reached. The report lists both pyarrow 18.1.0 and fastparquet 2026.3.0 as installed. The AttributeError may come from one engine or from the interaction between them. The report doesn't say which engine was used, and it has no full traceback. I could not reproduce it.",
+ "reply_draft": "Thanks for the report. I couldn't reproduce this in my environment, which has no parquet engine (neither pyarrow nor fastparquet). Could you please tell us which engine read_parquet used? Please also say whether engine=\"pyarrow\" and engine=\"fastparquet\" each fail, and include the full traceback. You have both installed, so the error may come from only one of them. It would also help to know whether pandas 3.0.2 reads files written by pandas 2.x with a specific engine.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_roundtrip_tz_index(tmp_path):\n    idx = pd.date_range(\"2024-01-01\", periods=5, freq=\"D\", tz=\"Europe/Berlin\")\n    df = pd.DataFrame({\"value\": range(5, 10)}, index=idx)\n    path = tmp_path / \"a.parquet\"\n    df.to_parquet(path)\n    result = pd.read_parquet(path)\n    tm.assert_frame_equal(result, df)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.2",
+   "status": "lain",
+   "symptom": "lain",
+   "exc_type": "ImportError",
+   "code_sha256": "0c28fea768a60873"
+  }
+ ],
+ "seconds": 17.7,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

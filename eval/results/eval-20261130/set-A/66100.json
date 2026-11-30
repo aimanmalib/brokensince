@@ -1,0 +1,61 @@
+{
+ "issue": 66100,
+ "url": "https://github.com/pandas-dev/pandas/issues/66100",
+ "title": "BUG: Assignment on negative slice gives error",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66100-A-8e72a4",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 14757,
+  "tokens_out": 1061,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.1
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.3": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.3, s.iloc[::-2] = [11, 5, 15] raises ValueError \"cannot set using a slice indexer with a different length than the value\", although the slice selects 3 elements. The test fails with that error. It should pass once length_of_indexer handles negative-step slices with no explicit start or stop.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.3. `s.iloc[::-2] = [11, 5, 15]` selects 3 elements but raises a ValueError saying the lengths differ. The length computation for a negative-step slice with no start or stop looks wrong, probably in `length_of_indexer` or `check_setitem_lengths`. A fix should make the assignment work as you expected: a=15, c=5, e=11.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_iloc_negative_step_setitem():\n    s = pd.Series([2, 13, 7, 9, 3], index=list(\"abcde\"))\n    s.iloc[::-2] = [11, 5, 15]\n    expected = pd.Series([15, 13, 5, 9, 11], index=list(\"abcde\"))\n    tm.assert_series_equal(s, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError",
+   "code_sha256": "0b9bdca0a2e6a635"
+  }
+ ],
+ "seconds": 41.8,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

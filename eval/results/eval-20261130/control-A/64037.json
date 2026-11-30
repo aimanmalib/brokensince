@@ -1,0 +1,40 @@
+{
+ "issue": 64037,
+ "url": "https://github.com/pandas-dev/pandas/issues/64037",
+ "title": "BUG: wrong type nan values series",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64037-A-ffd8ef",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11238,
+  "tokens_out": 1109,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.2
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "3.0.0",
+ "verdict": "not_a_bug",
+ "explanation": "The behaviour is real but documented. In pandas 3.0 the default string dtype (\"str\") uses NaN as its missing-value marker, so iterating yields float nan for missing entries. Int64 uses pd.NA, which is not an int. A missing-value marker is not an element of the dtype's value type. The same holds for the Int64 case. Iterating over a Series returns scalars, and missing ones are the dtype's NA sentinel.",
+ "reply_draft": "Thanks for the report. This is expected behaviour in 3.0. The default `str` dtype uses `NaN` as its missing-value marker (see the 3.0 migration guide on the string dtype). Nullable dtypes such as Int64 use `pd.NA`. Missing entries therefore aren't instances of the element type, in iteration or in `apply`. To handle them, check with `pd.isna(x)` or use `Series.map(func, na_action=\"ignore\")`. Closing as not a bug, but feel free to follow up if the docs could be clearer.",
+ "test_code": "import pandas as pd\n\ndef test_it():\n    s = pd.Series(['100A', None, '300C'])\n    assert all(isinstance(x, str) for x in s)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "125fbaf44956b95d"
+  }
+ ],
+ "seconds": 17.3,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

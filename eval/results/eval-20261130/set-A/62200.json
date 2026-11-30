@@ -1,0 +1,46 @@
+{
+ "issue": 62200,
+ "url": "https://github.com/pandas-dev/pandas/issues/62200",
+ "title": "BUG: Behavior change in pandas 3.x with `Series.resample` and `closed=\"right\", how=\"right\"`",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/62200-A-9769ba",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 15363,
+  "tokens_out": 1696,
+  "model": "claude-sonnet-5-5",
+  "seconds": 23.2
+ },
+ "checks": {},
+ "reported_version": "2.3.2",
+ "verdict": "cannot_reproduce",
+ "explanation": "The test passes on pandas 2.3.2, the release given as reported, so the bug cannot be reproduced there. This matches the issue text, which says 2.3.2 passes and only 3.0.0.dev fails. On 3.0.0 the same test fails with the reported AssertionError: the \"D\" result has 137 rows and the \"24h\" result has 136. So this is a 3.x regression, probably related to #35248 / PR #61985. I did not test 3.0.1 or later.",
+ "reply_draft": "Thanks for the report. I ran your example on 2.3.2 and it passes. On 3.0.0 it fails as you describe: closed=\"right\", label=\"right\" with \"D\" gives 137 bins and \"24h\" gives 136. So this looks like a regression in 3.x, perhaps from the change in #61985 for #35248. I did not check whether it still happens on later releases.",
+ "test_code": "import pandas as pd\nimport pandas.testing\n\n\ndef test_resample_D_vs_24h_right():\n    index = pd.date_range(\"1-1-2000\", \"2-15-2000\", freq=\"h\").union(\n        pd.date_range(\"4-15-2000\", \"5-15-2000\", freq=\"h\")\n    )\n    s = pd.Series(range(len(index)), index=index)\n    left = s.resample(\"D\", label=\"right\", closed=\"right\").count()\n    right = s.resample(\"24h\", label=\"right\", closed=\"right\").count()\n    pandas.testing.assert_series_equal(left, right, check_freq=False)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.2",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "7359fd6b243a5f94"
+  },
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "7359fd6b243a5f94"
+  }
+ ],
+ "seconds": 23.2,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

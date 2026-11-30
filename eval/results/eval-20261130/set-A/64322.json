@@ -1,0 +1,74 @@
+{
+ "issue": 64322,
+ "url": "https://github.com/pandas-dev/pandas/issues/64322",
+ "title": "BUG: Regression with interpolate: \"ValueError: window shape cannot be larger than input array shape\"",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64322-A-6dca08",
+ "fixed_in": "3.0.2",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11967,
+  "tokens_out": 970,
+  "model": "claude-sonnet-5-5",
+  "seconds": 16.4
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError"
+  },
+  "fixed": {
+   "version": "3.0.2",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.1": "gagal",
+    "2.2.3": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.1",
+ "verdict": "reproduced",
+ "explanation": "Reproduced on 3.0.1: interpolate with limit larger than the series length raises ValueError from sliding_window_view(invalid, limit + 1) in missing._interp_limit, since the window exceeds the array length.",
+ "reply_draft": "Thanks for the report! I reproduced this on 3.0.1. In missing._interp_limit, np.lib.stride_tricks.sliding_window_view(invalid, limit + 1) raises when limit + 1 is larger than the array length. A fix would be to handle limit >= len(invalid) (e.g. no NaNs are preserved) before windowing. The attached test fails now and should pass once this is fixed.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\ndef test_interp():\n    ser = pd.Series([float(\"nan\"), 1, 1, 1, 1, float(\"nan\")])\n    result = ser.interpolate(limit_direction=\"both\", limit=10)\n    tm.assert_series_equal(result, pd.Series([1.0]*6))\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError",
+   "code_sha256": "84b62915ada1794c"
+  }
+ ],
+ "seconds": 74.0,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

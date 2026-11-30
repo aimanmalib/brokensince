@@ -1,0 +1,70 @@
+{
+ "issue": 66390,
+ "url": "https://github.com/pandas-dev/pandas/issues/66390",
+ "title": "BUG: ArrowDtype timestamp comparison with datetime.date scalar loses null propagation",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66390-A-0fc083",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11598,
+  "tokens_out": 1139,
+  "model": "claude-sonnet-5-5",
+  "seconds": 16.3
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.3": "gagal",
+    "2.2.3": "lulus",
+    "2.3.3": "lulus",
+    "3.0.1": "gagal",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "3.0.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.3, comparing a timestamp[ns][pyarrow] Series with a datetime.date fails. The result has no NA at the null position and does not match the expected [True, <NA>, False]. The test fails with an AssertionError: \"Series NA mask are different\".",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.3. `ts == datetime.date(...)` on a timestamp[ns][pyarrow] Series does not propagate nulls, and the equal value does not compare as True. The comparison appears to fall back to object-level comparison instead of using pyarrow compute. A fix could cast the date scalar to the timestamp type, or pass it to pc.equal as a date32 scalar. A PR would be welcome.",
+ "test_code": "import datetime\nimport pandas as pd\nimport pandas._testing as tm\n\n\ndef test_ts_eq_date():\n    ts = pd.Series(\n        [pd.Timestamp(\"2024-01-01\"), None, pd.Timestamp(\"2024-06-15\")],\n        dtype=\"timestamp[ns][pyarrow]\",\n    )\n    result = ts == datetime.date(2024, 1, 1)\n    expected = pd.Series([True, None, False], dtype=\"bool[pyarrow]\")\n    tm.assert_series_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "b092878fcdfc13da"
+  }
+ ],
+ "seconds": 68.8,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

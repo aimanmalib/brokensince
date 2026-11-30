@@ -1,0 +1,61 @@
+{
+ "issue": 66524,
+ "url": "https://github.com/pandas-dev/pandas/issues/66524",
+ "title": "BUG: read_csv c engine silently truncates integer and boolean fields at an embedded NUL byte",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66524-A-2ad208",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11660,
+  "tokens_out": 879,
+  "model": "claude-sonnet-5-5",
+  "seconds": 15.5
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.5": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.5 the c engine parses \"1\\x00xyz\" as integer 1, giving [1, 1, 3] instead of leaving the column as strings like the python engine. The test fails with an AssertionError that matches the report. I did not separately test the bool and nullable boolean cases.",
+ "reply_draft": "Thanks for the detailed report. I reproduced this on 3.0.5: read_csv with the c engine reads b'a\\n1\\n\"1\\x00xyz\"\\n3\\n' as [1, 1, 3] (int64), where the python engine keeps the strings. The integer converters should check that the whole token was consumed, using the token length that is already available. As you noted, to_boolean and _bool_numeric_literal need to be fixed together.",
+ "test_code": "import pandas as pd\nfrom io import BytesIO\n\ndef test_int_nul():\n    s = pd.read_csv(BytesIO(b'a\\n1\\n\"1\\x00xyz\"\\n3\\n'))[\"a\"]\n    assert s.tolist() == ['1', '1\\x00xyz', '3']\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "ed1da3d3047e0536"
+  }
+ ],
+ "seconds": 35.2,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

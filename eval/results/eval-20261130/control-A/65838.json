@@ -1,0 +1,47 @@
+{
+ "issue": 65838,
+ "url": "https://github.com/pandas-dev/pandas/issues/65838",
+ "title": "BUG: DataFrame constructor mutates original Index when created from Index",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65838-A-29de95",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 13422,
+  "tokens_out": 1514,
+  "model": "claude-sonnet-5-5",
+  "seconds": 24.6
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "3.0.3",
+ "verdict": "cannot_reproduce",
+ "explanation": "On pandas 3.0.3 I could not reproduce this. The report's snippet only prints values and never mutates anything or shows a wrong result. I also tried modifying the DataFrame after DataFrame(idx) with copy default, True and False. I tried an Int64 Index, a tz-aware DatetimeIndex and an Int64 Series. In every case the source object stayed unchanged and the tests passed. The report needs a concrete example showing the original object changing, with actual and expected output.",
+ "reply_draft": "Thanks for the report. I couldn't reproduce this on pandas 3.0.3. After pd.DataFrame(idx) with an Int64 Index, and also with a DatetimeIndex and an Int64 Series, modifying the DataFrame (df.iloc[0, 0] = 100) leaves the original object unchanged, with copy default, True and False. Could you share a minimal snippet that shows the original Index or Series actually changing, along with the actual and expected output and your pd.show_versions()? The current example only prints values and doesn't show a difference.",
+ "test_code": "import pandas as pd\n\ndef test_df_from_index_independent():\n    idx = pd.Index([1, 2, 3, 4], dtype=\"Int64\")\n    df = pd.DataFrame(idx)\n    df.iloc[0, 0] = 100\n    assert list(idx) == [1, 2, 3, 4]\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "321177184b903bca"
+  },
+  {
+   "version": "3.0.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "1146ef9bf7c379ff"
+  }
+ ],
+ "seconds": 24.8,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

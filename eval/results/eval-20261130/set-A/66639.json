@@ -1,0 +1,74 @@
+{
+ "issue": 66639,
+ "url": "https://github.com/pandas-dev/pandas/issues/66639",
+ "title": "BUG: read_csv(sep=None) raises TypeError instead of falling back to the python engine",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66639-A-6725dd",
+ "fixed_in": "3.0.6",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12918,
+  "tokens_out": 924,
+  "model": "claude-sonnet-5-5",
+  "seconds": 15.1
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError"
+  },
+  "fixed": {
+   "version": "3.0.6",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.5": "gagal",
+    "2.2.3": "lulus",
+    "2.3.3": "lulus",
+    "3.0.1": "gagal",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.5, read_csv(StringIO(\"a;b\\n1;2\\n\"), sep=None) raises TypeError: object of type 'NoneType' has no len() from the C parser, instead of falling back to the python engine as documented and as in 2.2.3.",
+ "reply_draft": "Thanks for the detailed report. I reproduced this on 3.0.5: read_csv(..., sep=None) raises TypeError from the C parser instead of falling back to the python engine. The fallback in _clean_options looks like it was dropped along with delim_whitespace. Restoring `if sep is None:` -> python engine (with ParserWarning) should fix it, with a ValueError for engine=\"c\" and an error for pyarrow.",
+ "test_code": "import io\nimport pandas as pd\n\n\ndef test_sep_none_falls_back():\n    df = pd.read_csv(io.StringIO(\"a;b\\n1;2\\n\"), sep=None)\n    assert list(df.columns) == [\"a\", \"b\"]\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError",
+   "code_sha256": "f27c30d50006731a"
+  }
+ ],
+ "seconds": 69.8,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "issue": 62816,
+ "url": "https://github.com/pandas-dev/pandas/issues/62816",
+ "title": "BUG: `.unstack(sort=False)` reorders columns labels without the column values",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/62816-A-0ccfa5",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13789,
+  "tokens_out": 1487,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.6
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.0": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "2.3.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.3.0, Series.unstack(sort=False) on a 3-level MultiIndex returns column labels (NY, CA) that don't match the values in those columns. After aligning by label to the sorted result, the cell values differ, so the test fails with an AssertionError.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 2.3.0. With sort=False, unstack returns the column labels in order (NY, CA), but the values in those columns don't match the labels. For example, Finance/F shows CA=2 and NY=0 when it should be CA=0 and NY=2. The default sort=True result is correct. The test I used compares the sort=False result, aligned by label, with the sort=True result. Marking this as a bug.",
+ "test_code": "import pandas as pd\n\ndef test_unstack_sort_false():\n    df = pd.DataFrame({\n        \"Department\": [\"HR\", \"HR\", \"Finance\", \"Finance\", \"IT\", \"IT\", \"Finance\", \"HR\", \"IT\", \"Finance\"],\n        \"Gender\": [\"F\", \"M\", \"M\", \"F\", \"M\", \"F\", \"M\", \"F\", \"M\", \"F\"],\n        \"Location\": [\"NY\", \"CA\", \"CA\", \"NY\", \"CA\", \"NY\", \"CA\", \"CA\", \"CA\", \"NY\"],\n    })\n    s = df.value_counts(subset=[\"Department\", \"Gender\", \"Location\"])\n    expected = s.unstack(fill_value=0)\n    result = s.unstack(fill_value=0, sort=False)\n    result = result.loc[expected.index, expected.columns]\n    assert result.values.tolist() == expected.values.tolist()\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "fbff94af4e2ef425"
+  }
+ ],
+ "seconds": 39.4,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

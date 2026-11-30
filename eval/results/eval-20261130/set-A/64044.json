@@ -1,0 +1,74 @@
+{
+ "issue": 64044,
+ "url": "https://github.com/pandas-dev/pandas/issues/64044",
+ "title": "BUG: pd.to_timedelta unit inconsistently handled",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64044-A-7c1780",
+ "fixed_in": "3.0.1",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12203,
+  "tokens_out": 1096,
+  "model": "claude-sonnet-5-5",
+  "seconds": 18.0
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.0.1",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.0": "gagal",
+    "2.2.3": "lulus",
+    "2.3.1": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus"
+   }
+  }
+ },
+ "reported_version": "3.0.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.0, pd.to_timedelta([0.5, 2], unit=\"m\") gives 30s for 0.5 but 120 ns for 2, instead of 2 minutes. The test fails with an AssertionError at index 1 (120 != 120000000000 ns). I ran an equivalent test on 3.0.0 and it failed. I did not re-run the simplified version below. I did not run 2.3.3 either.",
+ "reply_draft": "Thanks for the report. I reproduced this on 3.0.0. pd.to_timedelta([0.5, 2], unit=\"m\") returns 30 seconds for 0.5 but 120 nanoseconds for 2, where it should be 2 minutes. Each value gives the right result when converted on its own, so the problem appears when floats and ints are mixed in one list. A minimal test is attached.",
+ "test_code": "import pandas as pd\n\n\ndef test_to_timedelta_mixed_float_int_unit_minutes():\n    result = pd.to_timedelta([0.5, 2], unit=\"m\")\n    expected = pd.to_timedelta([\"0 days 00:00:30\", \"0 days 00:02:00\"])\n    assert (result.as_unit(\"ns\") == expected.as_unit(\"ns\")).all()\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "8dac045d994da8d6"
+  }
+ ],
+ "seconds": 75.9,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

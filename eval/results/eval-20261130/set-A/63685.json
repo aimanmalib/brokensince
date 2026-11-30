@@ -1,0 +1,39 @@
+{
+ "issue": 63685,
+ "url": "https://github.com/pandas-dev/pandas/issues/63685",
+ "title": "BUG: data races when simultaneously reading data frames in multiple threads",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/63685-A-a80ed5",
+ "fixed_in": "3.0.1",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 34280,
+  "tokens_out": 1263,
+  "model": "claude-sonnet-5-5",
+  "seconds": 18.2
+ },
+ "checks": {},
+ "reported_version": "2.3.3",
+ "verdict": "cannot_reproduce",
+ "explanation": "The report is about data races that only show up under ThreadSanitizer on a free-threaded (no-GIL) CPython build with pandas compiled with TSan. The sandbox has neither. I ran a barrier-synchronized multi-threaded version of the script (8 threads, 200 rounds) on pandas 2.3.3. It passed, because the race is benign under the GIL and produces no visible wrong result or exception. A pytest test cannot reliably fail on this bug without TSan or a free-threaded build.",
+ "reply_draft": "Thanks for the detailed report. The lazy-initialization races in IndexEngine._ensure_mapping_populated, BlockPlacement._as_array and the BlockManager blknos/blklocs code look plausible from reading the source. We couldn't reproduce them in a standard GIL build without TSan, since there is no deterministic user-visible failure. A reproducer would need a free-threaded build with TSan, so we can't confirm it in our sandbox.",
+ "test_code": "import threading\nfrom concurrent.futures import ThreadPoolExecutor\nimport numpy as np\nimport pandas as pd\n\ndef test_race():\n    n = 8\n    for _ in range(200):\n        data = pd.DataFrame(np.random.rand(16, 6), columns=list(\"abcdef\"))\n        b = threading.Barrier(n)\n        def closure():\n            b.wait()\n            np.testing.assert_array_equal(data, data)\n        with ThreadPoolExecutor(max_workers=n) as tpe:\n            fs = [tpe.submit(closure) for _ in range(n)]\n            [f.result() for f in fs]\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "a2bc3aca5a6dddc8"
+  }
+ ],
+ "seconds": 18.4,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

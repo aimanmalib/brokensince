@@ -1,0 +1,74 @@
+{
+ "issue": 67375,
+ "url": "https://github.com/pandas-dev/pandas/issues/67375",
+ "title": "BUG: read_csv with usecols raises IndexError in low-memory mixed-dtype warning path",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/67375-A-f859ad",
+ "fixed_in": "3.0.6",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13836,
+  "tokens_out": 1285,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.1
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "IndexError"
+  },
+  "fixed": {
+   "version": "3.0.6",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.5": "gagal",
+    "2.2.3": "lulus",
+    "2.3.3": "lulus",
+    "3.0.1": "gagal",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "Reproduced on pandas 3.0.5: IndexError in _concatenate_chunks at column_names[name]. The chunk dict is keyed by the original column position, but with usecols only the selected names are passed, so the index is out of range.",
+ "reply_draft": "Thanks for the report and the clear repro. I reproduced the IndexError on 3.0.5 with an in-memory version of your example. In _concatenate_chunks the warning path indexes column_names by the column's original position, but with usecols the names list only holds the selected columns. That is why position 0 works and position 50 fails. A fix should map the position to the right name, or use the chunk keys correctly, when building the DtypeWarning message.",
+ "test_code": "import io\nimport pandas as pd\n\n\ndef test_usecols_lowmem_mixed():\n    n_cols = 87\n    pos = 50\n    cols = [f\"col_{i}\" for i in range(n_cols)]\n    cols[pos] = \"Overall_Judgment\"\n    lines = [\",\".join(cols)]\n    for i in range(20000):\n        row = [\"x\"] * n_cols\n        row[pos] = \"YES\" if i < 8192 else \"\"\n        lines.append(\",\".join(row))\n    data = \"\\n\".join(lines) + \"\\n\"\n    df = pd.read_csv(io.StringIO(data), usecols=[\"Overall_Judgment\"])\n    assert len(df) == 20000\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "IndexError",
+   "code_sha256": "ffa5ed0bf9a9a5a7"
+  }
+ ],
+ "seconds": 69.2,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}
