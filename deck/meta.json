@@ -1,0 +1,34 @@
+[
+ {
+  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nBrokenSince\n\nReads a pandas bug report, writes a failing test, and names the first release that broke. Proven, not claimed.\n\ngithub.com/aimanmalib/brokensince\n\nAiman Malib (Malaysia). Solo.",
+  "links": []
+ },
+ {
+  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nReal engineering work\nThe work\npandas closed 1260 bug reports in 2026.\nEach one: read the issue, rebuild the reporter's setup, try the snippet, look for duplicates, ask for what is missing.\nBrokenSince does that end to end on the real pandas repo and its real releases.",
+  "links": []
+ },
+ {
+  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nUse SIE meaningfully\nSIE does the volume work\nExtract: typed bug record with confidence per field.\nDecide: bug or not, reproducible here, regression; a no-go stops before Claude.\nEncode + Score: earlier duplicates and the closest existing pandas test.\nDecide: second opinion on the reporter's code before it runs.",
+  "links": []
+ },
+ {
+  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nVerify\nChecks its own work\nThe harness re-runs the test: fail on the reported release, pass on the fixing release.\nFirst broken release = adjacent pair, run twice.\nSets frozen by sha256 before any run.\nDemo case 1, #71567: broken since 3.1.0",
+  "links": []
+ },
+ {
+  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nMeasured, with and without SIE\n14/20\nclosed-without-fix reports answered right with SIE (9/20 without)\n3\nearlier duplicates named by issue number\n24/40\nfixed bugs proven with SIE (28/40 without)\n\nSIE makes the agent careful: it stopped 4 real bugs early. Source: eval/results/eval-20261130/summary.md",
+  "links": []
+ },
+ {
+  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nThree real cases end to end\nThree cases, picked by rule\n#71567 regression: broken since 3.1.0, 3.0.6 passes, confirmed twice.\n#65778 messiest report: 6,637 characters in, typed record out.\n#72413 open this week: reproduced on 3.1.1, reply drafted, not posted.\nBlocked: a fixture that deletes your home folder never runs.",
+  "links": []
+ },
+ {
+  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nSafety\nDoes no damage\nNetwork-less, read-only sandbox; code checked before it runs.\nA report that deletes your home folder is blocked, never executed.\nReplies are drafts; posting needs a human and is off.",
+  "links": []
+ },
+ {
+  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nFunctional\nTry it\nuv run brokensince triage <issue>\nuv run brokensince mcp (same tools for Claude Code)\nApache-2.0.",
+  "links": []
+ }
+]
