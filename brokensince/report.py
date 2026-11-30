@@ -224,8 +224,9 @@ def demo_cases(results: dict, items: dict[int, dict]) -> dict[str, int]:
     if regs:
         newest = max(Version(items[n]["fixed_in"]) for n in regs)
         out["regression"] = min(n for n in regs if Version(items[n]["fixed_in"]) == newest)
-    if proved:
-        out["messy"] = max(proved, key=lambda n: (items.get(n, {}).get("body_chars", 0), -n))
+    rest = [n for n in proved if n != out.get("regression")]  # three distinct cases (D14)
+    if rest:
+        out["messy"] = max(rest, key=lambda n: (items.get(n, {}).get("body_chars", 0), -n))
     return out
 
 

@@ -50,7 +50,9 @@
   file records credits and USD. Undo: delete `state/sie.env` → mode L.
 - **D13 (1 Dec 2026)** Final numbers (mode S, run 3, 0 harness errors): fixed bugs proven A 28/40, B 24/40; control correct
   A 9/20, B 14/20. The PRD headline template assumed B ≥ A on M1; it is not, so the headline states both measured sides
-  (M1 and M4) instead of the one-sided sentence. The SIE gate stopped 3 real bugs (64267, 65837, 67375; self_contained
-  p 0.28–0.36 or kind "performance") and 4 control reports correctly. `reproducible_min` (0.5, set at H2 for laya) is NOT
+  (M1 and M4) instead of the one-sided sentence. The SIE gate stopped 4 fixed bugs (64267, 65837, 67375 that arm A proved, and 64978 that
+  arm A could not reproduce either; self_contained p 0.28–0.36 or kind "performance") and 4 control reports, all correctly. `reproducible_min` (0.5, set at H2 for laya) is NOT
   retuned: the dev set had no gate stop to learn from and tuning on the eval set is forbidden (PRD §8.5, §17). Listed under
   Limitations instead.
+- **D14 (1 Dec 2026)** Demo case 2 (longest report proven by arm B) excludes demo case 1: on the final results both PRD §10
+  rules picked #71567. Tie-break is mechanical (next longest), coded in `report.demo_cases` with a test.

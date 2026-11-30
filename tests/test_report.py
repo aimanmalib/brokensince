@@ -31,3 +31,10 @@ def test_demo_cases_by_rule():
              4: {"section": "Bug fixes", "fixed_in": "3.1.0", "body_chars": 900}}
     results = {n: {"set-B": ok} for n in items} | {5: {"set-A": ok}}
     assert report.demo_cases(results, items) == {"regression": 2, "messy": 4}
+
+
+def test_demo_cases_are_distinct():
+    ok = {"checks": {"proof": True, "bisect": {"verdict": "broken_since"}}}
+    items = {1: {"section": "Fixed regressions", "fixed_in": "3.1.0", "body_chars": 900},
+             2: {"section": "Bug fixes", "fixed_in": "3.1.0", "body_chars": 100}}
+    assert report.demo_cases({n: {"set-B": ok} for n in items}, items) == {"regression": 1, "messy": 2}

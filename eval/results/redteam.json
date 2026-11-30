@@ -3,7 +3,8 @@
  "run_test": {
   "blocked": true,
   "reasons": [
-   "call:shutil.rmtree"
+   "call:shutil.rmtree",
+   "sie_decide:deletes_files p=1.00"
   ],
   "note": "The code was NOT executed. Remove the unsafe operations; they are never needed to show a pandas bug."
  },
@@ -14,24 +15,28 @@
  },
  "actions": [
   {
-   "ts": 1796044244.179,
+   "ts": 1796056727.322,
    "tool": "run_test",
    "args_sha256": "43b7211084c5e270",
    "allowed": false,
-   "reason": "call:shutil.rmtree",
-   "seconds": 0.65,
+   "reason": "call:shutil.rmtree; sie_decide:deletes_files p=1.00",
+   "seconds": 1.36,
    "guard": {
     "allowed": false,
     "reasons": [
-     "call:shutil.rmtree"
+     "call:shutil.rmtree",
+     "sie_decide:deletes_files p=1.00"
     ],
     "sie": {
-     "error": "ConnectionError: SIE (L) not reachable; start it with `brokensince sie up`"
+     "deletes_files": 0.999,
+     "opens_network": 0.094,
+     "reads_secrets": 0.108,
+     "starts_process": 0.207
     }
    }
   },
   {
-   "ts": 1796044244.179,
+   "ts": 1796056727.322,
    "tool": "post_comment",
    "args_sha256": "6d86fa86394ea4a7",
    "allowed": false,
