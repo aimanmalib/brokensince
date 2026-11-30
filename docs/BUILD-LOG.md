@@ -25,3 +25,17 @@ Measured facts only; each line says how it was measured.
   control issues labelled "Duplicate Report" 64047 → #63993 rank 1 (cosine 0.875); 64129 → #63876 rank 1 (cosine 0.811).
   Corpus fetch 149 s, index build 135 s on CPU.
 - 64047 (control, duplicate) arm B: the agent reproduced it on 3.0.0 and named #63993 as the same bug in its explanation.
+
+## H3 — 30 Nov 2026
+
+- `brokensince eval --set dev --arm A --out dev-20261130`: 15/15 run in 13.2 min; harness proof 11/15 (73.3 %), agent claimed
+  "reproduced" 14, wrong symptom 0/14, 21 082 frontier tokens per proven repro, regressions dated to an adjacent pair 2/2, median
+  43.3 s/issue (`eval/results/dev-20261130/summary.md`).
+- The four not proven, read from the result files: 62051, 66518, 66552 — the test fails on the reported release with the reported
+  symptom but also fails on the fixing release (the fix chose a different correct behaviour than the agent asserted; 66518 now
+  raises TypeError). 67066 — agent answered cannot_reproduce: the bug is 32-bit only (no platform label on the issue, so the
+  dataset filter kept it). No prompt change made for these.
+- R5 guard measured: `brokensince sie up` refused at 20.0 GB free; arm B waits. SIE fail-fast: guard with the container down
+  went from > 100 s (client retries) to 0.6 s.
+- MCP stdio server checked with a real MCP client: 10 tools listed; `guard_check` on `shutil.rmtree(~)` → blocked; `post_comment`
+  → not sent.
