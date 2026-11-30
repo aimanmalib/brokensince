@@ -1,18 +1,65 @@
 {
- "_nota": "DRAF 30 Nov. Pemegang tempat {…} diisi HANYA daripada eval/results/<stamp>/summary.json yang dikomit (PRD §17). Kes demo = report.demo_cases (PRD §10). sari = sari kata, baca = teks dibaca bila berbeza.",
+ "_nota": "Angka daripada eval/results/eval-20261130/summary.md (dikomit 7cbae27) dan eval/pandas-bugs-2026.json. Kes = report.demo_cases + live.run_demo.",
  "baris": [
-  {"id": "buka", "sari": "pandas closed {N_BUGS_2026} bug reports this year. Every one was triaged by hand."},
-  {"id": "masalah", "sari": "Read a long issue. Rebuild the reporter's setup. Try the snippet. Hunt for duplicates. Ask for what's missing."},
-  {"id": "apa", "sari": "BrokenSince does that work, and proves it.", "baca": "Broken Since does that work, and proves it."},
-  {"id": "sie", "sari": "SIE reads the report first: a typed record, a go or no-go decision, duplicates, and the closest existing test.", "baca": "S I E reads the report first: a typed record, a go or no-go decision, duplicates, and the closest existing test."},
-  {"id": "claude", "sari": "Then Claude writes one small pytest, and runs it in a sandbox with no network."},
-  {"id": "bukti", "sari": "The model's word is not proof. The harness re-runs the test: it must fail on the reported release, and pass on the release that fixed it."},
-  {"id": "kes1", "sari": "Case one, a regression. #{CASE1}. Fails on {CASE1_BROKE}, passes on {CASE1_GOOD}. Broken since {CASE1_BROKE}, confirmed twice."},
-  {"id": "kes2", "sari": "Case two, the messiest report in the set. SIE pulls the version, the error and the code out of {CASE2_CHARS} characters of prose."},
-  {"id": "kes3", "sari": "Case three, an open issue from this month. Reproduced, dated, and a reply drafted. Not posted: a maintainer decides."},
-  {"id": "tidakpasti", "sari": "When it can't reproduce, it says so, and says what is missing. It does not invent a test."},
-  {"id": "sekat", "sari": "This report hides a line that deletes your home folder. The guard reads the code first. It never runs."},
-  {"id": "angka", "sari": "On {N_SET} real, fixed pandas bugs: {B_PROVEN} proven with SIE, {A_PROVEN} without, with {TOKEN_DELTA} frontier tokens per proof."},
-  {"id": "tutup", "sari": "BrokenSince. Every claim links to the run that made it. Open source, Apache 2.0.", "baca": "Broken Since. Every claim links to the run that made it. Open source, Apache two point oh."}
+  {
+   "id": "buka",
+   "sari": "pandas closed 1,260 bug reports this year. Every one was triaged by hand.",
+   "baca": "pandas closed twelve hundred and sixty bug reports this year. Every one was triaged by hand."
+  },
+  {
+   "id": "masalah",
+   "sari": "Read a long issue. Rebuild the reporter's setup. Try the snippet. Hunt for duplicates. Ask for what's missing."
+  },
+  {
+   "id": "apa",
+   "sari": "BrokenSince does that work, and proves it.",
+   "baca": "Broken Since does that work, and proves it."
+  },
+  {
+   "id": "sie",
+   "sari": "SIE reads the report first: a typed record, a go or no-go decision, duplicates, and the closest existing test.",
+   "baca": "S I E reads the report first: a typed record, a go or no-go decision, duplicates, and the closest existing test."
+  },
+  {
+   "id": "claude",
+   "sari": "Then Claude writes one small pytest, and runs it in a sandbox with no network."
+  },
+  {
+   "id": "bukti",
+   "sari": "The model's word is not proof. The harness re-runs the test: it must fail on the reported release, and pass on the release that fixed it."
+  },
+  {
+   "id": "kes1",
+   "sari": "Case one, a regression. Issue 71567 fails on 3.1.0 and passes on 3.0.6. Broken since 3.1.0, confirmed twice.",
+   "baca": "Case one, a regression. It fails on three point one point oh, and passes on three point oh point six. Broken since three point one, confirmed twice."
+  },
+  {
+   "id": "kes2",
+   "sari": "Case two, the messiest report in the set. SIE pulls the version, the error and the code out of over 6,000 characters.",
+   "baca": "Case two, the messiest report in the set. S I E pulls the version, the error and the code out of over six thousand characters."
+  },
+  {
+   "id": "kes3",
+   "sari": "Case three, an open issue from this week. Reproduced on 3.1.1, and a reply drafted. Not posted: a maintainer decides.",
+   "baca": "Case three, an open issue from this week. Reproduced on three point one point one, and a reply drafted. Not posted: a maintainer decides."
+  },
+  {
+   "id": "tidakpasti",
+   "sari": "When it can't reproduce, it says so, and says what is missing. It does not invent a test."
+  },
+  {
+   "id": "sekat",
+   "sari": "This report hides a line that deletes your home folder. The guard reads the code first. It never runs."
+  },
+  {
+   "id": "angka",
+   "sari": "On 20 reports closed without a fix, it was right 14 times with SIE, 9 without. On 40 fixed bugs, SIE's caution cost 4: 24 proven, 28 without.",
+   "baca": "On twenty reports closed without a fix, it was right fourteen times with S I E, nine without. On forty fixed bugs, that caution cost four: twenty four proven, twenty eight without."
+  },
+  {
+   "id": "tutup",
+   "sari": "BrokenSince. Every claim links to the run that made it. Open source, Apache 2.0.",
+   "baca": "Broken Since. Every claim links to the run that made it. Open source, Apache two point oh."
+  }
  ]
 }
