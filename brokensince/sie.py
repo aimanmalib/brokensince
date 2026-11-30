@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import json
 import os
+import socket
 import time
 from functools import lru_cache
 from typing import Any
+from urllib.parse import urlparse
 
 from sie_sdk import SIEClient
 from sie_sdk.types import Item
@@ -69,8 +71,24 @@ def _usage(result: Any) -> dict | None:
     return None
 
 
+def _reachable() -> bool:
+    """Mode L: a 2 s TCP check, so a stopped container fails fast instead of the client retrying for minutes."""
+    if mode() == "S":
+        return True
+    url = urlparse(config.load()["sie"]["local_url"])
+    try:
+        with socket.create_connection((url.hostname, url.port), timeout=2):
+            return True
+    except OSError:
+        return False
+
+
 def _call(task: str, fn, *args, **kwargs) -> Any:
     model = models()[task]
+    if not _reachable():
+        _log({"ts": time.time(), "task": task, "model": model, "mode": mode(), "ok": False, "seconds": 0, "usage": None,
+              "error": "unreachable"})
+        raise ConnectionError(f"SIE ({mode()}) not reachable; start it with `brokensince sie up`")
     start = time.monotonic()
     ok = True
     result = None

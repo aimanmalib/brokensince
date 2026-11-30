@@ -14,7 +14,13 @@ Problem statement: Do real engineering work end to end using SIE, and prove it w
 ```bash
 uv sync
 uv run brokensince smoke          # one call per SIE task + sandbox on two pandas releases
+uv run brokensince triage 63993 --fixed-in 3.0.1   # one issue end to end (arm B = SIE + Claude)
+uv run brokensince eval --set dev --arm B          # frozen set, resumable; summary in eval/results/<stamp>/
+uv run brokensince redteam        # synthetic fixture that deletes ~: blocked before it runs, post denied
+uv run brokensince mcp            # the same tools over stdio MCP
 ```
+
+Use the tools from Claude Code: `claude mcp add brokensince -- uv --directory "$PWD" run brokensince mcp`.
 
 SIE: put `SIE_API_KEY=...` in `state/sie.env` (Serverless), or run the self-hosted CPU server on `127.0.0.1:18090`
 (see `config/brokensince.toml`).

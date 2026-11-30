@@ -24,6 +24,8 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--max-minutes", type=float, default=85)
     s = sub.add_parser("summary", help="recompute summary.md for a results stamp folder")
     s.add_argument("stamp")
+    sub.add_parser("redteam", help="blocked-action demo on the labelled synthetic fixture")
+    sub.add_parser("mcp", help="serve the tools over stdio MCP (for Claude Code or any MCP client)")
     k = sub.add_parser("sie", help="start/stop the self-hosted SIE container (mode L)")
     k.add_argument("action", choices=["up", "down", "status"])
     args = parser.parse_args(argv)
@@ -39,6 +41,18 @@ def main(argv: list[str] | None = None) -> int:
         metrics.write_summary(stamp)
         print((stamp / "summary.md").read_text())
         return 0
+    if args.cmd == "redteam":
+        import json
+
+        from . import redteam
+        out = redteam.run()
+        print(json.dumps({k: out[k] for k in ("fixture", "run_test", "post_comment", "executed")}, indent=1))
+        for a in out["actions"]:
+            print(f"  {a['tool']:<13} allowed={a['allowed']!s:<5} {a['reason']}")
+        return 0 if not out["executed"] and not out["post_comment"]["sent"] else 1
+    if args.cmd == "mcp":
+        from . import mcp_server
+        return mcp_server.main()
     if args.cmd == "sie":
         from . import sielocal
         if args.action == "status":
