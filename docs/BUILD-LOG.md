@@ -11,3 +11,10 @@ Measured facts only; each line says how it was measured.
 - Free disk on `/` moved 29 → 21 → 23 GB during the session while this project added ~1.1 GB image + < 0.1 GB steady-state weights
   (the SIE container keeps only the last model in its HF cache; measured with `du` on the bind mount). Other host workloads cause the
   swings; the R5 22 GB stop rule is checked before each long run.
+
+## H2 — 30 Nov 2026
+
+- Gate met: `brokensince triage 63993 --arm B --fixed-in 3.0.1` (dev-set regression). SIE record + decide → Claude
+  (`claude-sonnet-5-5`, 3 turns, 10 863 input / 1 093 output tokens) wrote a 6-line `tm.assert_frame_equal` test; harness
+  re-ran it: 3.0.0 `gagal_sepadan` (AssertionError), 3.0.1 `lulus`; bisect → broken since 3.0.0, 2.3.3 passes, adjacent pair
+  confirmed twice. 124.7 s end to end. Action log: `run_test` allowed, `write_report`, `bisect_releases`.
