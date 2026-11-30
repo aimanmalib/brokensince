@@ -36,7 +36,21 @@ re-tuned on the evaluation set; earlier invalid runs are kept in `eval/results/_
 
 <img src="docs/img/site-index.png" alt="Report site index: what BrokenSince is, how a result counts, and the measured table" width="720">
 
-<img src="docs/img/site-case-iphone.png" alt="Case #64044 on an iPhone: proven on 3.0.0 and 3.0.1, release strip broken since 3.0.0 with 2.3.3 passing" width="300">
+<img src="docs/img/site-case-iphone.png" alt="Demo case 1, #71567 on an iPhone: proven on the reported and fixing releases, release strip with the broken-since edge" width="300">
+
+## Three demo cases, picked by rule
+
+Chosen by code (`report.demo_cases`, `live.run_demo`), not by hand:
+
+1. **Regression:** [#71567](https://github.com/pandas-dev/pandas/issues/71567) `Series.map` on `datetime64[us]`: the smallest-numbered
+   fixed regression of the newest fixing release (3.1.1) proven by SIE + Claude. Broken since 3.1.0, 3.0.6 passes, confirmed twice.
+2. **Messiest report:** [#65778](https://github.com/pandas-dev/pandas/issues/65778) `DataFrame.to_dict(orient="index", into=...)`:
+   the longest other report it proved (6,637 characters).
+3. **Open issue:** [#72413](https://github.com/pandas-dev/pandas/issues/72413) `read_csv(engine="python")` drops a blank row: the first
+   open bug report from the last 30 days, reproduced on 3.1.1 with a reply draft that was not posted.
+
+Plus the blocked action: a labelled synthetic report whose snippet deletes the home folder is refused by the AST rules and by SIE
+Decide (`deletes_files` p = 0.999) before anything runs (`eval/results/redteam.json`).
 
 ## How a result counts
 
