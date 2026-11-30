@@ -1,0 +1,5 @@
+{"ts": 1796056435.842226, "task": "extract", "model": "fastino/gliner2-large-v1", "mode": "S", "ok": false, "seconds": 0.75, "usage": null}
+{"ts": 1796056436.2124648, "task": "extract", "model": "fastino/gliner2-large-v1", "mode": "S", "ok": true, "seconds": 0.37, "usage": {"input_tokens": 284, "credits_charged": 6, "rate_book_version": "2026-11-29-production-bootstrap-v63", "credits_charged_decimal": "6.000000"}}
+{"ts": 1796056436.5102026, "task": "extract", "model": "fastino/gliner2-large-v1", "mode": "S", "ok": false, "seconds": 0.298, "usage": null}
+{"ts": 1796056436.878443, "task": "extract", "model": "fastino/gliner2-large-v1", "mode": "S", "ok": true, "seconds": 0.367, "usage": {"input_tokens": 284, "credits_charged": 6, "rate_book_version": "2026-11-29-production-bootstrap-v63", "credits_charged_decimal": "6.000000"}}
+{"ts": 1796056437.2549207, "task": "decide", "model": "fastino/GLiNER2.5-Decide", "mode": "S", "ok": true, "seconds": 0.376, "usage": {"input_tokens": 405, "credits_charged": 12, "rate_book_version": "2026-11-29-production-bootstrap-v63", "credits_charged_decimal": "12.000000"}}

@@ -48,3 +48,9 @@
   not tuned); the MiniLM cosine 0.80 stays for mode L. Duplicate corpus frozen at the 1,195 issues fetched on 30 Nov (rebuilds only
   on request). Cost: $0.00001 per credit (`estimate()`); bge-m3 index of 1,195 issues = 55,276 credits ($0.55). Every result
   file records credits and USD. Undo: delete `state/sie.env` → mode L.
+- **D13 (1 Dec 2026)** Final numbers (mode S, run 3, 0 harness errors): fixed bugs proven A 28/40, B 24/40; control correct
+  A 9/20, B 14/20. The PRD headline template assumed B ≥ A on M1; it is not, so the headline states both measured sides
+  (M1 and M4) instead of the one-sided sentence. The SIE gate stopped 3 real bugs (64267, 65837, 67375; self_contained
+  p 0.28–0.36 or kind "performance") and 4 control reports correctly. `reproducible_min` (0.5, set at H2 for laya) is NOT
+  retuned: the dev set had no gate stop to learn from and tuning on the eval set is forbidden (PRD §8.5, §17). Listed under
+  Limitations instead.

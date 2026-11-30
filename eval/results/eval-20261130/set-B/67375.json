@@ -1,0 +1,179 @@
+{
+ "issue": 67375,
+ "url": "https://github.com/pandas-dev/pandas/issues/67375",
+ "title": "BUG: read_csv with usecols raises IndexError in low-memory mixed-dtype warning path",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/67375-B-659171",
+ "fixed_in": "3.0.6",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.5",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.13.12",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.5.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "25.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import csv\nimport pandas as pd\n\nfile = \"repro.csv\"\n\nN_COLS = 87\nN_ROWS = 20000\nTARGET_POS = 50\nTARGET_COL = \"Overall_Judgment\"\nSWITCH_ROW = 8192\n\ncolumns = [f\"col_{i}\" for i in range(N_COLS)]\ncolumns[TARGET_POS] = TARGET_COL\n\nwith open(file, \"w\", newline=\"\", encoding=\"utf-8\") as f:\n    writer = csv.writer(f)\n    writer.writerow(columns)\n\n    for i in range(N_ROWS):\n        row = [\"x\"] * N_COLS\n\n        if i < SWITCH_ROW:\n            row[TARGET_POS] = \"YES\"\n        else:\n            row[TARGET_POS] = \"\"\n\n        writer.writerow(row)\n\npd.read_csv(file, usecols=[TARGET_COL])"
+   ],
+   "expected": {
+    "value": "successfully return the selected column",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": {
+    "value": "IndexError",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "error_message": {
+    "value": "list index out of range",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "api_names": [
+    "read_csv"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1959,
+    "labels": 1959
+   },
+   "chars_total": 1959,
+   "usage": {
+    "input_tokens": 504,
+    "credits_charged": 10,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "10.000000"
+   },
+   "entities": [
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.955
+    },
+    {
+     "text": "IndexError",
+     "label": "exception name",
+     "score": 0.717
+    },
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.947
+    },
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.959
+    },
+    {
+     "text": "IndexError",
+     "label": "exception name",
+     "score": 0.753
+    },
+    {
+     "text": "IndexError",
+     "label": "exception name",
+     "score": 0.666
+    },
+    {
+     "text": "IndexError",
+     "label": "exception name",
+     "score": 0.742
+    },
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.958
+    },
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.963
+    },
+    {
+     "text": "IndexError",
+     "label": "exception name",
+     "score": 0.705
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.842,
+     "enhancement": 0.026,
+     "usage_question": 0.042,
+     "docs": 0.049,
+     "performance": 0.04
+    }
+   },
+   "reproducible_here": {
+    "answer": "needs_file",
+    "probabilities": {
+     "self_contained": 0.356,
+     "needs_file": 0.412,
+     "needs_network": 0.058,
+     "platform_specific": 0.098,
+     "needs_gui": 0.076
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.328
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": false,
+   "reason": "SIE Decide: example looks 'needs_file' (self_contained p=0.36); ask for what is missing"
+  }
+ },
+ "agent": null,
+ "checks": {},
+ "verdict": "needs_info",
+ "explanation": "SIE Decide: example looks 'needs_file' (self_contained p=0.36); ask for what is missing",
+ "stopped_before_frontier": true,
+ "seconds": 1.7,
+ "sie_calls": {
+  "calls": 3,
+  "seconds": 1.7,
+  "by_task": {
+   "extract": 2,
+   "decide": 1
+  },
+  "failed": 0,
+  "credits": 32,
+  "usd": 0.00032
+ }
+}

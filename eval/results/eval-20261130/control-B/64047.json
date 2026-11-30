@@ -1,0 +1,247 @@
+{
+ "issue": 64047,
+ "url": "https://github.com/pandas-dev/pandas/issues/64047",
+ "title": "BUG: Reindexing with fill_value",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64047-B-afa1ff",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.14.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Darwin",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "df = pd.DataFrame(data=[\"HELLO\"], index=range(1, 10), columns=[\"c\"], dtype=\"string\")\ndf.reindex(columns=[\"a\", \"b\", \"c\"], fill_value=\"test\")"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": {
+    "value": "AssertionError",
+    "source": "sie",
+    "confidence": 0.996
+   },
+   "api_names": [
+    "DataFrame",
+    "reindex",
+    "show_versions"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 481,
+    "labels": 481
+   },
+   "chars_total": 481,
+   "usage": {
+    "input_tokens": 154,
+    "credits_charged": 3,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "3.000000"
+   },
+   "entities": [
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.697
+    },
+    {
+     "text": "AssertionError",
+     "label": "exception name",
+     "score": 0.996
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.859,
+     "enhancement": 0.032,
+     "usage_question": 0.054,
+     "docs": 0.035,
+     "performance": 0.02
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.476,
+     "needs_file": 0.252,
+     "needs_network": 0.067,
+     "platform_specific": 0.106,
+     "needs_gui": 0.099
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.262
+   },
+   "usage": {
+    "input_tokens": 264,
+    "credits_charged": 8,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "8.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 63993,
+    "title": "BUG: `DataFrame.reindex` with multiple `columns` and a string `fill_value` raises `AssertionError` with `3.0.0`",
+    "state": "closed",
+    "cosine": 0.859,
+    "rerank": 1.0
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 63993,
+    "title": "BUG: `DataFrame.reindex` with multiple `columns` and a string `fill_value` raises `AssertionError` with `3.0.0`",
+    "state": "closed",
+    "cosine": 0.859,
+    "rerank": 1.0
+   },
+   {
+    "number": 61980,
+    "title": "BUG: Boolean Column Indexing Issue in Pandas",
+    "state": "open",
+    "cosine": 0.713,
+    "rerank": 0.191
+   },
+   {
+    "number": 63412,
+    "title": "BUG: regresssion in 3.0rc: cannot save df with MultiIndex to HDF",
+    "state": "closed",
+    "cosine": 0.67,
+    "rerank": 0.045
+   },
+   {
+    "number": 63371,
+    "title": "BUG: (pandas 3.0rc0) `str.cat` is not retaining `index` dtype",
+    "state": "closed",
+    "cosine": 0.668,
+    "rerank": 0.029
+   },
+   {
+    "number": 63242,
+    "title": "BUG: validation merge arguments on/left_on/right_on/left_index/right_index needs improvement",
+    "state": "closed",
+    "cosine": 0.694,
+    "rerank": 0.021
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/frame/methods/test_reindex.py",
+    "name": "test_reindex_uint_dtypes_fill_value",
+    "score": 0.998,
+    "source": "def test_reindex_uint_dtypes_fill_value(self, any_unsigned_int_numpy_dtype):\n        # GH#48184\n        df = DataFrame({\"a\": [1, 2], \"b\": [1, 2]}, dtype=any_unsigned_int_numpy_dtype)\n        result = df.reindex(columns=list(\"abcd\"), index=[0, 1, 2, 3], fill_value=10)\n        expected = DataFrame(\n            {\"a\": [1, 2, 10, 10], \"b\": [1, 2, 10, 10], \"c\": 10, \"d\": 10},\n            dtype=any_unsigned_int_numpy_dtype,\n        )\n        tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/frame/methods/test_reindex.py",
+    "name": "test_reindex_tzaware_fill_value",
+    "score": 0.997,
+    "source": "def test_reindex_tzaware_fill_value(self):\n        # GH#52586\n        df = DataFrame([[1]])\n\n        ts = pd.Timestamp(\"2023-04-10 17:32\", tz=\"US/Pacific\").as_unit(\"s\")\n        res = df.reindex([0, 1], axis=1, fill_value=ts)\n        assert res.dtypes[1] == pd.DatetimeTZDtype(unit=\"s\", tz=\"US/Pacific\")\n        expected = DataFrame({0: [1], 1: [ts]})\n        expected[1] = expected[1].astype(res.dtypes[1])\n        tm.assert_frame_equal(res, expected)\n\n        per = ts.tz_localize(None).to_period(\"s\")\n        res = df.reindex([0, 1], axis=1, fill_value=per)\n        assert res.dtypes[1] == pd.PeriodDtype(\"s\")\n        expected = DataFrame({0: [1], 1: [per]})\n        tm.assert_frame_equal(res, expected)\n\n        interval = pd.Interval(ts, ts + pd.Timedelta(seconds=1))\n        res = df.reindex([0, 1], axis=1, fill_value=interval)\n        assert res.dtypes[1] == pd.IntervalDtype(\"datetime64[s, US/Pacific]\", \"right\")\n        expected = DataFrame({0: [1], 1: [interval]})\n        expected[1] = expected[1].astype(res.dtypes[1])\n        tm.assert_frame_equal(res, expected)"
+   },
+   {
+    "file": "pandas/tests/series/methods/test_reindex.py",
+    "name": "test_reindex_fill_value_datetimelike_upcast",
+    "score": 0.995,
+    "source": "def test_reindex_fill_value_datetimelike_upcast(dtype, fill_value):\n    # https://github.com/pandas-dev/pandas/issues/42921\n    if dtype == \"timedelta64[ns]\" and fill_value == Timedelta(0):\n        # use the scalar that is not compatible with the dtype for this test\n        fill_value = Timestamp(0)\n\n    ser = Series([NaT], dtype=dtype)\n\n    result = ser.reindex([0, 1], fill_value=fill_value)\n    expected = Series([NaT, fill_value], index=range(2), dtype=object)\n    tm.assert_series_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11404,
+  "tokens_out": 1029,
+  "model": "claude-sonnet-5-5",
+  "seconds": 20.8
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.0": "gagal",
+    "2.2.3": "lulus",
+    "2.3.1": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "3.0.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.0, reindexing columns of a string-dtype frame with several new columns and a fill_value raises AssertionError (assert ncols == 1) in make_na_array, called from BlockManager._make_na_block. This is the same bug as the earlier issue #63993.",
+ "reply_draft": "Thanks for the report! I reproduced this on 3.0.0. Reindexing with two or more new columns and a string fill_value on a string-dtype frame hits `assert ncols == 1` in `make_na_array` (called from `_make_na_block`). It looks like the same bug as #63993, so this may be a duplicate.",
+ "test_code": "import pandas as pd\n\n\ndef test_reindex_columns_string_fill_value():\n    df = pd.DataFrame(data=[\"HELLO\"], index=range(1, 10), columns=[\"c\"], dtype=\"string\")\n    result = df.reindex(columns=[\"a\", \"b\", \"c\"], fill_value=\"test\")\n    assert list(result.columns) == [\"a\", \"b\", \"c\"]\n    assert (result[\"a\"] == \"test\").all()\n",
+ "duplicate_of": 63993,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "14be1a3cd11c0a00"
+  }
+ ],
+ "seconds": 84.0,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 4.0,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 62,
+  "usd": 0.00062
+ }
+}

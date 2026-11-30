@@ -1,0 +1,162 @@
+{
+ "issue": 64267,
+ "url": "https://github.com/pandas-dev/pandas/issues/64267",
+ "title": "BUG: Error message when using pd.col() and power operator ** in new expression syntax",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64267-B-f7790d",
+ "fixed_in": "3.0.2",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.13.12",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.3.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "21.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "# My environment is Win11, Python 3.13.12 and pandas 3.0.1.\n\nimport pandas as pd\n\ndf = pd.DataFrame({'height': [170, 180], 'weight': [70, 80]})\ndf = df.assign(bmi = pd.col('weight') / (pd.col('height')/100)**2)\ndf"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": {
+    "value": "TypeError",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "error_message": {
+    "value": "unsupported operand type(s) for ** or pow(): 'Expression' and 'int'",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "api_names": [
+    "DataFrame",
+    "assign",
+    "col"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1000,
+    "labels": 1000
+   },
+   "chars_total": 1622,
+   "usage": {
+    "input_tokens": 389,
+    "credits_charged": 8,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "8.000000"
+   },
+   "entities": [
+    {
+     "text": "pd.col()",
+     "label": "pandas function or method",
+     "score": 0.677
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.795
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.764
+    },
+    {
+     "text": "pd.col",
+     "label": "pandas function or method",
+     "score": 0.543
+    },
+    {
+     "text": "pd.col",
+     "label": "pandas function or method",
+     "score": 0.563
+    },
+    {
+     "text": "pd.col",
+     "label": "pandas function or method",
+     "score": 0.582
+    },
+    {
+     "text": "pd.col",
+     "label": "pandas function or method",
+     "score": 0.559
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.749,
+     "enhancement": 0.021,
+     "usage_question": 0.031,
+     "docs": 0.184,
+     "performance": 0.015
+    }
+   },
+   "reproducible_here": {
+    "answer": "platform_specific",
+    "probabilities": {
+     "self_contained": 0.28,
+     "needs_file": 0.109,
+     "needs_network": 0.043,
+     "platform_specific": 0.498,
+     "needs_gui": 0.071
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.332
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": false,
+   "reason": "SIE Decide: example looks 'platform_specific' (self_contained p=0.28); ask for what is missing"
+  }
+ },
+ "agent": null,
+ "checks": {},
+ "verdict": "needs_info",
+ "explanation": "SIE Decide: example looks 'platform_specific' (self_contained p=0.28); ask for what is missing",
+ "stopped_before_frontier": true,
+ "seconds": 2.2,
+ "sie_calls": {
+  "calls": 5,
+  "seconds": 2.2,
+  "by_task": {
+   "extract": 4,
+   "decide": 1
+  },
+  "failed": 2,
+  "credits": 28,
+  "usd": 0.00028
+ }
+}

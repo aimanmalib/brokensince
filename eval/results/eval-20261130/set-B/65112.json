@@ -1,0 +1,261 @@
+{
+ "issue": 65112,
+ "url": "https://github.com/pandas-dev/pandas/issues/65112",
+ "title": "BUG: Regression when using `.str[...]` accessor on `ArrowExtensionArray`",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65112-B-97a088",
+ "fixed_in": "3.0.5",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.13.9",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.4",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "23.0.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    ">>> import pandas as pd\n>>> x = pd.Series([\"abc\"])\n>>> x.str[0]\n0    a\ndtype: str\n>>> x_converted = x.convert_dtypes(dtype_backend=\"pyarrow\")\n>>> x_converted.str[0]\nTraceback (most recent call last):\n  File \"<python-input-4>\", line 1, in <module>\n    x_converted.str[0]\n    ~~~~~~~~~~~~~~~^^^\n  File \"...\\pandas\\core\\strings\\accessor.py\", line 254, in __getitem__\n    result = self._data.array._str_getitem(key)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'ArrowExtensionArray' object has no attribute '_str_getitem'. Did you mean: '_str_istitle'?"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": {
+    "value": "AttributeError",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "error_message": {
+    "value": "'ArrowExtensionArray' object has no attribute '_str_getitem'. Did you mean: '_str_istitle'?",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "api_names": [
+    "BaseStringArrayMethods"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1511,
+    "labels": 1511
+   },
+   "chars_total": 1511,
+   "usage": {
+    "input_tokens": 455,
+    "credits_charged": 9,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "9.000000"
+   },
+   "entities": [
+    {
+     "text": "BaseStringArrayMethods",
+     "label": "pandas function or method",
+     "score": 0.532
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.805,
+     "enhancement": 0.041,
+     "usage_question": 0.065,
+     "docs": 0.063,
+     "performance": 0.027
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.467,
+     "needs_file": 0.267,
+     "needs_network": 0.066,
+     "platform_specific": 0.111,
+     "needs_gui": 0.088
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.479
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 63876,
+    "title": "BUG: AttributeError: 'ArrowStringArray' object has no attribute 'item'",
+    "state": "closed",
+    "cosine": 0.739,
+    "rerank": 0.991
+   },
+   {
+    "number": 63221,
+    "title": "BUG: PyArrow string: list indexing and negative indices fail after str.split()",
+    "state": "closed",
+    "cosine": 0.728,
+    "rerank": 0.962
+   },
+   {
+    "number": 64889,
+    "title": "BUG: `Index(ArrowExtensionArray(...))` cannot be `get_indexer`ed",
+    "state": "open",
+    "cosine": 0.752,
+    "rerank": 0.937
+   },
+   {
+    "number": 64968,
+    "title": "BUG: pyarrow-backed string dtype addition with missing value scalar fails",
+    "state": "closed",
+    "cosine": 0.717,
+    "rerank": 0.827
+   },
+   {
+    "number": 63280,
+    "title": "BUG:  `str` dtype does not return pyarrow boolean (`bool[pyarrow]`) output for elementwise checks (equality, etc.)",
+    "state": "closed",
+    "cosine": 0.675,
+    "rerank": 0.804
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 63876,
+    "title": "BUG: AttributeError: 'ArrowStringArray' object has no attribute 'item'",
+    "state": "closed",
+    "cosine": 0.739,
+    "rerank": 0.991
+   },
+   {
+    "number": 63221,
+    "title": "BUG: PyArrow string: list indexing and negative indices fail after str.split()",
+    "state": "closed",
+    "cosine": 0.728,
+    "rerank": 0.962
+   },
+   {
+    "number": 64889,
+    "title": "BUG: `Index(ArrowExtensionArray(...))` cannot be `get_indexer`ed",
+    "state": "open",
+    "cosine": 0.752,
+    "rerank": 0.937
+   },
+   {
+    "number": 64968,
+    "title": "BUG: pyarrow-backed string dtype addition with missing value scalar fails",
+    "state": "closed",
+    "cosine": 0.717,
+    "rerank": 0.827
+   },
+   {
+    "number": 63280,
+    "title": "BUG:  `str` dtype does not return pyarrow boolean (`bool[pyarrow]`) output for elementwise checks (equality, etc.)",
+    "state": "closed",
+    "cosine": 0.675,
+    "rerank": 0.804
+   }
+  ],
+  "similar_tests": []
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12351,
+  "tokens_out": 1042,
+  "model": "claude-sonnet-5-5",
+  "seconds": 20.5
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AttributeError"
+  },
+  "fixed": {
+   "version": "3.0.5",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.2": "gagal",
+    "2.2.3": "lulus",
+    "2.3.2": "lulus",
+    "3.0.0": "gagal",
+    "2.3.3": "lulus"
+   }
+  }
+ },
+ "reported_version": "3.0.2",
+ "verdict": "reproduced",
+ "explanation": "Reproduced on 3.0.2: Series.str[0] on a Series from convert_dtypes(dtype_backend=\"pyarrow\") raises AttributeError because ArrowExtensionArray has no _str_getitem. It was not defined on ArrowStringArrayMixin after BaseStringArrayMethods was removed from ArrowExtensionArray. The listed earlier issues are related to different problems, so this is not marked as a duplicate.",
+ "reply_draft": "Thanks for the report and the clear diagnosis. I reproduced this on 3.0.2. `Series.str[0]` on an `ArrowExtensionArray`-backed string Series raises AttributeError because `_str_getitem` is missing. Implementing it on `ArrowStringArrayMixin` or `ArrowExtensionArray` looks like the right fix. A PR would be welcome.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_str_getitem_arrow_extension_array():\n    x = pd.Series([\"abc\"]).convert_dtypes(dtype_backend=\"pyarrow\")\n    result = x.str[0]\n    assert result.iloc[0] == \"a\"\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AttributeError",
+   "code_sha256": "9a9eebfd28f059eb"
+  }
+ ],
+ "seconds": 85.7,
+ "sie_calls": {
+  "calls": 6,
+  "seconds": 2.7,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 51,
+  "usd": 0.00051
+ }
+}

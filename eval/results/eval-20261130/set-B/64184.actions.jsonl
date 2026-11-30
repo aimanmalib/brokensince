@@ -1,0 +1,5 @@
+{"ts": 1796054256.663, "tool": "run_test", "args_sha256": "bb66c267b01af9d4", "allowed": true, "reason": "lulus", "seconds": 4.47, "version": "3.0.0", "status": "lulus", "exc_type": null}
+{"ts": 1796054264.316, "tool": "run_test", "args_sha256": "642d84805679339e", "allowed": true, "reason": "gagal_sepadan", "seconds": 4.94, "version": "3.0.0", "status": "gagal", "exc_type": "AssertionError"}
+{"ts": 1796054271.815, "tool": "run_test", "args_sha256": "c6dd1b8b96239e45", "allowed": true, "reason": "gagal_sepadan", "seconds": 5.3, "version": "3.0.0", "status": "gagal", "exc_type": "AssertionError"}
+{"ts": 1796054275.889, "tool": "write_report", "args_sha256": "fb500e699063af41", "allowed": true, "reason": "reproduced", "seconds": 0}
+{"ts": 1796054299.691, "tool": "bisect_releases", "args_sha256": "512cb29e4aaf4626", "allowed": true, "reason": "broken_before_range", "seconds": 9.32, "bisect": {"verdict": "broken_before_range", "first_broken": null, "oldest_tested": "2.2.3", "runs": {"3.0.0": "gagal", "2.2.3": "gagal"}}}

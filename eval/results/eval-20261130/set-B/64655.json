@@ -1,0 +1,302 @@
+{
+ "issue": 64655,
+ "url": "https://github.com/pandas-dev/pandas/issues/64655",
+ "title": "BUG: C engine of `read_csv` converts `1 ,` to an integer",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64655-B-4cb59b",
+ "fixed_in": "3.0.3",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.1.0.dev0+131.gb7f40772c8",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.11.14",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.3.5",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "23.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "txt1 = \"a\\n1 ,\\n\"\ntxt2 = \"a\\n1 ,0\"\ntxt3 = \"a\\n1,,0\"\n\npd.read_csv(io.StringIO(txt1), sep=\";\", thousands=\",\", engine=\"c\")\n#    a\n# 0  1\n\npd.read_csv(io.StringIO(txt2), sep=\";\", thousands=\",\", engine=\"c\")\n#       a\n# 0  1 ,0\n\npd.read_csv(io.StringIO(txt3), sep=\";\", thousands=\",\", engine=\"c\")\n#     a\n# 0  10\n\npd.read_csv(io.StringIO(txt1), sep=\";\", thousands=\",\", engine=\"python\")\n#      a\n# 0  1 ,\n\npd.read_csv(io.StringIO(txt2), sep=\";\", thousands=\",\", engine=\"python\")\n#       a\n# 0  1 ,0\n\npd.read_csv(io.StringIO(txt3), sep=\";\", thousands=\",\", engine=\"python\")\n#       a\n# 0  1,,0"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "read_csv"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 894,
+    "labels": 894
+   },
+   "chars_total": 894,
+   "usage": {
+    "input_tokens": 366,
+    "credits_charged": 7,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "7.000000"
+   },
+   "entities": [
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.874
+    },
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.912
+    },
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.81
+    },
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.814
+    },
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.816
+    },
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.813
+    },
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.786
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.822,
+     "enhancement": 0.033,
+     "usage_question": 0.056,
+     "docs": 0.055,
+     "performance": 0.033
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.417,
+     "needs_file": 0.26,
+     "needs_network": 0.077,
+     "platform_specific": 0.148,
+     "needs_gui": 0.099
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.334
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62531,
+    "title": "BUG: Parsing a CSV file with string that looks like a number",
+    "state": "closed",
+    "cosine": 0.625,
+    "rerank": 0.999
+   },
+   {
+    "number": 62617,
+    "title": "BUG: incorrect string parsing leads to segfault",
+    "state": "closed",
+    "cosine": 0.697,
+    "rerank": 0.939
+   },
+   {
+    "number": 62881,
+    "title": "BUG: pd.read_csv crashes when CSV contains \"2e06918610327a\" in version 2.3.3",
+    "state": "closed",
+    "cosine": 0.654,
+    "rerank": 0.624
+   },
+   {
+    "number": 63089,
+    "title": "BUG: read_csv results in SIGSEGV",
+    "state": "closed",
+    "cosine": 0.683,
+    "rerank": 0.62
+   },
+   {
+    "number": 63599,
+    "title": "ENH: read_csv raises ParserError or hangs on certain malformed inputs",
+    "state": "closed",
+    "cosine": 0.625,
+    "rerank": 0.551
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62531,
+    "title": "BUG: Parsing a CSV file with string that looks like a number",
+    "state": "closed",
+    "cosine": 0.625,
+    "rerank": 0.999
+   },
+   {
+    "number": 62617,
+    "title": "BUG: incorrect string parsing leads to segfault",
+    "state": "closed",
+    "cosine": 0.697,
+    "rerank": 0.939
+   },
+   {
+    "number": 62881,
+    "title": "BUG: pd.read_csv crashes when CSV contains \"2e06918610327a\" in version 2.3.3",
+    "state": "closed",
+    "cosine": 0.654,
+    "rerank": 0.624
+   },
+   {
+    "number": 63089,
+    "title": "BUG: read_csv results in SIGSEGV",
+    "state": "closed",
+    "cosine": 0.683,
+    "rerank": 0.62
+   },
+   {
+    "number": 63599,
+    "title": "ENH: read_csv raises ParserError or hangs on certain malformed inputs",
+    "state": "closed",
+    "cosine": 0.625,
+    "rerank": 0.551
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/io/parser/test_header.py",
+    "name": "test_non_int_header",
+    "score": 0.989,
+    "source": "def test_non_int_header(all_parsers, header):\n    # see gh-16338\n    msg = \"header must be integer or list of integers\"\n    data = \"\"\"1,2\\n3,4\"\"\"\n    parser = all_parsers\n\n    with pytest.raises(ValueError, match=msg):\n        parser.read_csv(StringIO(data), header=header)"
+   },
+   {
+    "file": "pandas/tests/io/parser/common/test_ints.py",
+    "name": "test_integer_precision",
+    "score": 0.986,
+    "source": "def test_integer_precision(all_parsers):\n    # Gh 7072\n    s = \"\"\"1,1;0;0;0;1;1;3844;3844;3844;1;1;1;1;1;1;0;0;1;1;0;0,,,4321583677327450765\n5,1;0;0;0;1;1;843;843;843;1;1;1;1;1;1;0;0;1;1;0;0,64.0,;,4321113141090630389\"\"\"\n    parser = all_parsers\n    result = parser.read_csv(StringIO(s), header=None)[4]\n    expected = Series([4321583677327450765, 4321113141090630389], name=4)\n    tm.assert_series_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/io/parser/dtypes/test_dtypes_basic.py",
+    "name": "test_raise_on_passed_int_dtype_with_nas",
+    "score": 0.984,
+    "source": "def test_raise_on_passed_int_dtype_with_nas(all_parsers):\n    # see gh-2631\n    parser = all_parsers\n    data = \"\"\"YEAR, DOY, a\n2001,106380451,10\n2001,,11\n2001,106380451,67\"\"\"\n\n    if parser.engine == \"c\":\n        msg = \"Integer column has NA values\"\n    elif parser.engine == \"pyarrow\":\n        msg = \"The 'skipinitialspace' option is not supported with the 'pyarrow' engine\"\n    else:\n        msg = \"Unable to convert column DOY\"\n\n    with pytest.raises(ValueError, match=msg):\n        parser.read_csv(StringIO(data), dtype={\"DOY\": np.int64}, skipinitialspace=True)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11743,
+  "tokens_out": 993,
+  "model": "claude-sonnet-5-5",
+  "seconds": 18.0
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.0.3",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.1": "gagal",
+    "2.2.3": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.1",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.1 the C engine parses \"1 ,\" (sep=';', thousands=',') as int64 1, while the python engine keeps the string \"1 ,\". The test fails with an AssertionError (np.int64(1) != '1 ,'), which matches the report.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.1. With engine=\"c\", sep=\";\" and thousands=\",\", the value \"1 ,\" is parsed as the integer 1. The python engine returns the string \"1 ,\", which is the expected result. The C tokenizer/number parser looks like it is accepting trailing whitespace followed by a thousands separator. A fix PR is welcome.",
+ "test_code": "import io\nimport pandas as pd\n\n\ndef test_thousands_trailing_sep_is_string():\n    res = pd.read_csv(io.StringIO(\"a\\n1 ,\\n\"), sep=\";\", thousands=\",\", engine=\"c\")\n    assert res[\"a\"].iloc[0] == \"1 ,\"\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "797605a3ce66508c"
+  }
+ ],
+ "seconds": 81.3,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 3.4,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 78,
+  "usd": 0.00078
+ }
+}

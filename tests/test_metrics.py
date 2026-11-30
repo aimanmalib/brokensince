@@ -35,7 +35,7 @@ def test_headline_only_when_both_arms_complete():
     a = metrics.fixed_metrics([res(1, True), res(2, False)], ITEMS, 2)
     b = metrics.fixed_metrics([res(1, True, tok=(500, 100)), res(2, True, tok=(500, 100))], ITEMS, 2)
     h = metrics.headline({"set-A": a, "set-B": b})
-    assert "with SIE 2/2 vs 1/2 without" in h and "73% fewer" in h
+    assert "SIE + Claude proved 2 and Claude alone 1" in h
     assert metrics.headline({"set-A": a}) is None
 
 

@@ -1,0 +1,6 @@
+{"ts": 1796056566.703, "tool": "run_test", "args_sha256": "f9f23139dd775a97", "allowed": true, "reason": "lain", "seconds": 5.65, "version": "3.0.1", "status": "lain", "exc_type": "ModuleNotFoundError"}
+{"ts": 1796056580.743, "tool": "run_test", "args_sha256": "9198d0deece901f2", "allowed": true, "reason": "gagal_lain", "seconds": 5.87, "version": "3.0.1", "status": "gagal", "exc_type": "AttributeError"}
+{"ts": 1796056592.89, "tool": "run_test", "args_sha256": "a2cb416e9f4a41f7", "allowed": true, "reason": "gagal_lain", "seconds": 5.47, "version": "3.0.1", "status": "gagal", "exc_type": "TypeError"}
+{"ts": 1796056605.841, "tool": "run_test", "args_sha256": "7d8741f7134dcd26", "allowed": true, "reason": "gagal_sepadan", "seconds": 5.51, "version": "3.0.1", "status": "gagal", "exc_type": "ValueError"}
+{"ts": 1796056614.656, "tool": "write_report", "args_sha256": "fb500e699063af41", "allowed": true, "reason": "reproduced", "seconds": 0}
+{"ts": 1796056647.814, "tool": "bisect_releases", "args_sha256": "e09e985bab159957", "allowed": true, "reason": "broken_before_range", "seconds": 22.77, "bisect": {"verdict": "broken_before_range", "first_broken": null, "oldest_tested": "2.2.3", "runs": {"3.0.1": "gagal", "2.2.3": "gagal"}}}

@@ -1,0 +1,250 @@
+{
+ "issue": 65315,
+ "url": "https://github.com/pandas-dev/pandas/issues/65315",
+ "title": "BUG: DataFrame/Series.rename silently downcasts nullable index/column dtypes to NumPy dtypes",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65315-B-9fb0f4",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.1.0.dev0+526.g2a7587fed0.dirty",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.12",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\ndf = pd.DataFrame(\n      {\"val\": [1, 2, 3]},\n      index=pd.Index(pd.array([1, 2, 3], dtype=\"Int64\"), name=\"id\"),\n  )\nprint(df.index.dtype)\nprint(df.rename({1: 9}).index.dtype)"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "_transform_index",
+    "array",
+    "rename"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 904,
+    "labels": 904
+   },
+   "chars_total": 904,
+   "usage": {
+    "input_tokens": 256,
+    "credits_charged": 5,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "5.000000"
+   },
+   "entities": [
+    {
+     "text": "Index._transform_index()",
+     "label": "pandas function or method",
+     "score": 0.512
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.826,
+     "enhancement": 0.049,
+     "usage_question": 0.047,
+     "docs": 0.049,
+     "performance": 0.028
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.51,
+     "needs_file": 0.221,
+     "needs_network": 0.067,
+     "platform_specific": 0.106,
+     "needs_gui": 0.096
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.338
+   },
+   "usage": {
+    "input_tokens": 367,
+    "credits_charged": 11,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 63317,
+    "title": "BUG: `DataFrame.apply(axis='columns')` loses pyarrow-backed dtypes / does not preserve dtype_backend",
+    "state": "open",
+    "cosine": 0.716,
+    "rerank": 0.941
+   },
+   {
+    "number": 62337,
+    "title": "BUG: factorize does not preserve extension dtypes",
+    "state": "open",
+    "cosine": 0.728,
+    "rerank": 0.918
+   },
+   {
+    "number": 64238,
+    "title": "BUG: convert_dtype with dtype_backend=\"numpy_nullable\" return an object with pyarrow storage",
+    "state": "open",
+    "cosine": 0.703,
+    "rerank": 0.747
+   },
+   {
+    "number": 63899,
+    "title": "BUG: DataFrame derived from Index can mutate the Index",
+    "state": "closed",
+    "cosine": 0.733,
+    "rerank": 0.51
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 63317,
+    "title": "BUG: `DataFrame.apply(axis='columns')` loses pyarrow-backed dtypes / does not preserve dtype_backend",
+    "state": "open",
+    "cosine": 0.716,
+    "rerank": 0.941
+   },
+   {
+    "number": 62337,
+    "title": "BUG: factorize does not preserve extension dtypes",
+    "state": "open",
+    "cosine": 0.728,
+    "rerank": 0.918
+   },
+   {
+    "number": 64238,
+    "title": "BUG: convert_dtype with dtype_backend=\"numpy_nullable\" return an object with pyarrow storage",
+    "state": "open",
+    "cosine": 0.703,
+    "rerank": 0.747
+   },
+   {
+    "number": 63899,
+    "title": "BUG: DataFrame derived from Index can mutate the Index",
+    "state": "closed",
+    "cosine": 0.733,
+    "rerank": 0.51
+   },
+   {
+    "number": 61915,
+    "title": "BUG: Cannot interpret string dtype as a valid data type",
+    "state": "closed",
+    "cosine": 0.704,
+    "rerank": 0.388
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/series/methods/test_rename.py",
+    "name": "test_rename_series_with_multiindex_keeps_ea_dtypes",
+    "score": 0.986,
+    "source": "def test_rename_series_with_multiindex_keeps_ea_dtypes(self):\n        # GH21055\n        arrays = [\n            Index([1, 2, 3], dtype=\"Int64\").astype(\"category\"),\n            Index([1, 2, 3], dtype=\"Int64\"),\n        ]\n        mi = MultiIndex.from_arrays(arrays, names=[\"A\", \"B\"])\n        ser = Series(1, index=mi)\n        result = ser.rename({1: 4}, level=1)\n\n        arrays_expected = [\n            Index([1, 2, 3], dtype=\"Int64\").astype(\"category\"),\n            Index([4, 2, 3], dtype=\"Int64\"),\n        ]\n        mi_expected = MultiIndex.from_arrays(arrays_expected, names=[\"A\", \"B\"])\n        expected = Series(1, index=mi_expected)\n\n        tm.assert_series_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/series/methods/test_rename.py",
+    "name": "test_rename_set_name_inplace",
+    "score": 0.979,
+    "source": "def test_rename_set_name_inplace(self, using_infer_string):\n        ser = Series(range(3), index=list(\"abc\"))\n        for name in [\"foo\", 123, 123.0, datetime(2001, 11, 11), (\"foo\",)]:\n            ser.rename(name, inplace=True)\n            assert ser.name == name\n            exp = np.array([\"a\", \"b\", \"c\"], dtype=np.object_)\n            if using_infer_string:\n                exp = array(exp, dtype=\"str\")\n                tm.assert_extension_array_equal(ser.index.values, exp)\n            else:\n                tm.assert_numpy_array_equal(ser.index.values, exp)"
+   },
+   {
+    "file": "pandas/tests/frame/methods/test_rename.py",
+    "name": "test_rename_bug2",
+    "score": 0.97,
+    "source": "def test_rename_bug2(self):\n        # GH 19497\n        # rename was changing Index to MultiIndex if Index contained tuples\n\n        df = DataFrame(data=np.arange(3), index=[(0, 0), (1, 1), (2, 2)], columns=[\"a\"])\n        df = df.rename({(1, 1): (5, 4)}, axis=\"index\")\n        expected = DataFrame(\n            data=np.arange(3), index=[(0, 0), (5, 4), (2, 2)], columns=[\"a\"]\n        )\n        tm.assert_frame_equal(df, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11869,
+  "tokens_out": 1126,
+  "model": "claude-sonnet-5-5",
+  "seconds": 21.9
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.2": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.2",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.2, DataFrame.rename({1: 9}) on an Int64 index returns an int64 index instead of Int64. The test fails with an AssertionError on the index dtype (left int64, right Int64). None of the listed earlier issues describes this bug.",
+ "reply_draft": "Thanks for the report! I reproduced this on pandas 3.0.2. DataFrame.rename on an Int64 index returns an int64 index, so the nullable dtype is lost. This matches your analysis that Index._transform_index rebuilds the index from a plain list. A fix would need to keep the original dtype when rebuilding. A PR is welcome.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_rename_keeps_nullable_index_dtype():\n    df = pd.DataFrame(\n        {\"val\": [1, 2, 3]},\n        index=pd.Index(pd.array([1, 2, 3], dtype=\"Int64\"), name=\"id\"),\n    )\n    result = df.rename({1: 9})\n    expected = pd.DataFrame(\n        {\"val\": [1, 2, 3]},\n        index=pd.Index(pd.array([9, 2, 3], dtype=\"Int64\"), name=\"id\"),\n    )\n    tm.assert_frame_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "56f8e7373d03e5f1"
+  }
+ ],
+ "seconds": 49.1,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 4.1,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 74,
+  "usd": 0.00074
+ }
+}

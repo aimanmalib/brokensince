@@ -5,6 +5,7 @@
   "M4": {
    "correct": 9,
    "rate_pct": 45.0,
+   "duplicates_named": 0,
    "wrong": [
     [
      63581,
@@ -65,6 +66,56 @@
    "sie_calls": 0,
    "sie_seconds": 0.0,
    "sie_usd": 0,
+   "harness_errors": 0
+  }
+ },
+ "control-B": {
+  "n": 20,
+  "ran": 20,
+  "M4": {
+   "correct": 14,
+   "rate_pct": 70.0,
+   "duplicates_named": 3,
+   "wrong": [
+    [
+     63581,
+     "reproduced"
+    ],
+    [
+     65308,
+     "reproduced"
+    ],
+    [
+     66009,
+     "reproduced"
+    ],
+    [
+     66390,
+     "reproduced"
+    ],
+    [
+     70005,
+     "reproduced"
+    ],
+    [
+     70748,
+     "reproduced"
+    ]
+   ]
+  },
+  "M6": {
+   "stopped_before_frontier": 4,
+   "rate_pct": 20.0,
+   "correct_stops": 4
+  },
+  "M3": {
+   "tokens_total": 261627
+  },
+  "M7": {
+   "median_seconds": 37.7,
+   "sie_calls": 143,
+   "sie_seconds": 73.9,
+   "sie_usd": 0.0124,
    "harness_errors": 0
   }
  },
@@ -131,6 +182,68 @@
    "sie_calls": 0,
    "sie_seconds": 0.0,
    "sie_usd": 0,
+   "harness_errors": 0
+  }
+ },
+ "set-B": {
+  "n": 40,
+  "ran": 40,
+  "M1": {
+   "proven": 24,
+   "rate_pct": 60.0,
+   "claimed_reproduced": 31,
+   "issues": [
+    61709,
+    61819,
+    62816,
+    63903,
+    63939,
+    64044,
+    64184,
+    64322,
+    64383,
+    64655,
+    64834,
+    65112,
+    65150,
+    65315,
+    65588,
+    65778,
+    66100,
+    66524,
+    66525,
+    66639,
+    66672,
+    66893,
+    71567,
+    71743
+   ]
+  },
+  "M2": {
+   "failed_on_reported": 30,
+   "wrong_symptom": 4,
+   "rate_pct": 13.3
+  },
+  "M3": {
+   "tokens_total": 576410,
+   "per_proven": 24017
+  },
+  "M5": {
+   "regressions_proven": 9,
+   "adjacent_pair": 9,
+   "rate_pct": 100.0,
+   "regressions_in_set": 16
+  },
+  "M6": {
+   "stopped_before_frontier": 4,
+   "rate_pct": 10.0,
+   "wrongly_stopped": 4
+  },
+  "M7": {
+   "median_seconds": 52.3,
+   "sie_calls": 305,
+   "sie_seconds": 164.0,
+   "sie_usd": 0.0274,
    "harness_errors": 0
   }
  }

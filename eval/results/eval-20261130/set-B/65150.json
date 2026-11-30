@@ -1,0 +1,292 @@
+{
+ "issue": 65150,
+ "url": "https://github.com/pandas-dev/pandas/issues/65150",
+ "title": "BUG: pd.to_timedelta ignores unit value for certain float values",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65150-B-93238b",
+ "fixed_in": "3.0.3",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.14.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.4",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\npd.to_timedelta([1.0, 1.01], unit=\"s\")"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": {
+    "value": "pd.to_timedelta ignores unit value",
+    "source": "sie",
+    "confidence": 0.993
+   },
+   "api_names": [
+    "to_timedelta"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 985,
+    "labels": 985
+   },
+   "chars_total": 985,
+   "usage": {
+    "input_tokens": 389,
+    "credits_charged": 8,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "8.000000"
+   },
+   "entities": [
+    {
+     "text": "pd.to_timedelta",
+     "label": "pandas function or method",
+     "score": 0.991
+    },
+    {
+     "text": "pd.to_timedelta",
+     "label": "pandas function or method",
+     "score": 0.993
+    },
+    {
+     "text": "pd.to_timedelta",
+     "label": "pandas function or method",
+     "score": 0.99
+    },
+    {
+     "text": "pd.to_timedelta",
+     "label": "pandas function or method",
+     "score": 0.982
+    },
+    {
+     "text": "#63533",
+     "label": "exception name",
+     "score": 0.763
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.806,
+     "enhancement": 0.033,
+     "usage_question": 0.064,
+     "docs": 0.054,
+     "performance": 0.043
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.494,
+     "needs_file": 0.259,
+     "needs_network": 0.062,
+     "platform_specific": 0.1,
+     "needs_gui": 0.084
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.312
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 64044,
+    "title": "BUG: pd.to_timedelta unit inconsistently handled",
+    "state": "closed",
+    "cosine": 0.789,
+    "rerank": 1.0
+   },
+   {
+    "number": 64012,
+    "title": "BUG: to_datetime does not recast units when passing a DatetimeIndex",
+    "state": "closed",
+    "cosine": 0.737,
+    "rerank": 0.949
+   },
+   {
+    "number": 64240,
+    "title": "BUG: Inconsistent handling of offsets in `to_timedelta`",
+    "state": "closed",
+    "cosine": 0.775,
+    "rerank": 0.946
+   },
+   {
+    "number": 64828,
+    "title": "BUG: Timedelta.round() raises ZeroDivisionError when internal unit is 's' and target frequency is sub-second",
+    "state": "closed",
+    "cosine": 0.711,
+    "rerank": 0.935
+   },
+   {
+    "number": 63275,
+    "title": "API: default to microseconds for Timestamp/Timedelta creation from numeric input",
+    "state": "open",
+    "cosine": 0.693,
+    "rerank": 0.898
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 64044,
+    "title": "BUG: pd.to_timedelta unit inconsistently handled",
+    "state": "closed",
+    "cosine": 0.789,
+    "rerank": 1.0
+   },
+   {
+    "number": 64012,
+    "title": "BUG: to_datetime does not recast units when passing a DatetimeIndex",
+    "state": "closed",
+    "cosine": 0.737,
+    "rerank": 0.949
+   },
+   {
+    "number": 64240,
+    "title": "BUG: Inconsistent handling of offsets in `to_timedelta`",
+    "state": "closed",
+    "cosine": 0.775,
+    "rerank": 0.946
+   },
+   {
+    "number": 64828,
+    "title": "BUG: Timedelta.round() raises ZeroDivisionError when internal unit is 's' and target frequency is sub-second",
+    "state": "closed",
+    "cosine": 0.711,
+    "rerank": 0.935
+   },
+   {
+    "number": 63275,
+    "title": "API: default to microseconds for Timestamp/Timedelta creation from numeric input",
+    "state": "open",
+    "cosine": 0.693,
+    "rerank": 0.898
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/tools/test_to_timedelta.py",
+    "name": "test_to_timedelta_float",
+    "score": 0.999,
+    "source": "def test_to_timedelta_float(self):\n        # https://github.com/pandas-dev/pandas/issues/25077\n        arr = np.arange(0, 1, 1e-6)[-10:]\n        result = to_timedelta(arr, unit=\"s\")\n        expected_asi8 = np.arange(999990000, 10**9, 1000, dtype=\"int64\")\n        tm.assert_numpy_array_equal(result.asi8, expected_asi8)"
+   },
+   {
+    "file": "pandas/tests/tools/test_to_timedelta.py",
+    "name": "test_to_timedelta_unit_non_round_floats",
+    "score": 0.998,
+    "source": "def test_to_timedelta_unit_non_round_floats(self):\n        # With non-round floats, we have to give nanosecond\n        arr = np.array([45.5], dtype=object)\n        result = to_timedelta(arr, unit=\"s\")\n        assert result.unit == \"ns\"\n\n        arr2 = arr.astype(np.float64)\n        result2 = to_timedelta(arr2, unit=\"s\")\n        assert result2.unit == \"ns\""
+   },
+   {
+    "file": "pandas/tests/tools/test_to_timedelta.py",
+    "name": "test_to_timedelta_unit_round_floats",
+    "score": 0.998,
+    "source": "def test_to_timedelta_unit_round_floats(self):\n        # When the float is round, we give the requested unit\n        #  (or nearest-supported) like we do with integers\n        arr = np.array([45.0], dtype=object)\n        result = to_timedelta(arr, unit=\"s\")\n        expected = to_timedelta([45], unit=\"s\")\n        tm.assert_index_equal(result, expected)\n\n        arr2 = arr.astype(np.float64)\n        result2 = to_timedelta(arr2, unit=\"s\")\n        tm.assert_index_equal(result2, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11421,
+  "tokens_out": 1072,
+  "model": "claude-sonnet-5-5",
+  "seconds": 22.3
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.0.3",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.2": "gagal",
+    "2.2.3": "lulus",
+    "2.3.2": "lulus",
+    "3.0.0": "gagal",
+    "2.3.3": "lulus"
+   }
+  }
+ },
+ "reported_version": "3.0.2",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.2, pd.to_timedelta([1.0, 1.01], unit=\"s\") returns 1 ns for the first element instead of 1 s. The second element is correct. The test fails with an AssertionError that matches the report. The issue reports that a numpy array input works and that pandas<3.0 gave the right result, which points to the list path (suspected #63533). I did not test other versions or look at the source. Earlier issues #64044, #64012 and #64240 are related to to_timedelta/unit handling, but none is clearly the same bug, so duplicate_of is empty.",
+ "reply_draft": "Thanks for the report! I can reproduce this on 3.0.2: pd.to_timedelta([1.0, 1.01], unit=\"s\") gives 1 ns for the first element instead of 1 s, while the same data as a numpy array works. It looks like a list-input regression in 3.0 (possibly from #63533). I've attached a minimal failing test.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_to_timedelta_float_list_unit():\n    result = pd.to_timedelta([1.0, 1.01], unit=\"s\")\n    expected = pd.TimedeltaIndex([\"0 days 00:00:01\", \"0 days 00:00:01.010000\"], dtype=\"timedelta64[ns]\")\n    tm.assert_index_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "950b0a44e9b24530"
+  }
+ ],
+ "seconds": 79.8,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 3.8,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 71,
+  "usd": 0.00071
+ }
+}

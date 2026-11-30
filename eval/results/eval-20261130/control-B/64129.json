@@ -1,0 +1,205 @@
+{
+ "issue": 64129,
+ "url": "https://github.com/pandas-dev/pandas/issues/64129",
+ "title": "BUG: unique().item() query no longer possible since unique() method no longer returns array",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64129-B-b74113",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.4",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "1.26.4",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "18.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\npd.__version__\n# '3.0.0'\ndf = pd.DataFrame([\n  {\"person\": \"John\", \"userName\": \"Johnny1234\"}, \n  {\"person\": \"Jane\", \"userName\": \"Jane3\"}\n])\nperson = df.query(\"userName == 'Johnny1234'\")['person'].unique().item()\n\n# Traceback (most recent call last):\n#   File \"<stdin>\", line 1, in <module>\n# AttributeError: 'ArrowStringArray' object has no attribute 'item",
+    "person = pd.Series(df.query(\"userName == 'Johnny1234'\")['person'].unique()).item()"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "query"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1230,
+    "labels": 1230
+   },
+   "chars_total": 1230,
+   "usage": {
+    "input_tokens": 376,
+    "credits_charged": 7,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "7.000000"
+   },
+   "entities": []
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.819,
+     "enhancement": 0.042,
+     "usage_question": 0.048,
+     "docs": 0.075,
+     "performance": 0.016
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.46,
+     "needs_file": 0.285,
+     "needs_network": 0.072,
+     "platform_specific": 0.096,
+     "needs_gui": 0.088
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.255
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 63876,
+    "title": "BUG: AttributeError: 'ArrowStringArray' object has no attribute 'item'",
+    "state": "closed",
+    "cosine": 0.794,
+    "rerank": 1.0
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 63876,
+    "title": "BUG: AttributeError: 'ArrowStringArray' object has no attribute 'item'",
+    "state": "closed",
+    "cosine": 0.794,
+    "rerank": 1.0
+   },
+   {
+    "number": 62766,
+    "title": "BUG: boolean operations for Index return np.array instead of Index",
+    "state": "open",
+    "cosine": 0.635,
+    "rerank": 0.482
+   },
+   {
+    "number": 62682,
+    "title": "BUG: self,_box_pa throws unique error when passed categorical or interval dtype",
+    "state": "closed",
+    "cosine": 0.673,
+    "rerank": 0.043
+   },
+   {
+    "number": 63099,
+    "title": "API: reconsider returning read-only arrays from DataFrame/Series .array/.values/__array__",
+    "state": "open",
+    "cosine": 0.643,
+    "rerank": 0.036
+   },
+   {
+    "number": 61938,
+    "title": "BUG: `metadata` on `np.ndarray` of `np.dtype(\"O\")` dtype lost when roundtripped through `pandas.Series`",
+    "state": "closed",
+    "cosine": 0.635,
+    "rerank": 0.023
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/frame/test_query_eval.py",
+    "name": "test_at_inside_string",
+    "score": 0.001,
+    "source": "def test_at_inside_string(self, engine, parser):\n        skip_if_no_pandas_parser(parser)\n        c = 1  # noqa: F841\n        df = DataFrame({\"a\": [\"a\", \"a\", \"b\", \"b\", \"@c\", \"@c\"]})\n        result = df.query('a == \"@c\"', engine=engine, parser=parser)\n        expected = df[df.a == \"@c\"]\n        tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/frame/test_query_eval.py",
+    "name": "test_str_list_query_method",
+    "score": 0.001,
+    "source": "def test_str_list_query_method(self, parser, engine):\n        df = DataFrame(np.random.default_rng(2).standard_normal((10, 1)), columns=[\"b\"])\n        df[\"strings\"] = Series(list(\"aabbccddee\"))\n        expect = df[df.strings.isin([\"a\", \"b\"])]\n\n        if parser != \"pandas\":\n            col = \"strings\"\n            lst = '[\"a\", \"b\"]'\n\n            lhs = [col] * 2 + [lst] * 2\n            rhs = lhs[::-1]\n\n            eq, ne = \"==\", \"!=\"\n            ops = 2 * ([eq, ne])\n            msg = r\"'(Not)?In' nodes are not implemented\"\n\n            for lh, ops_, rh in zip(lhs, ops, rhs):\n                ex = f\"{lh} {ops_} {rh}\"\n                with pytest.raises(NotImplementedError, match=msg):\n                    df.query(ex, engine=engine, parser=parser)\n        else:\n            res = df.query('strings == [\"a\", \"b\"]', engine=engine, parser=parser)\n            tm.assert_frame_equal(res, expect)\n\n            res = df.query('[\"a\", \"b\"] == strings', engine=engine, parser=parser)\n            tm.assert_frame_equal(res, expect)\n\n            expect = df[~df.strings.isin([\"a\", \"b\"])]\n\n            res = df.query('strings != [\"a\", \"b\"]', engine=engine, parser=parser)\n            tm.assert_frame_equal(res, expect)\n\n            res = df.query('[\"a\", \"b\"] != strings', engine=engine, parser=parser)\n            tm.assert_frame_equal(res, expect)"
+   },
+   {
+    "file": "pandas/tests/frame/test_query_eval.py",
+    "name": "test_method_calls_in_query",
+    "score": 0.001,
+    "source": "def test_method_calls_in_query(self, engine, parser):\n        # https://github.com/pandas-dev/pandas/issues/22435\n        n = 10\n        df = DataFrame(\n            {\n                \"a\": 2 * np.random.default_rng(2).random(n),\n                \"b\": np.random.default_rng(2).random(n),\n            }\n        )\n        expected = df[df[\"a\"].astype(\"int\") == 0]\n        result = df.query(\"a.astype('int') == 0\", engine=engine, parser=parser)\n        tm.assert_frame_equal(result, expected)\n\n        df = DataFrame(\n            {\n                \"a\": np.where(\n                    np.random.default_rng(2).random(n) < 0.5,\n                    np.nan,\n                    np.random.default_rng(2).standard_normal(n),\n                ),\n                \"b\": np.random.default_rng(2).standard_normal(n),\n            }\n        )\n        expected = df[df[\"a\"].notnull()]\n        result = df.query(\"a.notnull()\", engine=engine, parser=parser)\n        tm.assert_frame_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11993,
+  "tokens_out": 1647,
+  "model": "claude-sonnet-5-5",
+  "seconds": 25.8
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "3.0.0",
+ "verdict": "not_a_bug",
+ "explanation": "The AttributeError reproduces on 3.0.0, but it is documented behaviour. Series.unique() returns a numpy ndarray or an ExtensionArray, never a Series. In 3.0 the default string dtype is the new \"str\" dtype, which is backed by an ExtensionArray (ArrowStringArray, or StringArray without pyarrow). Extension arrays have no .item(). Before 3.0 the object-dtype column returned an ndarray, which happened to have .item(). That worked only by accident of the dtype, and unique() itself did not change. The sandbox raised the same error with 'StringArray', since pyarrow was not installed there. Neither array type provides .item().",
+ "reply_draft": "Thanks for the report. Series.unique() is documented to return an ndarray or an ExtensionArray, not a Series. In pandas 3.0 string columns use the new str dtype, which is backed by an ExtensionArray, and extension arrays have no .item(). Earlier object-dtype columns returned an ndarray, which does have .item(). That is why your code worked before. This is a consequence of the string dtype change, not a regression in unique(). Two alternatives that work: wrap the result as you did, pd.Series(...).item(), or use the Series directly with df.loc[df.userName == 'Johnny1234', 'person'].item(), which raises ValueError unless exactly one row matches. For duplicate-removing semantics, .drop_duplicates().item() also works. Closing as not a bug unless maintainers want to add .item() to extension arrays as a feature request.",
+ "test_code": "import pandas as pd\n\ndef test_unique_item():\n    df = pd.DataFrame([{\"person\": \"John\", \"userName\": \"Johnny1234\"}, {\"person\": \"Jane\", \"userName\": \"Jane3\"}])\n    assert df.query(\"userName == 'Johnny1234'\")['person'].unique().item() == \"John\"\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AttributeError",
+   "code_sha256": "229c1ee7c27fd4ca"
+  }
+ ],
+ "seconds": 30.4,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 4.3,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 70,
+  "usd": 0.0007
+ }
+}

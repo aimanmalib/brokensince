@@ -1,0 +1,220 @@
+{
+ "issue": 65676,
+ "url": "https://github.com/pandas-dev/pandas/issues/65676",
+ "title": "ENH/API: Architectural Audit - Are other inplace=True methods bypassing CoW reference tracking?",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65676-B-aae47c",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "Pandas 3.0",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "def assert_cow_inplace_safe(df, operation_func):\n    \"\"\"\n    Ensures that an inplace operation does not corrupt aliases \n    if it routes through an external engine.\n    \"\"\"\n    df_copy = df.copy()\n    alias = df[\"column_name\"]\n    \n    # Perform inplace operation that might strip CoW tracking\n    operation_func(df) \n    \n    # Mutate the alias\n    alias.iloc[0] = modified_value\n    \n    # If the original dataframe was mutated, the CoW perimeter failed.\n    assert_frame_equal(df, df_copy)"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "clip",
+    "copy",
+    "eval",
+    "fillna",
+    "mask",
+    "query",
+    "replace",
+    "where"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1000,
+    "labels": 1000
+   },
+   "chars_total": 2500,
+   "usage": {
+    "input_tokens": 211,
+    "credits_charged": 4,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "4.000000"
+   },
+   "entities": [
+    {
+     "text": "df.eval",
+     "label": "pandas function or method",
+     "score": 0.804
+    },
+    {
+     "text": "eval",
+     "label": "pandas function or method",
+     "score": 0.529
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.511,
+     "enhancement": 0.352,
+     "usage_question": 0.065,
+     "docs": 0.034,
+     "performance": 0.037
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.529,
+     "needs_file": 0.228,
+     "needs_network": 0.06,
+     "platform_specific": 0.109,
+     "needs_gui": 0.073
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.37
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 65664,
+    "title": "BUG: Data corruption after `.eval(..., inplace=True)`.",
+    "state": "closed",
+    "cosine": 0.665,
+    "rerank": 0.999
+   },
+   {
+    "number": 63215,
+    "title": "API: provide (advanced) utility to update (swap) the underlying array of a Series in-place",
+    "state": "open",
+    "cosine": 0.626,
+    "rerank": 0.942
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 65664,
+    "title": "BUG: Data corruption after `.eval(..., inplace=True)`.",
+    "state": "closed",
+    "cosine": 0.665,
+    "rerank": 0.999
+   },
+   {
+    "number": 63215,
+    "title": "API: provide (advanced) utility to update (swap) the underlying array of a Series in-place",
+    "state": "open",
+    "cosine": 0.626,
+    "rerank": 0.942
+   },
+   {
+    "number": 63399,
+    "title": "BUG: pandas copy_on_write mode deprecation warning points to `contextlib` module",
+    "state": "closed",
+    "cosine": 0.63,
+    "rerank": 0.157
+   },
+   {
+    "number": 62243,
+    "title": "Where are the docs for idiots like me?",
+    "state": "closed",
+    "cosine": 0.647,
+    "rerank": 0.098
+   },
+   {
+    "number": 63476,
+    "title": "ENH: Add an opt in operation report for time memory and copy behavior",
+    "state": "closed",
+    "cosine": 0.655,
+    "rerank": 0.068
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/copy_view/test_interp_fillna.py",
+    "name": "test_interpolate_inplace_with_refs",
+    "score": 0.98,
+    "source": "def test_interpolate_inplace_with_refs(vals):\n    df = DataFrame({\"a\": [1, np.nan, 2]})\n    df_orig = df.copy()\n    arr = get_array(df, \"a\")\n    view = df[:]\n    df.interpolate(method=\"linear\", inplace=True)\n    # Check that copy was triggered in interpolate and that we don't\n    # have any references left\n    assert not np.shares_memory(arr, get_array(df, \"a\"))\n    tm.assert_frame_equal(df_orig, view)\n    assert df._mgr._has_no_reference(0)\n    assert view._mgr._has_no_reference(0)"
+   },
+   {
+    "file": "pandas/tests/copy_view/test_clip.py",
+    "name": "test_clip_inplace_reference",
+    "score": 0.975,
+    "source": "def test_clip_inplace_reference():\n    df = DataFrame({\"a\": [1.5, 2, 3]})\n    df_copy = df.copy()\n    arr_a = get_array(df, \"a\")\n    view = df[:]\n    df.clip(lower=2, inplace=True)\n\n    assert not np.shares_memory(get_array(df, \"a\"), arr_a)\n    assert df._mgr._has_no_reference(0)\n    assert view._mgr._has_no_reference(0)\n    tm.assert_frame_equal(df_copy, view)"
+   },
+   {
+    "file": "pandas/tests/copy_view/test_clip.py",
+    "name": "test_clip_inplace_reference_no_op",
+    "score": 0.97,
+    "source": "def test_clip_inplace_reference_no_op():\n    df = DataFrame({\"a\": [1.5, 2, 3]})\n    df_copy = df.copy()\n    arr_a = get_array(df, \"a\")\n    view = df[:]\n    df.clip(lower=0, inplace=True)\n\n    assert np.shares_memory(get_array(df, \"a\"), arr_a)\n\n    assert not df._mgr._has_no_reference(0)\n    assert not view._mgr._has_no_reference(0)\n    tm.assert_frame_equal(df_copy, view)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 15899,
+  "tokens_out": 1608,
+  "model": "claude-sonnet-5-5",
+  "seconds": 32.2
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "3.0.3",
+ "verdict": "cannot_reproduce",
+ "explanation": "The issue is an audit and feature request, not a concrete bug report. Its reporter code is pseudocode: `column_name` and `modified_value` are undefined. The one concrete case, `df.eval(\"new=old\", inplace=True)`, passes on pandas 3.0.3 when I mutate an alias afterwards. I tried float and int columns, and neither leaked the change into the DataFrame. The other methods listed (clip, fillna, mask, query, replace, where) have no concrete failing example. Nothing reproduces on the reported release.",
+ "reply_draft": "Thanks for the audit proposal. I couldn't reproduce the eval case on pandas 3.0.3. After `df.eval(\"new=old\", inplace=True)`, mutating an alias of `old` did not change `df`. The example in the issue is pseudocode, so I can't run it as written. Could you give a runnable example for each method you think is affected, with the exact output you see and the output you expected? Otherwise this is better handled as a general audit task, for example by adding copy_view tests for each inplace method.",
+ "test_code": "import pandas as pd\n\ndef test_eval_inplace_new_col_not_shared():\n    df = pd.DataFrame({\"old\": [1.0, 2.0, 3.0]})\n    alias = df[\"old\"]\n    df.eval(\"new = old\", inplace=True)\n    alias.iloc[0] = 100.0\n    assert df[\"new\"].iloc[0] == 1.0\n    assert df[\"old\"].iloc[0] == 1.0\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "5d2ac5166f5c1070"
+  },
+  {
+   "version": "3.0.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "89fba1ddbf4f64df"
+  }
+ ],
+ "seconds": 37.9,
+ "sie_calls": {
+  "calls": 10,
+  "seconds": 5.3,
+  "by_task": {
+   "extract": 4,
+   "decide": 3,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 2,
+  "credits": 74,
+  "usd": 0.00074
+ }
+}

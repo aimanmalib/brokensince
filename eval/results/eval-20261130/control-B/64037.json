@@ -1,0 +1,249 @@
+{
+ "issue": 64037,
+ "url": "https://github.com/pandas-dev/pandas/issues/64037",
+ "title": "BUG: wrong type nan values series",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64037-B-498128",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.13.5",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd \n\n\nserie = pd.Series(['100A', None, '300C'])\nprint(serie)\n\nfor s in serie:\n    print(f\"Processing: {s}\")\n    print(f\"{type(s)=}\")\n\nimport pandas as pd \n\n\nserie = pd.Series([1, None, 3], dtype=\"Int64\")\nprint(serie)\n\nfor s in serie:\n    print(f\"Processing: {s}\")\n    print(f\"{type(s)=}\")"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": {
+    "value": "wrong type nan values series",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "api_names": [
+    "Series",
+    "apply"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 710,
+    "labels": 710
+   },
+   "chars_total": 710,
+   "usage": {
+    "input_tokens": 222,
+    "credits_charged": 5,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "5.000000"
+   },
+   "entities": [
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.595
+    },
+    {
+     "text": "apply",
+     "label": "pandas function or method",
+     "score": 0.562
+    },
+    {
+     "text": "apply",
+     "label": "pandas function or method",
+     "score": 0.551
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.808,
+     "enhancement": 0.065,
+     "usage_question": 0.072,
+     "docs": 0.038,
+     "performance": 0.017
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.521,
+     "needs_file": 0.238,
+     "needs_network": 0.057,
+     "platform_specific": 0.093,
+     "needs_gui": 0.091
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.298
+   },
+   "usage": {
+    "input_tokens": 333,
+    "credits_charged": 10,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "10.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 63255,
+    "title": "BUG: `pd.Series.where` incorrectly casts `<NA>` to float `NaN`",
+    "state": "closed",
+    "cosine": 0.76,
+    "rerank": 1.0
+   },
+   {
+    "number": 63732,
+    "title": "BUG: Inconsistent NaN detection based on Series dtype, to_numeric dtype_backend, None vs np.nan, strings in orig list",
+    "state": "open",
+    "cosine": 0.75,
+    "rerank": 0.999
+   },
+   {
+    "number": 61856,
+    "title": "BUG: Inconsistent .values NA/NaN",
+    "state": "open",
+    "cosine": 0.777,
+    "rerank": 0.999
+   },
+   {
+    "number": 61915,
+    "title": "BUG: Cannot interpret string dtype as a valid data type",
+    "state": "closed",
+    "cosine": 0.73,
+    "rerank": 0.988
+   },
+   {
+    "number": 62196,
+    "title": "BUG: divmod(pd.NA, s) returns single Series instead of tuple",
+    "state": "closed",
+    "cosine": 0.73,
+    "rerank": 0.838
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 63255,
+    "title": "BUG: `pd.Series.where` incorrectly casts `<NA>` to float `NaN`",
+    "state": "closed",
+    "cosine": 0.76,
+    "rerank": 1.0
+   },
+   {
+    "number": 63732,
+    "title": "BUG: Inconsistent NaN detection based on Series dtype, to_numeric dtype_backend, None vs np.nan, strings in orig list",
+    "state": "open",
+    "cosine": 0.75,
+    "rerank": 0.999
+   },
+   {
+    "number": 61856,
+    "title": "BUG: Inconsistent .values NA/NaN",
+    "state": "open",
+    "cosine": 0.777,
+    "rerank": 0.999
+   },
+   {
+    "number": 61915,
+    "title": "BUG: Cannot interpret string dtype as a valid data type",
+    "state": "closed",
+    "cosine": 0.73,
+    "rerank": 0.988
+   },
+   {
+    "number": 62196,
+    "title": "BUG: divmod(pd.NA, s) returns single Series instead of tuple",
+    "state": "closed",
+    "cosine": 0.73,
+    "rerank": 0.838
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/apply/test_series_apply.py",
+    "name": "test_apply_categorical_with_nan_values",
+    "score": 0.965,
+    "source": "def test_apply_categorical_with_nan_values(series, by_row):\n    # GH 20714 bug fixed in: GH 24275\n    s = Series(series, dtype=\"category\")\n    if not by_row:\n        msg = \"'Series' object has no attribute 'split'\"\n        with pytest.raises(AttributeError, match=msg):\n            s.apply(lambda x: x.split(\"-\")[0], by_row=by_row)\n        return\n    # NaN for cat dtype fixed in (GH 59966)\n    result = s.apply(lambda x: x.split(\"-\")[0] if pd.notna(x) else False, by_row=by_row)\n    result = result.astype(object)\n    expected = Series([\"1\", \"1\", False], dtype=\"category\")\n    expected = expected.astype(object)\n    tm.assert_series_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/groupby/test_apply.py",
+    "name": "test_apply_function_returns_numpy_array",
+    "score": 0.666,
+    "source": "def test_apply_function_returns_numpy_array():\n    # GH 31605\n    def fct(group):\n        return group[\"B\"].values.flatten()\n\n    df = DataFrame({\"A\": [\"a\", \"a\", \"b\", \"none\"], \"B\": [1, 2, 3, np.nan]})\n\n    result = df.groupby(\"A\").apply(fct)\n    expected = Series(\n        [[1.0, 2.0], [3.0], [np.nan]], index=Index([\"a\", \"b\", \"none\"], name=\"A\")\n    )\n    tm.assert_series_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/apply/test_frame_apply.py",
+    "name": "test_apply_type",
+    "score": 0.582,
+    "source": "def test_apply_type():\n    # GH 46719\n    df = DataFrame(\n        {\"col1\": [3, \"string\", float], \"col2\": [0.25, datetime(2020, 1, 1), np.nan]},\n        index=[\"a\", \"b\", \"c\"],\n    )\n\n    # axis=0\n    result = df.apply(type, axis=0)\n    expected = Series({\"col1\": Series, \"col2\": Series})\n    tm.assert_series_equal(result, expected)\n\n    # axis=1\n    result = df.apply(type, axis=1)\n    expected = Series({\"a\": Series, \"b\": Series, \"c\": Series})\n    tm.assert_series_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11729,
+  "tokens_out": 1370,
+  "model": "claude-sonnet-5-5",
+  "seconds": 22.6
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "3.0.0",
+ "verdict": "not_a_bug",
+ "explanation": "On 3.0.0, iterating a str-dtype Series yields str, float NaN, str; Int64 yields numpy.int64, pd.NA, numpy.int64. This is documented: a missing value is not an instance of the element type. The default str dtype uses NaN as its missing-value marker, and Int64 uses pd.NA. Nothing wrong is stored. The Series dtype describes the valid values only, and missing values are represented by a sentinel. My test asserting all elements are str fails only because it asks for missing values to be str, which pandas does not promise.",
+ "reply_draft": "Thanks for the report. This is expected behaviour rather than a bug. The dtype describes the non-missing values, and missing entries are represented by a sentinel: NaN for the default `str` dtype, and `pd.NA` for nullable dtypes such as `Int64`. Iterating therefore yields the sentinel for missing entries. Functions passed to `apply` or used in loops should check for missing values first, for example with `pd.isna(x)`, or use `Series.dropna()` or `Series.map(func, na_action=\"ignore\")`. Closing as not a bug; please reopen if you think I have missed something.",
+ "test_code": "import pandas as pd\n\ndef test_iter():\n    s = pd.Series(['100A', None, '300C'])\n    assert all(isinstance(x, str) for x in s)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "0ef1da8196033b73"
+  }
+ ],
+ "seconds": 26.9,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 4.0,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 68,
+  "usd": 0.00068
+ }
+}

@@ -1,0 +1,282 @@
+{
+ "issue": 71567,
+ "url": "https://github.com/pandas-dev/pandas/issues/71567",
+ "title": "BUG: pd.Series.map on dtype: datetime64[us] makes underlying data values array read-only - .transform does not",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/71567-B-26f608",
+ "fixed_in": "3.1.1",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.1.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.14.8",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.5.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\ndtindex = pd.date_range(\"2026-10-24 23:56\", \"2026-10-25 00:56\", freq=\"10min\")\ndtseries = pd.Series(dtindex)\ndtseries = dtseries.map(lambda dt: dt.replace(year=2067))  # comment-out to run code successfully\n# dtseries = dtseries.transform(lambda dt: dt.replace(year=2067))  # using this instead works fine\ndtseries.iloc[-1] = dtseries.iloc[-1]  # <-- assignment here fails",
+    "import pandas as pd\nimport numpy as np\n\n# dtindex = pd.date_range(\"2026-10-24 23:56\", \"2026-10-25 00:56\", freq=\"10min\")\ndtindex = np.arange(10)\ndtseries = pd.Series(dtindex)\ndtseries = dtseries.map(lambda dt: dt+1)\ndtseries.iloc[-1] = dtseries.iloc[-1]"
+   ],
+   "expected": {
+    "value": ".transform",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": {
+    "value": "ValueError",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "error_message": {
+    "value": "Cannot modify read-only array",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "api_names": [
+    "Series",
+    "date_range",
+    "map"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1000,
+    "labels": 1000
+   },
+   "chars_total": 2500,
+   "usage": {
+    "input_tokens": 350,
+    "credits_charged": 7,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "7.000000"
+   },
+   "entities": [
+    {
+     "text": "pd.Series.map",
+     "label": "pandas function or method",
+     "score": 0.601
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.603
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.87,
+     "enhancement": 0.026,
+     "usage_question": 0.044,
+     "docs": 0.037,
+     "performance": 0.023
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.418,
+     "needs_file": 0.285,
+     "needs_network": 0.072,
+     "platform_specific": 0.125,
+     "needs_gui": 0.099
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.265
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62307,
+    "title": "BUG: `to_datetime` inconsistant between Series & DataFrame with timestamps",
+    "state": "closed",
+    "cosine": 0.687,
+    "rerank": 0.752
+   },
+   {
+    "number": 63420,
+    "title": "BUG: Failing to set list of `pd.NaT` on column of dataframe of type datetime64[us]",
+    "state": "closed",
+    "cosine": 0.704,
+    "rerank": 0.723
+   },
+   {
+    "number": 64006,
+    "title": "BUG: `pd.read_hdf` unable to retrieve a pd.Series with dtype as \"datetime64\" since v3.0.0",
+    "state": "closed",
+    "cosine": 0.715,
+    "rerank": 0.668
+   },
+   {
+    "number": 64012,
+    "title": "BUG: to_datetime does not recast units when passing a DatetimeIndex",
+    "state": "closed",
+    "cosine": 0.695,
+    "rerank": 0.633
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62307,
+    "title": "BUG: `to_datetime` inconsistant between Series & DataFrame with timestamps",
+    "state": "closed",
+    "cosine": 0.687,
+    "rerank": 0.752
+   },
+   {
+    "number": 63420,
+    "title": "BUG: Failing to set list of `pd.NaT` on column of dataframe of type datetime64[us]",
+    "state": "closed",
+    "cosine": 0.704,
+    "rerank": 0.723
+   },
+   {
+    "number": 64006,
+    "title": "BUG: `pd.read_hdf` unable to retrieve a pd.Series with dtype as \"datetime64\" since v3.0.0",
+    "state": "closed",
+    "cosine": 0.715,
+    "rerank": 0.668
+   },
+   {
+    "number": 64012,
+    "title": "BUG: to_datetime does not recast units when passing a DatetimeIndex",
+    "state": "closed",
+    "cosine": 0.695,
+    "rerank": 0.633
+   },
+   {
+    "number": 61926,
+    "title": "BUG: Merge fails on pyarrow datetime columns",
+    "state": "closed",
+    "cosine": 0.685,
+    "rerank": 0.317
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/frame/methods/test_map.py",
+    "name": "test_map_box_timestamps",
+    "score": 0.986,
+    "source": "def test_map_box_timestamps():\n    # GH 2689, GH 2627\n    ser = Series(date_range(\"1/1/2000\", periods=10))\n\n    def func(x):\n        return (x.hour, x.day, x.month)\n\n    # it works!\n    DataFrame(ser).map(func)"
+   },
+   {
+    "file": "pandas/tests/frame/methods/test_map.py",
+    "name": "test_frame_map_dont_convert_datetime64",
+    "score": 0.98,
+    "source": "def test_frame_map_dont_convert_datetime64(unit):\n    dtype = f\"M8[{unit}]\"\n    df = DataFrame({\"x1\": [datetime(1996, 1, 1)]}, dtype=dtype)\n\n    df = df.map(lambda x: x + BDay())\n    df = df.map(lambda x: x + BDay())\n\n    result = df.x1.dtype\n    assert result == dtype"
+   },
+   {
+    "file": "pandas/tests/series/methods/test_map.py",
+    "name": "test_map_datetime",
+    "score": 0.979,
+    "source": "def test_map_datetime(datetime_series):\n    # function\n    result = datetime_series.map(lambda x: x * 2)\n    tm.assert_series_equal(result, datetime_series * 2)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13790,
+  "tokens_out": 939,
+  "model": "claude-sonnet-5-5",
+  "seconds": 18.2
+ },
+ "checks": {
+  "reported": {
+   "version": "3.1.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError"
+  },
+  "fixed": {
+   "version": "3.1.1",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.1.0",
+   "last_good": "3.0.6",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.1.0": "gagal",
+    "2.2.3": "lulus",
+    "3.0.0": "lulus",
+    "3.0.3": "lulus",
+    "3.0.5": "lulus",
+    "3.0.6": "lulus"
+   }
+  }
+ },
+ "reported_version": "3.1.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.1.0, Series.map on a datetime64 Series returns a Series whose backing array is read-only. A later iloc setitem then raises ValueError: Cannot modify read-only array. The test fails with that error. The reporter says transform does not have this problem.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.1.0. After Series.map on a datetime64 Series, the result's backing array is read-only. A following `s.iloc[-1] = s.iloc[-1]` then raises \"ValueError: Cannot modify read-only array\". The map result should be writable, as the transform result is. A minimal test is attached for the fix.",
+ "test_code": "import pandas as pd\n\ndef test_map_then_setitem():\n    dtindex = pd.date_range(\"2026-10-24 23:56\", \"2026-10-25 00:56\", freq=\"10min\")\n    s = pd.Series(dtindex)\n    s = s.map(lambda dt: dt.replace(year=2067))\n    s.iloc[-1] = s.iloc[-1]\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.1.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError",
+   "code_sha256": "f594dce6feab62f7"
+  }
+ ],
+ "seconds": 85.3,
+ "sie_calls": {
+  "calls": 9,
+  "seconds": 4.1,
+  "by_task": {
+   "extract": 4,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 2,
+  "credits": 78,
+  "usd": 0.00078
+ }
+}

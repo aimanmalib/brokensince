@@ -1,0 +1,103 @@
+{
+ "issue": 65765,
+ "url": "https://github.com/pandas-dev/pandas/issues/65765",
+ "title": "BUG: pivot_table with multiple values and margins=True return result of margins not correct",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65765-B-ab4b50",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import pandas as pd\ndataset = pd.read_csv('my_dataset.csv')\npd.pivot_table(dataset, index='Country', columns='Purchased',  values=['Salary', 'Age'], aggfunc={'Salary': 'sum', 'Age': 'mean'}, margins=True)"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "pivot_table",
+    "read_csv"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 730,
+    "labels": 730
+   },
+   "chars_total": 730,
+   "usage": {
+    "input_tokens": 248,
+    "credits_charged": 5,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "5.000000"
+   },
+   "entities": [
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.6
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.826,
+     "enhancement": 0.033,
+     "usage_question": 0.06,
+     "docs": 0.047,
+     "performance": 0.035
+    }
+   },
+   "reproducible_here": {
+    "answer": "needs_file",
+    "probabilities": {
+     "self_contained": 0.345,
+     "needs_file": 0.371,
+     "needs_network": 0.073,
+     "platform_specific": 0.098,
+     "needs_gui": 0.112
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.282
+   },
+   "usage": {
+    "input_tokens": 358,
+    "credits_charged": 11,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "gate": {
+   "go": false,
+   "reason": "SIE Decide: example looks 'needs_file' (self_contained p=0.34); ask for what is missing"
+  }
+ },
+ "agent": null,
+ "checks": {},
+ "verdict": "needs_info",
+ "explanation": "SIE Decide: example looks 'needs_file' (self_contained p=0.34); ask for what is missing",
+ "stopped_before_frontier": true,
+ "seconds": 1.7,
+ "sie_calls": {
+  "calls": 3,
+  "seconds": 1.7,
+  "by_task": {
+   "extract": 2,
+   "decide": 1
+  },
+  "failed": 0,
+  "credits": 21,
+  "usd": 0.00021
+ }
+}

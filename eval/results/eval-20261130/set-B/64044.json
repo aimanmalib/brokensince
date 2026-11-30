@@ -1,0 +1,301 @@
+{
+ "issue": 64044,
+ "url": "https://github.com/pandas-dev/pandas/issues/64044",
+ "title": "BUG: pd.to_timedelta unit inconsistently handled",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64044-B-57079e",
+ "fixed_in": "3.0.1",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.1.0.dev0+111.gef8c35dcb0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Darwin",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\nprint(pd.__version__)\nprint(pd.to_timedelta([0.5, 2], unit=\"m\"))\nprint(pd.to_timedelta([0.5], unit=\"m\"))\nprint(pd.to_timedelta([2], unit=\"m\"))"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": {
+    "value": "pd.to_timedelta unit inconsistently handled",
+    "source": "sie",
+    "confidence": 0.973
+   },
+   "api_names": [
+    "TimedeltaIndex",
+    "to_timedelta"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 887,
+    "labels": 887
+   },
+   "chars_total": 887,
+   "usage": {
+    "input_tokens": 336,
+    "credits_charged": 7,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "7.000000"
+   },
+   "entities": [
+    {
+     "text": "pd.to_timedelta",
+     "label": "pandas function or method",
+     "score": 0.965
+    },
+    {
+     "text": "pd.to_timedelta",
+     "label": "pandas function or method",
+     "score": 0.973
+    },
+    {
+     "text": "pd.to_timedelta",
+     "label": "pandas function or method",
+     "score": 0.958
+    },
+    {
+     "text": "pd.to_timedelta",
+     "label": "pandas function or method",
+     "score": 0.957
+    },
+    {
+     "text": "pd.to_timedelta",
+     "label": "pandas function or method",
+     "score": 0.956
+    },
+    {
+     "text": "TimedeltaIndex",
+     "label": "pandas function or method",
+     "score": 0.646
+    },
+    {
+     "text": "TimedeltaIndex",
+     "label": "pandas function or method",
+     "score": 0.63
+    },
+    {
+     "text": "TimedeltaIndex",
+     "label": "pandas function or method",
+     "score": 0.686
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.781,
+     "enhancement": 0.036,
+     "usage_question": 0.063,
+     "docs": 0.054,
+     "performance": 0.065
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.485,
+     "needs_file": 0.224,
+     "needs_network": 0.075,
+     "platform_specific": 0.114,
+     "needs_gui": 0.103
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.342
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62316,
+    "title": "BUG: Inconsistent multiplication of bool times Timedelta",
+    "state": "closed",
+    "cosine": 0.657,
+    "rerank": 0.918
+   },
+   {
+    "number": 64012,
+    "title": "BUG: to_datetime does not recast units when passing a DatetimeIndex",
+    "state": "closed",
+    "cosine": 0.655,
+    "rerank": 0.909
+   },
+   {
+    "number": 63236,
+    "title": "BUG/API: to_json with non-nano TimedeltaIndex",
+    "state": "closed",
+    "cosine": 0.67,
+    "rerank": 0.742
+   },
+   {
+    "number": 63272,
+    "title": "BUG: pd.to_datetime behaves strange (unexpected change to ns precision)",
+    "state": "closed",
+    "cosine": 0.692,
+    "rerank": 0.626
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62316,
+    "title": "BUG: Inconsistent multiplication of bool times Timedelta",
+    "state": "closed",
+    "cosine": 0.657,
+    "rerank": 0.918
+   },
+   {
+    "number": 64012,
+    "title": "BUG: to_datetime does not recast units when passing a DatetimeIndex",
+    "state": "closed",
+    "cosine": 0.655,
+    "rerank": 0.909
+   },
+   {
+    "number": 63236,
+    "title": "BUG/API: to_json with non-nano TimedeltaIndex",
+    "state": "closed",
+    "cosine": 0.67,
+    "rerank": 0.742
+   },
+   {
+    "number": 63272,
+    "title": "BUG: pd.to_datetime behaves strange (unexpected change to ns precision)",
+    "state": "closed",
+    "cosine": 0.692,
+    "rerank": 0.626
+   },
+   {
+    "number": 63275,
+    "title": "API: default to microseconds for Timestamp/Timedelta creation from numeric input",
+    "state": "open",
+    "cosine": 0.65,
+    "rerank": 0.467
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/tools/test_to_timedelta.py",
+    "name": "test_unambiguous_timedelta_values",
+    "score": 0.991,
+    "source": "def test_unambiguous_timedelta_values(self, val, errors):\n        # GH36666 Deprecate use of strings denoting units with 'M', 'Y', 'm' or 'y'\n        # in pd.to_timedelta\n        msg = \"Units 'M', 'Y' and 'y' do not represent unambiguous timedelta\"\n        if errors:\n            with pytest.raises(ValueError, match=msg):\n                to_timedelta(val)\n        else:\n            # check it doesn't raise\n            to_timedelta(val)"
+   },
+   {
+    "file": "pandas/tests/tools/test_to_timedelta.py",
+    "name": "test_to_timedelta_float",
+    "score": 0.99,
+    "source": "def test_to_timedelta_float(self):\n        # https://github.com/pandas-dev/pandas/issues/25077\n        arr = np.arange(0, 1, 1e-6)[-10:]\n        result = to_timedelta(arr, unit=\"s\")\n        expected_asi8 = np.arange(999990000, 10**9, 1000, dtype=\"int64\")\n        tm.assert_numpy_array_equal(result.asi8, expected_asi8)"
+   },
+   {
+    "file": "pandas/tests/tools/test_to_timedelta.py",
+    "name": "test_to_timedelta_all_nat_unit",
+    "score": 0.989,
+    "source": "def test_to_timedelta_all_nat_unit(self):\n        # With all-NaT entries, we get \"s\" unit\n        result = to_timedelta([None])\n        assert result.unit == \"s\"\n\n        result = TimedeltaIndex([None])\n        assert result.unit == \"s\""
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11956,
+  "tokens_out": 1385,
+  "model": "claude-sonnet-5-5",
+  "seconds": 18.3
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.0.1",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.0": "gagal",
+    "2.2.3": "lulus",
+    "2.3.1": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus"
+   }
+  }
+ },
+ "reported_version": "3.0.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.0, pd.to_timedelta([0.5, 2], unit=\"m\") returns ['0 days 00:00:30', '0 days 00:00:00.000000120'] instead of 30s and 2 minutes. The float 0.5 is converted correctly, but the 2 is treated as 120 ns, so the unit is applied inconsistently in a mixed float/int list. The test fails with an AssertionError on this release.",
+ "reply_draft": "Thanks for the report! I reproduced this on 3.0.0. pd.to_timedelta([0.5, 2], unit=\"m\") gives ['0 days 00:00:30', '0 days 00:00:00.000000120'], where 2.3.3 gave 30s and 2 minutes. The 0.5 is scaled by the unit correctly, but the 2 is not, so it looks like a bug in the mixed float/int path. The single-element cases behave as expected. A fix and a test would be welcome.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_to_timedelta_unit_m_mixed():\n    result = pd.to_timedelta([0.5, 2], unit=\"m\")\n    expected = pd.TimedeltaIndex([\"0 days 00:00:30\", \"0 days 00:02:00\"])\n    tm.assert_index_equal(result, expected, exact=False)\n    assert (result.asi8 if result.dtype == \"m8[ns]\" else result.as_unit(\"ns\").asi8).tolist() == [30_000_000_000, 120_000_000_000]\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "839551ba06171761"
+  }
+ ],
+ "seconds": 72.5,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 3.2,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 68,
+  "usd": 0.00068
+ }
+}

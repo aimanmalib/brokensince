@@ -1,0 +1,244 @@
+{
+ "issue": 63757,
+ "url": "https://github.com/pandas-dev/pandas/issues/63757",
+ "title": "BUG: inconsistent date string conversion leads to large downstream performance degradation.  ",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/63757-B-eda5b3",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.2.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.2.6",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "19.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n    data = pd.read_csv(outfile, parse_dates=[\"timestamp\"])\n    print(data)\n    plt.figure(figsize=(10, 6))\n    plt.plot(\n        data[\"timestamp\"], data[\"mean_ms\"], label=\"Mean Latency (ms)\", color=\"blue\"\n    )\n    plt.plot(\n        data[\"timestamp\"], data[\"median_ms\"], label=\"Median Latency (ms)\", color=\"green\"\n    )\n\n    plt.xlabel(\"Time\")\n    plt.ylabel(\"Latency (ms)\")\n    plt.yscale(\"log\")  # <-- Logarithmic Y-axis\n    plt.title(f\"Filesystem Latency Over Time: {name_label}\")\n    plt.legend()\n    plt.grid(True, which=\"both\", linestyle=\"--\", linewidth=0.5)  # optional, improves log-scale grid\n    plt.tight_layout()\n    out_png = f\"latency_trend_{name_label}.png\"\n    plt.savefig(out_png)\n    plt.close()\n    print(f\"Plot updated -> {out_png}\")"
+   ],
+   "expected": {
+    "value": "handling overlapping x points",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": {
+    "value": "prints string instead of dates",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "error_type": null,
+   "error_message": {
+    "value": "inconsistent date string conversion",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "api_names": [
+    "read_csv"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1000,
+    "labels": 1000
+   },
+   "chars_total": 2500,
+   "usage": {
+    "input_tokens": 309,
+    "credits_charged": 6,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "6.000000"
+   },
+   "entities": []
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.689,
+     "enhancement": 0.057,
+     "usage_question": 0.027,
+     "docs": 0.028,
+     "performance": 0.199
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.346,
+     "needs_file": 0.194,
+     "needs_network": 0.039,
+     "platform_specific": 0.083,
+     "needs_gui": 0.338
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.257
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 63213,
+    "title": "BUG: Inconsistent str implementation for Timestamp with different units",
+    "state": "closed",
+    "cosine": 0.684,
+    "rerank": 1.0
+   },
+   {
+    "number": 62307,
+    "title": "BUG: `to_datetime` inconsistant between Series & DataFrame with timestamps",
+    "state": "closed",
+    "cosine": 0.641,
+    "rerank": 1.0
+   },
+   {
+    "number": 62111,
+    "title": "BUG: to_csv uses inconsistent microsecond format for datetimes with timezones",
+    "state": "closed",
+    "cosine": 0.713,
+    "rerank": 1.0
+   },
+   {
+    "number": 63272,
+    "title": "BUG: pd.to_datetime behaves strange (unexpected change to ns precision)",
+    "state": "closed",
+    "cosine": 0.67,
+    "rerank": 0.997
+   },
+   {
+    "number": 62084,
+    "title": "BUG: Pandas to_datetime parsing error with \"May\" month",
+    "state": "closed",
+    "cosine": 0.65,
+    "rerank": 0.99
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 63213,
+    "title": "BUG: Inconsistent str implementation for Timestamp with different units",
+    "state": "closed",
+    "cosine": 0.684,
+    "rerank": 1.0
+   },
+   {
+    "number": 62307,
+    "title": "BUG: `to_datetime` inconsistant between Series & DataFrame with timestamps",
+    "state": "closed",
+    "cosine": 0.641,
+    "rerank": 1.0
+   },
+   {
+    "number": 62111,
+    "title": "BUG: to_csv uses inconsistent microsecond format for datetimes with timezones",
+    "state": "closed",
+    "cosine": 0.713,
+    "rerank": 1.0
+   },
+   {
+    "number": 63272,
+    "title": "BUG: pd.to_datetime behaves strange (unexpected change to ns precision)",
+    "state": "closed",
+    "cosine": 0.67,
+    "rerank": 0.997
+   },
+   {
+    "number": 62084,
+    "title": "BUG: Pandas to_datetime parsing error with \"May\" month",
+    "state": "closed",
+    "cosine": 0.65,
+    "rerank": 0.99
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/io/parser/test_parse_dates.py",
+    "name": "test_parse_date_column_with_empty_string",
+    "score": 0.498,
+    "source": "def test_parse_date_column_with_empty_string(all_parsers):\n    # see gh-6428\n    parser = all_parsers\n    data = \"case,opdate\\n7,10/18/2006\\n7,10/18/2008\\n621, \"\n    result = parser.read_csv(StringIO(data), parse_dates=[\"opdate\"])\n\n    expected_data = [[7, \"10/18/2006\"], [7, \"10/18/2008\"], [621, \" \"]]\n    expected = DataFrame(expected_data, columns=[\"case\", \"opdate\"])\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/io/parser/dtypes/test_dtypes_basic.py",
+    "name": "test_delimiter_with_usecols_and_parse_dates",
+    "score": 0.49,
+    "source": "def test_delimiter_with_usecols_and_parse_dates(all_parsers):\n    # GH#35873\n    result = all_parsers.read_csv(\n        StringIO('\"dump\",\"-9,1\",\"-9,1\",20101010'),\n        engine=\"python\",\n        names=[\"col\", \"col1\", \"col2\", \"col3\"],\n        usecols=[\"col1\", \"col2\", \"col3\"],\n        parse_dates=[\"col3\"],\n        decimal=\",\",\n    )\n    expected = DataFrame(\n        {\"col1\": [-9.1], \"col2\": [-9.1], \"col3\": [Timestamp(\"2010-10-10\")]}\n    )\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/io/parser/test_parse_dates.py",
+    "name": "test_bad_date_parse",
+    "score": 0.477,
+    "source": "def test_bad_date_parse(all_parsers, cache, value):\n    # if we have an invalid date make sure that we handle this with\n    # and w/o the cache properly\n    parser = all_parsers\n    s = StringIO((f\"{value},\\n\") * (start_caching_at + 1))\n\n    parser.read_csv(\n        s,\n        header=None,\n        names=[\"foo\", \"bar\"],\n        parse_dates=[\"foo\"],\n        cache_dates=cache,\n    )"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 14629,
+  "tokens_out": 1684,
+  "model": "claude-sonnet-5-5",
+  "seconds": 26.1
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "needs_info",
+ "explanation": "The report is truncated: the \"broken\" CSV is cut off mid-row and the CSV that fails is never shown. The three rows that are shown all have the same microsecond format, so I could not tell which input triggers the problem. My best guess is a column that mixes timestamps with and without fractional seconds. On 2.2.3 that gives an object column (a minimal test fails with AssertionError). But this is documented pandas 2.x behaviour: the format is inferred from the first value, and values that don't match leave the column as object. The fix is format=\"ISO8601\" or format=\"mixed\". I could not confirm this is the reporter's case, and it is probably not a bug. The matplotlib behaviour is downstream of that. I did not run the reporter's actual data.",
+ "reply_draft": "Thanks for the report. The CSV that triggers the problem is cut off in the issue, so we can't tell what's different about it. Could you post a small, complete CSV (a few rows) that gives an object column, plus the output of `df.dtypes` and `df[\"timestamp\"].head()`?\n\nOne possible cause is a column that mixes timestamps with and without fractional seconds. Since pandas 2.0 the format is inferred from the first value, and a column where later values don't match stays as object strings. If that is your case, try `pd.read_csv(..., parse_dates=[\"timestamp\"], date_format=\"ISO8601\")`, or use `pd.to_datetime(df[\"timestamp\"], format=\"ISO8601\")` after reading. If your data is different, please share it and we can look again.",
+ "test_code": "from io import StringIO\nimport pandas as pd\n\ndef test_mixed_fraction():\n    data = \"timestamp,v\\n2026-01-18T09:54:55,1\\n2026-01-18T09:55:06.003724,2\\n\"\n    df = pd.read_csv(StringIO(data), parse_dates=[\"timestamp\"])\n    assert pd.api.types.is_datetime64_any_dtype(df[\"timestamp\"])\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "1ab874fb4af9ad11"
+  }
+ ],
+ "seconds": 39.5,
+ "sie_calls": {
+  "calls": 9,
+  "seconds": 5.3,
+  "by_task": {
+   "extract": 4,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 2,
+  "credits": 78,
+  "usd": 0.00078
+ }
+}

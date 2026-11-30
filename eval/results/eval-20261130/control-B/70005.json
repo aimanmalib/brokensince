@@ -1,0 +1,215 @@
+{
+ "issue": 70005,
+ "url": "https://github.com/pandas-dev/pandas/issues/70005",
+ "title": "BUG: DataFrame[tuple] returns a DataFrame instead of a Series for a unique full-depth key on a MultiIndex with duplicates",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/70005-B-d8f550",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import pandas as pd\n\ncolumns = pd.MultiIndex.from_tuples(\n    [(\"col1a\", \"col1b\"), (\"col2a\", \"col2b\"), (\"col2a\", \"col2b\")]  # duplicated (col2a, col2b)\n)\ndf = pd.DataFrame([[10, 100, 70], [15, 120, 60]], columns=columns)\n\nr = df[(\"col1a\", \"col1b\")]   # key is unique on the MultiIndex\nprint(type(r))",
+    "cols2 = pd.MultiIndex.from_tuples([(\"a\", \"b\"), (\"c\", \"d\"), (\"e\", \"f\")])\ndf2 = pd.DataFrame([[1, 2, 3], [4, 5, 6]], columns=cols2)\ntype(df2[(\"a\", \"b\")])  # pandas.core.series.Series"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": []
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1000,
+    "labels": 1000
+   },
+   "chars_total": 2330,
+   "usage": {
+    "input_tokens": 387,
+    "credits_charged": 8,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "8.000000"
+   },
+   "entities": [
+    {
+     "text": "DataFrame",
+     "label": "exception name",
+     "score": 0.532
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.813,
+     "enhancement": 0.039,
+     "usage_question": 0.056,
+     "docs": 0.061,
+     "performance": 0.032
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.501,
+     "needs_file": 0.222,
+     "needs_network": 0.072,
+     "platform_specific": 0.1,
+     "needs_gui": 0.105
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.39
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 69959,
+    "title": "BUG: iloc assignment raises `ValueError: The truth value of a Series is ambiguous` with duplicated MultiIndex columns",
+    "state": "closed",
+    "cosine": 0.719,
+    "rerank": 0.997
+   },
+   {
+    "number": 66616,
+    "title": "DOC: \"10 minutes to pandas\" guide doesn't explain that double brackets return a DataFrame, not a Series",
+    "state": "closed",
+    "cosine": 0.711,
+    "rerank": 0.958
+   },
+   {
+    "number": 69412,
+    "title": "BUG: DataFrame.select with duplicate columns",
+    "state": "closed",
+    "cosine": 0.718,
+    "rerank": 0.956
+   },
+   {
+    "number": 66588,
+    "title": "BUG: DataFrame.stack raises a bare AssertionError when level contains duplicate entries",
+    "state": "closed",
+    "cosine": 0.714,
+    "rerank": 0.852
+   },
+   {
+    "number": 62926,
+    "title": "BUG: indexing a MultiIndex-ed DataFrame (only) with a scalar on a level and a slice on another doesn't drop a level",
+    "state": "open",
+    "cosine": 0.718,
+    "rerank": 0.845
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 69959,
+    "title": "BUG: iloc assignment raises `ValueError: The truth value of a Series is ambiguous` with duplicated MultiIndex columns",
+    "state": "closed",
+    "cosine": 0.719,
+    "rerank": 0.997
+   },
+   {
+    "number": 66616,
+    "title": "DOC: \"10 minutes to pandas\" guide doesn't explain that double brackets return a DataFrame, not a Series",
+    "state": "closed",
+    "cosine": 0.711,
+    "rerank": 0.958
+   },
+   {
+    "number": 69412,
+    "title": "BUG: DataFrame.select with duplicate columns",
+    "state": "closed",
+    "cosine": 0.718,
+    "rerank": 0.956
+   },
+   {
+    "number": 66588,
+    "title": "BUG: DataFrame.stack raises a bare AssertionError when level contains duplicate entries",
+    "state": "closed",
+    "cosine": 0.714,
+    "rerank": 0.852
+   },
+   {
+    "number": 62926,
+    "title": "BUG: indexing a MultiIndex-ed DataFrame (only) with a scalar on a level and a slice on another doesn't drop a level",
+    "state": "open",
+    "cosine": 0.718,
+    "rerank": 0.845
+   }
+  ],
+  "similar_tests": []
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11475,
+  "tokens_out": 1013,
+  "model": "claude-sonnet-5-5",
+  "seconds": 16.1
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.6",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.6": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "inferred",
+ "reported_version": "3.0.6",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.6, df[(\"col1a\",\"col1b\")] on a MultiIndex with duplicates elsewhere returns a one-column DataFrame rather than a Series. The test fails with an AssertionError on isinstance, which matches the report.",
+ "reply_draft": "Thanks for the clear report! I reproduced this on 3.0.6. A unique full-depth tuple key on a MultiIndex columns that has duplicates elsewhere returns a one-column DataFrame, not a Series. Without duplicates it returns a Series. A fix would likely need DataFrame.__getitem__ to handle the non-unique MultiIndex case for full-depth keys. PRs are welcome.",
+ "test_code": "import pandas as pd\n\ndef test_unique_full_key_returns_series():\n    columns = pd.MultiIndex.from_tuples(\n        [(\"col1a\", \"col1b\"), (\"col2a\", \"col2b\"), (\"col2a\", \"col2b\")]\n    )\n    df = pd.DataFrame([[10, 100, 70], [15, 120, 60]], columns=columns)\n    r = df[(\"col1a\", \"col1b\")]\n    assert isinstance(r, pd.Series)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.6",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "9a1dc6a5534ea471"
+  }
+ ],
+ "seconds": 32.0,
+ "sie_calls": {
+  "calls": 8,
+  "seconds": 3.3,
+  "by_task": {
+   "extract": 4,
+   "decide": 2,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 2,
+  "credits": 53,
+  "usd": 0.00053
+ }
+}

@@ -57,6 +57,7 @@ def control_metrics(results: list[dict], items: dict[int, dict], n: int) -> dict
     return {
         "n": n, "ran": len(results),
         "M4": {"correct": len(correct), "rate_pct": _pct(len(correct), n),
+               "duplicates_named": sum(1 for r in correct if r.get("verdict") == "reproduced" and r.get("duplicate_of")),
                "wrong": sorted((r["issue"], r.get("verdict")) for r in results if r not in correct)},
         "M6": {"stopped_before_frontier": len(stopped), "rate_pct": _pct(len(stopped), len(results)),
                "correct_stops": sum(1 for r in stopped if r in correct)},
@@ -88,14 +89,18 @@ def load(stamp_dir: Path) -> dict:
 
 
 def headline(m: dict, set_name: str = "set") -> str | None:
+    """Both sides, as measured: fixed bugs proven (M1) and control answered right (M4), arm B vs arm A. Only when complete."""
     a, b = m.get(f"{set_name}-A"), m.get(f"{set_name}-B")
+    ca, cb = m.get("control-A"), m.get("control-B")
     if not (a and b) or a["ran"] < a["n"] or b["ran"] < b["n"]:
         return None
-    ta, tb = a["M3"]["per_proven"], b["M3"]["per_proven"]
-    tok = f", using {round(100 * (1 - tb / ta))}% fewer frontier tokens per reproduction" if ta and tb and tb < ta else \
-        (f", using {round(100 * (tb / ta - 1))}% more frontier tokens per reproduction" if ta and tb else "")
-    return (f"Reproduced {b['M1']['proven']}/{b['n']} real pandas bugs, proven on the release that broke and the release that "
-            f"fixed them; with SIE {b['M1']['proven']}/{b['n']} vs {a['M1']['proven']}/{a['n']} without{tok}.")
+    text = (f"On {b['n']} real, fixed pandas bugs, SIE + Claude proved {b['M1']['proven']} and Claude alone {a['M1']['proven']} "
+            f"(the test fails on the reported release and passes on the fixing release).")
+    if ca and cb and ca["ran"] == ca["n"] and cb["ran"] == cb["n"]:
+        text += (f" On {cb['n']} reports closed without a fix, SIE + Claude answered correctly on {cb['M4']['correct']} "
+                 f"and Claude alone on {ca['M4']['correct']}"
+                 + (f", naming the earlier duplicate in {cb['M4']['duplicates_named']}." if cb["M4"].get("duplicates_named") else "."))
+    return text
 
 
 def _row(label: str, cells: list) -> str:

@@ -1,0 +1,232 @@
+{
+ "issue": 66390,
+ "url": "https://github.com/pandas-dev/pandas/issues/66390",
+ "title": "BUG: ArrowDtype timestamp comparison with datetime.date scalar loses null propagation",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66390-B-986f56",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.3",
+    "source": "regex",
+    "confidence": 0.6
+   },
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import pandas as pd\nimport datetime\n\nts = pd.Series(\n    [pd.Timestamp(\"2024-01-01\"), None, pd.Timestamp(\"2024-06-15\")],\n    dtype=\"timestamp[ns][pyarrow]\",\n)\n\n# Cross-type comparison: timestamp vs datetime.date\nresult_eq = ts == datetime.date(2024, 1, 1)\nprint(result_eq)\n# 0    False   \u2190 should be True (values are equal)\n# 1    False   \u2190 should be <NA> (null propagation)\n# 2    False\n# dtype: bool[pyarrow]\n\n# Same-type comparison works correctly\nresult_same = ts == pd.Timestamp(\"2024-01-01\")\nprint(result_same)\n# 0     True\n# 1     <NA>\n# 2    False\n# dtype: bool[pyarrow]",
+    "import pyarrow as pa\nimport pyarrow.compute as pc\n\narr = pa.array([pd.Timestamp(\"2024-01-01\"), None, pd.Timestamp(\"2024-06-15\")], type=pa.timestamp(\"ns\"))\nscalar = pa.scalar(datetime.date(2024, 1, 1), type=pa.date32())\nprint(pc.equal(arr, scalar))  # [true, null, false]"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": []
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1000,
+    "labels": 1000
+   },
+   "chars_total": 1877,
+   "usage": {
+    "input_tokens": 298,
+    "credits_charged": 6,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "6.000000"
+   },
+   "entities": [
+    {
+     "text": "ArrowDtype timestamp comparison",
+     "label": "exception name",
+     "score": 0.584
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.802,
+     "enhancement": 0.041,
+     "usage_question": 0.058,
+     "docs": 0.06,
+     "performance": 0.039
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.473,
+     "needs_file": 0.243,
+     "needs_network": 0.072,
+     "platform_specific": 0.119,
+     "needs_gui": 0.093
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.266
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62157,
+    "title": "BUG/API: comparison datetime64-vs-dates",
+    "state": "closed",
+    "cosine": 0.686,
+    "rerank": 0.998
+   },
+   {
+    "number": 62343,
+    "title": "BUG: _get_common_dtype with date32[pyarrow] and null[pyarrow]",
+    "state": "closed",
+    "cosine": 0.736,
+    "rerank": 0.984
+   },
+   {
+    "number": 63527,
+    "title": "BUG: PyArrow-backed datetime index missing numpy-like attributes",
+    "state": "closed",
+    "cosine": 0.676,
+    "rerank": 0.965
+   },
+   {
+    "number": 61780,
+    "title": "BUG: tz_localize(None) with Arrow timestamp",
+    "state": "closed",
+    "cosine": 0.685,
+    "rerank": 0.918
+   },
+   {
+    "number": 61926,
+    "title": "BUG: Merge fails on pyarrow datetime columns",
+    "state": "closed",
+    "cosine": 0.711,
+    "rerank": 0.832
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62157,
+    "title": "BUG/API: comparison datetime64-vs-dates",
+    "state": "closed",
+    "cosine": 0.686,
+    "rerank": 0.998
+   },
+   {
+    "number": 62343,
+    "title": "BUG: _get_common_dtype with date32[pyarrow] and null[pyarrow]",
+    "state": "closed",
+    "cosine": 0.736,
+    "rerank": 0.984
+   },
+   {
+    "number": 63527,
+    "title": "BUG: PyArrow-backed datetime index missing numpy-like attributes",
+    "state": "closed",
+    "cosine": 0.676,
+    "rerank": 0.965
+   },
+   {
+    "number": 61780,
+    "title": "BUG: tz_localize(None) with Arrow timestamp",
+    "state": "closed",
+    "cosine": 0.685,
+    "rerank": 0.918
+   },
+   {
+    "number": 61926,
+    "title": "BUG: Merge fails on pyarrow datetime columns",
+    "state": "closed",
+    "cosine": 0.711,
+    "rerank": 0.832
+   }
+  ],
+  "similar_tests": []
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12239,
+  "tokens_out": 1033,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.2
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.3": "gagal",
+    "2.2.3": "lulus",
+    "2.3.3": "lulus",
+    "3.0.1": "gagal",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "3.0.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.3, comparing a timestamp[ns][pyarrow] Series with a datetime.date returns no NA for the null row. The NA mask differs: the result is [False, False, False] and the expected one is [False, True, False]. This matches the report. I did not separately test `!=` or a date32 Series.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.3. `ts == datetime.date(...)` on a timestamp[ns][pyarrow] Series returns False for the null row instead of <NA>. A test is attached. The comparison should probably be delegated to pyarrow, which handles it correctly.",
+ "test_code": "import datetime\nimport pandas as pd\nimport pandas._testing as tm\n\n\ndef test_ts_eq_date():\n    ts = pd.Series(\n        [pd.Timestamp(\"2024-01-01\"), None, pd.Timestamp(\"2024-06-15\")],\n        dtype=\"timestamp[ns][pyarrow]\",\n    )\n    result = ts == datetime.date(2024, 1, 1)\n    expected = pd.Series([True, None, False], dtype=\"bool[pyarrow]\")\n    tm.assert_series_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "b092878fcdfc13da"
+  }
+ ],
+ "seconds": 70.2,
+ "sie_calls": {
+  "calls": 8,
+  "seconds": 3.0,
+  "by_task": {
+   "extract": 4,
+   "decide": 2,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 2,
+  "credits": 50,
+  "usd": 0.0005
+ }
+}

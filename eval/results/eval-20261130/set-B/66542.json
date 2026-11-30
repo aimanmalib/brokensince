@@ -1,0 +1,324 @@
+{
+ "issue": 66542,
+ "url": "https://github.com/pandas-dev/pandas/issues/66542",
+ "title": "BUG: to_datetime raises bare AssertionError for invalid errors= value",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66542-B-5b25a6",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.5",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.14.4",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.5.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Darwin",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\n  pd.to_datetime([\"2024-01-01\"], errors=\"bogus\")\n  \n\n  \n  Traceback (most recent call last):\n    ...\n    File \"pandas/_libs/tslibs/strptime.pyx\", line 387, in pandas._libs.tslibs.strptime.array_strptime\n  AssertionError\n  \n\n  For comparison, `to_timedelta` validates the same keyword properly:                                                                                                                                           \n\n  \n  pd.to_timedelta([\"1 day\"], errors=\"bogus\")\n  # ValueError: errors must be one of 'raise', or 'coerce'.\n \n### Issue Description\n\n\n  `to_datetime` never validates its `errors` keyword, so an invalid value\n  travels into the internals until it trips an internal\n  `assert errors in [\"raise\", \"coerce\"]` (in `strptime.pyx` or\n  `pandas/core/arrays/datetimes.py`, depending on the input path) and the user\n  gets a bare `AssertionError` with no message.\n\n  `to_timedelta` and `to_time` both validate this keyword at the entry point\n  and raise a clear `ValueError`. This also affects users upgrading from\n  pandas 2.x code that used the removed `errors=\"ignore\"` option \u2014 their code\n  now fails with no explanation.\n\n### Expected Behavior\n\nThe same clear error as `to_timedelta`:"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": {
+    "value": "AssertionError",
+    "source": "sie",
+    "confidence": 0.994
+   },
+   "error_message": {
+    "value": "errors must be one of 'raise', or 'coerce'.",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "api_names": [
+    "to_datetime",
+    "to_time",
+    "to_timedelta"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1563,
+    "labels": 1563
+   },
+   "chars_total": 1563,
+   "usage": {
+    "input_tokens": 349,
+    "credits_charged": 7,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "7.000000"
+   },
+   "entities": [
+    {
+     "text": "to_datetime",
+     "label": "pandas function or method",
+     "score": 0.979
+    },
+    {
+     "text": "AssertionError",
+     "label": "exception name",
+     "score": 0.985
+    },
+    {
+     "text": "to_datetime",
+     "label": "pandas function or method",
+     "score": 0.962
+    },
+    {
+     "text": "AssertionError",
+     "label": "exception name",
+     "score": 0.994
+    },
+    {
+     "text": "to_timedelta",
+     "label": "pandas function or method",
+     "score": 0.949
+    },
+    {
+     "text": "to_timedelta",
+     "label": "pandas function or method",
+     "score": 0.923
+    },
+    {
+     "text": "ValueError",
+     "label": "exception name",
+     "score": 0.8
+    },
+    {
+     "text": "to_datetime",
+     "label": "pandas function or method",
+     "score": 0.976
+    },
+    {
+     "text": "AssertionError",
+     "label": "exception name",
+     "score": 0.99
+    },
+    {
+     "text": "to_timedelta",
+     "label": "pandas function or method",
+     "score": 0.921
+    },
+    {
+     "text": "to_time",
+     "label": "pandas function or method",
+     "score": 0.527
+    },
+    {
+     "text": "ValueError",
+     "label": "exception name",
+     "score": 0.794
+    },
+    {
+     "text": "to_timedelta",
+     "label": "pandas function or method",
+     "score": 0.929
+    },
+    {
+     "text": "ValueError",
+     "label": "exception name",
+     "score": 0.755
+    },
+    {
+     "text": "to_datetime",
+     "label": "pandas function or method",
+     "score": 0.98
+    },
+    {
+     "text": "to_timedelta",
+     "label": "pandas function or method",
+     "score": 0.933
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.895,
+     "enhancement": 0.022,
+     "usage_question": 0.041,
+     "docs": 0.028,
+     "performance": 0.015
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.492,
+     "needs_file": 0.246,
+     "needs_network": 0.062,
+     "platform_specific": 0.116,
+     "needs_gui": 0.084
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.482
+   },
+   "usage": {
+    "input_tokens": 404,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62084,
+    "title": "BUG: Pandas to_datetime parsing error with \"May\" month",
+    "state": "closed",
+    "cosine": 0.685,
+    "rerank": 0.982
+   },
+   {
+    "number": 64012,
+    "title": "BUG: to_datetime does not recast units when passing a DatetimeIndex",
+    "state": "closed",
+    "cosine": 0.68,
+    "rerank": 0.577
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62084,
+    "title": "BUG: Pandas to_datetime parsing error with \"May\" month",
+    "state": "closed",
+    "cosine": 0.685,
+    "rerank": 0.982
+   },
+   {
+    "number": 64012,
+    "title": "BUG: to_datetime does not recast units when passing a DatetimeIndex",
+    "state": "closed",
+    "cosine": 0.68,
+    "rerank": 0.577
+   },
+   {
+    "number": 65150,
+    "title": "BUG: pd.to_timedelta ignores unit value for certain float values",
+    "state": "closed",
+    "cosine": 0.696,
+    "rerank": 0.163
+   },
+   {
+    "number": 62840,
+    "title": "ENH: Make pd.to_datetime with format parameter more robust to dirty data",
+    "state": "closed",
+    "cosine": 0.679,
+    "rerank": 0.128
+   },
+   {
+    "number": 62307,
+    "title": "BUG: `to_datetime` inconsistant between Series & DataFrame with timestamps",
+    "state": "closed",
+    "cosine": 0.675,
+    "rerank": 0.114
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/tools/test_to_datetime.py",
+    "name": "test_invalid_format_raises",
+    "score": 0.996,
+    "source": "def test_invalid_format_raises(self, errors):\n        # https://github.com/pandas-dev/pandas/issues/50255\n        with pytest.raises(\n            ValueError, match=\"':' is a bad directive in format 'H%:M%:S%\"\n        ):\n            to_datetime([\"00:00:00\"], format=\"H%:M%:S%\", errors=errors)"
+   },
+   {
+    "file": "pandas/tests/tools/test_to_datetime.py",
+    "name": "test_datetime_invalid_scalar",
+    "score": 0.992,
+    "source": "def test_datetime_invalid_scalar(self, value, format):\n        # GH24763\n        res = to_datetime(value, errors=\"coerce\", format=format)\n        assert res is NaT\n\n        msg = \"|\".join(\n            [\n                r'^time data \"a\" doesn\\'t match format \"%H:%M:%S\". '\n                f\"{PARSING_ERR_MSG}$\",\n                r'^Given date string \"a\" not likely a datetime$',\n                r'^unconverted data remains when parsing with format \"%H:%M:%S\": \"9\". '\n                f\"{PARSING_ERR_MSG}$\",\n                rf\"^second must be in 0..59{NOT_99}: 00:01:99$\",\n            ]\n        )\n        with pytest.raises(ValueError, match=msg):\n            to_datetime(value, errors=\"raise\", format=format)"
+   },
+   {
+    "file": "pandas/tests/tools/test_to_datetime.py",
+    "name": "test_to_datetime_malformed_raise",
+    "score": 0.991,
+    "source": "def test_to_datetime_malformed_raise(self):\n        # GH 48633\n        ts_strings = [\"200622-12-31\", \"111111-24-11\"]\n        msg = (\n            'Parsed string \"200622-12-31\" gives an invalid tzoffset, which must '\n            r\"be between -timedelta\\(hours=24\\) and timedelta\\(hours=24\\)\"\n        )\n        with pytest.raises(\n            ValueError,\n            match=msg,\n        ):\n            with tm.assert_produces_warning(\n                UserWarning, match=\"Could not infer format\"\n            ):\n                to_datetime(\n                    ts_strings,\n                    errors=\"raise\",\n                )"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 5,
+  "subtype": "success",
+  "tokens_in": 27590,
+  "tokens_out": 1944,
+  "model": "claude-sonnet-5-5",
+  "seconds": 46.4
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "gagal",
+   "exc_type": "ValueError"
+  },
+  "proof": false
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.5, pd.to_datetime([\"2024-01-01\"], errors=\"bogus\") raises a bare AssertionError from strptime.pyx:387 (array_strptime). That is the same exception the report shows. to_datetime does not validate `errors` at entry. Caveat: run_test labelled all three of my variants \"gagal_lain\" even though the traceback is the reported AssertionError, so the harness did not confirm \"gagal_sepadan\". The variants were a plain call, pytest.raises(ValueError, match=...), and try/except. I think the classification is a harness quirk, because AssertionError may be read as a test-assertion failure. A maintainer should check this by hand. The earlier candidates (#62084, #64012) are unrelated.",
+ "reply_draft": "Thanks for the report! I reproduced this on 3.0.5: pd.to_datetime([\"2024-01-01\"], errors=\"bogus\") raises a bare AssertionError from array_strptime, whereas to_timedelta raises a clear ValueError. Validating `errors` at the top of to_datetime, as to_timedelta does, sounds right. Please go ahead with a PR, including a test that checks the ValueError message for both the scalar and list-like paths.",
+ "test_code": "import pandas as pd\n\n\ndef test_to_datetime_invalid_errors():\n    # should raise a clear ValueError (\"errors must be one of 'raise', or 'coerce'.\")\n    pd.to_datetime([\"2024-01-01\"], errors=\"bogus\")\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AssertionError",
+   "code_sha256": "420b5226633be951"
+  },
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AssertionError",
+   "code_sha256": "fe18da819d55c942"
+  },
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AssertionError",
+   "code_sha256": "7d4fc263a83ecc77"
+  }
+ ],
+ "seconds": 63.4,
+ "sie_calls": {
+  "calls": 9,
+  "seconds": 5.9,
+  "by_task": {
+   "extract": 2,
+   "decide": 4,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 83,
+  "usd": 0.00083
+ }
+}
