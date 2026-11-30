@@ -1,0 +1,790 @@
+[
+ {
+  "number": 61709,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.1.0",
+  "url": "https://github.com/pandas-dev/pandas/issues/61709",
+  "title": "BUG: Index[Float64].insert(1, False) casts False to 0",
+  "created_at": "2025-06-26T02:47:49Z",
+  "labels": [
+   "Bug",
+   "Dtype Conversions",
+   "Index"
+  ],
+  "body_chars": 890,
+  "reported_version": "2.3.0",
+  "reported_how": "inferred",
+  "fixed_in": "3.1.0",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 61819,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.1.0",
+  "url": "https://github.com/pandas-dev/pandas/issues/61819",
+  "title": "BUG: Series created from pre-2.1 legacy pickles lose their names during .copy operations",
+  "created_at": "2025-07-09T16:28:53Z",
+  "labels": [
+   "Bug",
+   "Needs Discussion",
+   "IO Pickle"
+  ],
+  "body_chars": 4588,
+  "reported_version": "2.3.0",
+  "reported_how": "reported",
+  "fixed_in": "3.1.0",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 62200,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.1.0",
+  "url": "https://github.com/pandas-dev/pandas/issues/62200",
+  "title": "BUG: Behavior change in pandas 3.x with `Series.resample` and `closed=\"right\", how=\"right\"`",
+  "created_at": "2025-08-26T22:07:19Z",
+  "labels": [
+   "Bug",
+   "Regression",
+   "Resample"
+  ],
+  "body_chars": 4250,
+  "reported_version": "2.3.2",
+  "reported_how": "inferred",
+  "fixed_in": "3.1.0",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 62816,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.1.0",
+  "url": "https://github.com/pandas-dev/pandas/issues/62816",
+  "title": "BUG: `.unstack(sort=False)` reorders columns labels without the column values",
+  "created_at": "2025-10-24T06:22:06Z",
+  "labels": [
+   "Bug",
+   "Reshaping"
+  ],
+  "body_chars": 4417,
+  "reported_version": "2.3.0",
+  "reported_how": "reported",
+  "fixed_in": "3.1.0",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 63685,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.0.1",
+  "url": "https://github.com/pandas-dev/pandas/issues/63685",
+  "title": "BUG: data races when simultaneously reading data frames in multiple threads",
+  "created_at": "2026-01-14T17:35:21Z",
+  "labels": [
+   "Bug",
+   "Free Threading"
+  ],
+  "body_chars": 17347,
+  "reported_version": "2.3.3",
+  "reported_how": "inferred",
+  "fixed_in": "3.0.1",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 63889,
+  "section": "Fixed regressions",
+  "fixed_in_whatsnew": "3.0.1",
+  "url": "https://github.com/pandas-dev/pandas/issues/63889",
+  "title": "BUG: Handling of `None` column name in `from_records()` is now all-NaN instead of values",
+  "created_at": "2026-01-26T17:45:31Z",
+  "labels": [
+   "Bug",
+   "IO Data",
+   "Regression"
+  ],
+  "body_chars": 3631,
+  "reported_version": "3.0.0",
+  "reported_how": "reported",
+  "fixed_in": "3.0.1",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 63903,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.1.0",
+  "url": "https://github.com/pandas-dev/pandas/issues/63903",
+  "title": "BUG: Pandas converts nullable int to float, even when this loses data",
+  "created_at": "2026-01-27T18:04:37Z",
+  "labels": [
+   "Bug",
+   "Dtype Conversions",
+   "Apply"
+  ],
+  "body_chars": 3076,
+  "reported_version": "3.0.0",
+  "reported_how": "reported",
+  "fixed_in": "3.1.0",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 63935,
+  "section": "Fixed regressions",
+  "fixed_in_whatsnew": "3.0.1",
+  "url": "https://github.com/pandas-dev/pandas/issues/63935",
+  "title": "BUG: 3.0.0 Regression - can no longer shuffle `Series[string]` with numpy",
+  "created_at": "2026-01-29T11:57:45Z",
+  "labels": [
+   "Bug",
+   "Strings"
+  ],
+  "body_chars": 895,
+  "reported_version": "2.3.3",
+  "reported_how": "reported",
+  "fixed_in": "3.0.1",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 63939,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.0.1",
+  "url": "https://github.com/pandas-dev/pandas/issues/63939",
+  "title": "BUG: unary operators not supported with `pd.col`",
+  "created_at": "2026-01-29T19:35:57Z",
+  "labels": [
+   "Bug",
+   "expressions"
+  ],
+  "body_chars": 2629,
+  "reported_version": "3.0.0",
+  "reported_how": "reported",
+  "fixed_in": "3.0.1",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 64044,
+  "section": "Fixed regressions",
+  "fixed_in_whatsnew": "3.0.1",
+  "url": "https://github.com/pandas-dev/pandas/issues/64044",
+  "title": "BUG: pd.to_timedelta unit inconsistently handled",
+  "created_at": "2026-02-05T20:19:58Z",
+  "labels": [
+   "Bug",
+   "Regression",
+   "Timedelta"
+  ],
+  "body_chars": 3108,
+  "reported_version": "3.0.0",
+  "reported_how": "inferred",
+  "fixed_in": "3.0.1",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 64123,
+  "section": "Fixed regressions",
+  "fixed_in_whatsnew": "3.0.2",
+  "url": "https://github.com/pandas-dev/pandas/issues/64123",
+  "title": "BUG: Different result from str.find depending on dtype",
+  "created_at": "2026-02-12T00:14:15Z",
+  "labels": [
+   "Bug",
+   "Strings",
+   "Arrow"
+  ],
+  "body_chars": 3275,
+  "reported_version": "3.0.0",
+  "reported_how": "inferred",
+  "fixed_in": "3.0.2",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 64184,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.1.0",
+  "url": "https://github.com/pandas-dev/pandas/issues/64184",
+  "title": "BUG: Inconsistent number conversion with leading zeros in to_numeric()",
+  "created_at": "2026-02-17T11:02:28Z",
+  "labels": [
+   "Bug",
+   "Dtype Conversions"
+  ],
+  "body_chars": 3028,
+  "reported_version": "3.0.0",
+  "reported_how": "reported",
+  "fixed_in": "3.1.0",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 64240,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.1.0",
+  "url": "https://github.com/pandas-dev/pandas/issues/64240",
+  "title": "BUG: Inconsistent handling of offsets in `to_timedelta`",
+  "created_at": "2026-02-19T15:56:21Z",
+  "labels": [
+   "Bug",
+   "Needs Triage"
+  ],
+  "body_chars": 2825,
+  "reported_version": "3.0.1",
+  "reported_how": "reported",
+  "fixed_in": "3.1.0",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 64267,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.0.2",
+  "url": "https://github.com/pandas-dev/pandas/issues/64267",
+  "title": "BUG: Error message when using pd.col() and power operator ** in new expression syntax",
+  "created_at": "2026-02-21T19:06:04Z",
+  "labels": [
+   "Bug",
+   "expressions"
+  ],
+  "body_chars": 3814,
+  "reported_version": "3.0.1",
+  "reported_how": "reported",
+  "fixed_in": "3.0.2",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 64322,
+  "section": "Fixed regressions",
+  "fixed_in_whatsnew": "3.0.2",
+  "url": "https://github.com/pandas-dev/pandas/issues/64322",
+  "title": "BUG: Regression with interpolate: \"ValueError: window shape cannot be larger than input array shape\"",
+  "created_at": "2026-02-26T14:31:28Z",
+  "labels": [
+   "Missing-data",
+   "Regression"
+  ],
+  "body_chars": 2728,
+  "reported_version": "3.0.1",
+  "reported_how": "reported",
+  "fixed_in": "3.0.2",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 64383,
+  "section": "Fixed regressions",
+  "fixed_in_whatsnew": "3.0.2",
+  "url": "https://github.com/pandas-dev/pandas/issues/64383",
+  "title": "BUG: DataFrame.sort_index does fails with `AssertionError`",
+  "created_at": "2026-03-03T13:14:42Z",
+  "labels": [
+   "Bug",
+   "Sorting"
+  ],
+  "body_chars": 4462,
+  "reported_version": "3.0.1",
+  "reported_how": "reported",
+  "fixed_in": "3.0.2",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 64655,
+  "section": "Fixed regressions",
+  "fixed_in_whatsnew": "3.0.3",
+  "url": "https://github.com/pandas-dev/pandas/issues/64655",
+  "title": "BUG: C engine of `read_csv` converts `1 ,` to an integer",
+  "created_at": "2026-03-17T13:56:52Z",
+  "labels": [
+   "Bug",
+   "Regression",
+   "IO CSV"
+  ],
+  "body_chars": 3137,
+  "reported_version": "3.0.1",
+  "reported_how": "inferred",
+  "fixed_in": "3.0.3",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 64657,
+  "section": "Fixed regressions",
+  "fixed_in_whatsnew": "3.0.2",
+  "url": "https://github.com/pandas-dev/pandas/issues/64657",
+  "title": "BUG: DataFrame.sum() crashes on empty DataFrame with string + numeric columns",
+  "created_at": "2026-03-17T14:37:56Z",
+  "labels": [
+   "Bug",
+   "Regression",
+   "Strings"
+  ],
+  "body_chars": 2737,
+  "reported_version": "3.0.1",
+  "reported_how": "reported",
+  "fixed_in": "3.0.2",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 64825,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.1.0",
+  "url": "https://github.com/pandas-dev/pandas/issues/64825",
+  "title": "BUG: concatenating Series with overlapping Interval names fails",
+  "created_at": "2026-03-24T13:12:06Z",
+  "labels": [
+   "Bug",
+   "Reshaping",
+   "Interval"
+  ],
+  "body_chars": 4482,
+  "reported_version": "3.0.1",
+  "reported_how": "reported",
+  "fixed_in": "3.1.0",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 64834,
+  "section": "Fixed regressions",
+  "fixed_in_whatsnew": "3.0.3",
+  "url": "https://github.com/pandas-dev/pandas/issues/64834",
+  "title": "BUG: bdate_range returns one less days when end and periods are given",
+  "created_at": "2026-03-24T23:44:58Z",
+  "labels": [
+   "Regression",
+   "Frequency"
+  ],
+  "body_chars": 3065,
+  "reported_version": "3.0.1",
+  "reported_how": "reported",
+  "fixed_in": "3.0.3",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 64978,
+  "section": "Fixed regressions",
+  "fixed_in_whatsnew": "3.0.3",
+  "url": "https://github.com/pandas-dev/pandas/issues/64978",
+  "title": "BUG: read_parquet fails with tz aware data",
+  "created_at": "2026-04-01T12:19:42Z",
+  "labels": [
+   "Bug",
+   "Timezones",
+   "IO Parquet"
+  ],
+  "body_chars": 3376,
+  "reported_version": "3.0.2",
+  "reported_how": "reported",
+  "fixed_in": "3.0.3",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 65112,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.0.4",
+  "url": "https://github.com/pandas-dev/pandas/issues/65112",
+  "title": "BUG: Regression when using `.str[...]` accessor on `ArrowExtensionArray`",
+  "created_at": "2026-04-07T14:03:36Z",
+  "labels": [
+   "Bug",
+   "Regression",
+   "Strings",
+   "Arrow"
+  ],
+  "body_chars": 3719,
+  "reported_version": "3.0.2",
+  "reported_how": "reported",
+  "fixed_in": "3.0.5",
+  "pyarrow": true,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 65150,
+  "section": "Fixed regressions",
+  "fixed_in_whatsnew": "3.0.3",
+  "url": "https://github.com/pandas-dev/pandas/issues/65150",
+  "title": "BUG: pd.to_timedelta ignores unit value for certain float values",
+  "created_at": "2026-04-10T13:25:48Z",
+  "labels": [
+   "Regression",
+   "Timedelta",
+   "Non-Nano"
+  ],
+  "body_chars": 3216,
+  "reported_version": "3.0.2",
+  "reported_how": "reported",
+  "fixed_in": "3.0.3",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 65315,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.1.0",
+  "url": "https://github.com/pandas-dev/pandas/issues/65315",
+  "title": "BUG: DataFrame/Series.rename silently downcasts nullable index/column dtypes to NumPy dtypes",
+  "created_at": "2026-04-21T02:26:55Z",
+  "labels": [
+   "Bug",
+   "ExtensionArray",
+   "Index"
+  ],
+  "body_chars": 3071,
+  "reported_version": "3.0.2",
+  "reported_how": "inferred",
+  "fixed_in": "3.1.0",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 65588,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.1.0",
+  "url": "https://github.com/pandas-dev/pandas/issues/65588",
+  "title": "BUG: `DataFrame.eval` inconsistently handles duplicated columns",
+  "created_at": "2026-05-11T13:56:09Z",
+  "labels": [
+   "Bug",
+   "expressions",
+   "Non-Unique Columns/Rows"
+  ],
+  "body_chars": 3506,
+  "reported_version": "3.0.0",
+  "reported_how": "reported",
+  "fixed_in": "3.1.0",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 65770,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.1.0",
+  "url": "https://github.com/pandas-dev/pandas/issues/65770",
+  "title": "BUG: assert_series_equal ignores check_series_type=False for ndarray subclass-backed Series on exact comparison path",
+  "created_at": "2026-06-01T16:06:51Z",
+  "labels": [
+   "Bug",
+   "Testing",
+   "Error Reporting"
+  ],
+  "body_chars": 4410,
+  "reported_version": "2.3.1",
+  "reported_how": "reported",
+  "fixed_in": "3.1.0",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 65778,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.1.0",
+  "url": "https://github.com/pandas-dev/pandas/issues/65778",
+  "title": "BUG: `DataFrame.to_dict(orient=\"index\", into=...)` does not apply `into` to nested mappings",
+  "created_at": "2026-06-02T10:16:55Z",
+  "labels": [
+   "Bug",
+   "IO Data"
+  ],
+  "body_chars": 6637,
+  "reported_version": "3.0.3",
+  "reported_how": "reported",
+  "fixed_in": "3.1.0",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 65837,
+  "section": "Fixed regressions",
+  "fixed_in_whatsnew": "3.0.4",
+  "url": "https://github.com/pandas-dev/pandas/issues/65837",
+  "title": "PERF: Big slowdown of searchsorted on pd.Series",
+  "created_at": "2026-06-09T23:04:59Z",
+  "labels": [
+   "Performance",
+   "Regression",
+   "Strings",
+   "Sorting"
+  ],
+  "body_chars": 5366,
+  "reported_version": "3.0.3",
+  "reported_how": "reported",
+  "fixed_in": "3.0.5",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 66100,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.1.0",
+  "url": "https://github.com/pandas-dev/pandas/issues/66100",
+  "title": "BUG: Assignment on negative slice gives error",
+  "created_at": "2026-06-30T03:35:08Z",
+  "labels": [
+   "Bug",
+   "Needs Triage"
+  ],
+  "body_chars": 4599,
+  "reported_version": "3.0.3",
+  "reported_how": "inferred",
+  "fixed_in": "3.1.0",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 66524,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.1.0",
+  "url": "https://github.com/pandas-dev/pandas/issues/66524",
+  "title": "BUG: read_csv c engine silently truncates integer and boolean fields at an embedded NUL byte",
+  "created_at": "2026-07-29T03:35:38Z",
+  "labels": [
+   "Bug",
+   "IO CSV",
+   "Needs Discussion"
+  ],
+  "body_chars": 2942,
+  "reported_version": "3.0.5",
+  "reported_how": "inferred",
+  "fixed_in": "3.1.0",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 66525,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.1.0",
+  "url": "https://github.com/pandas-dev/pandas/issues/66525",
+  "title": "BUG: read_csv c engine collapses distinct fields sharing a NUL-terminated prefix with dtype=object or dtype='category'",
+  "created_at": "2026-07-29T03:35:55Z",
+  "labels": [
+   "Bug",
+   "IO CSV",
+   "Strings",
+   "Needs Discussion"
+  ],
+  "body_chars": 2068,
+  "reported_version": "3.0.5",
+  "reported_how": "inferred",
+  "fixed_in": "3.1.0",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 66542,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.1.0",
+  "url": "https://github.com/pandas-dev/pandas/issues/66542",
+  "title": "BUG: to_datetime raises bare AssertionError for invalid errors= value",
+  "created_at": "2026-07-30T06:21:14Z",
+  "labels": [
+   "Bug",
+   "Needs Triage"
+  ],
+  "body_chars": 3844,
+  "reported_version": "3.0.5",
+  "reported_how": "reported",
+  "fixed_in": "3.1.0",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 66639,
+  "section": "Fixed regressions",
+  "fixed_in_whatsnew": "3.0.6",
+  "url": "https://github.com/pandas-dev/pandas/issues/66639",
+  "title": "BUG: read_csv(sep=None) raises TypeError instead of falling back to the python engine",
+  "created_at": "2026-08-06T16:58:16Z",
+  "labels": [
+   "Bug",
+   "Regression",
+   "IO CSV"
+  ],
+  "body_chars": 3208,
+  "reported_version": "3.0.5",
+  "reported_how": "inferred",
+  "fixed_in": "3.0.6",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 66672,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.1.0",
+  "url": "https://github.com/pandas-dev/pandas/issues/66672",
+  "title": "BUG: Series.unstack(sort=False) puts the NaN column first while its values stay in place",
+  "created_at": "2026-08-09T18:21:12Z",
+  "labels": [
+   "Bug",
+   "Reshaping"
+  ],
+  "body_chars": 2156,
+  "reported_version": "3.0.5",
+  "reported_how": "inferred",
+  "fixed_in": "3.1.0",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 66893,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.1.0",
+  "url": "https://github.com/pandas-dev/pandas/issues/66893",
+  "title": "BUG: `groupby(...).indices` / `get_group()` return the wrong group with `sort=False` + Categorical key + multiple keys",
+  "created_at": "2026-08-21T01:27:54Z",
+  "labels": [
+   "Bug",
+   "Groupby"
+  ],
+  "body_chars": 4337,
+  "reported_version": "3.0.5",
+  "reported_how": "reported",
+  "fixed_in": "3.1.0",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 67375,
+  "section": "Fixed regressions",
+  "fixed_in_whatsnew": "3.0.6",
+  "url": "https://github.com/pandas-dev/pandas/issues/67375",
+  "title": "BUG: read_csv with usecols raises IndexError in low-memory mixed-dtype warning path",
+  "created_at": "2026-08-30T04:40:23Z",
+  "labels": [
+   "Bug",
+   "Regression",
+   "IO CSV"
+  ],
+  "body_chars": 4194,
+  "reported_version": "3.0.5",
+  "reported_how": "reported",
+  "fixed_in": "3.0.6",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 67753,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.1.0",
+  "url": "https://github.com/pandas-dev/pandas/issues/67753",
+  "title": "BUG: IntervalArray.__arrow_array__ rejects ExtensionDtype subtypes, and ArrowIntervalType metadata cannot round-trip them",
+  "created_at": "2026-09-01T16:10:26Z",
+  "labels": [
+   "Bug",
+   "Interval",
+   "IO Parquet",
+   "Arrow"
+  ],
+  "body_chars": 1433,
+  "reported_version": "3.0.5",
+  "reported_how": "inferred",
+  "fixed_in": "3.1.0",
+  "pyarrow": true,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 70770,
+  "section": "Bug fixes",
+  "fixed_in_whatsnew": "3.1.0",
+  "url": "https://github.com/pandas-dev/pandas/issues/70770",
+  "title": "BUG: str.replace/contains/match/count with \\w, \\d, \\s, \\b only match ASCII for default str dtype",
+  "created_at": "2026-10-07T02:07:13Z",
+  "labels": [
+   "Bug",
+   "Strings",
+   "API - Consistency"
+  ],
+  "body_chars": 3928,
+  "reported_version": "3.0.6",
+  "reported_how": "inferred",
+  "fixed_in": "3.1.0",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 71567,
+  "section": "Fixed regressions",
+  "fixed_in_whatsnew": "3.1.1",
+  "url": "https://github.com/pandas-dev/pandas/issues/71567",
+  "title": "BUG: pd.Series.map on dtype: datetime64[us] makes underlying data values array read-only - .transform does not",
+  "created_at": "2026-10-25T12:42:54Z",
+  "labels": [
+   "Regression",
+   "Apply",
+   "Copy / view semantics"
+  ],
+  "body_chars": 8425,
+  "reported_version": "3.1.0",
+  "reported_how": "reported",
+  "fixed_in": "3.1.1",
+  "pyarrow": false,
+  "status": "eligible",
+  "reason": ""
+ },
+ {
+  "number": 71743,
+  "section": "Fixed regressions",
+  "fixed_in_whatsnew": "3.1.1",
+  "url": "https://github.com/pandas-dev/pandas/issues/71743",
+  "title": "BUG: astype to a pyarrow timestamp type overwrites NaT in the original data",
+  "created_at": "2026-10-27T21:07:56Z",
+  "labels": [
+   "Bug",
+   "Needs Triage"
+  ],
+  "body_chars": 3650,
+  "reported_version": "3.1.0",
+  "reported_how": "reported",
+  "fixed_in": "3.1.1",
+  "pyarrow": true,
+  "status": "eligible",
+  "reason": ""
+ }
+]

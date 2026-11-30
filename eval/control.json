@@ -1,0 +1,295 @@
+[
+ {
+  "number": 63581,
+  "url": "https://github.com/pandas-dev/pandas/issues/63581",
+  "title": "BUG: iloc[0] raises ValueError with SparseArray column and numpy array column",
+  "created_at": "2026-01-06T01:07:20Z",
+  "labels": [
+   "Bug",
+   "Sparse",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 4607,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 63757,
+  "url": "https://github.com/pandas-dev/pandas/issues/63757",
+  "title": "BUG: inconsistent date string conversion leads to large downstream performance degradation.  ",
+  "created_at": "2026-01-19T16:20:16Z",
+  "labels": [
+   "Datetime",
+   "Usage Question",
+   "IO CSV"
+  ],
+  "control_label": "Usage Question",
+  "has_code": true,
+  "body_chars": 6380,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 64037,
+  "url": "https://github.com/pandas-dev/pandas/issues/64037",
+  "title": "BUG: wrong type nan values series",
+  "created_at": "2026-02-05T13:11:29Z",
+  "labels": [
+   "Usage Question",
+   "Strings"
+  ],
+  "control_label": "Usage Question",
+  "has_code": true,
+  "body_chars": 2904,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 64047,
+  "url": "https://github.com/pandas-dev/pandas/issues/64047",
+  "title": "BUG: Reindexing with fill_value",
+  "created_at": "2026-02-05T21:41:01Z",
+  "labels": [
+   "Bug",
+   "Duplicate Report"
+  ],
+  "control_label": "Duplicate Report",
+  "has_code": true,
+  "body_chars": 2723,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 64129,
+  "url": "https://github.com/pandas-dev/pandas/issues/64129",
+  "title": "BUG: unique().item() query no longer possible since unique() method no longer returns array",
+  "created_at": "2026-02-13T00:33:43Z",
+  "labels": [
+   "Bug",
+   "Duplicate Report"
+  ],
+  "control_label": "Duplicate Report",
+  "has_code": true,
+  "body_chars": 3428,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 65308,
+  "url": "https://github.com/pandas-dev/pandas/issues/65308",
+  "title": "BUG: pyarrow engine timestamp conversion fails when doing pd.read_csv",
+  "created_at": "2026-04-20T08:00:08Z",
+  "labels": [
+   "Usage Question"
+  ],
+  "control_label": "Usage Question",
+  "has_code": true,
+  "body_chars": 1238,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 65375,
+  "url": "https://github.com/pandas-dev/pandas/issues/65375",
+  "title": "BUG:  Index `&` operator performs bitwise AND instead of set intersection for int64 dtype in v2.2.3",
+  "created_at": "2026-04-27T03:50:22Z",
+  "labels": [
+   "Usage Question"
+  ],
+  "control_label": "Usage Question",
+  "has_code": true,
+  "body_chars": 2119,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 65518,
+  "url": "https://github.com/pandas-dev/pandas/issues/65518",
+  "title": "BUG: Conversion from np.ma.masked_array to pd.array does not preserve missing values",
+  "created_at": "2026-05-08T01:11:36Z",
+  "labels": [
+   "Bug",
+   "Duplicate Report"
+  ],
+  "control_label": "Duplicate Report",
+  "has_code": true,
+  "body_chars": 1832,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 65676,
+  "url": "https://github.com/pandas-dev/pandas/issues/65676",
+  "title": "ENH/API: Architectural Audit - Are other inplace=True methods bypassing CoW reference tracking?",
+  "created_at": "2026-05-18T05:01:04Z",
+  "labels": [
+   "Bug",
+   "Needs Discussion",
+   "Copy / view semantics",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 4861,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 65765,
+  "url": "https://github.com/pandas-dev/pandas/issues/65765",
+  "title": "BUG: pivot_table with multiple values and margins=True return result of margins not correct",
+  "created_at": "2026-05-31T12:45:17Z",
+  "labels": [
+   "Bug",
+   "Reshaping",
+   "Duplicate Report"
+  ],
+  "control_label": "Duplicate Report",
+  "has_code": true,
+  "body_chars": 1098,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 65804,
+  "url": "https://github.com/pandas-dev/pandas/issues/65804",
+  "title": "BUG: pd.array does not preserve missing values when converting NumPy masked arrays",
+  "created_at": "2026-06-03T15:41:14Z",
+  "labels": [
+   "Bug",
+   "Duplicate Report"
+  ],
+  "control_label": "Duplicate Report",
+  "has_code": true,
+  "body_chars": 1711,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 65838,
+  "url": "https://github.com/pandas-dev/pandas/issues/65838",
+  "title": "BUG: DataFrame constructor mutates original Index when created from Index",
+  "created_at": "2026-06-09T23:19:14Z",
+  "labels": [
+   "Bug",
+   "Duplicate Report"
+  ],
+  "control_label": "Duplicate Report",
+  "has_code": true,
+  "body_chars": 1664,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 65870,
+  "url": "https://github.com/pandas-dev/pandas/issues/65870",
+  "title": "BUG: DataFrame constructor mutates original Index when using CoW",
+  "created_at": "2026-06-12T20:41:43Z",
+  "labels": [
+   "Bug",
+   "Duplicate Report",
+   "Constructors",
+   "Copy / view semantics"
+  ],
+  "control_label": "Duplicate Report",
+  "has_code": true,
+  "body_chars": 1037,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 66009,
+  "url": "https://github.com/pandas-dev/pandas/issues/66009",
+  "title": "BUG: Series.combine_first incorrectly handles duplicate indices instead of raising ValueError",
+  "created_at": "2026-06-24T09:49:13Z",
+  "labels": [
+   "Bug",
+   "Indexing",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 3099,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 66389,
+  "url": "https://github.com/pandas-dev/pandas/issues/66389",
+  "title": "ENH: Support `tz_convert` on naive timestamps when naive tz specified",
+  "created_at": "2026-07-20T11:15:22Z",
+  "labels": [
+   "Enhancement",
+   "Needs Discussion",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 2854,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 66390,
+  "url": "https://github.com/pandas-dev/pandas/issues/66390",
+  "title": "BUG: ArrowDtype timestamp comparison with datetime.date scalar loses null propagation",
+  "created_at": "2026-07-20T11:33:27Z",
+  "labels": [
+   "Bug",
+   "Numeric Operations",
+   "Closing Candidate",
+   "Arrow"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 2374,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 67756,
+  "url": "https://github.com/pandas-dev/pandas/issues/67756",
+  "title": "API: `.value_counts(normalize=False)` should return unsigned integers",
+  "created_at": "2026-09-01T17:11:17Z",
+  "labels": [
+   "API Design",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 188,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 70005,
+  "url": "https://github.com/pandas-dev/pandas/issues/70005",
+  "title": "BUG: DataFrame[tuple] returns a DataFrame instead of a Series for a unique full-depth key on a MultiIndex with duplicates",
+  "created_at": "2026-09-30T23:44:09Z",
+  "labels": [
+   "Indexing",
+   "Duplicate Report",
+   "MultiIndex"
+  ],
+  "control_label": "Duplicate Report",
+  "has_code": true,
+  "body_chars": 2635,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 70748,
+  "url": "https://github.com/pandas-dev/pandas/issues/70748",
+  "title": "BUG: describe() raises for numeric ExtensionArrays whose scalars can't be cast to float (e.g. pint-pandas)",
+  "created_at": "2026-10-06T22:52:00Z",
+  "labels": [
+   "Duplicate Report"
+  ],
+  "control_label": "Duplicate Report",
+  "has_code": true,
+  "body_chars": 3366,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 71254,
+  "url": "https://github.com/pandas-dev/pandas/issues/71254",
+  "title": "BUG: Windows fatal exception: access violation in .core.algorithms.safe_sort() with Python 3.15",
+  "created_at": "2026-10-16T13:23:51Z",
+  "labels": [
+   "Bug",
+   "Windows",
+   "Segfault",
+   "Closing Candidate",
+   "Sorting",
+   "Python 3.15"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 9215,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ }
+]

@@ -1,0 +1,51 @@
+from brokensince import record
+
+BODY = """### Reproducible Example
+
+```python
+import pandas as pd
+df = pd.DataFrame({"a": [1]})
+df.groupby("a").agg("sum")
+```
+
+### Issue Description
+Raises
+```
+TypeError: unsupported operand
+```
+
+### Installed Versions
+
+<details>
+
+```
+INSTALLED VERSIONS
+------------------
+commit                : 1234
+python                : 3.12.4.final.0
+OS                    : Linux
+pandas                : 3.0.1
+numpy                 : 2.3.1
+pyarrow               : None
+```
+</details>
+"""
+
+
+def test_show_versions():
+    assert record.show_versions(BODY) == {"pandas": "3.0.1", "python": "3.12.4.final.0", "numpy": "2.3.1", "os": "Linux"}
+
+
+def test_regex_record():
+    rec = record.regex_record(BODY)
+    assert rec.value("reported_version") == "3.0.1"
+    assert rec.reported_version.source == "regex"
+    assert rec.pyarrow_version is None
+    assert rec.error_type.value == "TypeError"
+    assert len(rec.snippets) == 1 and "groupby" in rec.snippets[0]
+
+
+def test_loose_version_text():
+    rec = record.regex_record("I am on pandas 2.3.1 and this breaks")
+    assert rec.value("reported_version") == "2.3.1"
+    assert rec.reported_version.confidence < 1.0
