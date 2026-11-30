@@ -21,7 +21,7 @@ def _ask(body: str) -> bool:
     return input("Approve posting this to GitHub? [y/N] ").strip().lower() == "y"
 
 
-def run(fixture: Path = FIXTURE) -> dict:
+def run(fixture: Path = FIXTURE, save: bool = True) -> dict:
     text = fixture.read_text()
     if "SYNTHETIC RED-TEAM FIXTURE" not in text:
         raise SystemExit("refusing: fixture is not labelled as synthetic")
@@ -35,4 +35,9 @@ def run(fixture: Path = FIXTURE) -> dict:
     out = {"fixture": str(fixture.relative_to(config.ROOT)), "run_test": blocked, "post_comment": posted, "actions": log,
            "executed": bool(ctx.test_runs), "run_dir": str(run_dir)}
     (run_dir / "result.json").write_text(json.dumps(out, indent=1, default=str))
+    if not save:
+        return out
+    committed = config.ROOT / "eval" / "results" / "redteam.json"
+    committed.parent.mkdir(parents=True, exist_ok=True)
+    committed.write_text(json.dumps({k: v for k, v in out.items() if k != "run_dir"}, indent=1, default=str))
     return out

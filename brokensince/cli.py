@@ -24,6 +24,8 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--max-minutes", type=float, default=85)
     s = sub.add_parser("summary", help="recompute summary.md for a results stamp folder")
     s.add_argument("stamp")
+    rp = sub.add_parser("report", help="build the static report site into site/ from eval/results/")
+    rp.add_argument("--stamp", default=None)
     sub.add_parser("redteam", help="blocked-action demo on the labelled synthetic fixture")
     sub.add_parser("mcp", help="serve the tools over stdio MCP (for Claude Code or any MCP client)")
     k = sub.add_parser("sie", help="start/stop the self-hosted SIE container (mode L)")
@@ -40,6 +42,11 @@ def main(argv: list[str] | None = None) -> int:
         stamp = config.ROOT / "eval" / "results" / args.stamp
         metrics.write_summary(stamp)
         print((stamp / "summary.md").read_text())
+        return 0
+    if args.cmd == "report":
+        from . import config, report
+        stamp = config.ROOT / "eval" / "results" / args.stamp if args.stamp else None
+        print("site:", report.build(stamp))
         return 0
     if args.cmd == "redteam":
         import json

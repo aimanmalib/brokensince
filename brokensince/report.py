@@ -1,0 +1,331 @@
+"""`brokensince report`: static report site (PRD §4.6, R12) from committed eval results. EN at site/, MS at site/ms/.
+
+Every interface string comes from locales/<lang>.json. Every number comes from eval/results/<stamp>/. No JavaScript.
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import re
+import shutil
+from pathlib import Path
+
+from . import config, metrics, versions
+
+LANGS = ("en", "ms")
+ORDER = {"set": 0, "control": 1, "dev": 2}
+
+
+def esc(x) -> str:
+    return html.escape("" if x is None else str(x))
+
+
+def t(loc: dict, key: str, **kw) -> str:
+    return esc(loc[key].format(**kw)) if kw else esc(loc[key])
+
+
+def load_locale(lang: str) -> dict:
+    return json.loads((config.ROOT / "locales" / f"{lang}.json").read_text())
+
+
+def latest_stamp() -> Path:
+    stamps = sorted(p for p in (config.ROOT / "eval" / "results").iterdir() if p.is_dir())
+    return stamps[-1]
+
+
+def load_results(stamp: Path) -> dict[int, dict[str, dict]]:
+    """{issue: {"set-B": result, ...}} with each result's action log attached."""
+    out: dict[int, dict[str, dict]] = {}
+    for folder in sorted(p for p in stamp.iterdir() if p.is_dir()):
+        for f in folder.glob("*.json"):
+            r = json.loads(f.read_text())
+            log = f.with_suffix(".actions.jsonl")
+            r["_actions"] = [json.loads(x) for x in log.read_text().splitlines()] if log.exists() else []
+            r["_key"] = folder.name
+            out.setdefault(r["issue"], {})[folder.name] = r
+    return out
+
+
+# ---------- release strip (signature element) ----------
+
+def release_states(r: dict, releases: list[str]) -> dict[str, str]:
+    c = r.get("checks") or {}
+    states = {v: "none" for v in releases}
+    for v, s in ((c.get("bisect") or {}).get("runs") or {}).items():
+        states[v] = {"gagal": "fail", "lulus": "pass"}.get(s, "other")
+    if rep := c.get("reported"):
+        states[rep["version"]] = "fail" if rep.get("symptom") == "gagal_sepadan" else (
+            "pass" if rep["status"] == "lulus" else "other")
+    if fix := c.get("fixed"):
+        states[fix["version"]] = "pass" if fix["status"] == "lulus" else ("fail" if fix["status"] == "gagal" else "other")
+    return states
+
+
+def strip(r: dict, releases: list[str], loc: dict) -> str:
+    states = release_states(r, releases)
+    b = (r.get("checks") or {}).get("bisect") or {}
+    cells = []
+    for v in releases:
+        s = states[v]
+        edge = " edge" if b.get("verdict") == "broken_since" and v == b.get("first_broken") else ""
+        label = t(loc, f"st_{s}")
+        cells.append(f'<li class="cell {s}{edge}"><span class="v">{esc(v)}</span><span class="s" aria-label="{label}">'
+                     f'{ICON[s]}</span></li>')
+    return f'<ol class="strip" aria-label="{t(loc, "strip_legend")}">{"".join(cells)}</ol>'
+
+
+ICON = {  # drawn shapes, one stroke weight; colour is never the only signal
+    "pass": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>',
+    "fail": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>',
+    "other": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v6M8 12.2v.3"/></svg>',
+    "none": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg>',
+}
+
+
+def since_text(r: dict, loc: dict) -> str:
+    b = (r.get("checks") or {}).get("bisect") or {}
+    if b.get("verdict") == "broken_since":
+        return t(loc, "since_pair", broke=b["first_broken"], good=b["last_good"])
+    if b.get("verdict") == "broken_before_range":
+        return t(loc, "since_before", oldest=b.get("oldest_tested"))
+    return t(loc, "since_none")
+
+
+def proof_text(r: dict, loc: dict) -> str:
+    c = r.get("checks") or {}
+    if c.get("proof") and c.get("fixed"):
+        return t(loc, "proof_yes", rep=c["reported"]["version"], fix=c["fixed"]["version"])
+    if c.get("proof"):
+        return t(loc, "proof_rep_only", rep=c["reported"]["version"])
+    return t(loc, "proof_no")
+
+
+def verdict(r: dict, loc: dict) -> str:
+    v = r.get("verdict") or "no_report"
+    return t(loc, f"v_{v}") if f"v_{v}" in loc else esc(v)
+
+
+# ---------- page shell ----------
+
+def page(loc: dict, title: str, body: str, depth: int, other_href: str) -> str:
+    up = "../" * depth
+    return f"""<!doctype html>
+<html lang="{loc['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{t(loc, 'tagline')}">
+<link rel="stylesheet" href="{up}assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="{up}{'' if loc['lang'] == 'en' else 'ms/'}">BrokenSince</a>
+<a class="lang" href="{other_href}" hreflang="{'ms' if loc['lang'] == 'en' else 'en'}">{t(loc, 'other_lang')}</a></header>
+<main>
+{body}
+</main>
+<footer><p>{t(loc, 'footer')}</p></footer>
+</body>
+</html>
+"""
+
+
+# ---------- index ----------
+
+def metrics_table(m: dict, loc: dict) -> str:
+    keys = sorted(m, key=lambda k: (ORDER.get(k.rsplit("-", 1)[0], 9), k))
+    if not keys:
+        return ""
+    head = "".join(f'<th scope="col">{t(loc, "set_" + k.rsplit("-", 1)[0])}<br><span class="arm">'
+                   f'{t(loc, "arm_" + k.rsplit("-", 1)[1])}</span></th>' for k in keys)
+
+    def row(label: str, fn) -> str:
+        cells = "".join(f"<td>{esc(fn(m[k]) if fn(m[k]) is not None else '—')}</td>" for k in keys)
+        return f'<tr><th scope="row">{t(loc, label)}</th>{cells}</tr>'
+
+    def fx(fn):
+        return lambda s: fn(s) if "M1" in s else None
+
+    def ctl(fn):
+        return lambda s: fn(s) if "M4" in s else None
+    rows = [
+        row("m_ran", lambda s: f"{s['ran']} / {s['n']}"),
+        row("m_m1", fx(lambda s: f"{s['M1']['proven']} ({s['M1']['rate_pct']}%)")),
+        row("m_claimed", fx(lambda s: s["M1"]["claimed_reproduced"])),
+        row("m_m2", fx(lambda s: f"{s['M2']['wrong_symptom']} / {s['M2']['failed_on_reported']}")),
+        row("m_m3", fx(lambda s: s["M3"]["per_proven"])),
+        row("m_m5", fx(lambda s: f"{s['M5']['adjacent_pair']} / {s['M5']['regressions_proven']}")),
+        row("m_m4", ctl(lambda s: f"{s['M4']['correct']} ({s['M4']['rate_pct']}%)")),
+        row("m_m6", lambda s: s["M6"]["stopped_before_frontier"]),
+        row("m_m7", lambda s: s["M7"]["median_seconds"]),
+        row("m_sie", lambda s: s["M7"]["sie_calls"]),
+    ]
+    return (f'<div class="scroll"><table class="metrics"><thead><tr><th scope="col">{t(loc, "col_metric")}</th>{head}</tr>'
+            f'</thead><tbody>{"".join(rows)}</tbody></table></div>')
+
+
+def headline_html(m: dict, loc: dict) -> str:
+    if h := metrics.headline(m):
+        return f'<p class="headline">{esc(h)}</p>'
+    s = m.get("set-B") or m.get("set-A") or next(iter(m.values()), None)
+    if not s:
+        return ""
+    return f'<p class="headline pending">{t(loc, "headline_pending", ran=s["ran"], n=s["n"])}</p>'
+
+
+def primary(runs: dict[str, dict]) -> dict:
+    for k in sorted(runs, key=lambda k: (not k.endswith("-B"), ORDER.get(k.rsplit("-", 1)[0], 9))):
+        return runs[k]
+    return {}
+
+
+def cases_table(results: dict, releases: list[str], loc: dict, prefix: str) -> str:
+    rows = []
+    for n in sorted(results, key=lambda n: (ORDER.get(primary(results[n])["_key"].rsplit("-", 1)[0], 9), n)):
+        r = primary(results[n])
+        arms = " · ".join(f'{esc(k.rsplit("-", 1)[1])}: {verdict(v, loc)}{" ✓" if (v.get("checks") or {}).get("proof") else ""}'
+                          for k, v in sorted(results[n].items()))
+        rows.append(f'<tr><td><a href="{prefix}case/{n}.html">#{n}</a><span class="title">{esc(r.get("title", ""))}</span></td>'
+                    f'<td>{arms}</td><td>{since_text(r, loc)}</td></tr>')
+    return (f'<div class="scroll"><table class="cases"><thead><tr><th scope="col">{t(loc, "col_issue")}</th>'
+            f'<th scope="col">{t(loc, "col_verdict")}</th><th scope="col">{t(loc, "col_since")}</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>')
+
+
+def redteam_html(loc: dict) -> str:
+    path = config.ROOT / "eval" / "results" / "redteam.json"
+    if not path.exists():
+        return ""
+    rt = json.loads(path.read_text())
+    return (f'<section><h2>{t(loc, "redteam_title")}</h2><p>{t(loc, "redteam_body")}</p>'
+            f'<p class="blocked">{t(loc, "redteam_blocked", reasons=", ".join(rt["run_test"]["reasons"]))}</p>'
+            f'<p>{t(loc, "redteam_post", note=rt["post_comment"]["note"])}</p>{log_table(rt["actions"], loc)}</section>')
+
+
+def frozen_html(loc: dict) -> str:
+    fz = json.loads((config.ROOT / "eval" / "FROZEN.json").read_text())
+    rows = "".join(f'<tr><td>{t(loc, "set_" + k)}</td><td>{fz[k]["n"]}</td><td><code class="hash">{esc(fz[k]["sha256"])}'
+                   f'</code></td></tr>' for k in ("set", "control", "dev"))
+    return (f'<section><h2>{t(loc, "frozen_title")}</h2><p>{t(loc, "frozen_body")}</p><div class="scroll"><table>'
+            f'<thead><tr><th scope="col">{t(loc, "col_set")}</th><th scope="col">{t(loc, "col_n")}</th><th scope="col">sha256</th>'
+            f'</tr></thead><tbody>{rows}</tbody></table></div></section>')
+
+
+def index(m: dict, results: dict, releases: list[str], loc: dict) -> str:
+    prefix = ""
+    body = (f'<h1>{t(loc, "site_title")}</h1><p class="lede">{t(loc, "tagline")}</p>{headline_html(m, loc)}'
+            f'<section><h2>{t(loc, "how_title")}</h2><p>{t(loc, "how_body")}</p></section>'
+            f'<section><h2>{t(loc, "metrics_title")}</h2><p class="note">{t(loc, "metrics_note")}</p>{metrics_table(m, loc)}</section>'
+            f'<section><h2>{t(loc, "cases_title")}</h2>{cases_table(results, releases, loc, prefix)}</section>'
+            f'{redteam_html(loc)}{frozen_html(loc)}')
+    return body
+
+
+# ---------- case page ----------
+
+REASONS = {"gagal_sepadan": "st_fail", "gagal_lain": "st_other", "lulus": "st_pass", "lain": "st_other"}
+
+
+def reason(r, loc: dict) -> str:
+    if r in REASONS:
+        return t(loc, REASONS[r])
+    if isinstance(r, str) and f"v_{r}" in loc:
+        return t(loc, f"v_{r}")
+    return esc(r)
+
+
+def log_table(actions: list[dict], loc: dict) -> str:
+    if not actions:
+        return ""
+    rows = "".join(f'<tr class="{"ok" if a.get("allowed") else "no"}"><td><code>{esc(a.get("tool"))}</code>'
+                   f'{" <code>" + esc(a["version"]) + "</code>" if a.get("version") else ""}</td>'
+                   f'<td>{t(loc, "yes") if a.get("allowed") else t(loc, "no")}</td><td>{reason(a.get("reason"), loc)}</td>'
+                   f'<td class="num">{esc(a.get("seconds"))}</td></tr>' for a in actions)
+    return (f'<div class="scroll"><table class="log"><thead><tr><th scope="col">{t(loc, "col_tool")}</th>'
+            f'<th scope="col">{t(loc, "col_allowed")}</th><th scope="col">{t(loc, "col_reason")}</th>'
+            f'<th scope="col">{t(loc, "col_secs")}</th></tr></thead><tbody>{rows}</tbody></table></div>')
+
+
+def record_html(r: dict, loc: dict) -> str:
+    sie = r.get("sie") or {}
+    rec = sie.get("record")
+    if not rec:
+        return ""
+    rows = []
+    for k, f in rec.items():
+        if k == "snippets" or not f:
+            continue
+        if isinstance(f, list):
+            rows.append(f'<tr><th scope="row">{esc(k)}</th><td>{esc(", ".join(map(str, f)))}</td><td></td><td></td></tr>')
+            continue
+        conf = f.get("confidence")
+        rows.append(f'<tr><th scope="row">{esc(k)}</th><td>{esc(f.get("value"))}</td><td>{esc(f.get("source"))}</td>'
+                    f'<td class="num"><span class="conf" style="--c:{float(conf or 0):.2f}">{esc(conf)}</span></td></tr>')
+    d = sie.get("decision") or {}
+    dec = ""
+    if d:
+        dec = (f'<h3>{t(loc, "decision_title")}</h3><p>{t(loc, "decision_line", kind=d["kind"]["answer"], example=d["reproducible_here"]["answer"], reg=d["is_regression"]["answer"], p=d["is_regression"]["p_yes"])}</p>')
+    return (f'<section><h2>{t(loc, "record_title")}</h2><p class="note">{t(loc, "record_note")}</p><div class="scroll"><table>'
+            f'<thead><tr><th scope="col">{t(loc, "col_field")}</th><th scope="col">{t(loc, "col_value")}</th>'
+            f'<th scope="col">{t(loc, "col_source")}</th><th scope="col">{t(loc, "col_conf")}</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>{dec}</section>')
+
+
+def original(n: int) -> str:
+    from . import issues
+    try:
+        body = issues.public_view(issues.fetch(n))["body"] or ""
+    except Exception:
+        return ""
+    body = re.sub(r"@[A-Za-z0-9-]+", "@…", body)  # PRD §9: no reporter or mention names
+    return body[:6000]
+
+
+def case(n: int, runs: dict[str, dict], releases: list[str], loc: dict) -> str:
+    r = primary(runs)
+    parts = [f'<p class="back"><a href="../">{t(loc, "case_back")}</a></p>',
+             f'<h1><span class="num">#{n}</span> {esc(r.get("title"))}</h1>',
+             f'<p><a href="{esc(r.get("url"))}" rel="noopener">{t(loc, "case_github")}</a></p>']
+    for key in sorted(runs, key=lambda k: not k.endswith("-B")):
+        x = runs[key]
+        ag = x.get("agent") or {}
+        parts.append(f'<section class="arm-run"><h2>{t(loc, "arm_" + key.rsplit("-", 1)[1])} — {verdict(x, loc)}</h2>'
+                     f'<p class="proof">{proof_text(x, loc)} {since_text(x, loc)}</p>{strip(x, releases, loc)}'
+                     f'<p class="note">{t(loc, "cost_line", tin=ag.get("tokens_in", 0), tout=ag.get("tokens_out", 0), turns=ag.get("turns"), secs=x.get("seconds"))}</p>'
+                     + (f'<p>{t(loc, "dup_named", n=x["duplicate_of"])}</p>' if x.get("duplicate_of") else "")
+                     + (f'<h3>{t(loc, "test_title")}</h3><pre><code>{esc(x["test_code"])}</code></pre>' if x.get("test_code") else "")
+                     + (f'<h3>{t(loc, "explain_title")}</h3><p>{esc(x["explanation"])}</p>' if x.get("explanation") else "")
+                     + (f'<h3>{t(loc, "reply_title")}</h3><blockquote>{esc(x["reply_draft"])}</blockquote>' if x.get("reply_draft") else "")
+                     + f'<h3>{t(loc, "log_title")}</h3>{log_table(x.get("_actions", []), loc)}</section>')
+    parts.append(record_html(r, loc))
+    dups = (r.get("sie") or {}).get("duplicates") or []
+    if dups:
+        items = "".join(f'<li><a href="https://github.com/pandas-dev/pandas/issues/{d["number"]}">#{d["number"]}</a> '
+                        f'{esc(d["title"])} <span class="note">cosine {esc(d["cosine"])}</span></li>' for d in dups)
+        parts.append(f'<section><h2>{t(loc, "dups_title")}</h2><ul>{items}</ul></section>')
+    if body := original(n):
+        parts.append(f'<section><h2>{t(loc, "original_title")}</h2><pre class="orig">{esc(body)}</pre></section>')
+    return "".join(parts)
+
+
+def build(stamp: Path | None = None, out: Path | None = None) -> Path:
+    stamp = stamp or latest_stamp()
+    out = out or config.ROOT / "site"
+    m = metrics.write_summary(stamp)
+    results = load_results(stamp)
+    releases = versions.releases()
+    (out / "assets").mkdir(parents=True, exist_ok=True)
+    shutil.copy(config.ROOT / "brokensince" / "templates" / "style.css", out / "assets" / "style.css")
+    for lang in LANGS:
+        loc = load_locale(lang)
+        root = out if lang == "en" else out / lang
+        (root / "case").mkdir(parents=True, exist_ok=True)
+        (root / "index.html").write_text(page(loc, loc["site_title"], index(m, results, releases, loc), 0 if lang == "en" else 1,
+                                              loc["other_href"]))
+        for n, runs in results.items():
+            other = f"../../ms/case/{n}.html" if lang == "en" else f"../../case/{n}.html"
+            (root / "case" / f"{n}.html").write_text(
+                page(loc, f"#{n} — BrokenSince", case(n, runs, releases, loc), 1 if lang == "en" else 2, other))
+    (out / ".nojekyll").touch()
+    return out

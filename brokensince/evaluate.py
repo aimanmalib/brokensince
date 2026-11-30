@@ -88,12 +88,26 @@ def run(set_name: str, arm: str, out: str | None = None, limit: int | None = Non
         if arm == "B":
             print("SIE:", sielocal.down())
         os.environ.pop("BROKENSINCE_SIE_LOG", None)
+    collect(folder)
     meta["chunks"].append({"set": set_name, "arm": arm, "ran": done, "minutes": round((time.monotonic() - t0) / 60, 1),
                            "ended": time.strftime("%Y-%m-%d %H:%M:%S %Z")})
     meta_path.write_text(json.dumps(meta, indent=1))
     from . import metrics
     metrics.write_summary(folder.parent)
     return folder.parent
+
+
+def collect(folder: Path) -> int:
+    """Copy each run's action log and final test next to its result file, so committed results stand alone."""
+    copied = 0
+    for res_path in folder.glob("*.json"):
+        run_dir = Path(json.loads(res_path.read_text()).get("run_dir") or "/nonexistent")
+        for src, suffix in (("actions.jsonl", ".actions.jsonl"), ("test_repro.py", ".test.py")):
+            dst = res_path.with_suffix(suffix)
+            if (run_dir / src).exists() and not dst.exists():
+                dst.write_text((run_dir / src).read_text())
+                copied += 1
+    return copied
 
 
 def _sie_calls(path: Path) -> dict:
