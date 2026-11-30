@@ -37,3 +37,9 @@ def test_headline_only_when_both_arms_complete():
     h = metrics.headline({"set-A": a, "set-B": b})
     assert "with SIE 2/2 vs 1/2 without" in h and "73% fewer" in h
     assert metrics.headline({"set-A": a}) is None
+
+
+def test_sets_match_frozen_hashes():
+    from brokensince import evaluate
+    for name in ("dev", "set", "control"):
+        evaluate.check_frozen(name)

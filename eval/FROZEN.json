@@ -1,0 +1,18 @@
+{
+ "dev": {
+  "file": "dev.json",
+  "sha256": "ce588cb0cb3b087d6ece2f57d951650dc240a3c8023248a69b071afc44652e73",
+  "n": 15
+ },
+ "set": {
+  "file": "set.json",
+  "sha256": "2c7208f9b2c9d0ea57c5a07f3834fc6b6f3e4cb4bd7d6113de500c1507ab40d2",
+  "n": 40
+ },
+ "control": {
+  "file": "control.json",
+  "sha256": "e16e07ca6d5e041445ee9e7ee374cbae6bd63231b40a311c1e690cee2305f0c9",
+  "n": 20
+ },
+ "frozen_at": "2026-11-30 MYT, before any eval run (PRD \u00a78.5)"
+}

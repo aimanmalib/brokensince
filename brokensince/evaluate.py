@@ -38,8 +38,16 @@ def _slim(res: dict) -> dict:
     return out
 
 
+def check_frozen(name: str) -> None:
+    """PRD §8.5: sets are frozen before any eval run. A changed file stops the run instead of producing incomparable numbers."""
+    frozen = json.loads((eval_dir() / "FROZEN.json").read_text())[name]["sha256"]
+    if sha256(name) != frozen:
+        raise SystemExit(f"eval/{SETS[name]} changed since it was frozen (sha256 {sha256(name)[:12]} != {frozen[:12]})")
+
+
 def run(set_name: str, arm: str, out: str | None = None, limit: int | None = None, max_minutes: float = 85,
         only: list[int] | None = None) -> Path:
+    check_frozen(set_name)
     stamp = out or time.strftime("%Y%m%d-%H%M%S")
     folder = eval_dir() / "results" / stamp / f"{set_name}-{arm}"
     folder.mkdir(parents=True, exist_ok=True)

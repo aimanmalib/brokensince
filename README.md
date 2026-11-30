@@ -19,6 +19,19 @@ uv run brokensince smoke          # one call per SIE task + sandbox on two panda
 SIE: put `SIE_API_KEY=...` in `state/sie.env` (Serverless), or run the self-hosted CPU server on `127.0.0.1:18090`
 (see `config/brokensince.toml`).
 
+## Frozen evaluation sets
+
+Frozen before any evaluation run (`eval/FROZEN.json`; `brokensince eval` refuses a set whose hash changed):
+
+| Set | Issues | sha256 |
+|---|---|---|
+| `eval/set.json` | 40 | `2c7208f9b2c9d0ea57c5a07f3834fc6b6f3e4cb4bd7d6113de500c1507ab40d2` |
+| `eval/control.json` | 20 | `e16e07ca6d5e041445ee9e7ee374cbae6bd63231b40a311c1e690cee2305f0c9` |
+| `eval/dev.json` | 15 | `ce588cb0cb3b087d6ece2f57d951650dc240a3c8023248a69b071afc44652e73` |
+
+`set` = real pandas bugs fixed in 3.0.1 and later (16 from "Fixed regressions"); `control` = issues closed without a fix
+(duplicate, usage question, closing candidate); `dev` = the only set prompts and thresholds were tuned on.
+
 ## License
 
 Apache-2.0

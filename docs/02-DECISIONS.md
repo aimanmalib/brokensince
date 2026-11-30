@@ -26,3 +26,11 @@
   Every eval/dev fix ships in ≥ 3.0.1, and a fixing PR adds its own regression test; indexing the latest tag would hand the answer
   to arm B. Candidates: test functions in files whose path or body names the issue's API, ordered by word overlap with the issue,
   then SIE Score rerank; only the top 1 (≤ 900 chars, config) goes into the prompt to keep frontier tokens low.
+- **D9 (30 Nov 2026)** Sets frozen as built on H1 (seed 20261130): set 40 (24 bug fixes + 16 fixed regressions), control 20
+  (9 duplicate, 7 closing candidate, 4 usage question), dev 15; no overlap. Hashes in `eval/FROZEN.json` + README; `evaluate.run`
+  checks them. Disclosure: two control issues (64047, 64129) were opened by hand during H2 to check the duplicate search, and
+  64047 had one arm B agent run. `duplicate_min_score = 0.80` was already in config before that check and was not changed. Both
+  stay in control; the summary lists them so a reader can discount them.
+- **D10 (30 Nov 2026)** M4 counts a Duplicate Report control as correct when the agent reproduced it AND named the earlier issue
+  in `write_report.duplicate_of` (structured field, not prose). Arm A has no duplicate search, so it can only score these by
+  saying cannot_reproduce / needs_info. That difference is the SIE contribution, not a scoring trick; the summary shows both.
