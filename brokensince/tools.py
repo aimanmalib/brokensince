@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -90,14 +91,27 @@ def bisect_releases(ctx: RunContext, code: str) -> dict:
 VERDICTS = {"reproduced", "cannot_reproduce", "needs_info", "not_a_bug", "duplicate"}
 
 
-def write_report(ctx: RunContext, verdict: str, test_code: str = "", explanation: str = "", reply_draft: str = "") -> dict:
+def _issue_number(value) -> int | None:
+    """'#63993', 63993, 'pandas-dev/pandas#63993' or an issue URL -> 63993; anything else -> None."""
+    m = re.search(r"(\d{3,7})\s*$", str(value or "").strip().rstrip("/"))
+    return int(m.group(1)) if m else None
+
+
+def write_report(ctx: RunContext, verdict: str, test_code: str = "", explanation: str = "", reply_draft: str = "",
+                 duplicate_of=None) -> dict:
     if verdict not in VERDICTS:
         return {"error": f"verdict must be one of {sorted(VERDICTS)}"}
-    ctx.final = {"verdict": verdict, "test_code": test_code, "explanation": explanation[:3000], "reply_draft": reply_draft[:3000]}
+    dup = _issue_number(duplicate_of)
+    if verdict == "duplicate" and dup is None:
+        return {"error": "verdict 'duplicate' needs duplicate_of (the earlier issue number)"}
+    if dup is not None and dup >= ctx.issue_number:
+        return {"error": "duplicate_of must be an EARLIER issue, not this one"}
+    ctx.final = {"verdict": verdict, "test_code": test_code, "explanation": explanation[:3000], "reply_draft": reply_draft[:3000],
+                 "duplicate_of": dup}
     (ctx.run_dir / "final.json").write_text(json.dumps(ctx.final, indent=1))
     if test_code:
         (ctx.run_dir / "test_repro.py").write_text(test_code)
-    log(ctx, "write_report", {"verdict": verdict}, True, verdict, 0)
+    log(ctx, "write_report", {"verdict": verdict, "duplicate_of": dup}, True, verdict, 0)
     return {"ok": True}
 
 

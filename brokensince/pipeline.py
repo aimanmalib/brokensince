@@ -104,6 +104,7 @@ def triage_issue(number: int, arm: str = "B", fixed_in: str | None = None, repor
     final = ctx.final or {"verdict": "no_report", "test_code": ""}
     result.update({"verdict": final["verdict"], "explanation": final.get("explanation", ""),
                    "reply_draft": final.get("reply_draft", ""), "test_code": final.get("test_code", ""),
+                   "duplicate_of": final.get("duplicate_of"),
                    "agent_test_runs": ctx.test_runs})
     if final["verdict"] == "reproduced" and final.get("test_code"):
         _verify(ctx, final["test_code"], fixed_in, result, bisect_on)

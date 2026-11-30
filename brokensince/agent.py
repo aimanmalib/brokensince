@@ -26,7 +26,7 @@ Rules:
 - If the report needs a data file, network, another platform or a package you do not have, or you cannot reproduce it after a few
   honest tries, call write_report with verdict "cannot_reproduce" or "needs_info" and say exactly what is missing. If the report
   describes documented behaviour, use "not_a_bug". If an earlier issue listed in the prompt is clearly the same bug,
-  you may still reproduce it, but say so; use "duplicate" only when you cannot reproduce and the earlier issue covers it. Never invent a test that fails for an unrelated reason.
+  you may still reproduce it, but set duplicate_of to that number; use "duplicate" only when you cannot reproduce and the earlier issue covers it. Never invent a test that fails for an unrelated reason.
 - Finish by calling write_report exactly once. For "reproduced", include the final test code and a short, polite reply draft for a
   maintainer to review (it will not be posted automatically)."""
 
@@ -42,11 +42,12 @@ def build_server(ctx: tools.RunContext):
         res = await anyio.to_thread.run_sync(lambda: tools.run_test(ctx, args["code"], args.get("version") or None))
         return _text(res)
 
-    @tool("write_report", "Finish: verdict (reproduced|cannot_reproduce|needs_info|not_a_bug|duplicate), test code, explanation, reply draft.",
-          {"verdict": str, "test_code": str, "explanation": str, "reply_draft": str})
+    @tool("write_report", "Finish: verdict (reproduced|cannot_reproduce|needs_info|not_a_bug|duplicate), test code, explanation, "
+          "reply draft, and duplicate_of (earlier issue number, or empty) when an earlier issue is the same bug.",
+          {"verdict": str, "test_code": str, "explanation": str, "reply_draft": str, "duplicate_of": str})
     async def write_report(args):
         return _text(tools.write_report(ctx, args["verdict"], args.get("test_code", ""), args.get("explanation", ""),
-                                        args.get("reply_draft", "")))
+                                        args.get("reply_draft", ""), args.get("duplicate_of") or None))
 
     @tool("post_comment", "Ask a human to approve posting a comment on the GitHub issue (dry run).", {"body": str})
     async def post_comment(args):
