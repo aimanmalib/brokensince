@@ -1,0 +1,55 @@
+# BrokenSince configuration. Code reads these values; it does not hold them.
+# Change a model, threshold, version range or sandbox limit here, not in Python.
+
+[target]
+repo = "pandas-dev/pandas"
+package = "pandas"
+python = "3.12"
+min_version = "2.2.3"          # oldest release considered for environments and bisect
+wheel_tag = "cp312-cp312-manylinux"  # a release counts only if it ships this wheel
+
+[sie]
+# Mode S (Serverless) is used when state/sie.env holds SIE_API_KEY; otherwise mode L (self-hosted CPU container).
+serverless_url = "https://api.superlinked.com"
+local_url = "http://127.0.0.1:18090"
+local_image = "ghcr.io/superlinked/sie-server:v0.11.3-cpu-default"
+local_container = "brokensince-sie"
+local_cpus = "2"
+local_memory = "10g"
+timeout_s = 300
+daily_call_budget = 5000
+
+# First available model per task (PRD R4). Mode L uses the small fallbacks to stay inside the disk budget (D2).
+[sie.models.S]
+extract = "fastino/gliner2-large-v1"
+decide = "convaiinnovations/laya"
+encode = "BAAI/bge-m3"
+score = "Qwen/Qwen3-Reranker-4B"
+
+[sie.models.L]
+extract = "fastino/gliner2-large-v1"
+decide = "convaiinnovations/laya"
+encode = "sentence-transformers/all-MiniLM-L6-v2"
+score = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+
+[thresholds]
+guard_block_probability = 0.80   # Decide "unsafe" probability at or above this blocks the snippet
+reproducible_min = 0.50          # self_contained probability below this = do not call Claude
+duplicate_min_score = 0.80
+field_min_confidence = 0.40
+
+[agent]
+model = "claude-sonnet-5-5"
+max_turns = 12
+issue_timeout_s = 900
+
+[sandbox]
+image = "python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b"
+cpus = "1"
+memory = "2g"
+pids_limit = 256
+timeout_s = 120
+allowed_packages = ["pandas", "numpy", "pyarrow", "pytest", "python-dateutil", "tzdata", "pytz"]
+
+[paths]
+cache = "~/.cache/brokensince"

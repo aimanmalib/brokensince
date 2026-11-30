@@ -1,0 +1,16 @@
+# 02-DECISIONS — BrokenSince
+
+- **D1 (30 Nov 2026)** Idea, track and scope come from the stage-1 verification session (`~/PASTE-INFER-A-2026-PRD.md`, R1–R13):
+  Track 2, target repository pandas, SIE for extraction / classification / retrieval / decide, proof = failing test on the reported
+  release and passing test on the fixing release, plus first-broken-release bisect. Build runs in a direct interactive session, not
+  autopilot (owner, 29 Nov 2026: autopilot too slow for dated competition entries). Undo: delete the repo; nothing is public.
+- **D2 (30 Nov 2026)** No SIE Serverless key on H1 → mode L (self-hosted `sie-server:v0.11.3-cpu-default`). Disk budget R5 (image +
+  models ≤ 8 GB, 29 GB free) rules out bge-m3 + bge-reranker-v2-m3 (2.3 GB each). Mode L models: gliner2-large-v1 (extract),
+  laya (decide), all-MiniLM-L6-v2 (encode), ms-marco-MiniLM-L-6-v2 (score). Mode S keeps the PRD primaries. Both lists in
+  `config/brokensince.toml`. Undo: switch when `state/sie.env` appears; final eval uses one mode only.
+- **D3 (30 Nov 2026)** Environments are built with `uv pip install --target … --python-platform x86_64-manylinux_2_28` on the host
+  (wheels only, allow-listed packages, shared uv cache) instead of a venv: a host venv points at the host interpreter and does not
+  run inside `python:3.12-slim`. The container gets the folder read-only on `PYTHONPATH`. Measured: build 1 s from cache, test run
+  7–11 s. Extra hardening beyond R8: `--cap-drop ALL`, `no-new-privileges`.
+- **D4 (30 Nov 2026)** pandas releases with a cp312 manylinux wheel from 2.2.3: 13, not 14 (PRD). 3.0.4 is yanked on PyPI;
+  `versions.py` skips yanked files.
