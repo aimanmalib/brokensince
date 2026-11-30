@@ -12,6 +12,15 @@ Problem statement: Do real engineering work end to end using SIE, and prove it w
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3b3fb6)](LICENSE) · Built by Aiman Malib (Malaysia) for
 [Infer-a-thon with Superlinked (Geek Room)](https://luma.com/f7ef30j2), Track 2: Agentic Engineering · [Ringkasan Bahasa Melayu](README.ms.md)
 
+<a href="https://github.com/aimanmalib/brokensince/releases/download/demo-20261201/demo.mp4"><b>▶︎ Demo video, 153 s</b></a> · <a href="docs/deck.pdf">Deck (PDF)</a> · Report site: <code>site/index.html</code>
+
+## Judges in 2 minutes
+
+1. Watch the [153 s video](https://github.com/aimanmalib/brokensince/releases/download/demo-20261201/demo.mp4): three real cases, one blocked action, the measured numbers.
+2. Read the [results table](#results): both arms, both sets, plain reading underneath.
+3. Open one case: [#71567](site/case/71567.html) shows the release strip, the failing test, the reply draft and every action.
+4. Check the method: frozen sets (sha256 below), harness proof rule, earlier invalid runs kept in `eval/results/_superseded/`.
+
 ## Results
 
 Frozen sets, one SIE mode (Serverless), same model, turn limit, sandbox and releases for both arms
