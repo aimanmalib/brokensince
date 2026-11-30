@@ -1,0 +1,269 @@
+{
+ "issue": 63939,
+ "url": "https://github.com/pandas-dev/pandas/issues/63939",
+ "title": "BUG: unary operators not supported with `pd.col`",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/63939-B-0f2fd2",
+ "fixed_in": "3.0.1",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.11.14",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\ndf = pd.DataFrame({'A': [1, 2, 3]})\ndf.assign(B=-pd.col(\"A\"))"
+   ],
+   "expected": {
+    "value": "No error",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": {
+    "value": "TypeError",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "error_message": {
+    "value": "unary operators not supported",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "api_names": [
+    "DataFrame",
+    "assign",
+    "col"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "usage": {
+    "input_tokens": 131,
+    "credits_charged": 3,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "3.000000"
+   },
+   "entities": [
+    {
+     "text": "pd.col",
+     "label": "pandas function or method",
+     "score": 0.771
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.581
+    },
+    {
+     "text": "pd.col",
+     "label": "pandas function or method",
+     "score": 0.793
+    },
+    {
+     "text": "pd.col",
+     "label": "pandas function or method",
+     "score": 0.793
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.83,
+     "enhancement": 0.033,
+     "usage_question": 0.064,
+     "docs": 0.047,
+     "performance": 0.025
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.452,
+     "needs_file": 0.258,
+     "needs_network": 0.069,
+     "platform_specific": 0.122,
+     "needs_gui": 0.099
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.274
+   },
+   "usage": {
+    "input_tokens": 241,
+    "credits_charged": 7,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "7.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 63322,
+    "title": "BUG: pd.col does not support & for combining conditions in .loc",
+    "state": "closed",
+    "cosine": 0.691,
+    "rerank": 0.956
+   },
+   {
+    "number": 63084,
+    "title": "DOC: missing docs for `pd.col` Expression objects",
+    "state": "closed",
+    "cosine": 0.694,
+    "rerank": 0.955
+   },
+   {
+    "number": 61866,
+    "title": "BUG:  Operations not implemented for non-1D ExtensionArrays ",
+    "state": "closed",
+    "cosine": 0.66,
+    "rerank": 0.547
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 63322,
+    "title": "BUG: pd.col does not support & for combining conditions in .loc",
+    "state": "closed",
+    "cosine": 0.691,
+    "rerank": 0.956
+   },
+   {
+    "number": 63084,
+    "title": "DOC: missing docs for `pd.col` Expression objects",
+    "state": "closed",
+    "cosine": 0.694,
+    "rerank": 0.955
+   },
+   {
+    "number": 61866,
+    "title": "BUG:  Operations not implemented for non-1D ExtensionArrays ",
+    "state": "closed",
+    "cosine": 0.66,
+    "rerank": 0.547
+   },
+   {
+    "number": 63429,
+    "title": "BUG: `NotImplementedError: eq not implemented for <class 'range'>` when comparing `columns` and `range` in pandas 3.0.0rc0 with pyarrow",
+    "state": "closed",
+    "cosine": 0.667,
+    "rerank": 0.172
+   },
+   {
+    "number": 61980,
+    "title": "BUG: Boolean Column Indexing Issue in Pandas",
+    "state": "open",
+    "cosine": 0.686,
+    "rerank": 0.1
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/test_col.py",
+    "name": "test_frame_getitem",
+    "score": 0.954,
+    "source": "def test_frame_getitem() -> None:\n    # https://github.com/pandas-dev/pandas/pull/63439\n    df = pd.DataFrame({\"a\": [1, 2], \"b\": [3, 4]})\n    expr = pd.col(\"a\") == 2\n    result = df[expr]\n    expected = df.iloc[[1]]\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/test_col.py",
+    "name": "test_property",
+    "score": 0.941,
+    "source": "def test_property() -> None:\n    # https://github.com/pandas-dev/pandas/pull/63439\n    df = pd.DataFrame({\"a\": [1, 2, 3]})\n    expr = pd.col(\"a\").index\n    expected_str = \"col('a').index\"\n\n    assert str(expr) == expected_str\n\n    result = df.assign(b=expr)\n    expected = pd.DataFrame({\"a\": [1, 2, 3], \"b\": [0, 1, 2]})\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/test_col.py",
+    "name": "test_frame_setitem",
+    "score": 0.931,
+    "source": "def test_frame_setitem() -> None:\n    # https://github.com/pandas-dev/pandas/pull/63439\n    df = pd.DataFrame({\"a\": [1, 2], \"b\": [3, 4]})\n    expr = pd.col(\"a\") == 2\n\n    result = df.copy()\n    result[expr] = 100\n    expected = pd.DataFrame({\"a\": [1, 100], \"b\": [3, 100]})\n    tm.assert_frame_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 10318,
+  "tokens_out": 1011,
+  "model": "claude-sonnet-5-5",
+  "seconds": 16.7
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError"
+  },
+  "fixed": {
+   "version": "3.0.1",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since_bounded",
+   "first_broken": "3.0.0",
+   "bound": "2.3.3",
+   "runs": {
+    "3.0.0": "gagal",
+    "2.2.3": "lain",
+    "2.3.0": "lain",
+    "2.3.1": "lain",
+    "2.3.2": "lain",
+    "2.3.3": "lain"
+   }
+  }
+ },
+ "reported_version": "3.0.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.0, -pd.col(\"A\") raises TypeError: bad operand type for unary -: 'Expression', because Expression doesn't define __neg__. The same likely applies to __pos__, __invert__ and __abs__. The test fails with the reported error. It should pass once unary operators are implemented.",
+ "reply_draft": "Thanks for the report! I reproduced this on pandas 3.0.0. `pd.col(\"A\")` returns an Expression that doesn't implement unary operators, so `-pd.col(\"A\")` raises `TypeError: bad operand type for unary -: 'Expression'`. `+`, `~` and `abs()` are likely affected too. A fix would add `__neg__`, `__pos__`, `__invert__` and `__abs__` to Expression. PRs are welcome.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_unary_neg():\n    df = pd.DataFrame({\"A\": [1, 2, 3]})\n    result = df.assign(B=-pd.col(\"A\"))\n    expected = df.copy()\n    expected[\"B\"] = -df[\"A\"]\n    tm.assert_frame_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError",
+   "code_sha256": "10df9edc0532e1ea"
+  }
+ ],
+ "seconds": 55.9,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 3.0,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 45,
+  "usd": 0.00045
+ }
+}

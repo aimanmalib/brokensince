@@ -1,0 +1,256 @@
+{
+ "issue": 63903,
+ "url": "https://github.com/pandas-dev/pandas/issues/63903",
+ "title": "BUG: Pandas converts nullable int to float, even when this loses data",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/63903-B-29be34",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.14.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\ndef add_two(x):\n    if pd.isna(x):\n        return pd.NA\n    return x+2\n\nsequence = [10000000000000001,None] #above the float integer precision limit\ndf1 = pd.DataFrame(sequence, dtype='Int64')\ndf1[0] = df1[0].apply(add_two).astype('Int64')\nprint(int(df1[0][0])) # 002, not 003"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "add_two",
+    "dataframe",
+    "isna"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "usage": {
+    "input_tokens": 269,
+    "credits_charged": 5,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "5.000000"
+   },
+   "entities": [
+    {
+     "text": "add_two",
+     "label": "pandas function or method",
+     "score": 0.678
+    },
+    {
+     "text": "add_two",
+     "label": "pandas function or method",
+     "score": 0.726
+    },
+    {
+     "text": "dataframe",
+     "label": "pandas function or method",
+     "score": 0.506
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.806,
+     "enhancement": 0.048,
+     "usage_question": 0.048,
+     "docs": 0.051,
+     "performance": 0.047
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.488,
+     "needs_file": 0.248,
+     "needs_network": 0.072,
+     "platform_specific": 0.096,
+     "needs_gui": 0.096
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.383
+   },
+   "usage": {
+    "input_tokens": 380,
+    "credits_charged": 11,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 63255,
+    "title": "BUG: `pd.Series.where` incorrectly casts `<NA>` to float `NaN`",
+    "state": "closed",
+    "cosine": 0.702,
+    "rerank": 0.997
+   },
+   {
+    "number": 63879,
+    "title": "BUG: Conversion from numpy masked arrays to pandas array does not preserve missing values",
+    "state": "closed",
+    "cosine": 0.704,
+    "rerank": 0.994
+   },
+   {
+    "number": 61856,
+    "title": "BUG: Inconsistent .values NA/NaN",
+    "state": "open",
+    "cosine": 0.719,
+    "rerank": 0.984
+   },
+   {
+    "number": 61951,
+    "title": "BUG: Implicit upcast to float64 for large series (more than 1000000 rows)",
+    "state": "open",
+    "cosine": 0.703,
+    "rerank": 0.918
+   },
+   {
+    "number": 62800,
+    "title": "BUG: dtype and NA mask not preserved when applying numpy ufuncs to an ArrowDtype Series",
+    "state": "closed",
+    "cosine": 0.686,
+    "rerank": 0.894
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 63255,
+    "title": "BUG: `pd.Series.where` incorrectly casts `<NA>` to float `NaN`",
+    "state": "closed",
+    "cosine": 0.702,
+    "rerank": 0.997
+   },
+   {
+    "number": 63879,
+    "title": "BUG: Conversion from numpy masked arrays to pandas array does not preserve missing values",
+    "state": "closed",
+    "cosine": 0.704,
+    "rerank": 0.994
+   },
+   {
+    "number": 61856,
+    "title": "BUG: Inconsistent .values NA/NaN",
+    "state": "open",
+    "cosine": 0.719,
+    "rerank": 0.984
+   },
+   {
+    "number": 61951,
+    "title": "BUG: Implicit upcast to float64 for large series (more than 1000000 rows)",
+    "state": "open",
+    "cosine": 0.703,
+    "rerank": 0.918
+   },
+   {
+    "number": 62800,
+    "title": "BUG: dtype and NA mask not preserved when applying numpy ufuncs to an ArrowDtype Series",
+    "state": "closed",
+    "cosine": 0.686,
+    "rerank": 0.894
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/series/methods/test_isna.py",
+    "name": "test_isna_period_dtype",
+    "score": 0.079,
+    "source": "def test_isna_period_dtype(self):\n        # GH#13737\n        ser = Series([Period(\"2011-01\", freq=\"M\"), Period(\"NaT\", freq=\"M\")])\n\n        expected = Series([False, True])\n\n        result = ser.isna()\n        tm.assert_series_equal(result, expected)\n\n        result = ser.notna()\n        tm.assert_series_equal(result, ~expected)"
+   },
+   {
+    "file": "pandas/tests/series/methods/test_isna.py",
+    "name": "test_isna",
+    "score": 0.045,
+    "source": "def test_isna(self):\n        ser = Series([0, 5.4, 3, np.nan, -0.001])\n        expected = Series([False, False, False, True, False])\n        tm.assert_series_equal(ser.isna(), expected)\n        tm.assert_series_equal(ser.notna(), ~expected)\n\n        ser = Series([\"hi\", \"\", np.nan])\n        expected = Series([False, False, True])\n        tm.assert_series_equal(ser.isna(), expected)\n        tm.assert_series_equal(ser.notna(), ~expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 10860,
+  "tokens_out": 1060,
+  "model": "claude-sonnet-5-5",
+  "seconds": 15.3
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.0": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.0, Series.apply on an Int64 series containing NA returns an object/float result. The float conversion loses precision, so 10000000000000001 + 2 gives 10000000000000002 instead of 10000000000000003. The test fails with an AssertionError that matches the reported wrong value. The earlier issues listed are related but not the same bug.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.0. Series.apply on an Int64 series containing NA goes through a float intermediate, so values above 2**53 lose precision (10000000000000001 + 2 gives ...002, not ...003). The test is attached. Contributions toward a fix are welcome.",
+ "test_code": "import pandas as pd\n\n\ndef add_two(x):\n    if pd.isna(x):\n        return pd.NA\n    return x + 2\n\n\ndef test_apply_preserves_int64_precision():\n    df1 = pd.DataFrame([10000000000000001, None], dtype=\"Int64\")\n    df1[0] = df1[0].apply(add_two).astype(\"Int64\")\n    assert int(df1[0][0]) == 10000000000000003\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "6500a698e7b0346a"
+  }
+ ],
+ "seconds": 35.2,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 3.1,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 47,
+  "usd": 0.00047
+ }
+}

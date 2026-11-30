@@ -1,0 +1,238 @@
+{
+ "issue": 65833,
+ "url": "https://github.com/pandas-dev/pandas/issues/65833",
+ "title": "BUG: ignore_index=True has no effect on already sorted Series",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65833-B-307e41",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.14.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.3.4",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\nx = pd.Series([1, 2, 3], index=[2, 3, 4])\ny = pd.Series([2, 1, 3], index=[2, 3, 4])\n\nprint(x.sort_values(ignore_index=True))\nprint(y.sort_values(ignore_index=True))\nprint(x.sort_values(ignore_index=True, ascending=False))",
+    "import pandas as pd\n\nx = pd.Series([1, 2, 3], index=[2, 3, 4])\ny = pd.Series([2, 1, 3], index=[2, 3, 4])\nx, y",
+    "x.sort_values(ignore_index=True) # sort_values(ignore_index=True) returns original index instead of 0,1,\u2026,n-1 when Series is already sorted",
+    "y.sort_values(ignore_index=True)",
+    "x.sort_values(ignore_index=True, ascending=False)",
+    "x.sort_values(ignore_index=True)"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "Series"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "usage": {
+    "input_tokens": 393,
+    "credits_charged": 8,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "8.000000"
+   },
+   "entities": [
+    {
+     "text": "ignore_index",
+     "label": "exception name",
+     "score": 0.603
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.771
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.827
+    },
+    {
+     "text": "ignore_index",
+     "label": "exception name",
+     "score": 0.506
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.824
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.815
+    },
+    {
+     "text": "ignore_index",
+     "label": "exception name",
+     "score": 0.511
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.793,
+     "enhancement": 0.039,
+     "usage_question": 0.074,
+     "docs": 0.056,
+     "performance": 0.038
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.497,
+     "needs_file": 0.221,
+     "needs_network": 0.069,
+     "platform_specific": 0.108,
+     "needs_gui": 0.106
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.378
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62213,
+    "title": "BUG: Using unstacking with `sort=False` after grouping with `sort=False` incorrectly shuffles data",
+    "state": "closed",
+    "cosine": 0.675,
+    "rerank": 0.589
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62213,
+    "title": "BUG: Using unstacking with `sort=False` after grouping with `sort=False` incorrectly shuffles data",
+    "state": "closed",
+    "cosine": 0.675,
+    "rerank": 0.589
+   },
+   {
+    "number": 64383,
+    "title": "BUG: DataFrame.sort_index does fails with `AssertionError`",
+    "state": "closed",
+    "cosine": 0.7,
+    "rerank": 0.318
+   },
+   {
+    "number": 64428,
+    "title": "BUG: `DataFrame.div()` ignores `axis`",
+    "state": "closed",
+    "cosine": 0.667,
+    "rerank": 0.119
+   },
+   {
+    "number": 62766,
+    "title": "BUG: boolean operations for Index return np.array instead of Index",
+    "state": "open",
+    "cosine": 0.675,
+    "rerank": 0.068
+   },
+   {
+    "number": 65685,
+    "title": "BUG: Index.where(..., Index) fails on 3.1.0 but works on 3.0.3",
+    "state": "closed",
+    "cosine": 0.672,
+    "rerank": 0.028
+   }
+  ],
+  "similar_tests": []
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11014,
+  "tokens_out": 1150,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.5
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.3": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.3, Series.sort_values(ignore_index=True) on an already sorted Series keeps the original index ([2, 3, 4]) instead of resetting it to RangeIndex(0..n-1). The test fails with an AssertionError on the index. The earlier candidate #62213 concerns unstack/groupby sort=False and is not the same bug.",
+ "reply_draft": "Thanks for the report! I can reproduce this on 3.0.3. Series.sort_values(ignore_index=True) returns the original index when the Series is already sorted (it looks like an early-return fast path skips the index reset). Unsorted input and ascending=False are reset correctly. A fix should reset the index to a RangeIndex in that path too. A PR is welcome.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_sort_values_ignore_index_already_sorted():\n    x = pd.Series([1, 2, 3], index=[2, 3, 4])\n    result = x.sort_values(ignore_index=True)\n    expected = pd.Series([1, 2, 3])\n    tm.assert_series_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "79fd8b59e540c732"
+  }
+ ],
+ "seconds": 39.6,
+ "sie_calls": {
+  "calls": 6,
+  "seconds": 2.2,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 53,
+  "usd": 0.00053
+ }
+}

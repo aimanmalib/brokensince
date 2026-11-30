@@ -4,3 +4,9 @@
 `harness_error`: SIE Extract (gliner2-large-v1) returned a server error on every call whose schema carried field descriptions
 for some texts (reproduced 4/4 times on #61709; the same schema without descriptions: OK). Fix in commit after this one:
 descriptions removed, and a failed Extract call no longer ends the issue. Arm A folders are copies for completeness.
+
+`*-B-run2`: second arm B run (30 Nov 22:55–23:25 MYT), stopped by hand once the cause was clear. gliner2-large-v1 on
+Serverless returns a server error when the text is longer than about 1,000–1,500 characters (measured on #65210: 2,077 chars
+fails, 1,500 ok; #66443: 1,500 fails, 1,000 ok); the entity pass then raised uncaught. Fix: Extract retries on 1,000 then 600
+chars and records the length used (`sie.extract.chars_used`). Contains dev-B (15, 8 harness errors), set-B (40) and a partial
+control-B.

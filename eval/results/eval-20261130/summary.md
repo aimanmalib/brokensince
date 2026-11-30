@@ -38,3 +38,4 @@ SIE mode **S**, models {'extract': 'fastino/gliner2-large-v1', 'decide': 'fastin
 - control-A: 20 issues in 10.4 min, ended 2026-11-30 14:06:36 UTC
 - set-B: 40 issues in 16.0 min, ended 2026-11-30 14:48:18 UTC
 - control-B: 20 issues in 3.9 min, ended 2026-11-30 14:52:14 UTC
+- set-B: 40 issues in 20.6 min, ended 2026-11-30 15:21:10 UTC

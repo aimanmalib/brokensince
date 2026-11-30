@@ -1,0 +1,17 @@
+{
+ "issue": 65894,
+ "arm": "B",
+ "verdict": "harness_error",
+ "error": "ServerError: The model ran, but the response could not be returned because of an internal error. You can retry the request.",
+ "checks": {},
+ "sie_calls": {
+  "calls": 2,
+  "seconds": 1.1,
+  "by_task": {
+   "extract": 2
+  },
+  "failed": 2,
+  "credits": 0,
+  "usd": 0.0
+ }
+}

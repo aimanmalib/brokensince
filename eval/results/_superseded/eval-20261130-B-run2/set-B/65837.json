@@ -1,0 +1,123 @@
+{
+ "issue": 65837,
+ "url": "https://github.com/pandas-dev/pandas/issues/65837",
+ "title": "PERF: Big slowdown of searchsorted on pd.Series",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65837-B-72cd91",
+ "fixed_in": "3.0.5",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.14.5",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.6",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import random\nimport pandas as pd\nfrom datetime import datetime\n\nts0 = datetime.now().astimezone()\n\n# Generate sorted long string list with blocks of reoccurring strings.\nelements = 12000\nteststrs = [\"A\"+str(num) for num in list(range(1, elements))]\n\n# Recreate a list that is comparable to the actual dataset.\nmy_list = [val for group in teststrs\n           for val in [group] * random.randint(100, 2*int(46000000/elements))]\n\nlarge_str_series = pd.Series(my_list,name=\"MySeries\")\n\nts1 = datetime.now().astimezone()\nprint(F'Create test data in {(ts1-ts0).total_seconds():.4f}s.\\n')\nts0=ts1\n\nlidx = large_str_series.searchsorted(\"A4567\", 'left')\nprint(F'lidx: {lidx}')\nts1 = datetime.now().astimezone()\nprint(F'Find index in {(ts1-ts0).total_seconds():.4f}s.\\n')\nts0=ts1"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "searchsorted"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "usage": {
+    "input_tokens": 391,
+    "credits_charged": 8,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "8.000000"
+   },
+   "entities": [
+    {
+     "text": "searchsorted",
+     "label": "pandas function or method",
+     "score": 0.824
+    },
+    {
+     "text": "searchsorted",
+     "label": "pandas function or method",
+     "score": 0.83
+    },
+    {
+     "text": "searchsorted",
+     "label": "pandas function or method",
+     "score": 0.845
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "performance",
+    "probabilities": {
+     "bug": 0.15,
+     "enhancement": 0.043,
+     "usage_question": 0.062,
+     "docs": 0.068,
+     "performance": 0.678
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.396,
+     "needs_file": 0.303,
+     "needs_network": 0.069,
+     "platform_specific": 0.1,
+     "needs_gui": 0.132
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.346
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": false,
+   "reason": "SIE Decide classifies this as 'performance', not a reproducible bug"
+  }
+ },
+ "agent": null,
+ "checks": {},
+ "verdict": "needs_info",
+ "explanation": "SIE Decide classifies this as 'performance', not a reproducible bug",
+ "stopped_before_frontier": true,
+ "seconds": 1.2,
+ "sie_calls": {
+  "calls": 3,
+  "seconds": 1.2,
+  "by_task": {
+   "extract": 2,
+   "decide": 1
+  },
+  "failed": 0,
+  "credits": 28,
+  "usd": 0.00028
+ }
+}

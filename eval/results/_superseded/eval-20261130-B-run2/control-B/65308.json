@@ -1,0 +1,255 @@
+{
+ "issue": 65308,
+ "url": "https://github.com/pandas-dev/pandas/issues/65308",
+ "title": "BUG: pyarrow engine timestamp conversion fails when doing pd.read_csv",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65308-B-593bc2",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import pandas as pd\nimport io\n\ncsv_data = \"\"\"time\n2026-04-20 10:00:00\n2026-04-20 10:05:00\n2026-04-20 10:10:00\n\"\"\"\n\ndf = pd.read_csv(\n    io.StringIO(csv_data),\n    engine=\"pyarrow\",\n)\n\ndf['time'] = pd.to_datetime(df['time'])\ndf['time'] = df['time'].astype('int64')\ndf['time'] = pd.to_datetime(df['time'], unit='ns')\nprint(df)"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": {
+    "value": "pyarrow engine timestamp conversion fails",
+    "source": "sie",
+    "confidence": 0.661
+   },
+   "api_names": [
+    "read_csv",
+    "to_datetime"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "usage": {
+    "input_tokens": 307,
+    "credits_charged": 6,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "6.000000"
+   },
+   "entities": [
+    {
+     "text": "pyarrow engine",
+     "label": "exception name",
+     "score": 0.661
+    },
+    {
+     "text": "pd.read_csv",
+     "label": "pandas function or method",
+     "score": 0.983
+    },
+    {
+     "text": "pd.read_csv",
+     "label": "pandas function or method",
+     "score": 0.973
+    },
+    {
+     "text": "pd.to_datetime",
+     "label": "pandas function or method",
+     "score": 0.929
+    },
+    {
+     "text": "pd.to_datetime",
+     "label": "pandas function or method",
+     "score": 0.907
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.803,
+     "enhancement": 0.033,
+     "usage_question": 0.073,
+     "docs": 0.048,
+     "performance": 0.044
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.458,
+     "needs_file": 0.253,
+     "needs_network": 0.071,
+     "platform_specific": 0.132,
+     "needs_gui": 0.086
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.407
+   },
+   "usage": {
+    "input_tokens": 404,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 63518,
+    "title": "BUG: pd.Grouper converts PyArrow timestamp to numpy datetime64",
+    "state": "closed",
+    "cosine": 0.705,
+    "rerank": 0.992
+   },
+   {
+    "number": 61782,
+    "title": "BUG: Errors using pyarrow datetime types on windows",
+    "state": "open",
+    "cosine": 0.681,
+    "rerank": 0.992
+   },
+   {
+    "number": 63213,
+    "title": "BUG: Inconsistent str implementation for Timestamp with different units",
+    "state": "closed",
+    "cosine": 0.718,
+    "rerank": 0.988
+   },
+   {
+    "number": 61926,
+    "title": "BUG: Merge fails on pyarrow datetime columns",
+    "state": "closed",
+    "cosine": 0.729,
+    "rerank": 0.987
+   },
+   {
+    "number": 62111,
+    "title": "BUG: to_csv uses inconsistent microsecond format for datetimes with timezones",
+    "state": "closed",
+    "cosine": 0.724,
+    "rerank": 0.98
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 63518,
+    "title": "BUG: pd.Grouper converts PyArrow timestamp to numpy datetime64",
+    "state": "closed",
+    "cosine": 0.705,
+    "rerank": 0.992
+   },
+   {
+    "number": 61782,
+    "title": "BUG: Errors using pyarrow datetime types on windows",
+    "state": "open",
+    "cosine": 0.681,
+    "rerank": 0.992
+   },
+   {
+    "number": 63213,
+    "title": "BUG: Inconsistent str implementation for Timestamp with different units",
+    "state": "closed",
+    "cosine": 0.718,
+    "rerank": 0.988
+   },
+   {
+    "number": 61926,
+    "title": "BUG: Merge fails on pyarrow datetime columns",
+    "state": "closed",
+    "cosine": 0.729,
+    "rerank": 0.987
+   },
+   {
+    "number": 62111,
+    "title": "BUG: to_csv uses inconsistent microsecond format for datetimes with timezones",
+    "state": "closed",
+    "cosine": 0.724,
+    "rerank": 0.98
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/tools/test_to_datetime.py",
+    "name": "test_to_datetime_arrow",
+    "score": 0.898,
+    "source": "def test_to_datetime_arrow(self, tz, utc, index_or_series):\n        pa = pytest.importorskip(\"pyarrow\")\n\n        dti = date_range(\"1965-04-03\", periods=19, freq=\"2W\", tz=tz)\n        dti = index_or_series(dti)\n\n        dti_arrow = dti.astype(pd.ArrowDtype(pa.timestamp(unit=\"ns\", tz=tz)))\n\n        result = to_datetime(dti_arrow, utc=utc)\n        expected = to_datetime(dti, utc=utc).astype(\n            pd.ArrowDtype(pa.timestamp(unit=\"ns\", tz=tz if not utc else \"UTC\"))\n        )\n        if not utc and index_or_series is not Series:\n            # Doesn't hold for utc=True, since that will astype\n            # to_datetime also returns a new object for series\n            assert result is dti_arrow\n        if index_or_series is Series:\n            tm.assert_series_equal(result, expected)\n        else:\n            tm.assert_index_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/tools/test_to_datetime.py",
+    "name": "test_from_numeric_arrow_dtype",
+    "score": 0.757,
+    "source": "def test_from_numeric_arrow_dtype(any_numeric_ea_dtype):\n    # GH 52425\n    pytest.importorskip(\"pyarrow\")\n    ser = Series([1, 2], dtype=f\"{any_numeric_ea_dtype.lower()}[pyarrow]\")\n    result = to_datetime(ser)\n    expected = Series([1, 2], dtype=\"datetime64[ns]\")\n    tm.assert_series_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/tools/test_to_datetime.py",
+    "name": "test_to_datetime_utc_true_with_series_single_value",
+    "score": 0.15,
+    "source": "def test_to_datetime_utc_true_with_series_single_value(self, cache):\n        # GH 15760 UTC=True with Series\n        ts = 1.5e18\n        result = to_datetime(Series([ts]), utc=True, cache=cache)\n        expected = Series([Timestamp(ts, tz=\"utc\")])\n        tm.assert_series_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12683,
+  "tokens_out": 1825,
+  "model": "claude-sonnet-5-5",
+  "seconds": 22.5
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.2": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "inferred",
+ "reported_version": "3.0.2",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.2 the test fails with an AssertionError: the round trip returns 1970-01-01 00:00:01.776... instead of 2026-04-20 10:00:00. The likely cause is that the pyarrow engine returns a coarser timestamp resolution (probably seconds) than the python engine, so astype('int64') yields seconds. Reinterpreting those integers as ns then gives 1970 dates. This is my inference from the symptom and I did not check the dtypes directly. The inconsistent resolution between engines is the probable bug, though user code that relies on astype('int64') being in ns is fragile in pandas 3.",
+ "reply_draft": "Thanks for the report. I reproduced this on 3.0.2. With engine=\"pyarrow\", the datetime column's int64 view is not in nanoseconds. I suspect the pyarrow engine returns a different resolution than the python engine, which would explain why the ns round trip ends up in 1970. Please check df['time'].dtype for each engine. Note that in pandas 3, astype('int64') on datetimes gives integers in the column's own unit, not always ns. The inconsistency between engines still looks like a bug worth fixing.",
+ "test_code": "import io\nimport pandas as pd\nimport pandas._testing as tm\n\n\ndef test_pyarrow_csv_timestamp_roundtrip():\n    csv_data = \"time\\n2026-04-20 10:00:00\\n2026-04-20 10:05:00\\n2026-04-20 10:10:00\\n\"\n    df = pd.read_csv(io.StringIO(csv_data), engine=\"pyarrow\")\n    df[\"time\"] = pd.to_datetime(df[\"time\"])\n    df[\"time\"] = df[\"time\"].astype(\"int64\")\n    df[\"time\"] = pd.to_datetime(df[\"time\"], unit=\"ns\")\n    expected = pd.Series(\n        pd.to_datetime([\"2026-04-20 10:00:00\", \"2026-04-20 10:05:00\", \"2026-04-20 10:10:00\"]),\n        name=\"time\",\n    )\n    result = df[\"time\"]\n    assert (result.astype(\"datetime64[ns]\").values == expected.astype(\"datetime64[ns]\").values).all()\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "02350eed112b2885"
+  }
+ ],
+ "seconds": 44.9,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 3.5,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 81,
+  "usd": 0.00081
+ }
+}

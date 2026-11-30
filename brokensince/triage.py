@@ -50,18 +50,40 @@ def clean_text(title: str, body: str, limit: int = 2500) -> str:
     return f"{title}\n\n{text}"[:limit]
 
 
+EXTRACT_LENGTHS = (None, 1000, 600)  # gliner2 on Serverless returns a server error above ~1,000-1,500 chars (measured 30 Nov)
+
+
+def _shrinking(call, text: str) -> tuple[dict, int]:
+    """Try the full text, then shorter prefixes. Returns (result, chars used); raises the last error if all fail."""
+    last: Exception | None = None
+    for limit in EXTRACT_LENGTHS:
+        part = text if limit is None else text[:limit]
+        if limit is not None and limit >= len(text):
+            continue
+        try:
+            return call(part), len(part)
+        except Exception as exc:
+            last = exc
+    raise last or RuntimeError("no text")
+
+
 def sie_record(title: str, body: str) -> tuple[BugRecord, dict]:
     """Regex record first (show_versions lines are exact), then SIE Extract fills or overrides the prose fields."""
     rec = record.regex_record(body)
     text = clean_text(title, body)
+    used = {}
     try:
-        res = sie.extract_schema(text, EXTRACT_SCHEMA, labels=EXTRACT_LABELS)
+        res, used["schema"] = _shrinking(lambda t: sie.extract_schema(t, EXTRACT_SCHEMA, labels=EXTRACT_LABELS), text)
     except Exception as exc:  # one failed SIE call must not end the issue; the regex record and entity pass still stand
         res = {"error": f"{type(exc).__name__}: {exc}"[:200]}
     data = res.get("data") or {}
     ents = res.get("entities") or []
     if not ents and not sie.options()["extract_labels"]:  # gliner2: schema and labels are separate passes
-        ents = (sie.extract_entities(text, EXTRACT_LABELS).get("entities") or [])
+        try:
+            out, used["labels"] = _shrinking(lambda t: sie.extract_entities(t, EXTRACT_LABELS), text)
+            ents = out.get("entities") or []
+        except Exception as exc:
+            res.setdefault("error", f"entities {type(exc).__name__}: {exc}"[:200])
     min_conf = config.load()["thresholds"]["field_min_confidence"]
 
     def conf_for(value: str) -> float:
@@ -86,7 +108,7 @@ def sie_record(title: str, body: str) -> tuple[BugRecord, dict]:
                    if e.get("label") == "pandas function or method" and e.get("score", 0) >= min_conf
                    and not e["text"].strip("`").startswith("_")})
     rec.api_names = sorted(set(rec.api_names) | {a for a in apis if re.fullmatch(r"[A-Za-z_]\w*", a)})
-    meta = {"model": res.get("model"), "error": res.get("error"), "usage": (res.get("request") or {}).get("usage"),
+    meta = {"model": res.get("model"), "error": res.get("error"), "chars_used": used, "chars_total": len(text), "usage": (res.get("request") or {}).get("usage"),
             "entities": [{"text": e["text"], "label": e["label"], "score": round(e["score"], 3)} for e in ents[:40]]}
     return rec, meta
 

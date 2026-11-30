@@ -1,0 +1,287 @@
+{
+ "issue": 64240,
+ "url": "https://github.com/pandas-dev/pandas/issues/64240",
+ "title": "BUG: Inconsistent handling of offsets in `to_timedelta`",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64240-B-e4baed",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.12",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.1.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "23.0.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\nfrom pandas.tseries.frequencies import to_offset\n\npd.to_timedelta(to_offset('D'))\n# ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day\n\npd.to_timedelta(to_offset('h'))\n# Timedelta('0 days 01:00:00')"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "to_offset",
+    "to_timedelta"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "usage": {
+    "input_tokens": 180,
+    "credits_charged": 4,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "4.000000"
+   },
+   "entities": [
+    {
+     "text": "to_timedelta",
+     "label": "pandas function or method",
+     "score": 0.968
+    },
+    {
+     "text": "to_offset",
+     "label": "pandas function or method",
+     "score": 0.942
+    },
+    {
+     "text": "to_timedelta",
+     "label": "pandas function or method",
+     "score": 0.969
+    },
+    {
+     "text": "to_offset",
+     "label": "pandas function or method",
+     "score": 0.93
+    },
+    {
+     "text": "Day",
+     "label": "exception name",
+     "score": 0.984
+    },
+    {
+     "text": "to_timedelta",
+     "label": "pandas function or method",
+     "score": 0.972
+    },
+    {
+     "text": "to_offset",
+     "label": "pandas function or method",
+     "score": 0.916
+    },
+    {
+     "text": "to_timedelta",
+     "label": "pandas function or method",
+     "score": 0.97
+    },
+    {
+     "text": "Day",
+     "label": "exception name",
+     "score": 0.968
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.841,
+     "enhancement": 0.022,
+     "usage_question": 0.074,
+     "docs": 0.048,
+     "performance": 0.015
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.56,
+     "needs_file": 0.206,
+     "needs_network": 0.054,
+     "platform_specific": 0.091,
+     "needs_gui": 0.089
+    }
+   },
+   "is_regression": {
+    "answer": true,
+    "p_yes": 0.546
+   },
+   "usage": {
+    "input_tokens": 291,
+    "credits_charged": 9,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "9.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 64044,
+    "title": "BUG: pd.to_timedelta unit inconsistently handled",
+    "state": "closed",
+    "cosine": 0.731,
+    "rerank": 0.999
+   },
+   {
+    "number": 62310,
+    "title": "BUG: Addition/subtracting `pd.Timedelta` constructed from hour offset gives wrong results",
+    "state": "closed",
+    "cosine": 0.771,
+    "rerank": 0.973
+   },
+   {
+    "number": 62316,
+    "title": "BUG: Inconsistent multiplication of bool times Timedelta",
+    "state": "closed",
+    "cosine": 0.718,
+    "rerank": 0.911
+   },
+   {
+    "number": 62712,
+    "title": "BUG: `TimedeltaIndex` and `Index[timedelta]` behave differently upon `__rtruediv__`",
+    "state": "closed",
+    "cosine": 0.727,
+    "rerank": 0.724
+   },
+   {
+    "number": 61862,
+    "title": "BUG: DateOffset default temporal pattern does not work as expected with DST",
+    "state": "closed",
+    "cosine": 0.704,
+    "rerank": 0.658
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 64044,
+    "title": "BUG: pd.to_timedelta unit inconsistently handled",
+    "state": "closed",
+    "cosine": 0.731,
+    "rerank": 0.999
+   },
+   {
+    "number": 62310,
+    "title": "BUG: Addition/subtracting `pd.Timedelta` constructed from hour offset gives wrong results",
+    "state": "closed",
+    "cosine": 0.771,
+    "rerank": 0.973
+   },
+   {
+    "number": 62316,
+    "title": "BUG: Inconsistent multiplication of bool times Timedelta",
+    "state": "closed",
+    "cosine": 0.718,
+    "rerank": 0.911
+   },
+   {
+    "number": 62712,
+    "title": "BUG: `TimedeltaIndex` and `Index[timedelta]` behave differently upon `__rtruediv__`",
+    "state": "closed",
+    "cosine": 0.727,
+    "rerank": 0.724
+   },
+   {
+    "number": 61862,
+    "title": "BUG: DateOffset default temporal pattern does not work as expected with DST",
+    "state": "closed",
+    "cosine": 0.704,
+    "rerank": 0.658
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/tools/test_to_timedelta.py",
+    "name": "test_to_timedelta_float",
+    "score": 0.996,
+    "source": "def test_to_timedelta_float(self):\n        # https://github.com/pandas-dev/pandas/issues/25077\n        arr = np.arange(0, 1, 1e-6)[-10:]\n        result = to_timedelta(arr, unit=\"s\")\n        expected_asi8 = np.arange(999990000, 10**9, 1000, dtype=\"int64\")\n        tm.assert_numpy_array_equal(result.asi8, expected_asi8)"
+   },
+   {
+    "file": "pandas/tests/tools/test_to_timedelta.py",
+    "name": "test_to_timedelta_on_missing_values",
+    "score": 0.996,
+    "source": "def test_to_timedelta_on_missing_values(self):\n        # GH5438\n        timedelta_NaT = np.timedelta64(\"NaT\")\n\n        actual = to_timedelta(Series([\"00:00:01\", np.nan]))\n        expected = Series(\n            [np.timedelta64(1000000000, \"ns\"), timedelta_NaT],\n            dtype=f\"{tm.ENDIAN}m8[us]\",\n        )\n        tm.assert_series_equal(actual, expected)\n\n        ser = Series([\"00:00:01\", pd.NaT], dtype=\"m8[us]\")\n        actual = to_timedelta(ser)\n        tm.assert_series_equal(actual, expected)"
+   },
+   {
+    "file": "pandas/tests/tools/test_to_timedelta.py",
+    "name": "test_to_timedelta_via_apply",
+    "score": 0.996,
+    "source": "def test_to_timedelta_via_apply(self):\n        # GH 5458\n        expected = Series([np.timedelta64(1, \"s\")], dtype=\"m8[us]\")\n        result = Series([\"00:00:01\"]).apply(to_timedelta)\n        tm.assert_series_equal(result, expected)\n\n        result = Series([to_timedelta(\"00:00:01\")])\n        tm.assert_series_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 5,
+  "subtype": "success",
+  "tokens_in": 23912,
+  "tokens_out": 1876,
+  "model": "claude-sonnet-5-5",
+  "seconds": 33.2
+ },
+ "checks": {},
+ "reported_version": "3.0.1",
+ "verdict": "cannot_reproduce",
+ "explanation": "On pandas 3.0.1, pd.to_timedelta(to_offset(\"D\")) raised the ValueError from the report (\"Value must be Timedelta, string, integer, float, timedelta or convertible, not Day\"). The Hour case came first in my combined test and passed. So the behaviour in the issue does appear. However, in all three runs (value assertion, bare call, and the combined test) the harness classified the failure as \"gagal_lain\", not \"gagal_sepadan\". The exception type and message matched the report each time. I could not get a confirmed match, so I am not claiming a verified reproduction. I did not check other versions or look into why the harness rejected it. A maintainer should run the snippet by hand.",
+ "reply_draft": "Thanks for the report. On 3.0.1 I saw the same ValueError for pd.to_timedelta(to_offset(\"D\")), while the \"h\" offset converted fine. My automated check did not classify the failure as a match, so I could not confirm it formally. Please could a maintainer try the snippet by hand and decide whether Day (a non-Tick offset in 3.x) should be accepted or should raise a clearer error.",
+ "test_code": "import pandas as pd\nfrom pandas.tseries.frequencies import to_offset\n\n\ndef test_to_timedelta_offsets_consistent():\n    assert pd.to_timedelta(to_offset(\"h\")) == pd.Timedelta(hours=1)\n    assert pd.to_timedelta(to_offset(\"D\")) == pd.Timedelta(days=1)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "ValueError",
+   "code_sha256": "916a821752ef3ac3"
+  },
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "ValueError",
+   "code_sha256": "8a16a5064a14c54b"
+  },
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "ValueError",
+   "code_sha256": "0dccde05c322d599"
+  }
+ ],
+ "seconds": 35.6,
+ "sie_calls": {
+  "calls": 9,
+  "seconds": 4.0,
+  "by_task": {
+   "extract": 2,
+   "decide": 4,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 59,
+  "usd": 0.00059
+ }
+}

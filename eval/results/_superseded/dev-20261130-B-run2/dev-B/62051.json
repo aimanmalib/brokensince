@@ -1,0 +1,253 @@
+{
+ "issue": 62051,
+ "url": "https://github.com/pandas-dev/pandas/issues/62051",
+ "title": "BUG: ArrowEA.astype to categorical returning all-NaT",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/62051-B-93c4f9",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "arr = pd.array(\n    [\"2017-01-01\", \"2018-01-01\", \"2019-01-01\"],\n    dtype=\"date32[day][pyarrow]\"\n)\ncats = pd.Index(['2017-01-01', '2018-01-01', '2019-01-01'], dtype=\"M8[s]\")\ndtype = pd.CategoricalDtype(cats, ordered=False)\n\narr.astype(cats.dtype)  # <- works\narr.astype(dtype)       # <- all-NaT\n\n\n\narr = pd.core.arrays.ArrowExtensionArray._from_sequence([\"1h\", \"2h\", \"3h\"])\ncats = pd.Index(['1h', '2h', '3h'], dtype=\"m8[ns]\")\ndtype = pd.CategoricalDtype(cats, ordered=False)\n\narr.astype(cats.dtype)  # <- works\narr.astype(dtype)       # <- all-NaT"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": {
+    "value": "ArrowEA.astype to categorical returning all-NaT",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "api_names": [
+    "CategoricalDtype",
+    "Index",
+    "array"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "usage": {
+    "input_tokens": 272,
+    "credits_charged": 6,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "6.000000"
+   },
+   "entities": [
+    {
+     "text": "pd.array",
+     "label": "pandas function or method",
+     "score": 0.62
+    },
+    {
+     "text": "pd.Index",
+     "label": "pandas function or method",
+     "score": 0.693
+    },
+    {
+     "text": "pd.CategoricalDtype",
+     "label": "pandas function or method",
+     "score": 0.729
+    },
+    {
+     "text": "pd.Index",
+     "label": "pandas function or method",
+     "score": 0.709
+    },
+    {
+     "text": "pd.CategoricalDtype",
+     "label": "pandas function or method",
+     "score": 0.77
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.816,
+     "enhancement": 0.04,
+     "usage_question": 0.059,
+     "docs": 0.052,
+     "performance": 0.033
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.434,
+     "needs_file": 0.285,
+     "needs_network": 0.068,
+     "platform_specific": 0.123,
+     "needs_gui": 0.09
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.411
+   },
+   "usage": {
+    "input_tokens": 382,
+    "credits_charged": 11,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 61775,
+    "title": "API/BUG: different constructor behavior for numpy vs pyarrow dt64tzs",
+    "state": "closed",
+    "cosine": 0.606,
+    "rerank": 0.937
+   },
+   {
+    "number": 61780,
+    "title": "BUG: tz_localize(None) with Arrow timestamp",
+    "state": "closed",
+    "cosine": 0.638,
+    "rerank": 0.891
+   },
+   {
+    "number": 61866,
+    "title": "BUG:  Operations not implemented for non-1D ExtensionArrays ",
+    "state": "closed",
+    "cosine": 0.596,
+    "rerank": 0.77
+   },
+   {
+    "number": 61926,
+    "title": "BUG: Merge fails on pyarrow datetime columns",
+    "state": "closed",
+    "cosine": 0.578,
+    "rerank": 0.643
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 61775,
+    "title": "API/BUG: different constructor behavior for numpy vs pyarrow dt64tzs",
+    "state": "closed",
+    "cosine": 0.606,
+    "rerank": 0.937
+   },
+   {
+    "number": 61780,
+    "title": "BUG: tz_localize(None) with Arrow timestamp",
+    "state": "closed",
+    "cosine": 0.638,
+    "rerank": 0.891
+   },
+   {
+    "number": 61866,
+    "title": "BUG:  Operations not implemented for non-1D ExtensionArrays ",
+    "state": "closed",
+    "cosine": 0.596,
+    "rerank": 0.77
+   },
+   {
+    "number": 61926,
+    "title": "BUG: Merge fails on pyarrow datetime columns",
+    "state": "closed",
+    "cosine": 0.578,
+    "rerank": 0.643
+   },
+   {
+    "number": 61896,
+    "title": "BUG: `rank` gives incorrect outputs on Windows with PyArrow backend",
+    "state": "closed",
+    "cosine": 0.582,
+    "rerank": 0.489
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/arrays/categorical/test_astype.py",
+    "name": "test_astype_object_datetime_categories",
+    "score": 0.994,
+    "source": "def test_astype_object_datetime_categories(self):\n        # GH#40754\n        cat = Categorical(to_datetime([\"2021-03-27\", NaT]))\n        result = cat.astype(object)\n        expected = np.array([Timestamp(\"2021-03-27 00:00:00\"), NaT], dtype=\"object\")\n        tm.assert_numpy_array_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/arrays/categorical/test_astype.py",
+    "name": "test_astype_object_timestamp_categories",
+    "score": 0.979,
+    "source": "def test_astype_object_timestamp_categories(self):\n        # GH#18024\n        cat = Categorical([Timestamp(\"2014-01-01\")])\n        result = cat.astype(object)\n        expected = np.array([Timestamp(\"2014-01-01 00:00:00\")], dtype=\"object\")\n        tm.assert_numpy_array_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/arrays/categorical/test_missing.py",
+    "name": "test_categorical_only_missing_values_no_cast",
+    "score": 0.921,
+    "source": "def test_categorical_only_missing_values_no_cast(self, na_value, dtype):\n        # GH#44900\n        result = Categorical([na_value, na_value])\n        tm.assert_index_equal(result.categories, Index([], dtype=dtype))"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12259,
+  "tokens_out": 1593,
+  "model": "claude-sonnet-5-5",
+  "seconds": 18.7
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "gagal",
+   "exc_type": "AssertionError"
+  },
+  "proof": false,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.1": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "2.3.1",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.3.1, ArrowExtensionArray.astype(CategoricalDtype) with datetime-like categories gives all codes -1 (all NaT). The date32 test fails with codes [-1,-1,-1] vs expected [0,1,2]. I only ran the tests with stop-after-first-failure, so the duration case was not confirmed separately, though it is the same code path in the report.",
+ "reply_draft": "Thanks for the report! I reproduced this on 2.3.1: for a date32[pyarrow] array, astype(CategoricalDtype(M8[s] categories)) returns all codes -1 (all NaT) instead of [0, 1, 2]. Casting directly to the categories' dtype works, so the categorical path appears to lose the matching. The duration example in the report looks like the same path, though I did not confirm it separately. A fix would be welcome.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_arrow_date32_astype_categorical():\n    arr = pd.array([\"2017-01-01\", \"2018-01-01\", \"2019-01-01\"], dtype=\"date32[day][pyarrow]\")\n    cats = pd.Index([\"2017-01-01\", \"2018-01-01\", \"2019-01-01\"], dtype=\"M8[s]\")\n    dtype = pd.CategoricalDtype(cats, ordered=False)\n    result = arr.astype(dtype)\n    expected = pd.Categorical(cats, dtype=dtype)\n    tm.assert_categorical_equal(result, expected)\n\n\ndef test_arrow_duration_astype_categorical():\n    arr = pd.core.arrays.ArrowExtensionArray._from_sequence([\"1h\", \"2h\", \"3h\"])\n    cats = pd.Index([\"1h\", \"2h\", \"3h\"], dtype=\"m8[ns]\")\n    dtype = pd.CategoricalDtype(cats, ordered=False)\n    result = arr.astype(dtype)\n    expected = pd.Categorical(cats, dtype=dtype)\n    tm.assert_categorical_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "d5a550736613cd8b"
+  }
+ ],
+ "seconds": 48.8,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 3.3,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 85,
+  "usd": 0.00085
+ }
+}

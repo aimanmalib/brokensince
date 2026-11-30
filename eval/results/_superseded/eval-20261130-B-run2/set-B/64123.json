@@ -1,0 +1,257 @@
+{
+ "issue": 64123,
+ "url": "https://github.com/pandas-dev/pandas/issues/64123",
+ "title": "BUG: Different result from str.find depending on dtype",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64123-B-c922a6",
+ "fixed_in": "3.0.2",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.1.0.dev0+140.gcc9e131258",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.13.12",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "23.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\nexamples=['ga',\n          '\u00c1a',\n          '\u6c38a',\n          '\ud83d\udc0da']\nfor t in examples:\n    objects = pd.Series([t], dtype=object)\n    strs = pd.Series([t], dtype=str)\n    print('python:', t.find('a'), \n          'pandas with object type:', objects.str.find('a')[0],\n          'pandas with string type:', strs.str.find('a')[0],          \n          )"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "Series",
+    "find",
+    "len"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "usage": {
+    "input_tokens": 325,
+    "credits_charged": 7,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "7.000000"
+   },
+   "entities": [
+    {
+     "text": "str.find",
+     "label": "pandas function or method",
+     "score": 0.861
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.522
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.552
+    },
+    {
+     "text": "str.find",
+     "label": "pandas function or method",
+     "score": 0.606
+    },
+    {
+     "text": "str.find",
+     "label": "pandas function or method",
+     "score": 0.815
+    },
+    {
+     "text": "len",
+     "label": "pandas function or method",
+     "score": 0.553
+    },
+    {
+     "text": "str.find",
+     "label": "pandas function or method",
+     "score": 0.862
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.806,
+     "enhancement": 0.041,
+     "usage_question": 0.065,
+     "docs": 0.048,
+     "performance": 0.039
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.481,
+     "needs_file": 0.256,
+     "needs_network": 0.065,
+     "platform_specific": 0.107,
+     "needs_gui": 0.091
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.378
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62595,
+    "title": "BUG: Multiplying a series of strings with a boolean different for arrow vs. python",
+    "state": "closed",
+    "cosine": 0.702,
+    "rerank": 0.9
+   },
+   {
+    "number": 63105,
+    "title": "String dtype: known differences and performance considerations for \"pyarrow\" vs \"python\" storage variants",
+    "state": "closed",
+    "cosine": 0.694,
+    "rerank": 0.884
+   },
+   {
+    "number": 61824,
+    "title": "BUG: `mask` in `test_mask_stringdtype` would always return the same result regardless of `cond`",
+    "state": "closed",
+    "cosine": 0.701,
+    "rerank": 0.762
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62595,
+    "title": "BUG: Multiplying a series of strings with a boolean different for arrow vs. python",
+    "state": "closed",
+    "cosine": 0.702,
+    "rerank": 0.9
+   },
+   {
+    "number": 63105,
+    "title": "String dtype: known differences and performance considerations for \"pyarrow\" vs \"python\" storage variants",
+    "state": "closed",
+    "cosine": 0.694,
+    "rerank": 0.884
+   },
+   {
+    "number": 61824,
+    "title": "BUG: `mask` in `test_mask_stringdtype` would always return the same result regardless of `cond`",
+    "state": "closed",
+    "cosine": 0.701,
+    "rerank": 0.762
+   },
+   {
+    "number": 63842,
+    "title": "BUG: `DataFrame[StringDtype].where(DataFrame[bool], list[str])` returns object type instead of StringDtype.",
+    "state": "closed",
+    "cosine": 0.758,
+    "rerank": 0.413
+   },
+   {
+    "number": 63221,
+    "title": "BUG: PyArrow string: list indexing and negative indices fail after str.split()",
+    "state": "closed",
+    "cosine": 0.699,
+    "rerank": 0.326
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/strings/test_find_replace.py",
+    "name": "test_find",
+    "score": 0.994,
+    "source": "def test_find(any_string_dtype):\n    ser = Series(\n        [\"ABCDEFG\", \"BCDEFEF\", \"DEFGHIJEF\", \"EFGHEF\", \"XXXX\"], dtype=any_string_dtype\n    )\n    expected_dtype = (\n        np.int64 if is_object_or_nan_string_dtype(any_string_dtype) else \"Int64\"\n    )\n\n    result = ser.str.find(\"EF\")\n    expected = Series([4, 3, 1, 0, -1], dtype=expected_dtype)\n    tm.assert_series_equal(result, expected)\n    expected = np.array([v.find(\"EF\") for v in np.array(ser)], dtype=np.int64)\n    tm.assert_numpy_array_equal(np.array(result, dtype=np.int64), expected)\n\n    result = ser.str.rfind(\"EF\")\n    expected = Series([4, 5, 7, 4, -1], dtype=expected_dtype)\n    tm.assert_series_equal(result, expected)\n    expected = np.array([v.rfind(\"EF\") for v in np.array(ser)], dtype=np.int64)\n    tm.assert_numpy_array_equal(np.array(result, dtype=np.int64), expected)\n\n    result = ser.str.find(\"EF\", 3)\n    expected = Series([4, 3, 7, 4, -1], dtype=expected_dtype)\n    tm.assert_series_equal(result, expected)\n    expected = np.array([v.find(\"EF\", 3) for v in np.array(ser)], dtype=np.int64)\n    tm.assert_numpy_array_equal(np.array(result, dtype=np.int64), expected)\n\n    result = ser.str.rfind(\"EF\", 3)\n    expected = Series([4, 5, 7, 4, -1], dtype=expected_dtype)\n    tm.assert_series_equal(result, expected)\n    expected = np.array([v.rfind(\"EF\", 3) for v in np.array(ser)], dtype=np.int64)\n    tm.assert_numpy_array_equal(np.array(result, dtype=np.int64), expected)\n\n    result = ser.str.find(\"EF\", 3, 6)\n    expected = Series([4, 3, -1, 4, -1], dtype=expected_dtype)\n    tm.assert_series_equal(result, expected)\n    expected = np.array([v.find(\"EF\", 3, 6) for v in np.array(ser)], dtype=np.int64)\n    tm.assert_numpy_array_equal(np.array(result, dtype=np.int64), expected)\n\n    result = ser.str.rfind(\"EF\", 3, 6)\n    expected = Series([4, 3, -1, 4, -1], dtype=expected_dtype)\n    tm.assert_series_equal(result, expected)\n    expected = np.array([v.rfind(\"EF\", 3, 6) for v in np.array(ser)], dtype=np.int64)\n    tm.assert_numpy_array_equal(np.array(result, dtype=np.int64), expected)"
+   },
+   {
+    "file": "pandas/tests/strings/test_find_replace.py",
+    "name": "test_find_nan",
+    "score": 0.993,
+    "source": "def test_find_nan(any_string_dtype):\n    ser = Series(\n        [\"ABCDEFG\", np.nan, \"DEFGHIJEF\", np.nan, \"XXXX\"], dtype=any_string_dtype\n    )\n    if is_object_or_nan_string_dtype(any_string_dtype):\n        expected_dtype = np.float64\n        item = np.nan\n    else:\n        expected_dtype = \"Int64\"\n        item = pd.NA\n\n    result = ser.str.find(\"EF\")\n    expected = Series([4, item, 1, item, -1], dtype=expected_dtype)\n    tm.assert_series_equal(result, expected)\n\n    result = ser.str.rfind(\"EF\")\n    expected = Series([4, item, 7, item, -1], dtype=expected_dtype)\n    tm.assert_series_equal(result, expected)\n\n    result = ser.str.find(\"EF\", 3)\n    expected = Series([4, item, 7, item, -1], dtype=expected_dtype)\n    tm.assert_series_equal(result, expected)\n\n    result = ser.str.rfind(\"EF\", 3)\n    expected = Series([4, item, 7, item, -1], dtype=expected_dtype)\n    tm.assert_series_equal(result, expected)\n\n    result = ser.str.find(\"EF\", 3, 6)\n    expected = Series([4, item, -1, item, -1], dtype=expected_dtype)\n    tm.assert_series_equal(result, expected)\n\n    result = ser.str.rfind(\"EF\", 3, 6)\n    expected = Series([4, item, -1, item, -1], dtype=expected_dtype)\n    tm.assert_series_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/strings/test_find_replace.py",
+    "name": "test_find_bad_arg_raises",
+    "score": 0.972,
+    "source": "def test_find_bad_arg_raises(any_string_dtype):\n    ser = Series([], dtype=any_string_dtype)\n    with pytest.raises(TypeError, match=\"expected a string object, not int\"):\n        ser.str.find(0)\n\n    with pytest.raises(TypeError, match=\"expected a string object, not int\"):\n        ser.str.rfind(0)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 16258,
+  "tokens_out": 1454,
+  "model": "claude-sonnet-5-5",
+  "seconds": 23.8
+ },
+ "checks": {},
+ "reported_version": "3.0.0",
+ "verdict": "cannot_reproduce",
+ "explanation": "On pandas 3.0.0 in the sandbox, dtype=str (python-storage string dtype, since pyarrow is not installed) returns the correct find index (1) for all four examples, so the test passes. The reporter's bug is probably specific to the pyarrow-backed string dtype (pyarrow 23.0.0, where find is likely byte-based). I could not check this because pyarrow is unavailable in the sandbox, and the report was made on a 3.1.0.dev build, so it may also not apply to 3.0.0.",
+ "reply_draft": "Thanks for the report. With pandas 3.0.0 and the python-storage str dtype, I get find('a') == 1 for all four examples. I couldn't test the pyarrow-backed string dtype (pyarrow isn't available in my environment), which is the likely source of the byte-based result. Could you check pd.Series([t], dtype=pd.StringDtype('pyarrow')) versus pd.StringDtype('python') on your install, and confirm whether this also happens on the released 3.0.0 and not only on the dev build? Please also share pyarrow's own pc.find_substring result for these strings.",
+ "test_code": "import pandas as pd\nimport pytest\n\n@pytest.mark.parametrize(\"t\", [\"ga\", \"\u00c1a\", \"\u6c38a\", \"\ud83d\udc0da\"])\ndef test_find(t):\n    strs = pd.Series([t], dtype=str)\n    assert strs.str.find(\"a\")[0] == t.find(\"a\")\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "0774a4610b9b048a"
+  },
+  {
+   "version": "3.0.0",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "fca6b7fe7037e857"
+  }
+ ],
+ "seconds": 26.6,
+ "sie_calls": {
+  "calls": 8,
+  "seconds": 3.7,
+  "by_task": {
+   "extract": 2,
+   "decide": 3,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 59,
+  "usd": 0.00059
+ }
+}

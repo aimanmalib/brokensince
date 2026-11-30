@@ -49,3 +49,16 @@ def test_loose_version_text():
     rec = record.regex_record("I am on pandas 2.3.1 and this breaks")
     assert rec.value("reported_version") == "2.3.1"
     assert rec.reported_version.confidence < 1.0
+
+
+def test_shrinking_falls_back_to_shorter_text():
+    from brokensince import triage
+    seen = []
+
+    def call(t):
+        seen.append(len(t))
+        if len(t) > 1000:
+            raise RuntimeError("server error")
+        return {"ok": True}
+    res, used = triage._shrinking(call, "x" * 2000)
+    assert res == {"ok": True} and used == 1000 and seen == [2000, 1000]

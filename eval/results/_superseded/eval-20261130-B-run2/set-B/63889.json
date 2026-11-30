@@ -1,0 +1,260 @@
+{
+ "issue": 63889,
+ "url": "https://github.com/pandas-dev/pandas/issues/63889",
+ "title": "BUG: Handling of `None` column name in `from_records()` is now all-NaN instead of values",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/63889-B-6303bf",
+ "fixed_in": "3.0.1",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.13.11",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\ndict_data = [\n    {'fieldA': 'X', 'fieldB': 'Y', None: ['1000']},\n    {'fieldA': 'Z', 'fieldB': '', None: ['900']}\n]\n\npd.DataFrame.from_records(dict_data)"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "DictReader",
+    "from_records"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "usage": {
+    "input_tokens": 428,
+    "credits_charged": 8,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "8.000000"
+   },
+   "entities": [
+    {
+     "text": "from_records()",
+     "label": "pandas function or method",
+     "score": 0.695
+    },
+    {
+     "text": "csv.DictReader()",
+     "label": "pandas function or method",
+     "score": 0.664
+    },
+    {
+     "text": "DataFrame.from_records()",
+     "label": "pandas function or method",
+     "score": 0.733
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.874,
+     "enhancement": 0.027,
+     "usage_question": 0.049,
+     "docs": 0.032,
+     "performance": 0.019
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.435,
+     "needs_file": 0.334,
+     "needs_network": 0.06,
+     "platform_specific": 0.092,
+     "needs_gui": 0.079
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.291
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 61788,
+    "title": "BUG: read_excel() converts the string \"None\" in an Excel file to \"NaN\"",
+    "state": "closed",
+    "cosine": 0.668,
+    "rerank": 0.991
+   },
+   {
+    "number": 61980,
+    "title": "BUG: Boolean Column Indexing Issue in Pandas",
+    "state": "open",
+    "cosine": 0.694,
+    "rerank": 0.79
+   },
+   {
+    "number": 63774,
+    "title": "BUG: `DataFrame.from_records` ignores exclude argument when `nrows=0`",
+    "state": "closed",
+    "cosine": 0.721,
+    "rerank": 0.666
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 61788,
+    "title": "BUG: read_excel() converts the string \"None\" in an Excel file to \"NaN\"",
+    "state": "closed",
+    "cosine": 0.668,
+    "rerank": 0.991
+   },
+   {
+    "number": 61980,
+    "title": "BUG: Boolean Column Indexing Issue in Pandas",
+    "state": "open",
+    "cosine": 0.694,
+    "rerank": 0.79
+   },
+   {
+    "number": 63774,
+    "title": "BUG: `DataFrame.from_records` ignores exclude argument when `nrows=0`",
+    "state": "closed",
+    "cosine": 0.721,
+    "rerank": 0.666
+   },
+   {
+    "number": 62775,
+    "title": "BUG: DataFrame.from_dict() drops empty rows with orient='index', inconsistently with empty columns",
+    "state": "closed",
+    "cosine": 0.713,
+    "rerank": 0.147
+   },
+   {
+    "number": 62501,
+    "title": "BUG: Inconsistent behavior of Groupby with None values with filter",
+    "state": "closed",
+    "cosine": 0.67,
+    "rerank": 0.083
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/frame/constructors/test_from_records.py",
+    "name": "test_from_records_nones",
+    "score": 1.0,
+    "source": "def test_from_records_nones(self):\n        tuples = [(1, 2, None, 3), (1, 2, None, 3), (None, 2, 5, 3)]\n\n        df = DataFrame.from_records(tuples, columns=[\"a\", \"b\", \"c\", \"d\"])\n        assert np.isnan(df[\"c\"][0])"
+   },
+   {
+    "file": "pandas/tests/frame/constructors/test_from_records.py",
+    "name": "test_from_records_decimal",
+    "score": 0.991,
+    "source": "def test_from_records_decimal(self):\n        tuples = [(Decimal(\"1.5\"),), (Decimal(\"2.5\"),), (None,)]\n\n        df = DataFrame.from_records(tuples, columns=[\"a\"])\n        assert df[\"a\"].dtype == object\n\n        df = DataFrame.from_records(tuples, columns=[\"a\"], coerce_float=True)\n        assert df[\"a\"].dtype == np.float64\n        assert np.isnan(df[\"a\"].values[-1])"
+   },
+   {
+    "file": "pandas/tests/frame/constructors/test_from_records.py",
+    "name": "test_from_records_to_records",
+    "score": 0.99,
+    "source": "def test_from_records_to_records(self):\n        # from numpy documentation\n        arr = np.zeros((2,), dtype=(\"i4,f4,S10\"))\n        arr[:] = [(1, 2.0, \"Hello\"), (2, 3.0, \"World\")]\n\n        DataFrame.from_records(arr)\n\n        index = Index(np.arange(len(arr))[::-1])\n        indexed_frame = DataFrame.from_records(arr, index=index)\n        tm.assert_index_equal(indexed_frame.index, index)\n\n        # without names, it should go to last ditch\n        arr2 = np.zeros((2, 3))\n        tm.assert_frame_equal(DataFrame.from_records(arr2), DataFrame(arr2))\n\n        # wrong length\n        msg = \"|\".join(\n            [\n                r\"Length of values \\(2\\) does not match length of index \\(1\\)\",\n            ]\n        )\n        with pytest.raises(ValueError, match=msg):\n            DataFrame.from_records(arr, index=index[:-1])\n\n        indexed_frame = DataFrame.from_records(arr, index=\"f1\")\n\n        # what to do?\n        records = indexed_frame.to_records()\n        assert len(records.dtype.names) == 3\n\n        records = indexed_frame.to_records(index=False)\n        assert len(records.dtype.names) == 2\n        assert \"index\" not in records.dtype.names"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11389,
+  "tokens_out": 1057,
+  "model": "claude-sonnet-5-5",
+  "seconds": 15.1
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.0.1",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.0": "gagal",
+    "2.2.3": "lulus",
+    "2.3.1": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus"
+   }
+  }
+ },
+ "reported_version": "3.0.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.0, DataFrame.from_records on a list of dicts with a None key gives a column whose values are all NaN. The values are lost. The reporter says 2.3.3 kept them under the column name None. The test fails with an AssertionError: [nan, nan] != [['1000'], ['900']]. The possible duplicates (#61788, #61980, #63774) are different bugs.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.0. DataFrame.from_records on a list of dicts with a None key returns a column of all NaN. The values are dropped, whereas 2.3.3 kept them under the column name None. Marking this as a regression for a maintainer to look at.",
+ "test_code": "import pandas as pd\n\ndef test_none_column():\n    dict_data = [\n        {'fieldA': 'X', 'fieldB': 'Y', None: ['1000']},\n        {'fieldA': 'Z', 'fieldB': '', None: ['900']}\n    ]\n    df = pd.DataFrame.from_records(dict_data)\n    assert df[df.columns[2]].tolist() == [['1000'], ['900']]\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "989683bc1a7d4ecd"
+  }
+ ],
+ "seconds": 66.9,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 2.5,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 71,
+  "usd": 0.00071
+ }
+}

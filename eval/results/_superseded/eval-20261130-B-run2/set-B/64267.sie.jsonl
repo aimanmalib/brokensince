@@ -1,0 +1,2 @@
+{"ts": 1796051199.0428393, "task": "extract", "model": "fastino/gliner2-large-v1", "mode": "S", "ok": false, "seconds": 0.793, "usage": null}
+{"ts": 1796051199.3570557, "task": "extract", "model": "fastino/gliner2-large-v1", "mode": "S", "ok": false, "seconds": 0.314, "usage": null}
