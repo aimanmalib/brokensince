@@ -17,3 +17,8 @@
 - **D5 (30 Nov 2026)** Mode L extract model = `knowledgator/gliformer-base-v1` (1.06 GB), second in the R4 order, because free disk
   fell to 24 GB before any model was pulled; gliner2-large (1.95 GB) would have crossed the 22 GB stop line. gliformer also returns
   a schema-valid record in the same pass, which `BugRecord` needs.
+- **D6 (30 Nov 2026)** Agent SDK must run with `strict_mcp_config=True`, `setting_sources=[]`, `tools=[]`. Measured with a two-turn
+  probe on `claude-sonnet-5-5`: without `strict_mcp_config` the CLI loads the account's claude.ai MCP connectors and a trivial prompt
+  costs ~250 000 input tokens per turn; with it, ~1 100. No CLAUDE.md is loaded with `setting_sources=[]` (same token count with the
+  run folder under `~` or under `/tmp`). Satisfies the R6 check (< 8 000).
+- **D7 (30 Nov 2026)** Python pinned to 3.12 (`.python-version`); `uv sync` had picked 3.14.
