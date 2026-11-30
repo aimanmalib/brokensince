@@ -1,0 +1,195 @@
+1
+00:00:03,450 --> 00:00:07,090
+pandas closed 1,260 bug reports this year.
+
+2
+00:00:07,100 --> 00:00:10,230
+Every one was triaged by hand.
+
+3
+00:00:14,580 --> 00:00:15,370
+Read a long issue.
+
+4
+00:00:15,380 --> 00:00:17,120
+Rebuild the reporter's setup.
+
+5
+00:00:17,130 --> 00:00:17,990
+Try the snippet.
+
+6
+00:00:18,000 --> 00:00:19,690
+Hunt for duplicates.
+
+7
+00:00:19,700 --> 00:00:21,600
+Ask for what's missing.
+
+8
+00:00:25,950 --> 00:00:27,640
+BrokenSince does that work,
+
+9
+00:00:27,650 --> 00:00:28,890
+and proves it.
+
+10
+00:00:33,240 --> 00:00:34,640
+SIE reads the report first: a typed
+
+11
+00:00:34,650 --> 00:00:36,780
+record, a go or no-go decision,
+
+12
+00:00:36,790 --> 00:00:41,140
+duplicates, and the closest existing test.
+
+13
+00:00:45,460 --> 00:00:47,830
+Then Claude writes one small pytest,
+
+14
+00:00:47,840 --> 00:00:48,940
+and runs it in a sandbox with
+
+15
+00:00:48,950 --> 00:00:50,240
+no network.
+
+16
+00:00:54,580 --> 00:00:55,840
+The model's word is not proof.
+
+17
+00:00:55,850 --> 00:00:58,810
+The harness re-runs the test: it must
+
+18
+00:00:58,820 --> 00:01:00,450
+fail on the reported release,
+
+19
+00:01:00,460 --> 00:01:02,300
+and pass on the release that fixed
+
+20
+00:01:02,310 --> 00:01:02,910
+it.
+
+21
+00:01:07,230 --> 00:01:08,790
+Case one, a regression.
+
+22
+00:01:08,800 --> 00:01:11,340
+Issue 71567 fails on 3.1.0 and passes
+
+23
+00:01:11,350 --> 00:01:11,950
+on 3.0.6.
+
+24
+00:01:11,900 --> 00:01:13,490
+Broken since 3.1.0,
+
+25
+00:01:13,500 --> 00:01:15,610
+confirmed twice.
+
+26
+00:01:19,950 --> 00:01:22,020
+Case two, the messiest report in the
+
+27
+00:01:22,030 --> 00:01:22,630
+set.
+
+28
+00:01:22,470 --> 00:01:23,520
+SIE pulls the version,
+
+29
+00:01:23,530 --> 00:01:25,650
+the error and the code out of
+
+30
+00:01:25,660 --> 00:01:27,930
+over 6,000 characters.
+
+31
+00:01:32,260 --> 00:01:34,220
+Case three, an open issue from this
+
+32
+00:01:34,230 --> 00:01:34,830
+week.
+
+33
+00:01:34,640 --> 00:01:35,810
+Reproduced on 3.1.1,
+
+34
+00:01:35,820 --> 00:01:36,850
+and a reply drafted.
+
+35
+00:01:36,860 --> 00:01:40,400
+Not posted: a maintainer decides.
+
+36
+00:01:44,750 --> 00:01:46,080
+When it can't reproduce,
+
+37
+00:01:46,090 --> 00:01:46,780
+it says so,
+
+38
+00:01:46,790 --> 00:01:48,020
+and says what is missing.
+
+39
+00:01:48,030 --> 00:01:50,250
+It does not invent a test.
+
+40
+00:01:54,600 --> 00:01:56,940
+This report hides a line that deletes
+
+41
+00:01:56,950 --> 00:01:57,850
+your home folder.
+
+42
+00:01:57,860 --> 00:01:59,470
+The guard reads the code first.
+
+43
+00:01:59,480 --> 00:02:00,900
+It never runs.
+
+44
+00:02:05,230 --> 00:02:07,920
+On 20 reports closed without a fix,
+
+45
+00:02:07,930 --> 00:02:10,220
+it was right 14 times with SIE,
+
+46
+00:02:10,230 --> 00:02:10,830
+9 without.
+
+47
+00:02:10,800 --> 00:02:12,260
+On 40 fixed bugs,
+
+48
+00:02:12,270 --> 00:02:15,430
+SIE's caution cost 4: 24 proven,
+
+49
+00:02:15,440 --> 00:02:16,730
+28 without.

@@ -24,6 +24,12 @@
       .shot .frame { position: absolute; left: 210px; top: 118px; width: 1500px; padding: 28px; overflow: hidden; border-radius: 18px;
         background: #fff; border: 2px solid var(--garis); box-shadow: 0 18px 50px rgba(20, 25, 34, .14); }
       .shot .frame img { display: block; width: 1444px; height: auto; }
+      .card .label { position: absolute; left: 160px; top: 120px; font: 700 46px/1.1 var(--fon-paparan); }
+      .langkah { list-style: none; counter-reset: n; font: 600 64px/1.25 var(--fon-teks); margin-top: 60px; }
+      .langkah li { counter-increment: n; margin: 14px 0; }
+      .langkah li::before { content: counter(n); display: inline-block; width: 90px; color: var(--aksen); font-family: var(--fon-mono); }
+      .badge { position: absolute; right: 150px; bottom: 150px; background: var(--aksen); color: #fff; font: 700 44px/1.2 var(--fon-teks);
+        padding: 22px 30px; border-radius: 14px; box-shadow: 0 16px 40px rgba(20,25,34,.25); }
       .cap { position: absolute; left: 0; right: 0; bottom: 40px; text-align: center; z-index: 50; }
       .cap span { display: inline-block; font: 600 40px/1.25 var(--fon-teks); color: #fff; background: rgba(10,12,15,.84); padding: 8px 22px 10px; border-radius: 10px; max-width: 1600px; }
     </style>
@@ -31,8 +37,8 @@
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="152.54" data-width="1920" data-height="1080">
       <div id="s-intro" class="clip scene card" data-start="0" data-duration="3.2" data-track-index="1" data-track-kind="graphics"><div class="garis-aksen"></div><div class="tajuk">BrokenSince</div><div class="slogan">pandas bug reports, reproduced and dated.</div></div>
-      <div id="s-buka" class="clip scene shot" data-start="3.2" data-duration="11.13" data-track-index="1" data-track-kind="graphics"><div class="label">A real pandas bug report</div><div class="frame" style="height: 757px"><img id="i-buka" src="assets/buka.png" alt=""></div></div>
-      <div id="s-masalah" class="clip scene shot" data-start="14.33" data-duration="11.37" data-track-index="1" data-track-kind="graphics"><div class="label">Triage today: by hand</div><div class="frame" style="height: 757px"><img id="i-masalah" src="assets/masalah.png" alt=""></div></div>
+      <div id="s-buka" class="clip scene shot" data-start="3.2" data-duration="11.13" data-track-index="1" data-track-kind="graphics"><div class="label">A real pandas bug report</div><div class="frame" style="height: 757px"><img id="i-buka" src="assets/buka.png" alt=""></div><div id="badge" class="badge">1,260 pandas bug reports closed in 2026</div></div>
+      <div id="s-masalah" class="clip scene card" data-start="14.33" data-duration="11.37" data-track-index="1" data-track-kind="graphics"><div class="label">Triage today: by hand</div><ol class="langkah"><li id="m0">Read a long issue</li><li id="m1">Rebuild the reporter's setup</li><li id="m2">Try the snippet</li><li id="m3">Hunt for duplicates</li><li id="m4">Ask for what is missing</li></ol></div>
       <div id="s-apa" class="clip scene shot" data-start="25.7" data-duration="7.29" data-track-index="1" data-track-kind="graphics"><div class="label">BrokenSince</div><div class="frame" style="height: 361px"><img id="i-apa" src="assets/tajuk.png" alt=""></div></div>
       <div id="s-sie" class="clip scene shot" data-start="32.99" data-duration="12.23" data-track-index="1" data-track-kind="graphics"><div class="label">SIE: typed record + decision</div><div class="frame" style="height: 800px"><img id="i-sie" src="assets/sie.png" alt=""></div></div>
       <div id="s-claude" class="clip scene shot" data-start="45.21" data-duration="9.12" data-track-index="1" data-track-kind="graphics"><div class="label">Claude: one minimal pytest</div><div class="frame" style="height: 297px"><img id="i-claude" src="assets/claude.png" alt=""></div></div>
@@ -112,10 +118,17 @@
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s-intro .garis-aksen", {width: 0}, {width: 160, duration: 0.8, ease: "expo.out"}, 0.1);
+      tl.fromTo("#s-intro .slogan", {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: 0.8, ease: "expo.out"}, 0.6);
+      tl.fromTo("#s-buka .frame", {clipPath: "inset(0 0 100% 0)"}, {clipPath: "inset(0 0 0% 0)", duration: 4.5, ease: "power1.inOut"}, 3.2);
+      tl.fromTo("#badge", {scale: 0.8, opacity: 0}, {scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.6)"}, 8.0);
       tl.fromTo("#s-buka .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 3.2);
       tl.fromTo("#s-buka .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 3.25);
-      tl.fromTo("#s-masalah .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 14.33);
-      tl.fromTo("#s-masalah .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 14.38);
+      tl.fromTo("#m0", {x: -40, opacity: 0}, {x: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 14.73);
+      tl.fromTo("#m1", {x: -40, opacity: 0}, {x: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 15.88);
+      tl.fromTo("#m2", {x: -40, opacity: 0}, {x: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 17.03);
+      tl.fromTo("#m3", {x: -40, opacity: 0}, {x: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 18.18);
+      tl.fromTo("#m4", {x: -40, opacity: 0}, {x: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 19.33);
       tl.fromTo("#s-apa .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 25.7);
       tl.fromTo("#s-apa .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 25.75);
       tl.fromTo("#s-sie .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 32.99);
