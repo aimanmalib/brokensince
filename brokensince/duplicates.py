@@ -21,7 +21,7 @@ def _index_dir() -> Path:
 
 def fetch_corpus(refresh: bool = False) -> list[dict]:
     path = _index_dir() / "issues.json"
-    if path.exists() and not refresh and time.time() - path.stat().st_mtime < 24 * 3600:
+    if path.exists() and not refresh:  # frozen corpus: same index for every eval run (D12); refresh on request only
         return json.loads(path.read_text())
     repo = config.load()["target"]["repo"]
     proc = subprocess.run(["gh", "api", "-X", "GET", "--paginate", f"repos/{repo}/issues",

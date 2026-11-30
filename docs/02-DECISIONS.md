@@ -38,3 +38,13 @@
   arm B. Arm A uses no SIE; it only adds sandbox envs (~50 MB per pandas release, shared by both arms), so it runs above a
   12 GB host floor. Measured 30 Nov 21:10 MYT: 20.0 GB free (other workloads), `brokensince sie up` refused. Undo: one constant
   in `sielocal.py`.
+- **D12 (30 Nov 2026)** SIE Serverless key arrived 22:18 MYT (owner's console, USD 20, auto-recharge off) while `/` sat at 16–18 GB,
+  under the R5 line for mode L. **The final evaluation (arm B on dev, set and control) runs in mode S**; mode L results (H2 single
+  runs) are not mixed in. Serverless catalogue, measured with `list_models()`: `laya` and `gliclass-large-v3.0` (both R4 Decide
+  options) are absent, so Decide = `fastino/GLiNER2.5-Decide` (Superlinked's own Decide model; same choice/noul schema). Extract =
+  `gliner2-large-v1` (R4 first), which refuses labels together with a schema, so entity labels are a second Extract pass; field
+  descriptions added to the schema (checked on dev issues 63993, 64188, 61204 only). Encode = bge-m3, Score = Qwen3-Reranker-4B
+  (R4 firsts). Duplicates shown to the agent: Qwen3 reranker score ≥ 0.5 (the model's own decision boundary, set before any run,
+  not tuned); the MiniLM cosine 0.80 stays for mode L. Duplicate corpus frozen at the 1,195 issues fetched on 30 Nov (rebuilds only
+  on request). Cost: $0.00001 per credit (`estimate()`); bge-m3 index of 1,195 issues = 55,276 credits ($0.55). Every result
+  file records credits and USD. Undo: delete `state/sie.env` → mode L.

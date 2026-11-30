@@ -14,11 +14,11 @@ _TRACE_FRAMES = re.compile(r"^\s*(File \".*|\^+|~+)\s*$", re.M)
 EXTRACT_SCHEMA = {
     "type": "object",
     "properties": {
-        "reported pandas version": {"type": "string"},
-        "error type": {"type": "string"},
-        "error message": {"type": "string"},
-        "expected behavior": {"type": "string"},
-        "actual behavior": {"type": "string"},
+        "reported pandas version": {"type": "string", "description": "pandas version the reporter ran, like 2.3.3 or 3.0.0"},
+        "error type": {"type": "string", "description": "Python exception class raised, like ValueError or TypeError"},
+        "error message": {"type": "string", "description": "the text after the exception class in the traceback"},
+        "expected behavior": {"type": "string", "description": "what the reporter says should happen"},
+        "actual behavior": {"type": "string", "description": "what happens instead"},
     },
 }
 EXTRACT_LABELS = ["pandas function or method", "exception name"]
@@ -53,9 +53,12 @@ def clean_text(title: str, body: str, limit: int = 2500) -> str:
 def sie_record(title: str, body: str) -> tuple[BugRecord, dict]:
     """Regex record first (show_versions lines are exact), then SIE Extract fills or overrides the prose fields."""
     rec = record.regex_record(body)
-    res = sie.extract_schema(clean_text(title, body), EXTRACT_SCHEMA, labels=EXTRACT_LABELS)
+    text = clean_text(title, body)
+    res = sie.extract_schema(text, EXTRACT_SCHEMA, labels=EXTRACT_LABELS)
     data = res.get("data") or {}
     ents = res.get("entities") or []
+    if not ents and not sie.options()["extract_labels"]:  # gliner2: schema and labels are separate passes
+        ents = (sie.extract_entities(text, EXTRACT_LABELS).get("entities") or [])
     min_conf = config.load()["thresholds"]["field_min_confidence"]
 
     def conf_for(value: str) -> float:

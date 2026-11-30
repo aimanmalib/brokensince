@@ -22,9 +22,21 @@ daily_call_budget = 5000
 # First available model per task (PRD R4). Mode L uses the small fallbacks to stay inside the disk budget (D2).
 [sie.models.S]
 extract = "fastino/gliner2-large-v1"
-decide = "convaiinnovations/laya"
+decide = "fastino/GLiNER2.5-Decide"   # D12: laya and gliclass-large-v3.0 are not in the Serverless catalogue
 encode = "BAAI/bge-m3"
 score = "Qwen/Qwen3-Reranker-4B"
+
+# Per mode: does the extract model take entity labels with a schema (gliner2 does not), and which duplicate score filters
+# candidates shown to the agent. Mode L: MiniLM cosine. Mode S: Qwen3 reranker relevance, cut at its own 0.5 boundary (D12).
+[sie.options.S]
+extract_labels = false
+duplicate_field = "rerank"
+duplicate_min = 0.5
+
+[sie.options.L]
+extract_labels = true
+duplicate_field = "cosine"
+duplicate_min = 0.80
 
 [sie.models.L]
 extract = "knowledgator/gliformer-base-v1"
@@ -35,7 +47,6 @@ score = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 [thresholds]
 guard_block_probability = 0.80   # Decide "unsafe" probability at or above this blocks the snippet
 reproducible_min = 0.50          # self_contained probability below this = do not call Claude
-duplicate_min_score = 0.80
 field_min_confidence = 0.40
 
 [agent]

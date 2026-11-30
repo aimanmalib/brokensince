@@ -38,6 +38,10 @@ def models() -> dict[str, str]:
     return dict(config.load()["sie"]["models"][mode()])
 
 
+def options() -> dict:
+    return dict(config.load()["sie"]["options"][mode()])
+
+
 @lru_cache(maxsize=1)
 def client() -> SIEClient:
     cfg = config.load()["sie"]
@@ -106,9 +110,14 @@ def _call(task: str, fn, *args, **kwargs) -> Any:
 def extract_schema(text: str, schema: dict, labels: list[str] | None = None) -> dict:
     """Structured record (+ optional entity labels) in one forward pass."""
     kwargs: dict[str, Any] = {"output_schema": schema}
-    if labels:
+    if labels and options()["extract_labels"]:
         kwargs["labels"] = labels
     return _call("extract", client().extract, Item(text=text), **kwargs)
+
+
+def extract_entities(text: str, labels: list[str]) -> dict:
+    """Entity spans only (labels, no schema)."""
+    return _call("extract", client().extract, Item(text=text), labels=labels)
 
 
 def decide(text: str, questions: dict) -> dict:

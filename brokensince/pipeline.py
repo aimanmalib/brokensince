@@ -14,7 +14,7 @@ import time
 import uuid
 from pathlib import Path
 
-from . import agent, config, dataset, duplicates, issues, record, sandbox, test_index, tools, triage, versions
+from . import agent, config, sie, dataset, duplicates, issues, record, sandbox, test_index, tools, triage, versions
 
 
 def _prompt_a(pub: dict, reported: str, pyarrow: bool) -> str:
@@ -77,8 +77,9 @@ def triage_issue(number: int, arm: str = "B", fixed_in: str | None = None, repor
         if go:
             try:
                 dups = duplicates.find(number, pub["title"], pub["body"], pub["created_at"])
-                thr = config.load()["thresholds"]["duplicate_min_score"]
-                result["sie"]["duplicates"] = [d for d in dups if d["cosine"] >= thr]
+                opt = sie.options()
+                result["sie"]["duplicates"] = [d for d in dups if d[opt["duplicate_field"]] >= opt["duplicate_min"]]
+                result["sie"]["duplicates_considered"] = dups
             except Exception as exc:
                 result["sie"]["duplicates_error"] = f"{type(exc).__name__}: {exc}"[:200]
             try:

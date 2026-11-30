@@ -70,6 +70,7 @@ def _cost(results: list[dict]) -> dict:
     sie_calls = sum((r.get("sie_calls") or {}).get("calls", 0) for r in results)
     return {"median_seconds": round(statistics.median(secs), 1) if secs else None, "sie_calls": sie_calls,
             "sie_seconds": round(sum((r.get("sie_calls") or {}).get("seconds", 0) for r in results), 1),
+            "sie_usd": round(sum((r.get("sie_calls") or {}).get("usd", 0) for r in results), 4),
             "harness_errors": sum(1 for r in results if r.get("verdict") == "harness_error")}
 
 
@@ -124,6 +125,7 @@ def render(m: dict, meta: dict) -> str:
         lines.append(_row("M6 stopped before Claude", [m[k]["M6"]["stopped_before_frontier"] for k in fixed]))
         lines.append(_row("M7 median s / issue", [m[k]["M7"]["median_seconds"] for k in fixed]))
         lines.append(_row("M7 SIE calls", [m[k]["M7"]["sie_calls"] for k in fixed]))
+        lines.append(_row("M7 SIE cost (USD)", [m[k]["M7"].get("sie_usd") for k in fixed]))
         lines.append(_row("harness errors", [m[k]["M7"]["harness_errors"] for k in fixed]))
     ctl = [k for k in m if k.startswith("control")]
     if ctl:

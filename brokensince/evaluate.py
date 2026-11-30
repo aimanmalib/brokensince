@@ -15,6 +15,7 @@ from pathlib import Path
 
 from . import config, pipeline, sielocal, sie
 
+USD_PER_CREDIT = 1e-5  # SIE Serverless: client.estimate(...)["usd_per_credit"] = 1/100000, measured 30 Nov 2026
 SETS = {"dev": "dev.json", "set": "set.json", "control": "control.json"}
 
 
@@ -117,6 +118,7 @@ def _sie_calls(path: Path) -> dict:
     by: dict = {}
     for r in rows:
         by[r["task"]] = by.get(r["task"], 0) + 1
+    credits = sum(int(((r.get("usage") or {}).get("credits_charged")) or 0) for r in rows)
     return {"calls": len(rows), "seconds": round(sum(r["seconds"] for r in rows), 1), "by_task": by,
-            "failed": sum(not r["ok"] for r in rows)}
+            "failed": sum(not r["ok"] for r in rows), "credits": credits, "usd": round(credits * USD_PER_CREDIT, 5)}
 
