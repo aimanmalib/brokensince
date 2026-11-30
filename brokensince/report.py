@@ -317,7 +317,7 @@ def case(n: int, runs: dict[str, dict], releases: list[str], loc: dict) -> str:
     for key in sorted(runs, key=lambda k: not k.endswith("-B")):
         x = runs[key]
         ag = x.get("agent") or {}
-        parts.append(f'<section class="arm-run"><h2>{t(loc, "arm_" + key.rsplit("-", 1)[1])} — {verdict(x, loc)}</h2>'
+        parts.append(f'<section class="arm-run"><h2>{t(loc, "arm_" + key.rsplit("-", 1)[1])}: {verdict(x, loc)}</h2>'
                      f'<p class="proof">{proof_text(x, loc)} {since_text(x, loc)}</p>{strip(x, releases, loc)}'
                      f'<p class="note">{t(loc, "cost_line", tin=ag.get("tokens_in", 0), tout=ag.get("tokens_out", 0), turns=ag.get("turns"), secs=x.get("seconds"))}</p>'
                      + (f'<p>{t(loc, "dup_named", n=x["duplicate_of"])}</p>' if x.get("duplicate_of") else "")
@@ -353,6 +353,6 @@ def build(stamp: Path | None = None, out: Path | None = None) -> Path:
         for n, runs in results.items():
             other = f"../../ms/case/{n}.html" if lang == "en" else f"../../case/{n}.html"
             (root / "case" / f"{n}.html").write_text(
-                page(loc, f"#{n} — BrokenSince", case(n, runs, releases, loc), 1 if lang == "en" else 2, other))
+                page(loc, f"#{n} · BrokenSince", case(n, runs, releases, loc), 1 if lang == "en" else 2, other))
     (out / ".nojekyll").touch()
     return out

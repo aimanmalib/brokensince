@@ -7,6 +7,11 @@
 
 Problem statement: Do real engineering work end to end using SIE, and prove it worked
 
+<img src="docs/img/logo.svg" alt="BrokenSince: two passing releases, the break, two failing releases" width="180">
+
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3b3fb6)](LICENSE) · Built by Aiman Malib (Malaysia) for
+[Infer-a-thon with Superlinked (Geek Room)](https://luma.com/f7ef30j2), Track 2: Agentic Engineering · [Ringkasan Bahasa Melayu](README.ms.md)
+
 > Status: in active build. The with/without-SIE comparison appears here when arm B has run on the frozen set.
 
 ## Results so far
@@ -15,14 +20,18 @@ Arm A (Claude alone, no SIE) on the frozen sets, from `eval/results/eval-2026113
 
 | | Eval set (40 fixed pandas bugs) | Control (20 closed without a fix) |
 |---|---|---|
-| Proven by the harness (fails on reported, passes on fixing release) | 28 / 40 | — |
-| Regressions dated to an adjacent release pair, confirmed twice | 11 / 12 | — |
-| Tests that failed for the wrong reason | 3 / 33 | — |
-| Frontier tokens per proven reproduction | 22,779 | — |
-| Answered correctly (cannot reproduce / not a bug / duplicate) | — | 9 / 20 |
+| Proven by the harness (fails on reported, passes on fixing release) | 28 / 40 |: |
+| Regressions dated to an adjacent release pair, confirmed twice | 11 / 12 |: |
+| Tests that failed for the wrong reason | 3 / 33 |: |
+| Frontier tokens per proven reproduction | 22,779 |: |
+| Answered correctly (cannot reproduce / not a bug / duplicate) |: | 9 / 20 |
 
 Six of the 11 control misses are issues closed as duplicates: Claude alone reproduced the bug but could not know the earlier
 issue. Arm B adds SIE duplicate search for exactly this.
+
+<img src="docs/img/site-index.png" alt="Report site index: what BrokenSince is, how a result counts, and the measured table" width="720">
+
+<img src="docs/img/site-case-iphone.png" alt="Case #64044 on an iPhone: proven on 3.0.0 and 3.0.1, release strip broken since 3.0.0 with 2.3.3 passing" width="300">
 
 ## How a result counts
 
@@ -43,7 +52,7 @@ reason (ImportError, an API that did not exist yet) counts as "other", never as 
 Allowed: GET GitHub and PyPI, SIE calls, `docker run --network none --read-only --cap-drop ALL` with 1 CPU / 2 GB / 120 s, writes
 inside the run folder. Blocked before execution: file deletion, subprocess, sockets, HTTP clients, `eval`/`exec`, env/secret reads,
 writes outside `/tmp`. `post_comment` is a dry run: it shows the payload and asks a human; nothing is ever posted. Every action is
-one JSONL line (tool, argument hash, allowed or blocked, reason, seconds). Reporter user names are never shown.
+one jsonl line (tool, argument hash, allowed or blocked, reason, seconds). Reporter user names are never shown.
 
 ## Run it
 
