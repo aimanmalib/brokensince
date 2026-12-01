@@ -129,3 +129,5 @@ code checks. README and site text were written with AI help in the author's voic
 ## License
 
 Apache-2.0
+
+Superlinked has permission to republish this project as an example.
