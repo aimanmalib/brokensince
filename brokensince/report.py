@@ -5,6 +5,7 @@ Every interface string comes from locales/<lang>.json. Every number comes from e
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -108,6 +109,13 @@ def verdict(r: dict, loc: dict) -> str:
 
 # ---------- page shell ----------
 
+CSS_SRC = config.ROOT / "brokensince" / "templates" / "style.css"
+
+
+def css_name() -> str:
+    """Content-hashed stylesheet name: browsers never keep a stale copy, and the copy in site/ is a recognised build output."""
+    return f"style-{hashlib.sha256(CSS_SRC.read_bytes()).hexdigest()[:8]}.css"
+
 def page(loc: dict, title: str, body: str, depth: int, other_href: str) -> str:
     up = "../" * depth
     return f"""<!doctype html>
@@ -117,7 +125,7 @@ def page(loc: dict, title: str, body: str, depth: int, other_href: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{t(loc, 'tagline')}">
-<link rel="stylesheet" href="{up}assets/style.css">
+<link rel="stylesheet" href="{up}assets/{css_name()}">
 </head>
 <body>
 <header class="top"><a class="brand" href="{up}{'' if loc['lang'] == 'en' else 'ms/'}">BrokenSince</a>
@@ -367,11 +375,15 @@ def build(stamp: Path | None = None, out: Path | None = None) -> Path:
     load_live(results)
     releases = versions.releases()
     (out / "assets").mkdir(parents=True, exist_ok=True)
-    shutil.copy(config.ROOT / "brokensince" / "templates" / "style.css", out / "assets" / "style.css")
+    for old in (out / "assets").glob("style*.css"):
+        old.unlink()
+    shutil.copy(CSS_SRC, out / "assets" / css_name())
     for lang in LANGS:
         loc = load_locale(lang)
         root = out if lang == "en" else out / lang
         (root / "case").mkdir(parents=True, exist_ok=True)
+        for old in (root / "case").glob("*.html"):   # pages from an earlier stamp must not outlive their results
+            old.unlink()
         (root / "index.html").write_text(page(loc, loc["site_title"], index(m, results, releases, loc), 0 if lang == "en" else 1,
                                               loc["other_href"]))
         for n, runs in results.items():
