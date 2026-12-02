@@ -74,3 +74,8 @@
   is now per SIE mode (S 0.2, L 0.5 unchanged). The "kind" rule stopped 0/60 real bugs and 2/13 closed issues → kept. Arm B is re-run
   on the frozen set and control as run 4; run 3 (D13 numbers) moves to `eval/results/_superseded/eval-20261130-B-run3` and stays
   listed. Arm A is unchanged (no SIE). Undo: set `sie.options.S.reproducible_min = 0.5`.
+- **D17 (2 Dec 2026)** Arm B run 4 hit the 5-hour limit of the Claude account the SDK used: 4 set and 18 control issues returned
+  "You've hit your 5-hour limit" before any turn and were recorded as `no_report`. Those files moved to
+  `eval/results/_superseded/eval-20261130-B-run4-quota/` and the issues were re-run on another of the owner's accounts
+  (`CLAUDE_CONFIG_DIR`, account rotation decided by the owner, PELAN-KUOTA P4). `evaluate.run` now records nothing and stops when
+  an account limit is hit, so a quota error can never count as an agent answer. Arm A, dev A and dev B had no such errors (checked).
