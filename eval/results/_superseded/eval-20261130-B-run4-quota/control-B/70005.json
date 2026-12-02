@@ -1,0 +1,182 @@
+{
+ "issue": 70005,
+ "url": "https://github.com/pandas-dev/pandas/issues/70005",
+ "title": "BUG: DataFrame[tuple] returns a DataFrame instead of a Series for a unique full-depth key on a MultiIndex with duplicates",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/70005-B-f25d91",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import pandas as pd\n\ncolumns = pd.MultiIndex.from_tuples(\n    [(\"col1a\", \"col1b\"), (\"col2a\", \"col2b\"), (\"col2a\", \"col2b\")]  # duplicated (col2a, col2b)\n)\ndf = pd.DataFrame([[10, 100, 70], [15, 120, 60]], columns=columns)\n\nr = df[(\"col1a\", \"col1b\")]   # key is unique on the MultiIndex\nprint(type(r))",
+    "cols2 = pd.MultiIndex.from_tuples([(\"a\", \"b\"), (\"c\", \"d\"), (\"e\", \"f\")])\ndf2 = pd.DataFrame([[1, 2, 3], [4, 5, 6]], columns=cols2)\ntype(df2[(\"a\", \"b\")])  # pandas.core.series.Series"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": []
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": {
+    "code": "INPUT_TOO_LONG",
+    "message": "GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+   },
+   "chars_used": {
+    "schema": 2330,
+    "labels": 2330
+   },
+   "chars_total": 2330,
+   "usage": {
+    "input_tokens": 0
+   },
+   "entities": []
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.813,
+     "enhancement": 0.039,
+     "usage_question": 0.056,
+     "docs": 0.061,
+     "performance": 0.032
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.501,
+     "needs_file": 0.222,
+     "needs_network": 0.072,
+     "platform_specific": 0.1,
+     "needs_gui": 0.105
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.39
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 69959,
+    "title": "BUG: iloc assignment raises `ValueError: The truth value of a Series is ambiguous` with duplicated MultiIndex columns",
+    "state": "closed",
+    "cosine": 0.719,
+    "rerank": 0.997
+   },
+   {
+    "number": 66616,
+    "title": "DOC: \"10 minutes to pandas\" guide doesn't explain that double brackets return a DataFrame, not a Series",
+    "state": "closed",
+    "cosine": 0.711,
+    "rerank": 0.958
+   },
+   {
+    "number": 69412,
+    "title": "BUG: DataFrame.select with duplicate columns",
+    "state": "closed",
+    "cosine": 0.718,
+    "rerank": 0.956
+   },
+   {
+    "number": 66588,
+    "title": "BUG: DataFrame.stack raises a bare AssertionError when level contains duplicate entries",
+    "state": "closed",
+    "cosine": 0.714,
+    "rerank": 0.852
+   },
+   {
+    "number": 62926,
+    "title": "BUG: indexing a MultiIndex-ed DataFrame (only) with a scalar on a level and a slice on another doesn't drop a level",
+    "state": "open",
+    "cosine": 0.718,
+    "rerank": 0.845
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 69959,
+    "title": "BUG: iloc assignment raises `ValueError: The truth value of a Series is ambiguous` with duplicated MultiIndex columns",
+    "state": "closed",
+    "cosine": 0.719,
+    "rerank": 0.997
+   },
+   {
+    "number": 66616,
+    "title": "DOC: \"10 minutes to pandas\" guide doesn't explain that double brackets return a DataFrame, not a Series",
+    "state": "closed",
+    "cosine": 0.711,
+    "rerank": 0.958
+   },
+   {
+    "number": 69412,
+    "title": "BUG: DataFrame.select with duplicate columns",
+    "state": "closed",
+    "cosine": 0.718,
+    "rerank": 0.956
+   },
+   {
+    "number": 66588,
+    "title": "BUG: DataFrame.stack raises a bare AssertionError when level contains duplicate entries",
+    "state": "closed",
+    "cosine": 0.714,
+    "rerank": 0.852
+   },
+   {
+    "number": 62926,
+    "title": "BUG: indexing a MultiIndex-ed DataFrame (only) with a scalar on a level and a slice on another doesn't drop a level",
+    "state": "open",
+    "cosine": 0.718,
+    "rerank": 0.845
+   }
+  ],
+  "similar_tests": []
+ },
+ "agent": {
+  "error": "ResultError: Claude Code returned an error result: You've hit your 5-hour limit \u00b7 resets 7pm (UTC) (exit code: 1)",
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "seconds": 2.7
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "3.0.6",
+ "verdict": "no_report",
+ "explanation": "",
+ "reply_draft": "",
+ "test_code": "",
+ "duplicate_of": null,
+ "agent_test_runs": [],
+ "seconds": 4.7,
+ "sie_calls": {
+  "calls": 5,
+  "seconds": 1.9,
+  "by_task": {
+   "extract": 2,
+   "decide": 1,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 31,
+  "usd": 0.00031
+ }
+}

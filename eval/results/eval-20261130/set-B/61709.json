@@ -1,0 +1,172 @@
+{
+ "issue": 61709,
+ "url": "https://github.com/pandas-dev/pandas/issues/61709",
+ "title": "BUG: Index[Float64].insert(1, False) casts False to 0",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61709-B-e1c2a7",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "idx = pd.Index(pd.array([1., 2., 3., 4]))\n\n>>> idx.insert(1, False)\nIndex([1.0, 0.0, 2.0, 3.0, 4.0], dtype='Float64')"
+   ],
+   "expected": {
+    "value": "consistent with other behavior",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "array",
+    "show_versions"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 434,
+    "labels": 434
+   },
+   "chars_total": 434,
+   "usage": {
+    "input_tokens": 148,
+    "credits_charged": 3,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "3.000000"
+   },
+   "entities": [
+    {
+     "text": "pd.array",
+     "label": "pandas function or method",
+     "score": 0.515
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.833,
+     "enhancement": 0.052,
+     "usage_question": 0.049,
+     "docs": 0.042,
+     "performance": 0.024
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.503,
+     "needs_file": 0.234,
+     "needs_network": 0.059,
+     "platform_specific": 0.103,
+     "needs_gui": 0.102
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.375
+   },
+   "usage": {
+    "input_tokens": 259,
+    "credits_charged": 8,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "8.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/arrays/floating/test_astype.py",
+    "name": "test_astype_to_boolean_array",
+    "score": 0.594,
+    "source": "def test_astype_to_boolean_array():\n    # astype to BooleanArray\n    arr = pd.array([0.0, 1.0, None], dtype=\"Float64\")\n\n    result = arr.astype(\"boolean\")\n    expected = pd.array([False, True, None], dtype=\"boolean\")\n    tm.assert_extension_array_equal(result, expected)\n    result = arr.astype(pd.BooleanDtype())\n    tm.assert_extension_array_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/arrays/sparse/test_arithmetics.py",
+    "name": "test_bool_same_index",
+    "score": 0.573,
+    "source": "def test_bool_same_index(self, kind, fill_value):\n        # GH 14000\n        # when sp_index are the same\n        values = np.array([True, False, True, True], dtype=np.bool_)\n        rvalues = np.array([True, False, True, True], dtype=np.bool_)\n\n        a = SparseArray(values, kind=kind, dtype=np.bool_, fill_value=fill_value)\n        b = SparseArray(rvalues, kind=kind, dtype=np.bool_, fill_value=fill_value)\n        self._check_logical_ops(a, b, values, rvalues)"
+   },
+   {
+    "file": "pandas/tests/arrays/boolean/test_logical.py",
+    "name": "test_logical_nan_raises",
+    "score": 0.546,
+    "source": "def test_logical_nan_raises(self, all_logical_operators):\n        op_name = all_logical_operators\n        a = pd.array([True, False, None], dtype=\"boolean\")\n        msg = \"Got float instead\"\n\n        with pytest.raises(TypeError, match=msg):\n            getattr(a, op_name)(np.nan)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 9516,
+  "tokens_out": 916,
+  "model": "claude-sonnet-5-5",
+  "seconds": 132.8
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.0": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "2.3.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.3.0, Index[Float64].insert(1, False) returns a Float64 index with 0.0 in place of False. The expected result is an object-dtype index that keeps False as a bool. The test fails with an AssertionError because the dtype is Float64 rather than object.",
+ "reply_draft": "Thanks for the report. I reproduced this on 2.3.0: Index(pd.array([1., 2., 3., 4])).insert(1, False) returns a Float64 index with 0.0 where False was inserted. It should fall back to object dtype and keep the bool, as it does for other dtypes. A failing test is attached.",
+ "test_code": "import pandas as pd\n\ndef test_insert_false_float64():\n    idx = pd.Index(pd.array([1., 2., 3., 4]))\n    result = idx.insert(1, False)\n    assert result.dtype == object\n    assert result[1] is False or (isinstance(result[1], bool) and result[1] == False)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "23773c87dede0073"
+  }
+ ],
+ "seconds": 215.1,
+ "sie_calls": {
+  "calls": 6,
+  "seconds": 4.8,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 49,
+  "usd": 0.00049
+ }
+}

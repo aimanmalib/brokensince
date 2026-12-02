@@ -1,0 +1,263 @@
+{
+ "issue": 64383,
+ "url": "https://github.com/pandas-dev/pandas/issues/64383",
+ "title": "BUG: DataFrame.sort_index does fails with `AssertionError`",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64383-B-7b2596",
+ "fixed_in": "3.0.2",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.13.12",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\ndf = pd.DataFrame({\"a\": [1, 2, 3], \"foo\": [1, 0, 2]}).set_index([\"foo\"], drop=True)\nprint(df.sort_index(level=\"foo\"))  # Works in pandas 2 and 3\n\ndf = pd.DataFrame({\"a\": [1, 2, 3], \"foo\": [0, 1, 2]}).set_index([\"foo\"], drop=True)\nprint(df.sort_index(level=\"foo\"))  # Fails in pandas 3\n\ndf = pd.DataFrame({\"a\": [1, 2, 3]})\ndf.index.names = [\"foo\"]\nprint(df.sort_index(level=\"foo\"))  # Fails in pandas 2 and 3",
+    "a\nfoo   \n0    1\n1    2\n2    3\nTraceback (most recent call last):\n  File \"/tmp/indextest.py\", line 8, in <module>\n    print(df.sort_index(level=\"foo\"))\n          ~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/home/jmu3si/Devel/pandas/pandas/core/frame.py\", line 8394, in sort_index\n    return super().sort_index(\n           ~~~~~~~~~~~~~~~~~~^\n        axis=axis,\n        ^^^^^^^^^^\n    ...<7 lines>...\n        key=key,\n        ^^^^^^^^\n    )\n    ^\n  File \"/home/jmu3si/Devel/pandas/pandas/core/generic.py\", line 5187, in sort_index\n    new_data = self._mgr.take(indexer, axis=baxis, verify=False)\n  File \"/home/jmu3si/Devel/pandas/pandas/core/internals/managers.py\", line 1069, in take\n    return self.reindex_indexer(\n           ~~~~~~~~~~~~~~~~~~~~^\n        new_axis=new_labels,\n        ^^^^^^^^^^^^^^^^^^^^\n    ...<2 lines>...\n        allow_dups=True,\n        ^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/jmu3si/Devel/pandas/pandas/core/internals/managers.py\", line 829, in reindex_indexer\n    assert isinstance(indexer, np.ndarray)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "sort_index"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": {
+    "code": "INPUT_TOO_LONG",
+    "message": "GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+   },
+   "chars_used": {
+    "schema": 1804,
+    "labels": 1804
+   },
+   "chars_total": 1804,
+   "usage": {
+    "input_tokens": 0
+   },
+   "entities": []
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.842,
+     "enhancement": 0.03,
+     "usage_question": 0.054,
+     "docs": 0.047,
+     "performance": 0.028
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.448,
+     "needs_file": 0.235,
+     "needs_network": 0.075,
+     "platform_specific": 0.138,
+     "needs_gui": 0.104
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.39
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62361,
+    "title": "BUG: `sort_index` failing on MultiIndex with label name when key is used",
+    "state": "closed",
+    "cosine": 0.719,
+    "rerank": 0.996
+   },
+   {
+    "number": 63993,
+    "title": "BUG: `DataFrame.reindex` with multiple `columns` and a string `fill_value` raises `AssertionError` with `3.0.0`",
+    "state": "closed",
+    "cosine": 0.718,
+    "rerank": 0.924
+   },
+   {
+    "number": 63187,
+    "title": "BUG: `.loc[:, [*labels]]` inconsistently reorders `MultiIndex`ed `Series` and `DataFrame`s",
+    "state": "open",
+    "cosine": 0.7,
+    "rerank": 0.864
+   },
+   {
+    "number": 61823,
+    "title": "BUG: drop doesn't recognise MultiIndexes",
+    "state": "closed",
+    "cosine": 0.736,
+    "rerank": 0.786
+   },
+   {
+    "number": 62926,
+    "title": "BUG: indexing a MultiIndex-ed DataFrame (only) with a scalar on a level and a slice on another doesn't drop a level",
+    "state": "open",
+    "cosine": 0.71,
+    "rerank": 0.601
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62361,
+    "title": "BUG: `sort_index` failing on MultiIndex with label name when key is used",
+    "state": "closed",
+    "cosine": 0.719,
+    "rerank": 0.996
+   },
+   {
+    "number": 63993,
+    "title": "BUG: `DataFrame.reindex` with multiple `columns` and a string `fill_value` raises `AssertionError` with `3.0.0`",
+    "state": "closed",
+    "cosine": 0.718,
+    "rerank": 0.924
+   },
+   {
+    "number": 63187,
+    "title": "BUG: `.loc[:, [*labels]]` inconsistently reorders `MultiIndex`ed `Series` and `DataFrame`s",
+    "state": "open",
+    "cosine": 0.7,
+    "rerank": 0.864
+   },
+   {
+    "number": 61823,
+    "title": "BUG: drop doesn't recognise MultiIndexes",
+    "state": "closed",
+    "cosine": 0.736,
+    "rerank": 0.786
+   },
+   {
+    "number": 62926,
+    "title": "BUG: indexing a MultiIndex-ed DataFrame (only) with a scalar on a level and a slice on another doesn't drop a level",
+    "state": "open",
+    "cosine": 0.71,
+    "rerank": 0.601
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/frame/methods/test_sort_index.py",
+    "name": "test_sort_index_with_categories",
+    "score": 0.996,
+    "source": "def test_sort_index_with_categories(self, categories):\n        # GH#23452\n        df = DataFrame(\n            {\"foo\": range(len(categories))},\n            index=CategoricalIndex(\n                data=categories, categories=categories, ordered=True\n            ),\n        )\n        df.index = df.index.reorder_categories(df.index.categories[::-1])\n        result = df.sort_index()\n        expected = DataFrame(\n            {\"foo\": reversed(range(len(categories)))},\n            index=CategoricalIndex(\n                data=categories[::-1], categories=categories[::-1], ordered=True\n            ),\n        )\n        tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/frame/methods/test_sort_index.py",
+    "name": "test_sort_index_na_position",
+    "score": 0.992,
+    "source": "def test_sort_index_na_position(self):\n        # GH#51612\n        df = DataFrame([1, 2], index=MultiIndex.from_tuples([(1, 1), (1, pd.NA)]))\n        expected = df.copy()\n        result = df.sort_index(level=[0, 1], na_position=\"last\")\n        tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/frame/methods/test_sort_index.py",
+    "name": "test_sort_index_and_reconstruction",
+    "score": 0.992,
+    "source": "def test_sort_index_and_reconstruction(self):\n        # GH#15622\n        # lexsortedness should be identical\n        # across MultiIndex construction methods\n\n        df = DataFrame([[1, 1], [2, 2]], index=list(\"ab\"))\n        expected = DataFrame(\n            [[1, 1], [2, 2], [1, 1], [2, 2]],\n            index=MultiIndex.from_tuples(\n                [(0.5, \"a\"), (0.5, \"b\"), (0.8, \"a\"), (0.8, \"b\")]\n            ),\n        )\n        assert expected.index._is_lexsorted()\n\n        result = DataFrame(\n            [[1, 1], [2, 2], [1, 1], [2, 2]],\n            index=MultiIndex.from_product([[0.5, 0.8], list(\"ab\")]),\n        )\n        result = result.sort_index()\n        assert result.index.is_monotonic_increasing\n\n        tm.assert_frame_equal(result, expected)\n\n        result = DataFrame(\n            [[1, 1], [2, 2], [1, 1], [2, 2]],\n            index=MultiIndex(\n                levels=[[0.5, 0.8], [\"a\", \"b\"]], codes=[[0, 0, 1, 1], [0, 1, 0, 1]]\n            ),\n        )\n        result = result.sort_index()\n        assert result.index._is_lexsorted()\n\n        tm.assert_frame_equal(result, expected)\n\n        concatted = pd.concat([df, df], keys=[0.8, 0.5])\n        result = concatted.sort_index()\n\n        assert result.index.is_monotonic_increasing\n\n        tm.assert_frame_equal(result, expected)\n\n        # GH#14015\n        df = DataFrame(\n            [[1, 2], [6, 7]],\n            columns=MultiIndex.from_tuples(\n                [(0, \"20160811 12:00:00\"), (0, \"20160809 12:00:00\")],\n                names=[\"l1\", \"Date\"],\n            ),\n        )\n\n        df.columns = df.columns.set_levels(\n            pd.to_datetime(df.columns.levels[1]), level=1\n        )\n        assert not df.columns.is_monotonic_increasing\n        result = df.sort_index(axis=1)\n        assert result.columns.is_monotonic_increasing\n        result = df.sort_index(axis=1, level=1)\n        assert result.columns.is_monotonic_increasing"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 15064,
+  "tokens_out": 1120,
+  "model": "claude-sonnet-5-5",
+  "seconds": 18.7
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.0.2",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.1": "gagal",
+    "2.2.3": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.1",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.1, DataFrame.sort_index(level=\"foo\") on a single-level RangeIndex (already sorted) raises AssertionError at managers.py reindex_indexer (assert isinstance(indexer, np.ndarray)). The indexer is presumably not an ndarray in this path (likely a RangeIndex-derived/non-ndarray object). Not marked as duplicate: the listed earlier issues concern different cases.",
+ "reply_draft": "Thanks for the report! I reproduced this on pandas 3.0.1: sort_index(level=...) on a single-level RangeIndex raises AssertionError in reindex_indexer because the indexer is not an np.ndarray. A minimal test is attached in the report. A fix likely needs to convert the indexer to an ndarray (or short-circuit when the index is already sorted) in the sort_index level path.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_sort_index_level_rangeindex_single_level():\n    df = pd.DataFrame({\"a\": [1, 2, 3], \"foo\": [0, 1, 2]}).set_index([\"foo\"], drop=True)\n    result = df.sort_index(level=\"foo\")\n    tm.assert_frame_equal(result, df)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "c7ca6d460e4f7d2a"
+  }
+ ],
+ "seconds": 83.6,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 3.3,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 73,
+  "usd": 0.00073
+ }
+}

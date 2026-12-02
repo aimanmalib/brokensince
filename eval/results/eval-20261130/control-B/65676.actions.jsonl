@@ -1,0 +1,3 @@
+{"ts": 1796226375.312, "tool": "run_test", "args_sha256": "f861a70ecfd75195", "allowed": true, "reason": "lulus", "seconds": 6.65, "version": "3.0.3", "status": "lulus", "exc_type": null}
+{"ts": 1796226384.595, "tool": "run_test", "args_sha256": "6c2ccdc89c0eecfd", "allowed": true, "reason": "gagal_sepadan", "seconds": 5.68, "version": "3.0.3", "status": "gagal", "exc_type": "AssertionError"}
+{"ts": 1796226391.188, "tool": "write_report", "args_sha256": "f4218ec48f2f3c03", "allowed": true, "reason": "cannot_reproduce", "seconds": 0}

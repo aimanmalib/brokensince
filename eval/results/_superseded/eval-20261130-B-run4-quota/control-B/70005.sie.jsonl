@@ -1,0 +1,5 @@
+{"ts": 1796225613.4980953, "task": "extract", "model": "fastino/gliner2-large-v1", "mode": "S", "ok": true, "seconds": 0.346, "usage": {"input_tokens": 0}}
+{"ts": 1796225613.875797, "task": "extract", "model": "fastino/gliner2-large-v1", "mode": "S", "ok": true, "seconds": 0.377, "usage": {"input_tokens": 0}}
+{"ts": 1796225614.202478, "task": "decide", "model": "fastino/GLiNER2.5-Decide", "mode": "S", "ok": true, "seconds": 0.326, "usage": {"input_tokens": 405, "credits_charged": 12, "rate_book_version": "2026-11-29-production-bootstrap-v63", "credits_charged_decimal": "12.000000"}}
+{"ts": 1796225614.7549646, "task": "encode", "model": "BAAI/bge-m3", "mode": "S", "ok": true, "seconds": 0.515, "usage": {"input_tokens": 233, "credits_charged": 1}}
+{"ts": 1796225615.077103, "task": "score", "model": "Qwen/Qwen3-Reranker-4B", "mode": "S", "ok": true, "seconds": 0.313, "usage": {"input_tokens": 4736, "input_tokens_details": {"content_tokens": 4006}, "credits_charged": 18, "credits_charged_decimal": "18.000000", "rate_book_version": "2026-11-29-production-bootstrap-v63"}}

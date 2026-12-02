@@ -1,0 +1,228 @@
+{
+ "issue": 65778,
+ "url": "https://github.com/pandas-dev/pandas/issues/65778",
+ "title": "BUG: `DataFrame.to_dict(orient=\"index\", into=...)` does not apply `into` to nested mappings",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65778-B-0a3bdb",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.14.4",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "21.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\n\nclass MyDict(dict):\n    pass\n\n\ndf = pd.DataFrame(\n    {\"A\": [1, 2], \n    \"B\": [\"x\", \"y\"]}\n)\n\nout = df.to_dict(\"index\", into=MyDict)\n\nprint(out)\nprint(type(out))\nprint(type(out[0]))\n\nassert isinstance(out, MyDict)\nassert isinstance(out[0], MyDict)  # fails",
+    "class MyDict(dict):\n    pass\n\n\ndf = pd.DataFrame(\n    {\n        \"A\": [1, 2],\n        \"B\": [\"x\", \"y\"],\n    }\n)\n\n\nout = to_dict(df, \"index\", into=MyDict)\n\n\nprint(out)\nprint(type(out))\nprint(type(out[0]))\n\nassert isinstance(out, MyDict)\nassert isinstance(out[0], MyDict)  # success",
+    "result = df.to_dict(orient=\"index\", into=MyDict)\n\ntype(result)\n# <class '__main__.MyDict'>\n\ntype(result[0])\n# <class '__main__.MyDict'>"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": {
+    "value": "AssertionError",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "error_message": {
+    "value": "```",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "api_names": [
+    "itertuples",
+    "to_dict"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": {
+    "code": "INPUT_TOO_LONG",
+    "message": "GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+   },
+   "chars_used": {
+    "schema": 2500,
+    "labels": 2500
+   },
+   "chars_total": 2500,
+   "usage": {
+    "input_tokens": 0
+   },
+   "entities": []
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.831,
+     "enhancement": 0.029,
+     "usage_question": 0.059,
+     "docs": 0.056,
+     "performance": 0.025
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.44,
+     "needs_file": 0.261,
+     "needs_network": 0.075,
+     "platform_specific": 0.12,
+     "needs_gui": 0.105
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.284
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [
+   {
+    "number": 61772,
+    "title": "BUG: Calling dict(df.groupby(...)) raises TypeError: 'str' object is not callable despite valid inputs",
+    "state": "open",
+    "cosine": 0.669,
+    "rerank": 0.211
+   },
+   {
+    "number": 64383,
+    "title": "BUG: DataFrame.sort_index does fails with `AssertionError`",
+    "state": "closed",
+    "cosine": 0.729,
+    "rerank": 0.139
+   },
+   {
+    "number": 62775,
+    "title": "BUG: DataFrame.from_dict() drops empty rows with orient='index', inconsistently with empty columns",
+    "state": "closed",
+    "cosine": 0.725,
+    "rerank": 0.139
+   },
+   {
+    "number": 61823,
+    "title": "BUG: drop doesn't recognise MultiIndexes",
+    "state": "closed",
+    "cosine": 0.679,
+    "rerank": 0.055
+   },
+   {
+    "number": 63899,
+    "title": "BUG: DataFrame derived from Index can mutate the Index",
+    "state": "closed",
+    "cosine": 0.668,
+    "rerank": 0.026
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/frame/methods/test_to_dict.py",
+    "name": "test_to_dict_index_dtypes",
+    "score": 0.998,
+    "source": "def test_to_dict_index_dtypes(self, into, expected):\n        # GH#18580\n        # When using to_dict(orient='index') on a dataframe with int\n        # and float columns only the int columns were cast to float\n\n        df = DataFrame({\"int_col\": [1, 2, 3], \"float_col\": [1.0, 2.0, 3.0]})\n\n        result = df.to_dict(orient=\"index\", into=into)\n        cols = [\"int_col\", \"float_col\"]\n        result = DataFrame.from_dict(result, orient=\"index\")[cols]\n        expected = DataFrame.from_dict(expected, orient=\"index\")[cols]\n        tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/frame/methods/test_to_dict.py",
+    "name": "test_to_dict_index_false",
+    "score": 0.998,
+    "source": "def test_to_dict_index_false(self, orient, expected):\n        # GH#46398\n        df = DataFrame({\"col1\": [1, 2], \"col2\": [3, 4]}, index=[\"row1\", \"row2\"])\n        result = df.to_dict(orient=orient, index=False)\n        tm.assert_dict_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/frame/methods/test_to_dict.py",
+    "name": "test_to_dict_errors",
+    "score": 0.996,
+    "source": "def test_to_dict_errors(self, mapping):\n        # GH#16122\n        df = DataFrame(np.random.default_rng(2).standard_normal((3, 3)))\n        msg = \"|\".join(\n            [\n                \"unsupported type: <class 'list'>\",\n                r\"to_dict\\(\\) only accepts initialized defaultdicts\",\n            ]\n        )\n        with pytest.raises(TypeError, match=msg):\n            df.to_dict(into=mapping)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12576,
+  "tokens_out": 1096,
+  "model": "claude-sonnet-5-5",
+  "seconds": 22.1
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.3": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.3, DataFrame.to_dict(orient=\"index\", into=MyDict) returns a MyDict for the outer mapping, but the nested row mappings are plain dicts. The test fails with AssertionError on the nested isinstance check. This is inconsistent with orient=\"records\", which applies into to each row.",
+ "reply_draft": "Thanks for the report! I reproduced this on 3.0.3: with orient=\"index\", `into` is applied only to the outer mapping, and the inner row mappings are plain dicts. A minimal test is attached. A PR that applies `into` to the nested mappings, with a test and a docstring clarification, would be welcome.",
+ "test_code": "import pandas as pd\n\n\nclass MyDict(dict):\n    pass\n\n\ndef test_to_dict_index_into_nested():\n    df = pd.DataFrame({\"A\": [1, 2], \"B\": [\"x\", \"y\"]})\n    out = df.to_dict(orient=\"index\", into=MyDict)\n    assert isinstance(out, MyDict)\n    assert isinstance(out[0], MyDict)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "d2d76163a812702c"
+  }
+ ],
+ "seconds": 48.4,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 3.8,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 53,
+  "usd": 0.00053
+ }
+}

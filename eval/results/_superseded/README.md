@@ -13,3 +13,7 @@ control-B.
 
 `eval-20261130-B-run3`: the first valid arm B run (0 harness errors; the numbers in D13: proven 24/40, control 14/20). Superseded by
 run 4 after the gate was recalibrated on a separate calibration set (D16). Kept unchanged.
+
+`eval-20261130-B-run4-quota`: issues of arm B run 4 where the Claude Agent SDK returned "You've hit your 5-hour limit" before any
+turn (4 in set-B, 18 in control-B, 2 Dec 23:2x MYT). Not agent results; those issues were re-run on another account of the owner
+(account rotation, PELAN-KUOTA P4) into the same run-4 folders.

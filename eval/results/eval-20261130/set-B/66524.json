@@ -1,0 +1,233 @@
+{
+ "issue": 66524,
+ "url": "https://github.com/pandas-dev/pandas/issues/66524",
+ "title": "BUG: read_csv c engine silently truncates integer and boolean fields at an embedded NUL byte",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66524-B-11f0fb",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import pandas as pd\nfrom io import BytesIO\n\n# integer converter stops at the NUL and accepts the truncated prefix\npd.read_csv(BytesIO(b'a\\n1\\n\"1\\x00xyz\"\\n3\\n'))[\"a\"].tolist()\n# c engine:      [1, 1, 3]                       dtype int64\n# python engine: ['1', '1\\x00xyz', '3']          dtype str\n\n# same for bool\npd.read_csv(BytesIO(b'a\\nTrue\\n\"True\\x00xyz\"\\nFalse\\n'))[\"a\"].tolist()\n# c engine:      [True, True, False]             dtype bool\n# python engine: ['True', 'True\\x00xyz', 'False'] dtype str\n\n# and for the nullable boolean path\npd.read_csv(BytesIO(b'a\\n1\\x00x\\nTrue\\n'), dtype=\"boolean\")[\"a\"].tolist()\n# c engine:      [True, True]\n# python engine: raises ValueError: 1\\x00x cannot be cast to bool"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "read_csv"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": {
+    "code": "INPUT_TOO_LONG",
+    "message": "GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+   },
+   "chars_used": {
+    "schema": 2500,
+    "labels": 2500
+   },
+   "chars_total": 2500,
+   "usage": {
+    "input_tokens": 0
+   },
+   "entities": []
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.816,
+     "enhancement": 0.039,
+     "usage_question": 0.062,
+     "docs": 0.048,
+     "performance": 0.035
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.454,
+     "needs_file": 0.258,
+     "needs_network": 0.074,
+     "platform_specific": 0.126,
+     "needs_gui": 0.087
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.37
+   },
+   "usage": {
+    "input_tokens": 403,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 64655,
+    "title": "BUG: C engine of `read_csv` converts `1 ,` to an integer",
+    "state": "closed",
+    "cosine": 0.774,
+    "rerank": 0.988
+   },
+   {
+    "number": 63599,
+    "title": "ENH: read_csv raises ParserError or hangs on certain malformed inputs",
+    "state": "closed",
+    "cosine": 0.685,
+    "rerank": 0.842
+   },
+   {
+    "number": 66382,
+    "title": "BUG: read_csv(dtype=\"category\") ignores dtype_backend for the c and python engines",
+    "state": "open",
+    "cosine": 0.717,
+    "rerank": 0.818
+   },
+   {
+    "number": 62617,
+    "title": "BUG: incorrect string parsing leads to segfault",
+    "state": "closed",
+    "cosine": 0.684,
+    "rerank": 0.694
+   },
+   {
+    "number": 63167,
+    "title": "BUG: read_csv segmentation fault in version 2.3.3",
+    "state": "closed",
+    "cosine": 0.676,
+    "rerank": 0.612
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 64655,
+    "title": "BUG: C engine of `read_csv` converts `1 ,` to an integer",
+    "state": "closed",
+    "cosine": 0.774,
+    "rerank": 0.988
+   },
+   {
+    "number": 63599,
+    "title": "ENH: read_csv raises ParserError or hangs on certain malformed inputs",
+    "state": "closed",
+    "cosine": 0.685,
+    "rerank": 0.842
+   },
+   {
+    "number": 66382,
+    "title": "BUG: read_csv(dtype=\"category\") ignores dtype_backend for the c and python engines",
+    "state": "open",
+    "cosine": 0.717,
+    "rerank": 0.818
+   },
+   {
+    "number": 62617,
+    "title": "BUG: incorrect string parsing leads to segfault",
+    "state": "closed",
+    "cosine": 0.684,
+    "rerank": 0.694
+   },
+   {
+    "number": 63167,
+    "title": "BUG: read_csv segmentation fault in version 2.3.3",
+    "state": "closed",
+    "cosine": 0.676,
+    "rerank": 0.612
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/io/parser/common/test_read_errors.py",
+    "name": "test_open_file",
+    "score": 0.986,
+    "source": "def test_open_file(all_parsers, temp_file):\n    # GH 39024\n    parser = all_parsers\n\n    msg = \"Could not determine delimiter\"\n    err = csv.Error\n    if parser.engine == \"c\":\n        msg = \"object of type 'NoneType' has no len\"\n        err = TypeError\n    elif parser.engine == \"pyarrow\":\n        msg = \"'utf-8' codec can't decode byte 0xe4\"\n        err = ValueError\n\n    file = Path(temp_file)\n    file.write_bytes(b\"\\xe4\\na\\n1\")\n\n    with tm.assert_produces_warning(None):\n        # should not trigger a ResourceWarning\n        with pytest.raises(err, match=msg):\n            parser.read_csv(file, sep=None, encoding_errors=\"replace\")"
+   },
+   {
+    "file": "pandas/tests/io/parser/common/test_read_errors.py",
+    "name": "test_null_byte_char",
+    "score": 0.983,
+    "source": "def test_null_byte_char(request, all_parsers):\n    # see gh-2741\n    data = \"\\x00,foo\"\n    names = [\"a\", \"b\"]\n    parser = all_parsers\n\n    if parser.engine in [\"c\", \"python\"]:\n        if parser.engine == \"python\":\n            request.applymarker(\n                pytest.mark.xfail(reason=\"This is read as an empty character not null\")\n            )\n        expected = DataFrame([[np.nan, \"foo\"]], columns=names)\n        out = parser.read_csv(StringIO(data), names=names)\n        tm.assert_frame_equal(out, expected)\n    else:\n        if parser.engine == \"pyarrow\":\n            # CSV parse error: Empty CSV file or block: \"\n            # cannot infer number of columns\"\n            pytest.skip(reason=\"https://github.com/apache/arrow/issues/38676\")\n        else:\n            msg = \"NULL byte detected\"\n        with pytest.raises(ParserError, match=msg):\n            parser.read_csv(StringIO(data), names=names)"
+   },
+   {
+    "file": "pandas/tests/io/parser/common/test_file_buffer_url.py",
+    "name": "test_internal_eof_byte",
+    "score": 0.981,
+    "source": "def test_internal_eof_byte(all_parsers):\n    # see gh-5500\n    parser = all_parsers\n    data = \"a,b\\n1\\x1a,2\"\n\n    expected = DataFrame([[\"1\\x1a\", 2]], columns=[\"a\", \"b\"])\n    result = parser.read_csv(StringIO(data))\n    tm.assert_frame_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12514,
+  "tokens_out": 966,
+  "model": "claude-sonnet-5-5",
+  "seconds": 25.7
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.5": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.5 the c engine parses \"1\\x00xyz\" as integer 1, silently dropping the bytes after the NUL. The test fails with an AssertionError: [1, 1, 3] != ['1', '1\\x00xyz', '3']. The python engine keeps the strings. I only tested the integer case; the bool cases in the report were not run. None of the listed earlier issues is the same bug.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.5. The c engine reads \"1\\x00xyz\" as the integer 1 and drops the trailing bytes, while the python engine keeps the values as strings. The cause is probably that the integer converter doesn't check that it consumed the whole token. I only ran the integer case, not the bool cases. A PR that makes the c engine reject the field is welcome.",
+ "test_code": "import pandas as pd\nfrom io import BytesIO\n\n\ndef test_int_nul():\n    s = pd.read_csv(BytesIO(b'a\\n1\\n\"1\\x00xyz\"\\n3\\n'))[\"a\"]\n    assert s.tolist() == ['1', '1\\x00xyz', '3']\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "15b233f35260869e"
+  }
+ ],
+ "seconds": 59.7,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 4.2,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 64,
+  "usd": 0.00064
+ }
+}

@@ -1,0 +1,2 @@
+{"ts": 1796226849.284, "tool": "run_test", "args_sha256": "f9f23139dd775a97", "allowed": true, "reason": "lain", "seconds": 9.29, "version": "3.0.1", "status": "lain", "exc_type": "ModuleNotFoundError"}
+{"ts": 1796226857.044, "tool": "write_report", "args_sha256": "799789ebf6073815", "allowed": true, "reason": "needs_info", "seconds": 0}

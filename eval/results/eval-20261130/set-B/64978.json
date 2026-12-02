@@ -1,0 +1,261 @@
+{
+ "issue": 64978,
+ "url": "https://github.com/pandas-dev/pandas/issues/64978",
+ "title": "BUG: read_parquet fails with tz aware data",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64978-B-8e0bfe",
+ "fixed_in": "3.0.3",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.11.11",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.3.4",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "18.1.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\n# Create datetime ranges\ndate_range_naive = pd.date_range(start='2024-01-01', periods=5, freq='D')\ndate_range_aware = pd.date_range(start='2024-01-01', periods=5, freq='D', tz='Europe/Berlin')\n\n# Create DataFrames\ndf_naive = pd.DataFrame({\n    'value': range(5)\n}, index=date_range_naive)\n\ndf_aware = pd.DataFrame({\n    'value': range(5, 10)\n}, index=date_range_aware)\n\n\ndf_naive.to_parquet('df_naive.parquet')\ndf_aware.to_parquet('df_aware.parquet')\n\n# Read DataFrames back from Parquet files\ndf_naive_read = pd.read_parquet('df_naive.parquet')\ndf_aware_read = pd.read_parquet('df_aware.parquet')"
+   ],
+   "expected": {
+    "value": "Read in dataframe",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "DataFrame",
+    "date_range",
+    "read_parquet"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1179,
+    "labels": 1179
+   },
+   "chars_total": 1179,
+   "usage": {
+    "input_tokens": 375,
+    "credits_charged": 7,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "7.000000"
+   },
+   "entities": [
+    {
+     "text": "read_parquet",
+     "label": "pandas function or method",
+     "score": 0.617
+    },
+    {
+     "text": "pd.date_range",
+     "label": "pandas function or method",
+     "score": 0.569
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.658
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.698
+    },
+    {
+     "text": "pd.read_parquet",
+     "label": "pandas function or method",
+     "score": 0.574
+    },
+    {
+     "text": "pd.read_parquet",
+     "label": "pandas function or method",
+     "score": 0.608
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.79,
+     "enhancement": 0.034,
+     "usage_question": 0.069,
+     "docs": 0.057,
+     "performance": 0.051
+    }
+   },
+   "reproducible_here": {
+    "answer": "needs_file",
+    "probabilities": {
+     "self_contained": 0.339,
+     "needs_file": 0.374,
+     "needs_network": 0.097,
+     "platform_specific": 0.106,
+     "needs_gui": 0.084
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.294
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62100,
+    "title": "BUG: `tz_localize(None)` incorrectly converts timestamps when using `pyarrow` dtypes",
+    "state": "closed",
+    "cosine": 0.675,
+    "rerank": 0.983
+   },
+   {
+    "number": 61926,
+    "title": "BUG: Merge fails on pyarrow datetime columns",
+    "state": "closed",
+    "cosine": 0.687,
+    "rerank": 0.734
+   },
+   {
+    "number": 62936,
+    "title": "BUG: timeseries (tz-aware) .plot() fails if timeseries begin is at edge of DST change-over",
+    "state": "closed",
+    "cosine": 0.752,
+    "rerank": 0.712
+   },
+   {
+    "number": 61993,
+    "title": "BUG: Inconsistent `datetime` dtype based on how the dataframe gets initialized",
+    "state": "closed",
+    "cosine": 0.678,
+    "rerank": 0.558
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62100,
+    "title": "BUG: `tz_localize(None)` incorrectly converts timestamps when using `pyarrow` dtypes",
+    "state": "closed",
+    "cosine": 0.675,
+    "rerank": 0.983
+   },
+   {
+    "number": 61926,
+    "title": "BUG: Merge fails on pyarrow datetime columns",
+    "state": "closed",
+    "cosine": 0.687,
+    "rerank": 0.734
+   },
+   {
+    "number": 62936,
+    "title": "BUG: timeseries (tz-aware) .plot() fails if timeseries begin is at edge of DST change-over",
+    "state": "closed",
+    "cosine": 0.752,
+    "rerank": 0.712
+   },
+   {
+    "number": 61993,
+    "title": "BUG: Inconsistent `datetime` dtype based on how the dataframe gets initialized",
+    "state": "closed",
+    "cosine": 0.678,
+    "rerank": 0.558
+   },
+   {
+    "number": 62601,
+    "title": "BUG: `DataFrame.resample()` fails across DST transitions with `NonExistentTimeError` in timezone-aware data",
+    "state": "closed",
+    "cosine": 0.68,
+    "rerank": 0.416
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/indexes/datetimes/test_date_range.py",
+    "name": "test_date_range_tzaware_endpoints_accept_ambiguous",
+    "score": 0.268,
+    "source": "def test_date_range_tzaware_endpoints_accept_ambiguous(self):\n        # https://github.com/pandas-dev/pandas/issues/52908\n        start = Timestamp(\"1916-08-01\", tz=\"Europe/Oslo\")\n        end = Timestamp(\"1916-12-01\", tz=\"Europe/Oslo\")\n        res = date_range(start, end, freq=\"MS\", ambiguous=True)\n        exp = date_range(\n            \"1916-08-01\", \"1916-12-01\", freq=\"MS\", tz=\"Europe/Oslo\", ambiguous=True\n        )\n        tm.assert_index_equal(res, exp)"
+   },
+   {
+    "file": "pandas/tests/indexes/datetimes/test_date_range.py",
+    "name": "test_hongkong_tz_convert",
+    "score": 0.206,
+    "source": "def test_hongkong_tz_convert(self):\n        # GH#1673 smoke test\n        dr = date_range(\"2012-01-01\", \"2012-01-10\", freq=\"D\", tz=\"Hongkong\")\n\n        # it works!\n        dr.hour"
+   },
+   {
+    "file": "pandas/tests/indexes/datetimes/test_date_range.py",
+    "name": "test_timezone_comparison_bug",
+    "score": 0.152,
+    "source": "def test_timezone_comparison_bug(self):\n        # smoke test\n        start = Timestamp(\"20130220 10:00\", tz=\"US/Eastern\")\n        result = date_range(start, periods=2, tz=\"US/Eastern\")\n        assert len(result) == 2"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13232,
+  "tokens_out": 1226,
+  "model": "claude-sonnet-5-5",
+  "seconds": 18.4
+ },
+ "checks": {},
+ "reported_version": "3.0.2",
+ "verdict": "needs_info",
+ "explanation": "The report needs pyarrow 18.1.0 for parquet I/O. The sandbox has no pyarrow or fastparquet. On pandas 3.0.2 the test fails with ImportError at to_parquet, so the reported AttributeError ('NoneType' object has no attribute 'timezone') was never reached. I could not confirm the bug here.",
+ "reply_draft": "Thanks for the report. I couldn't reproduce this in an environment without pyarrow, so I can't confirm it yet. Could you tell us whether the failure also happens with a fresh pyarrow install, and share the full traceback? A parquet file written by pandas 2.x that fails to load would also help. The AttributeError ('NoneType' object has no attribute 'timezone') looks like it comes from the pyarrow-to-pandas timezone conversion, so the pyarrow version and the pandas and pyarrow timezone handling (pytz vs zoneinfo) may matter.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_read_parquet_tzaware_index(tmp_path):\n    idx = pd.date_range(\"2024-01-01\", periods=5, freq=\"D\", tz=\"Europe/Berlin\")\n    df = pd.DataFrame({\"value\": range(5, 10)}, index=idx)\n    path = tmp_path / \"df_aware.parquet\"\n    df.to_parquet(path)\n    result = pd.read_parquet(path)\n    tm.assert_frame_equal(result, df, check_freq=False)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.2",
+   "status": "lain",
+   "symptom": "lain",
+   "exc_type": "ImportError",
+   "code_sha256": "6571057caa406074"
+  }
+ ],
+ "seconds": 23.0,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 3.4,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 71,
+  "usd": 0.00071
+ }
+}

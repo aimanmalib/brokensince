@@ -1,0 +1,114 @@
+{
+ "issue": 71254,
+ "url": "https://github.com/pandas-dev/pandas/issues/71254",
+ "title": "BUG: Windows fatal exception: access violation in .core.algorithms.safe_sort() with Python 3.15",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/71254-B-751c91",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.6",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.15.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.6",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import numpy as np\nimport pandas as pd\nfrom pandas.core.algorithms import safe_sort\n\nvalues = np.array([\"c\", \"a\", \"b\"])\nresult = safe_sort(values)\nprint(result)\n\nidx = pd.MultiIndex.from_product(\n    [\n        [\"foo1\", \"foo2\", \"foo3\", \"bar4\", \"bar5\", \"bar6\"],\n        [2000, 2010, 2020, 2030, 2040, 2050],\n    ],\n    names=[\"t\", \"y\"],\n)\nprint(idx)",
+    "['a' 'b' 'c']\nMultiIndex([('foo1', 2000),\n            ...\n            ('bar6', 2050)],\n           names=['t', 'y'])"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "set_index",
+    "show_versions"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": {
+    "code": "INPUT_TOO_LONG",
+    "message": "GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+   },
+   "chars_used": {
+    "schema": 2349,
+    "labels": 2349
+   },
+   "chars_total": 2349,
+   "usage": {
+    "input_tokens": 0
+   },
+   "entities": []
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.891,
+     "enhancement": 0.013,
+     "usage_question": 0.026,
+     "docs": 0.054,
+     "performance": 0.017
+    }
+   },
+   "reproducible_here": {
+    "answer": "platform_specific",
+    "probabilities": {
+     "self_contained": 0.136,
+     "needs_file": 0.052,
+     "needs_network": 0.027,
+     "platform_specific": 0.757,
+     "needs_gui": 0.028
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.137
+   },
+   "usage": {
+    "input_tokens": 387,
+    "credits_charged": 11,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "gate": {
+   "go": false,
+   "reason": "SIE Decide: example looks 'platform_specific' (self_contained p=0.14); ask for what is missing"
+  }
+ },
+ "agent": null,
+ "checks": {},
+ "verdict": "needs_info",
+ "explanation": "SIE Decide: example looks 'platform_specific' (self_contained p=0.14); ask for what is missing",
+ "stopped_before_frontier": true,
+ "seconds": 1.5,
+ "sie_calls": {
+  "calls": 3,
+  "seconds": 1.5,
+  "by_task": {
+   "extract": 2,
+   "decide": 1
+  },
+  "failed": 0,
+  "credits": 11,
+  "usd": 0.00011
+ }
+}

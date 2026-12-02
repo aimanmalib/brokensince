@@ -1,0 +1,2 @@
+{"ts": 1796224376.148, "tool": "run_test", "args_sha256": "0ed617e19abdcbbf", "allowed": true, "reason": "lain", "seconds": 4.9, "version": "3.0.2", "status": "lain", "exc_type": "ImportError"}
+{"ts": 1796224380.982, "tool": "write_report", "args_sha256": "799789ebf6073815", "allowed": true, "reason": "needs_info", "seconds": 0}

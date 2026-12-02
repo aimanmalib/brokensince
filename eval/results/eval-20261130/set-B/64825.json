@@ -1,0 +1,270 @@
+{
+ "issue": 64825,
+ "url": "https://github.com/pandas-dev/pandas/issues/64825",
+ "title": "BUG: concatenating Series with overlapping Interval names fails",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64825-B-b2e0eb",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.14.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\nvalue_index = pd.IntervalIndex.from_tuples([(0.0, 1.0), (1.0, 2.0)], name=\"foo\")\nlevel_index = pd.IntervalIndex.from_tuples([(0.0, 10.0), (0.0, 20.0)], name=\"bar\")\n\nvalues = [\n    pd.Series([1.0, 3.0], name=pd.Interval(0.0, 10.0), index=value_index),\n    pd.Series([5.0, 7.0], name=pd.Interval(0.0, 20.0), index=value_index),\n]\n\nresult = pd.concat(values, keys=level_index, levels=[level_index], names=[\"bar\"])\n\nexpected = pd.Series(\n    [1.0, 3.0, 5.0, 7.0], index=pd.MultiIndex.from_product([level_index, value_index])\n)\n\npd.testing.assert_series_equal(result, expected)"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "Series",
+    "concat"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1490,
+    "labels": 1490
+   },
+   "chars_total": 1490,
+   "usage": {
+    "input_tokens": 506,
+    "credits_charged": 10,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "10.000000"
+   },
+   "entities": [
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.581
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.646
+    },
+    {
+     "text": "pd.concat",
+     "label": "pandas function or method",
+     "score": 0.609
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.647
+    },
+    {
+     "text": "pd.concat",
+     "label": "pandas function or method",
+     "score": 0.598
+    },
+    {
+     "text": "InvalidIndexError",
+     "label": "exception name",
+     "score": 0.956
+    },
+    {
+     "text": "InvalidIndexError",
+     "label": "exception name",
+     "score": 0.965
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.854,
+     "enhancement": 0.028,
+     "usage_question": 0.052,
+     "docs": 0.041,
+     "performance": 0.025
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.49,
+     "needs_file": 0.236,
+     "needs_network": 0.063,
+     "platform_specific": 0.103,
+     "needs_gui": 0.109
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.246
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62004,
+    "title": "BUG: `IntervalArray.overlaps()` documents that it accepts another `IntervalArray`, but it is not implemented",
+    "state": "closed",
+    "cosine": 0.715,
+    "rerank": 0.985
+   },
+   {
+    "number": 62059,
+    "title": "BUG: Inconsistent behavior of `MultiIndex.union` depending on duplicates and names",
+    "state": "closed",
+    "cosine": 0.714,
+    "rerank": 0.969
+   },
+   {
+    "number": 62903,
+    "title": "BUG: `pd.concat()` produces invalid index when inputs have `Int64Dtype` index with `NA`s",
+    "state": "open",
+    "cosine": 0.707,
+    "rerank": 0.548
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62004,
+    "title": "BUG: `IntervalArray.overlaps()` documents that it accepts another `IntervalArray`, but it is not implemented",
+    "state": "closed",
+    "cosine": 0.715,
+    "rerank": 0.985
+   },
+   {
+    "number": 62059,
+    "title": "BUG: Inconsistent behavior of `MultiIndex.union` depending on duplicates and names",
+    "state": "closed",
+    "cosine": 0.714,
+    "rerank": 0.969
+   },
+   {
+    "number": 62903,
+    "title": "BUG: `pd.concat()` produces invalid index when inputs have `Int64Dtype` index with `NA`s",
+    "state": "open",
+    "cosine": 0.707,
+    "rerank": 0.548
+   },
+   {
+    "number": 61831,
+    "title": "BUG: Intersection of Pandas Index Object is not working properly",
+    "state": "closed",
+    "cosine": 0.682,
+    "rerank": 0.46
+   },
+   {
+    "number": 61928,
+    "title": "indexing with a `Categorical` of `Interval`s is inefficient",
+    "state": "closed",
+    "cosine": 0.704,
+    "rerank": 0.2
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/reshape/concat/test_concat.py",
+    "name": "test_concat_bug_2972",
+    "score": 1.0,
+    "source": "def test_concat_bug_2972(self):\n        ts0 = Series(np.zeros(5))\n        ts1 = Series(np.ones(5))\n        ts0.name = ts1.name = \"same name\"\n        result = concat([ts0, ts1], axis=1)\n\n        expected = DataFrame({0: ts0, 1: ts1})\n        expected.columns = [\"same name\", \"same name\"]\n        tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/reshape/concat/test_series.py",
+    "name": "test_concat_series_axis1_same_names_ignore_index",
+    "score": 0.995,
+    "source": "def test_concat_series_axis1_same_names_ignore_index(self):\n        dates = date_range(\"01-Jan-2013\", \"01-Jan-2014\", freq=\"MS\")[0:-1]\n        s1 = Series(\n            np.random.default_rng(2).standard_normal(len(dates)),\n            index=dates,\n            name=\"value\",\n        )\n        s2 = Series(\n            np.random.default_rng(2).standard_normal(len(dates)),\n            index=dates,\n            name=\"value\",\n        )\n\n        result = concat([s1, s2], axis=1, ignore_index=True)\n        expected = Index(range(2))\n\n        tm.assert_index_equal(result.columns, expected, exact=True)"
+   },
+   {
+    "file": "pandas/tests/reshape/concat/test_append.py",
+    "name": "test_append_overlap_raises",
+    "score": 0.994,
+    "source": "def test_append_overlap_raises(self, float_frame):\n        msg = \"Indexes have overlapping values\"\n        with pytest.raises(ValueError, match=msg):\n            concat([float_frame, float_frame], verify_integrity=True)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 21560,
+  "tokens_out": 2434,
+  "model": "claude-sonnet-5-5",
+  "seconds": 36.9
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "InvalidIndexError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": false
+ },
+ "reported_version": "3.0.1",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.1 the reporter's snippet raises InvalidIndexError (\"cannot handle overlapping indices; use IntervalIndex.get_indexer_non_unique\") from level.get_indexer(hlevel_index) in _make_concat_multiindex (concat.py:975). This is the same exception and location as in the report. Caveat: run_test labelled the symptom \"gagal_lain\" rather than \"gagal_sepadan\" on two runs (full test and a bare concat call), even though the exception type and message match the report. I could not determine why. Also, the final assert_series_equal might still fail on index names after a fix, since the expected MultiIndex has names [\"bar\",\"foo\"] and the result may differ. That would need checking once the fix exists.",
+ "reply_draft": "Thanks for the report and for working on a fix. I reproduced this on pandas 3.0.1: pd.concat with keys/levels given as an overlapping IntervalIndex raises InvalidIndexError from level.get_indexer in _make_concat_multiindex. Using get_indexer_non_unique or an equivalent path for non-unique levels there looks like the right direction. Please include a regression test in pandas/tests/reshape/concat when you open the PR.",
+ "test_code": "import pandas as pd\n\n\ndef test_concat_interval_levels():\n    value_index = pd.IntervalIndex.from_tuples([(0.0, 1.0), (1.0, 2.0)], name=\"foo\")\n    level_index = pd.IntervalIndex.from_tuples([(0.0, 10.0), (0.0, 20.0)], name=\"bar\")\n    values = [\n        pd.Series([1.0, 3.0], name=pd.Interval(0.0, 10.0), index=value_index),\n        pd.Series([5.0, 7.0], name=pd.Interval(0.0, 20.0), index=value_index),\n    ]\n    result = pd.concat(values, keys=level_index, levels=[level_index], names=[\"bar\"])\n    expected = pd.Series(\n        [1.0, 3.0, 5.0, 7.0], index=pd.MultiIndex.from_product([level_index, value_index])\n    )\n    pd.testing.assert_series_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "InvalidIndexError",
+   "code_sha256": "d772acc06c798193"
+  },
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "InvalidIndexError",
+   "code_sha256": "0002239c51ebcfe3"
+  }
+ ],
+ "seconds": 53.3,
+ "sie_calls": {
+  "calls": 8,
+  "seconds": 6.2,
+  "by_task": {
+   "extract": 2,
+   "decide": 3,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 97,
+  "usd": 0.00097
+ }
+}

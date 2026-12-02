@@ -1,0 +1,260 @@
+{
+ "issue": 62200,
+ "url": "https://github.com/pandas-dev/pandas/issues/62200",
+ "title": "BUG: Behavior change in pandas 3.x with `Series.resample` and `closed=\"right\", how=\"right\"`",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/62200-B-c79937",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.0.dev0+2339.g1af0a95e94",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.8",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.0.dev0+git20250808.622f874",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "21.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Darwin",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\nimport pandas.testing\n\nindex = pd.date_range(\"1-1-2000\", \"2-15-2000\", freq=\"h\").union(pd.date_range(\"4-15-2000\", \"5-15-2000\", freq=\"h\"))\ns = pd.Series(range(len(index)), index=index)\nleft = s.resample(\"D\", label=\"right\", closed=\"right\").count()\nright = s.resample(\"24h\", label=\"right\", closed=\"right\").count()\n\npandas.testing.assert_series_equal(left, right)",
+    "AssertionError: Series are different\n\nSeries length are different\n[left]:  137, DatetimeIndex(['2000-01-01', '2000-01-02', '2000-01-03', '2000-01-04',\n               '2000-01-05', '2000-01-06', '2000-01-07', '2000-01-08',\n               '2000-01-09', '2000-01-10',\n               ...\n               '2000-05-07', '2000-05-08', '2000-05-09', '2000-05-10',\n               '2000-05-11', '2000-05-12', '2000-05-13', '2000-05-14',\n               '2000-05-15', '2000-05-16'],\n              dtype='datetime64[ns]', length=137, freq='D')\n[right]: 136, DatetimeIndex(['2000-01-01', '2000-01-02', '2000-01-03', '2000-01-04',\n               '2000-01-05', '2000-01-06', '2000-01-07', '2000-01-08',\n               '2000-01-09', '2000-01-10',\n               ...\n               '2000-05-06', '2000-05-07', '2000-05-08', '2000-05-09',\n               '2000-05-10', '2000-05-11', '2000-05-12', '2000-05-13',\n               '2000-05-14', '2000-05-15'],\n              dtype='datetime64[ns]', length=136, freq='24h')"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": {
+    "value": "AssertionError",
+    "source": "sie",
+    "confidence": 0.914
+   },
+   "error_message": {
+    "value": "Series are different",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "api_names": [
+    "Series",
+    "date_range",
+    "resample"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1000,
+    "labels": 1000
+   },
+   "chars_total": 2012,
+   "usage": {
+    "input_tokens": 386,
+    "credits_charged": 8,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "8.000000"
+   },
+   "entities": [
+    {
+     "text": "Series.resample",
+     "label": "pandas function or method",
+     "score": 0.821
+    },
+    {
+     "text": "pd.date_range",
+     "label": "pandas function or method",
+     "score": 0.554
+    },
+    {
+     "text": "pd.date_range",
+     "label": "pandas function or method",
+     "score": 0.646
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.605
+    },
+    {
+     "text": "AssertionError",
+     "label": "exception name",
+     "score": 0.914
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.833,
+     "enhancement": 0.066,
+     "usage_question": 0.048,
+     "docs": 0.032,
+     "performance": 0.021
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.436,
+     "needs_file": 0.218,
+     "needs_network": 0.068,
+     "platform_specific": 0.181,
+     "needs_gui": 0.097
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.315
+   },
+   "usage": {
+    "input_tokens": 404,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 61922,
+    "title": "BUG: `date_range` gives different output ends for fixed `end` and varying `start` when `freq=\"B\"`",
+    "state": "closed",
+    "cosine": 0.637,
+    "rerank": 0.552
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 61922,
+    "title": "BUG: `date_range` gives different output ends for fixed `end` and varying `start` when `freq=\"B\"`",
+    "state": "closed",
+    "cosine": 0.637,
+    "rerank": 0.552
+   },
+   {
+    "number": 62094,
+    "title": "BUG: In main, TimedeltaIndex.shift() requires freq in the index, but it may not be available because it was computed",
+    "state": "closed",
+    "cosine": 0.685,
+    "rerank": 0.161
+   },
+   {
+    "number": 62008,
+    "title": "BUG: `assert_series_equal` broken with `check_category_order=False` for arrays with null values",
+    "state": "closed",
+    "cosine": 0.649,
+    "rerank": 0.105
+   },
+   {
+    "number": 62059,
+    "title": "BUG: Inconsistent behavior of `MultiIndex.union` depending on duplicates and names",
+    "state": "closed",
+    "cosine": 0.658,
+    "rerank": 0.082
+   },
+   {
+    "number": 61935,
+    "title": "BUG: `assert_index_equal(CategoricalIndex, CategoricalIndex, check_categorical=True, exact=False)` raises TypeError instead of AssertionError",
+    "state": "closed",
+    "cosine": 0.672,
+    "rerank": 0.061
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/resample/test_timedelta.py",
+    "name": "test_resample_closed_right",
+    "score": 1.0,
+    "source": "def test_resample_closed_right():\n    # GH#45414\n    idx = pd.Index([pd.Timedelta(seconds=120 + i * 30) for i in range(10)])\n    ser = Series(range(10), index=idx)\n    result = ser.resample(\"min\", closed=\"right\", label=\"right\").sum()\n    expected = Series(\n        [0, 3, 7, 11, 15, 9],\n        index=pd.TimedeltaIndex(\n            [pd.Timedelta(seconds=120 + i * 60) for i in range(6)], freq=\"min\"\n        ),\n    )\n    tm.assert_series_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/resample/test_datetime_index.py",
+    "name": "test_resample_b_55282",
+    "score": 0.999,
+    "source": "def test_resample_b_55282(unit):\n    # https://github.com/pandas-dev/pandas/issues/55282\n    dti = date_range(\"2023-09-26\", periods=6, freq=\"12h\", unit=unit)\n    ser = Series([1, 2, 3, 4, 5, 6], index=dti)\n    result = ser.resample(\"B\", closed=\"right\", label=\"right\").mean()\n\n    exp_dti = DatetimeIndex(\n        [\n            datetime(2023, 9, 26),\n            datetime(2023, 9, 27),\n            datetime(2023, 9, 28),\n            datetime(2023, 9, 29),\n        ],\n        freq=\"B\",\n    ).as_unit(unit)\n    expected = Series(\n        [1.0, 2.5, 4.5, 6.0],\n        index=exp_dti,\n    )\n    tm.assert_series_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/resample/test_datetime_index.py",
+    "name": "test_resample_basic",
+    "score": 0.999,
+    "source": "def test_resample_basic(closed, expected, unit):\n    index = date_range(\"1/1/2000 00:00:00\", \"1/1/2000 00:13:00\", freq=\"Min\")\n    s = Series(range(len(index)), index=index)\n    s.index.name = \"index\"\n    s.index = s.index.as_unit(unit)\n    expected = expected(s)\n    expected.index = expected.index.as_unit(unit)\n    result = s.resample(\"5min\", closed=closed, label=\"right\").mean()\n    tm.assert_series_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 20589,
+  "tokens_out": 1907,
+  "model": "claude-sonnet-5-5",
+  "seconds": 67.4
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.2",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": false
+ },
+ "reported_version": "2.3.2",
+ "verdict": "reproduced",
+ "explanation": "The test passes on 2.3.2 and fails on pandas 3.0.0 with \"AssertionError: Series are different\" (length 137 vs 136). The reporter's own version is 3.0.0.dev, so this matches the report, and 2.3.2 is the last good release. The prompt asked me to test 2.3.2, where it can't fail. With closed='right', label='right', resampling with \"D\" now yields one extra trailing bin (2000-05-16) compared with \"24h\". The two frequencies gave the same result before. #61922 is a date_range 'B' issue and not the same bug, so I did not mark this as a duplicate.",
+ "reply_draft": "Thanks for the report. I can reproduce this. The test passes on 2.3.2 and fails on 3.0.0. `resample(\"D\", closed=\"right\", label=\"right\")` returns 137 bins, but `resample(\"24h\", ...)` returns 136. The \"D\" result has an extra trailing bin (2000-05-16). The two should give the same result, as they did in 2.3.2. This looks like a regression in the bin edge computation for the Day frequency in 3.x. Marking it as a bug for a maintainer to look at.",
+ "test_code": "import pandas as pd\nimport pandas.testing\n\n\ndef test_resample_D_vs_24h_closed_right():\n    index = pd.date_range(\"1-1-2000\", \"2-15-2000\", freq=\"h\").union(\n        pd.date_range(\"4-15-2000\", \"5-15-2000\", freq=\"h\")\n    )\n    s = pd.Series(range(len(index)), index=index)\n    left = s.resample(\"D\", label=\"right\", closed=\"right\").count()\n    right = s.resample(\"24h\", label=\"right\", closed=\"right\").count()\n    pandas.testing.assert_series_equal(left, right, check_freq=False)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.2",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "4a0d14b5906c661c"
+  },
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "4a0d14b5906c661c"
+  }
+ ],
+ "seconds": 92.3,
+ "sie_calls": {
+  "calls": 10,
+  "seconds": 6.7,
+  "by_task": {
+   "extract": 4,
+   "decide": 3,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 2,
+  "credits": 101,
+  "usd": 0.00101
+ }
+}

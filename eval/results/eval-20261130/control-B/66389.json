@@ -1,0 +1,99 @@
+{
+ "issue": 66389,
+ "url": "https://github.com/pandas-dev/pandas/issues/66389",
+ "title": "ENH: Support `tz_convert` on naive timestamps when naive tz specified",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66389-B-5f9a94",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "def my_function(df: pd.Dataframe, time: pd.Timestamp) -> pd.Dataframe:\n    if time.tzinfo is None:\n        time = time.tz_localize(\"UTC\")\n    else:\n        time = time.tz_convert(\"UTC\")\n    ...\n    return df.assign(time=time)",
+    "time = time.tz_localize(\"UTC\") if time.tz is None else time.tz_convert(\"UTC\")",
+    "def _ensure_utc(time: pd.Timestamp) -> pd.Timestamp:\n    return (\n        time.tz_localize(\"UTC\")\n        if time.tz is None\n        else time.tz_convert(\"UTC\")\n    )",
+    "time = time.tz_convert(\"UTC\", naive_tz=\"UTC\")"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "assign"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": {
+    "code": "INPUT_TOO_LONG",
+    "message": "GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+   },
+   "chars_used": {
+    "schema": 2500,
+    "labels": 2500
+   },
+   "chars_total": 2500,
+   "usage": {
+    "input_tokens": 0
+   },
+   "entities": []
+  },
+  "decision": {
+   "kind": {
+    "answer": "enhancement",
+    "probabilities": {
+     "bug": 0.082,
+     "enhancement": 0.809,
+     "usage_question": 0.053,
+     "docs": 0.037,
+     "performance": 0.02
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.562,
+     "needs_file": 0.202,
+     "needs_network": 0.062,
+     "platform_specific": 0.088,
+     "needs_gui": 0.085
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.205
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": false,
+   "reason": "SIE Decide classifies this as 'enhancement', not a reproducible bug"
+  }
+ },
+ "agent": null,
+ "checks": {},
+ "verdict": "needs_info",
+ "explanation": "SIE Decide classifies this as 'enhancement', not a reproducible bug",
+ "stopped_before_frontier": true,
+ "seconds": 1.2,
+ "sie_calls": {
+  "calls": 3,
+  "seconds": 1.2,
+  "by_task": {
+   "extract": 2,
+   "decide": 1
+  },
+  "failed": 0,
+  "credits": 12,
+  "usd": 0.00012
+ }
+}

@@ -1,0 +1,267 @@
+{
+ "issue": 71743,
+ "url": "https://github.com/pandas-dev/pandas/issues/71743",
+ "title": "BUG: astype to a pyarrow timestamp type overwrites NaT in the original data",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/71743-B-5d1ae1",
+ "fixed_in": "3.1.1",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.1.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.14.5",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.5.4",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "26.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import numpy as np\nimport pandas as pd\n\ndf = pd.DataFrame({\"a\": np.array([\"2020-01-01\", \"NaT\"], dtype=\"M8[us]\")})\ndf.convert_dtypes(dtype_backend=\"pyarrow\")\nprint(df)  # row 1 is now 1970-01-01 instead of NaT"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "convert_dtypes"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1555,
+    "labels": 1555
+   },
+   "chars_total": 1555,
+   "usage": {
+    "input_tokens": 484,
+    "credits_charged": 9,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "9.000000"
+   },
+   "entities": []
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.861,
+     "enhancement": 0.046,
+     "usage_question": 0.03,
+     "docs": 0.04,
+     "performance": 0.024
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.528,
+     "needs_file": 0.218,
+     "needs_network": 0.074,
+     "platform_specific": 0.099,
+     "needs_gui": 0.082
+    }
+   },
+   "is_regression": {
+    "answer": true,
+    "p_yes": 0.681
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 65308,
+    "title": "BUG: pyarrow engine timestamp conversion fails when doing pd.read_csv",
+    "state": "closed",
+    "cosine": 0.705,
+    "rerank": 0.994
+   },
+   {
+    "number": 63518,
+    "title": "BUG: pd.Grouper converts PyArrow timestamp to numpy datetime64",
+    "state": "closed",
+    "cosine": 0.698,
+    "rerank": 0.992
+   },
+   {
+    "number": 63420,
+    "title": "BUG: Failing to set list of `pd.NaT` on column of dataframe of type datetime64[us]",
+    "state": "closed",
+    "cosine": 0.749,
+    "rerank": 0.989
+   },
+   {
+    "number": 61775,
+    "title": "API/BUG: different constructor behavior for numpy vs pyarrow dt64tzs",
+    "state": "closed",
+    "cosine": 0.747,
+    "rerank": 0.965
+   },
+   {
+    "number": 61926,
+    "title": "BUG: Merge fails on pyarrow datetime columns",
+    "state": "closed",
+    "cosine": 0.708,
+    "rerank": 0.959
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 65308,
+    "title": "BUG: pyarrow engine timestamp conversion fails when doing pd.read_csv",
+    "state": "closed",
+    "cosine": 0.705,
+    "rerank": 0.994
+   },
+   {
+    "number": 63518,
+    "title": "BUG: pd.Grouper converts PyArrow timestamp to numpy datetime64",
+    "state": "closed",
+    "cosine": 0.698,
+    "rerank": 0.992
+   },
+   {
+    "number": 63420,
+    "title": "BUG: Failing to set list of `pd.NaT` on column of dataframe of type datetime64[us]",
+    "state": "closed",
+    "cosine": 0.749,
+    "rerank": 0.989
+   },
+   {
+    "number": 61775,
+    "title": "API/BUG: different constructor behavior for numpy vs pyarrow dt64tzs",
+    "state": "closed",
+    "cosine": 0.747,
+    "rerank": 0.965
+   },
+   {
+    "number": 61926,
+    "title": "BUG: Merge fails on pyarrow datetime columns",
+    "state": "closed",
+    "cosine": 0.708,
+    "rerank": 0.959
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/frame/methods/test_convert_dtypes.py",
+    "name": "test_convert_dtypes_pyarrow_timestamp",
+    "score": 0.999,
+    "source": "def test_convert_dtypes_pyarrow_timestamp(self):\n        # GH 54191\n        pytest.importorskip(\"pyarrow\")\n        ser = pd.Series(pd.date_range(\"2020-01-01\", \"2020-01-02\", freq=\"1min\"))\n        expected = ser.astype(\"timestamp[ms][pyarrow]\")\n        result = expected.convert_dtypes(dtype_backend=\"pyarrow\")\n        tm.assert_series_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/series/methods/test_convert_dtypes.py",
+    "name": "test_convert_dtype_pyarrow_timezone_preserve",
+    "score": 0.999,
+    "source": "def test_convert_dtype_pyarrow_timezone_preserve(self):\n        # GH 60237\n        pytest.importorskip(\"pyarrow\")\n        ser = pd.Series(\n            pd.to_datetime(range(5), utc=True, unit=\"h\"),\n            dtype=\"timestamp[ns, tz=UTC][pyarrow]\",\n        )\n        result = ser.convert_dtypes(dtype_backend=\"pyarrow\")\n        expected = ser.copy()\n        tm.assert_series_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/frame/methods/test_convert_dtypes.py",
+    "name": "test_convert_dtype_pyarrow_timezone_preserve",
+    "score": 0.998,
+    "source": "def test_convert_dtype_pyarrow_timezone_preserve(self):\n        # GH 60237\n        pytest.importorskip(\"pyarrow\")\n        df = pd.DataFrame(\n            {\n                \"timestamps\": pd.Series(\n                    pd.to_datetime(range(5), utc=True, unit=\"h\"),\n                    dtype=\"timestamp[ns, tz=UTC][pyarrow]\",\n                )\n            }\n        )\n        result = df.convert_dtypes(dtype_backend=\"pyarrow\")\n        expected = df.copy()\n        tm.assert_frame_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12544,
+  "tokens_out": 1368,
+  "model": "claude-sonnet-5-5",
+  "seconds": 20.9
+ },
+ "checks": {
+  "reported": {
+   "version": "3.1.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.1",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.1.0": "gagal",
+    "2.2.3": "lulus",
+    "3.0.0": "gagal",
+    "2.3.1": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus"
+   }
+  }
+ },
+ "reported_version": "3.1.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.1.0 with pyarrow, calling convert_dtypes(dtype_backend=\"pyarrow\") on a datetime64[us] column containing NaT overwrites the NaT in the original DataFrame (it becomes the epoch). The test fails with an AssertionError: isna() gives [False, False] instead of [False, True]. This matches the reported cause, which is an in-place write to a zero-copy view in ArrowExtensionArray._box_pa_array. I did not check the astype path separately: the test file also had an astype test, but the run stopped after the first failure.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.1.0 with pyarrow. After df.convert_dtypes(dtype_backend=\"pyarrow\") on a datetime64[us] column, the NaT in the original df is replaced by 1970-01-01. This is consistent with the in-place `value_i8[dta_mask] = 0` on a view of the caller's data in ArrowExtensionArray._box_pa_array. A fix would copy the i8 data before masking, or avoid the write. A regression test is attached.",
+ "test_code": "import numpy as np\nimport pandas as pd\nimport pytest\n\npytest.importorskip(\"pyarrow\")\n\n\ndef test_convert_dtypes_pyarrow_keeps_nat_in_original():\n    df = pd.DataFrame({\"a\": np.array([\"2020-01-01\", \"NaT\"], dtype=\"M8[us]\")})\n    df.convert_dtypes(dtype_backend=\"pyarrow\")\n    assert df[\"a\"].isna().tolist() == [False, True]\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.1.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "950c7d1c22aa5b61"
+  }
+ ],
+ "seconds": 111.0,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 3.2,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 73,
+  "usd": 0.00073
+ }
+}

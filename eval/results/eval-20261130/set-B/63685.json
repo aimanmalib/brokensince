@@ -1,0 +1,210 @@
+{
+ "issue": 63685,
+ "url": "https://github.com/pandas-dev/pandas/issues/63685",
+ "title": "BUG: data races when simultaneously reading data frames in multiple threads",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/63685-B-8d319b",
+ "fixed_in": "3.0.1",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.0.dev0+2809.g944c527c0a",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.14.2+",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.5.0.dev0+git20260113.60057c0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "22.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Darwin",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import threading\n\nfrom concurrent.futures import ThreadPoolExecutor\nfrom io import StringIO\nfrom textwrap import dedent\n\nimport numpy as np\n\nfrom pandas import read_csv\n\n# From statsmodels.datasets.longley\nlongley_csv = StringIO(\n    dedent(\n        \"\"\"\"Obs\",\"GNPDEFL\",\"GNP\",\"UNEMP\",\"ARMED\",\"POP\",\"YEAR\"\n        1,83,234289,2356,1590,107608,1947\n        2,88.5,259426,2325,1456,108632,1948\n        3,88.2,258054,3682,1616,109773,1949\n        4,89.5,284599,3351,1650,110929,1950\n        5,96.2,328975,2099,3099,112075,1951\n        6,98.1,346999,1932,3594,113270,1952\n        7,99,365385,1870,3547,115094,1953\n        8,100,363112,3578,3350,116219,1954\n        9,101.2,397469,2904,3048,117388,1955\n        10,104.6,419180,2822,2857,118734,1956\n        11,108.4,442769,2936,2798,120445,1957\n        12,110.8,444546,4681,2637,121950,1958\n        13,112.6,482704,3813,2552,123366,1959\n        14,114.2,502601,3931,2514,125368,1960\n        15,115.7,518173,4806,2572,127852,1961\n        16,116.9,554894,4007,2827,130081,1962\n        \"\"\"\n    )\n)\n\ndata = read_csv(longley_csv).iloc[:, [1, 2, 3, 4, 5, 6]].astype(float)\n\nn_threads = 4\nb = threading.Barrier(n_threads)\n\n\ndef closure():\n    b.wait()\n    np.testing.assert_array_equal(data, data)\n\nwith ThreadPoolExecutor(max_workers=n_threads) as tpe:\n    futures = [tpe.submit(closure) for _ in range(n_threads)]\n    [f.result() for f in futures]"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": []
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": {
+    "code": "INPUT_TOO_LONG",
+    "message": "GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+   },
+   "chars_used": {
+    "schema": 2500,
+    "labels": 2500
+   },
+   "chars_total": 2500,
+   "usage": {
+    "input_tokens": 0
+   },
+   "entities": []
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.814,
+     "enhancement": 0.037,
+     "usage_question": 0.057,
+     "docs": 0.048,
+     "performance": 0.043
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.478,
+     "needs_file": 0.248,
+     "needs_network": 0.08,
+     "platform_specific": 0.1,
+     "needs_gui": 0.094
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.345
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62622,
+    "title": "BUG: boolean indexing gets different results during multiple runnings",
+    "state": "closed",
+    "cosine": 0.621,
+    "rerank": 0.872
+   },
+   {
+    "number": 63089,
+    "title": "BUG: read_csv results in SIGSEGV",
+    "state": "closed",
+    "cosine": 0.651,
+    "rerank": 0.768
+   },
+   {
+    "number": 62660,
+    "title": "BUG: pd.read_csv() does not work on MacOS with file, but with StringIO",
+    "state": "closed",
+    "cosine": 0.607,
+    "rerank": 0.729
+   },
+   {
+    "number": 63167,
+    "title": "BUG: read_csv segmentation fault in version 2.3.3",
+    "state": "closed",
+    "cosine": 0.619,
+    "rerank": 0.69
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62622,
+    "title": "BUG: boolean indexing gets different results during multiple runnings",
+    "state": "closed",
+    "cosine": 0.621,
+    "rerank": 0.872
+   },
+   {
+    "number": 63089,
+    "title": "BUG: read_csv results in SIGSEGV",
+    "state": "closed",
+    "cosine": 0.651,
+    "rerank": 0.768
+   },
+   {
+    "number": 62660,
+    "title": "BUG: pd.read_csv() does not work on MacOS with file, but with StringIO",
+    "state": "closed",
+    "cosine": 0.607,
+    "rerank": 0.729
+   },
+   {
+    "number": 63167,
+    "title": "BUG: read_csv segmentation fault in version 2.3.3",
+    "state": "closed",
+    "cosine": 0.619,
+    "rerank": 0.69
+   },
+   {
+    "number": 63630,
+    "title": "BUG: Reading from CSV files with mixed numbers and letters leads to Segmentation Fault",
+    "state": "closed",
+    "cosine": 0.603,
+    "rerank": 0.13
+   }
+  ],
+  "similar_tests": []
+ },
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 19743,
+  "tokens_out": 2488,
+  "model": "claude-sonnet-5-5",
+  "seconds": 55.0
+ },
+ "checks": {},
+ "reported_version": "2.3.3",
+ "verdict": "cannot_reproduce",
+ "explanation": "The report's snippet ran on pandas 2.3.3 in the sandbox, adapted to a smaller inline CSV. It passed. I also ran a stress variant, with 300 iterations, 8 threads and 20 repeats of assert_array_equal per thread. That passed too. The report does not say what the failure is: it has no traceback, no exception type and no wrong value. The reporter used a free-threaded Python 3.14 build with a numpy dev build, on macOS and on pandas main (3.0.0.dev). The sandbox runs a different setup, and the race is probably specific to a free-threaded (no-GIL) interpreter. Under the GIL it does not show up. Without the reporter's traceback and a free-threaded build, I can't write a test that fails for the reported reason.",
+ "reply_draft": "Thanks for the report. I ran your snippet on pandas 2.3.3 with a standard (GIL) CPython, using a smaller inline CSV, and in a stress loop with 8 threads. It passed every time. Could you share the actual error or traceback you see, and say whether you used a free-threaded (python3.14t) build? Also, does the problem occur on 2.3.3, or only on current main? The report doesn't say which failure you saw, such as a crash, an exception or a wrong result. That would help us narrow down the race.",
+ "test_code": "import threading\nfrom concurrent.futures import ThreadPoolExecutor\nfrom io import StringIO\n\nimport numpy as np\nfrom pandas import read_csv\n\nCSV = \"\"\"Obs,GNPDEFL,GNP,UNEMP,ARMED,POP,YEAR\n1,83,234289,2356,1590,107608,1947\n2,88.5,259426,2325,1456,108632,1948\n3,88.2,258054,3682,1616,109773,1949\n\"\"\"\n\n\ndef test_threaded_assert_array_equal():\n    data = read_csv(StringIO(CSV)).iloc[:, [1, 2, 3, 4, 5, 6]].astype(float)\n    b = threading.Barrier(4)\n\n    def closure():\n        b.wait()\n        np.testing.assert_array_equal(data, data)\n\n    with ThreadPoolExecutor(max_workers=4) as tpe:\n        futures = [tpe.submit(closure) for _ in range(4)]\n        [f.result() for f in futures]\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "bdd3b9ec39296c01"
+  },
+  {
+   "version": "2.3.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "669c581f7187647b"
+  }
+ ],
+ "seconds": 57.6,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 3.9,
+  "by_task": {
+   "extract": 2,
+   "decide": 3,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 61,
+  "usd": 0.00061
+ }
+}

@@ -1,0 +1,229 @@
+{
+ "issue": 67753,
+ "url": "https://github.com/pandas-dev/pandas/issues/67753",
+ "title": "BUG: IntervalArray.__arrow_array__ rejects ExtensionDtype subtypes, and ArrowIntervalType metadata cannot round-trip them",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/67753-B-2208ed",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "GH-64297",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import pandas as pd\nimport pyarrow as pa\n\nser = pd.Series(pd.IntervalIndex.from_breaks(pd.date_range(\"2012\", periods=5, tz=\"Europe/Brussels\")))\npa.array(ser)\n# TypeError: Conversion to arrow with subtype 'datetime64[us, Europe/Brussels]' is not supported"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": {
+    "value": "ValueError",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "error_message": {
+    "value": "No type alias for timestamp[us, tz=europe/brussels]",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "api_names": [
+    "date_range"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1555,
+    "labels": 1555
+   },
+   "chars_total": 1555,
+   "usage": {
+    "input_tokens": 424,
+    "credits_charged": 8,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "8.000000"
+   },
+   "entities": []
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.822,
+     "enhancement": 0.065,
+     "usage_question": 0.042,
+     "docs": 0.047,
+     "performance": 0.023
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.516,
+     "needs_file": 0.222,
+     "needs_network": 0.066,
+     "platform_specific": 0.115,
+     "needs_gui": 0.08
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.453
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 64297,
+    "title": "`IntervalDtype.__from_arrow__` raises a TypeError when subtype is a nullable ExtensionDtype",
+    "state": "closed",
+    "cosine": 0.816,
+    "rerank": 0.981
+   },
+   {
+    "number": 66518,
+    "title": "BUG: IntervalArray silently builds interval[int64] with an object-dtype right side",
+    "state": "closed",
+    "cosine": 0.755,
+    "rerank": 0.743
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 64297,
+    "title": "`IntervalDtype.__from_arrow__` raises a TypeError when subtype is a nullable ExtensionDtype",
+    "state": "closed",
+    "cosine": 0.816,
+    "rerank": 0.981
+   },
+   {
+    "number": 66518,
+    "title": "BUG: IntervalArray silently builds interval[int64] with an object-dtype right side",
+    "state": "closed",
+    "cosine": 0.755,
+    "rerank": 0.743
+   },
+   {
+    "number": 62343,
+    "title": "BUG: _get_common_dtype with date32[pyarrow] and null[pyarrow]",
+    "state": "closed",
+    "cosine": 0.716,
+    "rerank": 0.35
+   },
+   {
+    "number": 62277,
+    "title": "BUG: DatetimeIndex.get_indexer(timestamp[pyarrow])",
+    "state": "closed",
+    "cosine": 0.703,
+    "rerank": 0.125
+   },
+   {
+    "number": 61926,
+    "title": "BUG: Merge fails on pyarrow datetime columns",
+    "state": "closed",
+    "cosine": 0.701,
+    "rerank": 0.123
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/indexes/datetimes/test_date_range.py",
+    "name": "test_range_with_millisecond_resolution",
+    "score": 0.746,
+    "source": "def test_range_with_millisecond_resolution(self, start_end):\n        # https://github.com/pandas-dev/pandas/issues/24110\n        start, end = start_end\n        result = date_range(start=start, end=end, periods=2, inclusive=\"left\")\n        expected = DatetimeIndex([start], dtype=\"M8[us, UTC]\")\n        tm.assert_index_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/indexes/datetimes/test_date_range.py",
+    "name": "test_date_range_tzaware_endpoints_accept_ambiguous",
+    "score": 0.698,
+    "source": "def test_date_range_tzaware_endpoints_accept_ambiguous(self):\n        # https://github.com/pandas-dev/pandas/issues/52908\n        start = Timestamp(\"1916-08-01\", tz=\"Europe/Oslo\")\n        end = Timestamp(\"1916-12-01\", tz=\"Europe/Oslo\")\n        res = date_range(start, end, freq=\"MS\", ambiguous=True)\n        exp = date_range(\n            \"1916-08-01\", \"1916-12-01\", freq=\"MS\", tz=\"Europe/Oslo\", ambiguous=True\n        )\n        tm.assert_index_equal(res, exp)"
+   },
+   {
+    "file": "pandas/tests/indexes/datetimes/test_date_range.py",
+    "name": "test_date_range_with_tz",
+    "score": 0.544,
+    "source": "def test_date_range_with_tz(self, tzstr):\n        stamp = Timestamp(\"3/11/2012 05:00\", tz=tzstr)\n        assert stamp.hour == 5\n\n        rng = date_range(\"3/11/2012 04:00\", periods=10, freq=\"h\", tz=tzstr)\n\n        assert stamp == rng[1]"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 5,
+  "subtype": "success",
+  "tokens_in": 28109,
+  "tokens_out": 2869,
+  "model": "claude-sonnet-5-5",
+  "seconds": 44.3
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "TypeError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": false
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.5, pa.array(Series of tz-aware IntervalIndex) raises TypeError \"Conversion to arrow with subtype 'datetime64[us, Europe/Brussels]' is not supported\" from IntervalArray.__arrow_array__ (pyarrow.from_numpy_dtype can't handle DatetimeTZDtype). This matches the reporter's code and message. Caveat: the harness labelled this run \"gagal_lain\", not \"gagal_sepadan\". Probably because the SIE record expected ValueError, which is the second-stage error. I also checked that second stage: ArrowIntervalType.__arrow_ext_deserialize__ with a tz-aware timestamp subtype raises ValueError \"No type alias for timestamp[us, tz=europe/brussels]\" (chained from a KeyError), both directly and via an IPC round trip. The harness also labelled those runs gagal_lain. #64297 only fixed the read side, so it is not the same bug and I did not mark this as a duplicate.",
+ "reply_draft": "Thanks for the detailed report. I can reproduce this on pandas 3.0.5. pa.array() on a Series with a tz-aware IntervalDtype raises TypeError in IntervalArray.__arrow_array__, because pyarrow.from_numpy_dtype can't handle DatetimeTZDtype. I also confirmed the second problem you describe. ArrowIntervalType metadata stores str(subtype), and pyarrow.type_for_alias can't parse \"timestamp[us, tz=Europe/Brussels]\", so it raises ValueError (\"No type alias for ...\") on deserialize. A fix will need a metadata-format change, so it probably deserves its own discussion. #64297 only covered the read side.",
+ "test_code": "import pandas as pd\nimport pyarrow as pa\n\n\ndef test_interval_tz_to_arrow():\n    ser = pd.Series(pd.IntervalIndex.from_breaks(pd.date_range(\"2012\", periods=5, tz=\"Europe/Brussels\")))\n    pa.array(ser)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "TypeError",
+   "code_sha256": "f124425b82ad6fd3"
+  },
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "KeyError",
+   "code_sha256": "952d868e9bcf1560"
+  },
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "KeyError",
+   "code_sha256": "3cc198a69e774b16"
+  }
+ ],
+ "seconds": 64.0,
+ "sie_calls": {
+  "calls": 9,
+  "seconds": 5.0,
+  "by_task": {
+   "extract": 2,
+   "decide": 4,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 91,
+  "usd": 0.00091
+ }
+}

@@ -1,0 +1,230 @@
+{
+ "issue": 65838,
+ "url": "https://github.com/pandas-dev/pandas/issues/65838",
+ "title": "BUG: DataFrame constructor mutates original Index when created from Index",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65838-B-34446d",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import pandas as pd\nimport numpy as np\n\n# Create an Index with extension array\nidx = pd.Index([1, 2, 3, 4], dtype=\"Int64\")\noriginal_values = idx.copy()\n\n# Create DataFrame from Index\ndf = pd.DataFrame(idx)\n\n# Unexpectedly, the original Index has been modified\n# or changes to df can affect idx\nprint(original_values)  # Expected\nprint(idx)  # May be different or affected by df operations"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "DataFrame",
+    "Index",
+    "show_versions"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1226,
+    "labels": 1226
+   },
+   "chars_total": 1226,
+   "usage": {
+    "input_tokens": 278,
+    "credits_charged": 6,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "6.000000"
+   },
+   "entities": [
+    {
+     "text": "DataFrame constructor",
+     "label": "exception name",
+     "score": 0.505
+    },
+    {
+     "text": "pd.Index",
+     "label": "pandas function or method",
+     "score": 0.54
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.563
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.782,
+     "enhancement": 0.04,
+     "usage_question": 0.051,
+     "docs": 0.109,
+     "performance": 0.018
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.524,
+     "needs_file": 0.237,
+     "needs_network": 0.062,
+     "platform_specific": 0.088,
+     "needs_gui": 0.09
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.222
+   },
+   "usage": {
+    "input_tokens": 389,
+    "credits_charged": 11,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 63899,
+    "title": "BUG: DataFrame derived from Index can mutate the Index",
+    "state": "closed",
+    "cosine": 0.859,
+    "rerank": 1.0
+   },
+   {
+    "number": 63936,
+    "title": "BUG: refs not set when creating DataFrame from Series/Index with StringDtype and infer_string=False",
+    "state": "closed",
+    "cosine": 0.696,
+    "rerank": 0.891
+   },
+   {
+    "number": 65315,
+    "title": "BUG: DataFrame/Series.rename silently downcasts nullable index/column dtypes to NumPy dtypes",
+    "state": "closed",
+    "cosine": 0.712,
+    "rerank": 0.6
+   },
+   {
+    "number": 64702,
+    "title": "BUG: Wrong dataframe data after `convert_dtypes`",
+    "state": "closed",
+    "cosine": 0.685,
+    "rerank": 0.53
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 63899,
+    "title": "BUG: DataFrame derived from Index can mutate the Index",
+    "state": "closed",
+    "cosine": 0.859,
+    "rerank": 1.0
+   },
+   {
+    "number": 63936,
+    "title": "BUG: refs not set when creating DataFrame from Series/Index with StringDtype and infer_string=False",
+    "state": "closed",
+    "cosine": 0.696,
+    "rerank": 0.891
+   },
+   {
+    "number": 65315,
+    "title": "BUG: DataFrame/Series.rename silently downcasts nullable index/column dtypes to NumPy dtypes",
+    "state": "closed",
+    "cosine": 0.712,
+    "rerank": 0.6
+   },
+   {
+    "number": 64702,
+    "title": "BUG: Wrong dataframe data after `convert_dtypes`",
+    "state": "closed",
+    "cosine": 0.685,
+    "rerank": 0.53
+   },
+   {
+    "number": 64844,
+    "title": "BUG: numpy array type is not being respected in `Index` constructor",
+    "state": "closed",
+    "cosine": 0.694,
+    "rerank": 0.296
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/util/test_show_versions.py",
+    "name": "test_json_output_match",
+    "score": 0.057,
+    "source": "def test_json_output_match(capsys, tmpdir):\n    # GH39701\n    pd.show_versions(as_json=True)\n    result_console = capsys.readouterr().out\n\n    out_path = os.path.join(tmpdir, \"test_json.json\")\n    pd.show_versions(as_json=out_path)\n    with open(out_path, encoding=\"utf-8\") as out_fd:\n        result_file = out_fd.read()\n\n    assert result_console == result_file"
+   },
+   {
+    "file": "pandas/tests/util/test_show_versions.py",
+    "name": "test_show_versions",
+    "score": 0.007,
+    "source": "def test_show_versions(tmpdir):\n    # GH39701\n    as_json = os.path.join(tmpdir, \"test_output.json\")\n\n    pd.show_versions(as_json=as_json)\n\n    with open(as_json, encoding=\"utf-8\") as fd:\n        # check if file output is valid JSON, will raise an exception if not\n        result = json.load(fd)\n\n    # Basic check that each version element is found in output\n    expected = {\n        \"system\": _get_sys_info(),\n        \"dependencies\": _get_dependency_info(),\n    }\n\n    assert result == expected"
+   },
+   {
+    "file": "pandas/tests/util/test_show_versions.py",
+    "name": "test_show_versions_console_json",
+    "score": 0.004,
+    "source": "def test_show_versions_console_json(capsys):\n    # GH39701\n    pd.show_versions(as_json=True)\n    stdout = capsys.readouterr().out\n\n    # check valid json is printed to the console if as_json is True\n    result = json.loads(stdout)\n\n    # Basic check that each version element is found in output\n    expected = {\n        \"system\": _get_sys_info(),\n        \"dependencies\": _get_dependency_info(),\n    }\n\n    assert result == expected"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 14676,
+  "tokens_out": 1564,
+  "model": "claude-sonnet-5-5",
+  "seconds": 32.5
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "3.0.3",
+ "verdict": "cannot_reproduce",
+ "explanation": "On pandas 3.0.3 the reporter's example does not mutate the Index. I also modified the DataFrame after construction, using Int64, string, tz-aware datetime and int64 indexes with copy=None, False and True. In every case the original Index stayed unchanged (13 cases passed). The report has no concrete wrong output. It only says the Index \"may be different\". The related earlier issue #63899 appears to have been fixed.",
+ "reply_draft": "Thanks for the report. On pandas 3.0.3 I couldn't reproduce this. I built DataFrames from Index objects (Int64, string, tz-aware datetime and int64) with copy=None, False and True, then modified the DataFrame. The original Index was unchanged each time. Could you share a self-contained snippet that shows an actual difference, with the observed and expected output and your pandas version? It may also be related to the already-closed #63899.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_dataframe_from_index_does_not_mutate():\n    idx = pd.Index([1, 2, 3, 4], dtype=\"Int64\")\n    expected = idx.copy()\n    df = pd.DataFrame(idx)\n    df.iloc[0, 0] = 100\n    tm.assert_index_equal(idx, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "6a625bc9f08acc7b"
+  },
+  {
+   "version": "3.0.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "0eae0d8652e3519f"
+  }
+ ],
+ "seconds": 35.6,
+ "sie_calls": {
+  "calls": 8,
+  "seconds": 4.3,
+  "by_task": {
+   "extract": 2,
+   "decide": 3,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 55,
+  "usd": 0.00055
+ }
+}

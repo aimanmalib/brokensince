@@ -1,0 +1,315 @@
+{
+ "issue": 67375,
+ "url": "https://github.com/pandas-dev/pandas/issues/67375",
+ "title": "BUG: read_csv with usecols raises IndexError in low-memory mixed-dtype warning path",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/67375-B-d73b54",
+ "fixed_in": "3.0.6",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.5",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.13.12",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.5.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "25.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import csv\nimport pandas as pd\n\nfile = \"repro.csv\"\n\nN_COLS = 87\nN_ROWS = 20000\nTARGET_POS = 50\nTARGET_COL = \"Overall_Judgment\"\nSWITCH_ROW = 8192\n\ncolumns = [f\"col_{i}\" for i in range(N_COLS)]\ncolumns[TARGET_POS] = TARGET_COL\n\nwith open(file, \"w\", newline=\"\", encoding=\"utf-8\") as f:\n    writer = csv.writer(f)\n    writer.writerow(columns)\n\n    for i in range(N_ROWS):\n        row = [\"x\"] * N_COLS\n\n        if i < SWITCH_ROW:\n            row[TARGET_POS] = \"YES\"\n        else:\n            row[TARGET_POS] = \"\"\n\n        writer.writerow(row)\n\npd.read_csv(file, usecols=[TARGET_COL])"
+   ],
+   "expected": {
+    "value": "successfully return the selected column",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": {
+    "value": "IndexError",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "error_message": {
+    "value": "list index out of range",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "api_names": [
+    "read_csv"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": 1959,
+    "labels": 1959
+   },
+   "chars_total": 1959,
+   "usage": {
+    "input_tokens": 504,
+    "credits_charged": 10,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "10.000000"
+   },
+   "entities": [
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.955
+    },
+    {
+     "text": "IndexError",
+     "label": "exception name",
+     "score": 0.717
+    },
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.947
+    },
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.959
+    },
+    {
+     "text": "IndexError",
+     "label": "exception name",
+     "score": 0.753
+    },
+    {
+     "text": "IndexError",
+     "label": "exception name",
+     "score": 0.666
+    },
+    {
+     "text": "IndexError",
+     "label": "exception name",
+     "score": 0.742
+    },
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.958
+    },
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.963
+    },
+    {
+     "text": "IndexError",
+     "label": "exception name",
+     "score": 0.705
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.842,
+     "enhancement": 0.026,
+     "usage_question": 0.042,
+     "docs": 0.049,
+     "performance": 0.04
+    }
+   },
+   "reproducible_here": {
+    "answer": "needs_file",
+    "probabilities": {
+     "self_contained": 0.356,
+     "needs_file": 0.412,
+     "needs_network": 0.058,
+     "platform_specific": 0.098,
+     "needs_gui": 0.076
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.328
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 67010,
+    "title": "BUG: read_csv with engine=\"pyarrow\" and usecols orders columns as given in usecols instead of file order",
+    "state": "open",
+    "cosine": 0.723,
+    "rerank": 0.98
+   },
+   {
+    "number": 66657,
+    "title": "BUG: read_csv (c engine) heap buffer overflow on short rows before a wide field",
+    "state": "closed",
+    "cosine": 0.702,
+    "rerank": 0.963
+   },
+   {
+    "number": 67008,
+    "title": "BUG: read_csv with engine=\"pyarrow\", header=None and usecols relabels columns positionally instead of keeping file positions",
+    "state": "open",
+    "cosine": 0.71,
+    "rerank": 0.958
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 67010,
+    "title": "BUG: read_csv with engine=\"pyarrow\" and usecols orders columns as given in usecols instead of file order",
+    "state": "open",
+    "cosine": 0.723,
+    "rerank": 0.98
+   },
+   {
+    "number": 66657,
+    "title": "BUG: read_csv (c engine) heap buffer overflow on short rows before a wide field",
+    "state": "closed",
+    "cosine": 0.702,
+    "rerank": 0.963
+   },
+   {
+    "number": 67008,
+    "title": "BUG: read_csv with engine=\"pyarrow\", header=None and usecols relabels columns positionally instead of keeping file positions",
+    "state": "open",
+    "cosine": 0.71,
+    "rerank": 0.958
+   },
+   {
+    "number": 64198,
+    "title": "BUG:  `read_excel` with `usecols` still mangles column names when duplicates exist elsewhere in spreadsheet",
+    "state": "open",
+    "cosine": 0.675,
+    "rerank": 0.292
+   },
+   {
+    "number": 66376,
+    "title": "BUG: `read_{csv,excel}(<...>, header=[0,1], index_col=[0,1])` take different `.columns.names`",
+    "state": "open",
+    "cosine": 0.684,
+    "rerank": 0.22
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/io/parser/usecols/test_usecols_basic.py",
+    "name": "test_raise_on_mixed_dtype_usecols",
+    "score": 0.997,
+    "source": "def test_raise_on_mixed_dtype_usecols(all_parsers):\n    # See gh-12678\n    data = \"\"\"a,b,c\n        1000,2000,3000\n        4000,5000,6000\n        \"\"\"\n    usecols = [0, \"b\", 2]\n    parser = all_parsers\n\n    with pytest.raises(ValueError, match=_msg_validate_usecols_arg):\n        parser.read_csv(StringIO(data), usecols=usecols)"
+   },
+   {
+    "file": "pandas/tests/io/parser/test_unsupported.py",
+    "name": "test_close_file_handle_on_invalid_usecols",
+    "score": 0.99,
+    "source": "def test_close_file_handle_on_invalid_usecols(all_parsers, temp_file):\n    # GH 45384\n    parser = all_parsers\n\n    error = ValueError\n    if parser.engine == \"pyarrow\":\n        # Raises pyarrow.lib.ArrowKeyError\n        pytest.skip(reason=\"https://github.com/apache/arrow/issues/38676\")\n\n    fname = temp_file\n    Path(fname).write_text(\"col1,col2\\na,b\\n1,2\", encoding=\"utf-8\")\n    with tm.assert_produces_warning(False):\n        with pytest.raises(error, match=\"col3\"):\n            parser.read_csv(fname, usecols=[\"col1\", \"col2\", \"col3\"])\n    # unlink fails on windows if file handles still point to it\n    os.unlink(fname)"
+   },
+   {
+    "file": "pandas/tests/io/parser/usecols/test_strings.py",
+    "name": "test_usecols_with_mixed_encoding_strings",
+    "score": 0.984,
+    "source": "def test_usecols_with_mixed_encoding_strings(all_parsers, usecols):\n    data = \"\"\"AAA,BBB,CCC,DDD\n0.056674973,8,True,a\n2.613230982,2,False,b\n3.568935038,7,False,a\"\"\"\n    parser = all_parsers\n    _msg_validate_usecols_arg = (\n        \"'usecols' must either be list-like \"\n        \"of all strings, all unicode, all \"\n        \"integers or a callable.\"\n    )\n    with pytest.raises(ValueError, match=_msg_validate_usecols_arg):\n        parser.read_csv(StringIO(data), usecols=usecols)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 14217,
+  "tokens_out": 1530,
+  "model": "claude-sonnet-5-5",
+  "seconds": 33.2
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "IndexError"
+  },
+  "fixed": {
+   "version": "3.0.6",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.5": "gagal",
+    "2.2.3": "lulus",
+    "2.3.3": "lulus",
+    "3.0.1": "gagal",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "Reproduced on 3.0.5: IndexError \"list index out of range\" in _concatenate_chunks (c_parser_wrapper.py), at warning_columns.append(column_names[name]). The chunk dict is keyed by the original file column position (50), but self.names holds only the usecols-selected names (length 1), so indexing fails when chunk dtypes differ and the DtypeWarning path is taken. The related issues (#67010, #67008, #66657) concern other usecols or pyarrow behaviour, not this crash.",
+ "reply_draft": "Thanks for the report and the clear repro. I reproduced this on 3.0.5 with an inline-data version. In the low-memory path, _concatenate_chunks indexes the selected-column names (self.names) with the original file column position. With usecols selecting a column at position 50, that raises IndexError when chunks have different dtypes and the DtypeWarning is built. A fix would need to map the position to the correct name, for example by using the usecols-aware names. A PR is welcome.",
+ "test_code": "import io\nimport warnings\nimport pandas as pd\n\n\ndef test_usecols_low_memory_mixed_dtype():\n    n_cols = 87\n    pos = 50\n    header = [f\"col_{i}\" for i in range(n_cols)]\n    header[pos] = \"target\"\n    lines = [\",\".join(header)]\n    for i in range(20000):\n        row = [\"x\"] * n_cols\n        row[pos] = \"YES\" if i < 8192 else \"\"\n        lines.append(\",\".join(row))\n    data = \"\\n\".join(lines) + \"\\n\"\n    with warnings.catch_warnings():\n        warnings.simplefilter(\"ignore\")\n        result = pd.read_csv(io.StringIO(data), usecols=[\"target\"])\n    assert list(result.columns) == [\"target\"]\n    assert len(result) == 20000\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "IndexError",
+   "code_sha256": "1267fa123838e2d9"
+  }
+ ],
+ "seconds": 123.9,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 5.0,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 95,
+  "usd": 0.00095
+ }
+}
