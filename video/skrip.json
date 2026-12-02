@@ -1,5 +1,5 @@
 {
- "_nota": "Angka daripada eval/results/eval-20261130/summary.md (dikomit 7cbae27) dan eval/pandas-bugs-2026.json. Kes = report.demo_cases + live.run_demo.",
+ "_nota": "Angka daripada eval/results/eval-20261130/summary.md (larian 4, dikomit 7c32842) dan eval/pandas-bugs-2026.json. Kes = report.demo_cases + live.run_demo.",
  "baris": [
   {
    "id": "buka",
@@ -53,8 +53,8 @@
   },
   {
    "id": "angka",
-   "sari": "On 20 reports closed without a fix, it was right 14 times with SIE, 9 without. On 40 fixed bugs, SIE's caution cost 4: 24 proven, 28 without.",
-   "baca": "On twenty reports closed without a fix, it was right fourteen times with S I E, nine without. On forty fixed bugs, that caution cost four: twenty four proven, twenty eight without."
+   "sari": "On 20 reports closed without a fix, it was right 14 times with SIE, 9 without. On 40 fixed bugs, both prove about the same: 27 with SIE, 28 without.",
+   "baca": "On twenty reports closed without a fix, it was right fourteen times with S I E, nine without. On forty fixed bugs, both prove about the same: twenty seven with S I E, twenty eight without."
   },
   {
    "id": "tutup",

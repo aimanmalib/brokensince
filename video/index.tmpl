@@ -43,10 +43,10 @@
       <div id="s-kes1" class="clip scene shot" data-start="66.98" data-duration="12.72" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_kes1}}</div><div class="frame" style="height: 800px"><img id="i-kes1" src="assets/kes1.png" alt=""></div></div>
       <div id="s-kes2" class="clip scene shot" data-start="79.7" data-duration="12.31" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_kes2}}</div><div class="frame" style="height: 800px"><img id="i-kes2" src="assets/kes2.png" alt=""></div></div>
       <div id="s-kes3" class="clip scene shot" data-start="92.01" data-duration="12.49" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_kes3}}</div><div class="frame" style="height: 800px"><img id="i-kes3" src="assets/kes3.png" alt=""></div></div>
-      <div id="s-tidakpasti" class="clip scene shot" data-start="104.5" data-duration="9.85" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_tidakpasti}}</div><div class="frame" style="height: 502px"><img id="i-tidakpasti" src="assets/tidakpasti.png" alt=""></div></div>
+      <div id="s-tidakpasti" class="clip scene shot" data-start="104.5" data-duration="9.85" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_tidakpasti}}</div><div class="frame" style="height: 800px"><img id="i-tidakpasti" src="assets/tidakpasti.png" alt=""></div></div>
       <div id="s-sekat" class="clip scene shot" data-start="114.35" data-duration="10.63" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_sekat}}</div><div class="frame" style="height: 528px"><img id="i-sekat" src="assets/sekat.png" alt=""></div></div>
-      <div id="s-angka" class="clip scene shot" data-start="124.98" data-duration="15.83" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_angka}}</div><div class="frame" style="height: 800px"><img id="i-angka" src="assets/angka.png" alt=""></div></div>
-      <div id="s-tutup" class="clip scene card" data-start="140.82" data-duration="11.72" data-track-index="1" data-track-kind="graphics"><div class="garis-aksen"></div><div id="tutup-tajuk" class="tajuk">{{tajuk}}</div><div id="tutup-url" class="url">{{url}}</div><div class="halus">{{label_ai}}</div></div>
+      <div id="s-angka" class="clip scene shot" data-start="124.98" data-duration="16.8" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_angka}}</div><div class="frame" style="height: 800px"><img id="i-angka" src="assets/angka.png" alt=""></div></div>
+      <div id="s-tutup" class="clip scene card" data-start="141.78" data-duration="11.72" data-track-index="1" data-track-kind="graphics"><div class="garis-aksen"></div><div id="tutup-tajuk" class="tajuk">{{tajuk}}</div><div id="tutup-url" class="url">{{url}}</div><div class="halus">{{label_ai}}</div></div>
       <div id="captions" data-track-kind="captions">
         <!--SARI-->
       </div>
@@ -84,9 +84,9 @@
       tl.fromTo("#s-tidakpasti .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 104.55);
       tl.fromTo("#s-sekat .frame", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 114.35);
       tl.fromTo("#s-sekat .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 114.39999999999999);
-      tl.fromTo("#i-angka", {y: 0}, {y: -66, duration: 14.33, ease: "sine.inOut"}, 125.78);
+      tl.fromTo("#i-angka", {y: 0}, {y: -66, duration: 15.30, ease: "sine.inOut"}, 125.78);
       tl.fromTo("#s-angka .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 125.03);
-      tl.fromTo("#tutup-tajuk", {clipPath: "inset(0 100% 0 0)"}, {clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out"}, 140.92);
+      tl.fromTo("#tutup-tajuk", {clipPath: "inset(0 100% 0 0)"}, {clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out"}, 141.88);
       document.querySelectorAll(".cap span").forEach((s) => {
         const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
         tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);

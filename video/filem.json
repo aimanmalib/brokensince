@@ -1,6 +1,6 @@
 {
  "_nota": "Nilai filem (kaedah v2) yang boleh diubah tanpa sentuh kod: tempoh, masa mula setiap baris suara (saat), had sari kata, teks {{kunci}} templat. Lepas ubah: python3 -P -E ~/hackathon/pakej video bina <repo>",
- "tempoh": 152.54,
+ "tempoh": 153.5,
  "sari": {
   "maks_perkataan": 7,
   "tanpa": [
@@ -58,7 +58,7 @@
   },
   {
    "id": "tutup",
-   "mula": 141.12
+   "mula": 142.08
   }
  ],
  "teks": {

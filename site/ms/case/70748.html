@@ -11,95 +11,14 @@
 <header class="top"><a class="brand" href="../../ms/">BrokenSince</a>
 <a class="lang" href="../../case/70748.html" hreflang="en">English</a></header>
 <main>
-<p class="back"><a href="../">Semua kes</a></p><h1><span class="num">#70748</span> BUG: describe() raises for numeric ExtensionArrays whose scalars can&#x27;t be cast to float (e.g. pint-pandas)</h1><p><a href="https://github.com/pandas-dev/pandas/issues/70748" rel="noopener">Buka isu di GitHub</a></p><section class="arm-run"><h2>SIE + Claude: dihasilkan semula</h2><p class="proof">Gagal pada 3.0.1 dengan ralat dilaporkan. Gagal pada setiap keluaran yang diuji hingga 2.2.3.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.1</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">46280 token input / 5599 output, 6 giliran, 94.0 s.</p><h3>Ujian yang gagal</h3><pre><code>import numpy as np
-import pandas as pd
-from pandas.api.extensions import ExtensionDtype, register_extension_dtype
-from pandas.core.arrays import ExtensionArray
+<p class="back"><a href="../">Semua kes</a></p><h1><span class="num">#70748</span> BUG: describe() raises for numeric ExtensionArrays whose scalars can&#x27;t be cast to float (e.g. pint-pandas)</h1><p><a href="https://github.com/pandas-dev/pandas/issues/70748" rel="noopener">Buka isu di GitHub</a></p><section class="arm-run"><h2>SIE + Claude: perlukan maklumat</h2><p class="proof">Tidak dibuktikan oleh harness. Tidak bertarikh.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">13558 token input / 1392 output, 3 giliran, 43.7 s.</p><h3>Ujian yang gagal</h3><pre><code>import pandas as pd
+import pint_pandas  # not available in sandbox
 
 
-class Q:
-    def __init__(self, v):
-        self.v = float(v)
-
-    def __float__(self):
-        raise ValueError(&quot;cannot convert Quantity with units to float&quot;)
-
-    def __lt__(self, o):
-        return self.v &lt; o.v
-
-    def __eq__(self, o):
-        return isinstance(o, Q) and self.v == o.v
-
-    def __hash__(self):
-        return hash(self.v)
-
-
-@register_extension_dtype
-class QDtype(ExtensionDtype):
-    name = &quot;qty&quot;
-    type = Q
-    na_value = np.nan
-
-    @classmethod
-    def construct_array_type(cls):
-        return QArray
-
-    @property
-    def _is_numeric(self):
-        return True
-
-
-class QArray(ExtensionArray):
-    def __init__(self, vals):
-        d = np.empty(len(vals), dtype=object)
-        for i, v in enumerate(vals):
-            d[i] = v if isinstance(v, Q) else Q(v)
-        self._d = d
-
-    @classmethod
-    def _from_sequence(cls, scalars, *, dtype=None, copy=False):
-        return cls(list(scalars))
-
-    @property
-    def dtype(self):
-        return QDtype()
-
-    def __len__(self):
-        return len(self._d)
-
-    def __getitem__(self, i):
-        if isinstance(i, (int, np.integer)):
-            return self._d[i]
-        return QArray(list(self._d[i]))
-
-    def isna(self):
-        return np.zeros(len(self), dtype=bool)
-
-    def take(self, idx, allow_fill=False, fill_value=None):
-        return QArray(list(self._d[np.asarray(idx)]))
-
-    def copy(self):
-        return QArray(list(self._d))
-
-    @classmethod
-    def _concat_same_type(cls, to_concat):
-        return cls([v for x in to_concat for v in x._d])
-
-    def _reduce(self, name, *, skipna=True, keepdims=False, **kw):
-        vals = [q.v for q in self._d]
-        fn = {&quot;mean&quot;: np.mean, &quot;std&quot;: lambda x: np.std(x, ddof=1),
-              &quot;min&quot;: np.min, &quot;max&quot;: np.max, &quot;median&quot;: np.median}[name]
-        return Q(fn(vals))
-
-    def _quantile(self, qs, interpolation):
-        vals = [q.v for q in self._d]
-        return QArray([Q(np.quantile(vals, q)) for q in qs])
-
-
-def test_describe_ea():
-    s = pd.Series(QArray([1.0, 2.0, 3.0]))
+def test_describe_pint():
+    s = pd.Series([1.0, 2.0, 3.0], dtype=&quot;pint[m]&quot;)
     s.describe()
-</code></pre><h3>Penjelasan ejen</h3><p>pint-pandas isn&#x27;t installed in the sandbox, so I used a stand-in numeric ExtensionArray. Its reductions (mean/std/min/max/quantile) return a scalar object that can&#x27;t be cast to float, as pint.Quantity can&#x27;t be with units. On pandas 3.0.1, Series.describe() fails in describe_numeric_1d. It builds Series(d, dtype=Float64Dtype()) for every non-Arrow EA, and that cast raises ValueError. The failure is the same forced Float64 cast as in the report. It is not the exact pint traceback, and I did not run it against real pint-pandas.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the report. I reproduced the failure on 3.0.1 with a minimal numeric ExtensionArray whose reductions return non-float-castable scalars, standing in for pint-pandas. describe_numeric_1d forces dtype=Float64Dtype() for every non-Arrow ExtensionDtype, so the final Series construction raises. One possible fix is to keep the Float64 cast only for masked numeric dtypes and otherwise fall back to dtype=None (object output), as is already done for Arrow timedeltas. A PR with a test would be welcome.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.1</code></td><td>ya</td><td>gagal kerana sebab lain</td><td class="num">5.65</td></tr><tr class="ok"><td><code>run_test</code> <code>3.0.1</code></td><td>ya</td><td>gagal kerana sebab lain</td><td class="num">5.87</td></tr><tr class="ok"><td><code>run_test</code> <code>3.0.1</code></td><td>ya</td><td>gagal kerana sebab lain</td><td class="num">5.47</td></tr><tr class="ok"><td><code>run_test</code> <code>3.0.1</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">5.51</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>dihasilkan semula</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>ya</td><td>broken_before_range</td><td class="num">22.77</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude sahaja: dihasilkan semula</h2><p class="proof">Gagal pada 3.0.1 dengan ralat dilaporkan. Gagal pada setiap keluaran yang diuji hingga 2.2.3.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.1</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">16352 token input / 2936 output, 3 giliran, 45.0 s.</p><h3>Ujian yang gagal</h3><pre><code>import numpy as np
+</code></pre><h3>Penjelasan ejen</h3><p>The report needs pint and pint-pandas. The sandbox only has pandas, numpy, pytest and pyarrow, and `import pint_pandas` raises ModuleNotFoundError. I did not run the reported code. Writing a stand-in ExtensionArray would only test my own scalar type, not pint&#x27;s behaviour. Its exception type and message might also differ from the reported ValueError. From the code in the report, the cause looks plausible: describe_numeric_1d forces Float64Dtype for every non-Arrow ExtensionDtype. I could not confirm it.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the detailed report. Our triage sandbox doesn&#x27;t have pint or pint-pandas, so we couldn&#x27;t run the example. The reasoning about describe_numeric_1d forcing Float64Dtype for every non-Arrow ExtensionDtype looks plausible. Could you provide a minimal reproducer that doesn&#x27;t depend on third-party packages? For example, a small ExtensionArray whose reductions return a scalar type that can&#x27;t be cast to float. A maintainer with pint-pandas installed could also confirm it directly.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.1</code></td><td>ya</td><td>gagal kerana sebab lain</td><td class="num">9.29</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>perlukan maklumat</td><td class="num">0</td></tr></tbody></table></div></section><section class="arm-run"><h2>Claude sahaja: dihasilkan semula</h2><p class="proof">Gagal pada 3.0.1 dengan ralat dilaporkan. Gagal pada setiap keluaran yang diuji hingga 2.2.3.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.0.1</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">16352 token input / 2936 output, 3 giliran, 45.0 s.</p><h3>Ujian yang gagal</h3><pre><code>import numpy as np
 import pandas as pd
 from pandas.api.extensions import ExtensionArray, ExtensionDtype
 

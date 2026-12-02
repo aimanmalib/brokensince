@@ -63,16 +63,16 @@
      "label": "closed-without-fix reports answered right with SIE (9/20 without)"
     },
     {
-     "nilai": "3",
-     "label": "earlier duplicates named by issue number"
+     "nilai": "27/40",
+     "label": "fixed bugs proven with SIE (28/40 without)"
     },
     {
-     "nilai": "24/40",
-     "label": "fixed bugs proven with SIE (28/40 without)"
+     "nilai": "3",
+     "label": "earlier duplicates named by issue number"
     }
    ],
    "kaki": [
-    "SIE makes the agent careful: it stopped 4 real bugs early. Source: eval/results/eval-20261130/summary.md"
+    "SIE gate calibrated on 73 separate issues, never on the evaluation set. Source: eval/results/eval-20261130/summary.md"
    ]
   },
   {

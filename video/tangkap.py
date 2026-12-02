@@ -23,11 +23,20 @@ SCENES = {
     "kes1": ("case/71567.html", "section.arm-run", None),
     "kes2": ("case/65778.html", "section", "What SIE extracted"),
     "kes3": ("case/72413.html", "section.arm-run", None),
-    "tidakpasti": ("case/65765.html", "section.arm-run", "needs info"),
+    "tidakpasti": (None, "section.arm-run", "needs info"),  # page chosen by uncertain_case() (PRD §10 rule)
     "sekat": ("index.html", "section", "An unsafe action, blocked"),
     "angka": ("index.html", "section", "Measured, with and without SIE"),
     "tajuk": ("index.html", "p.headline", None),
 }
+
+
+def uncertain_case() -> int:
+    """PRD §10 'uncertain' case: smallest-numbered control issue where SIE + Claude ran (not stopped by the gate) and answered
+    needs_info, i.e. the agent itself says what is missing."""
+    import json
+    stamp = sorted(p for p in (ROOT / "eval" / "results").glob("eval-*") if p.is_dir())[-1]
+    rows = [json.loads(f.read_text()) for f in (stamp / "control-B").glob("[0-9]*.json")]
+    return min(r["issue"] for r in rows if r.get("verdict") == "needs_info" and not r.get("stopped_before_frontier"))
 
 
 def main() -> int:
@@ -36,6 +45,7 @@ def main() -> int:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1600, "height": 900}, device_scale_factor=2, color_scheme="light")
         for scene, (page, sel, text) in SCENES.items():
+            page = page or f"case/{uncertain_case()}.html"
             pg.goto(f"file://{SITE / page}")
             loc = pg.locator(sel, has_text=text) if text else pg.locator(sel)
             el = loc.first
