@@ -60,3 +60,12 @@ Measured facts only; each line says how it was measured.
 - Deck: 8 slides, `pakej/dek/semak.py` LULUS (23 numbers, all sourced). Links point at the repo (404 while private).
 - `semak_hantar` 1 Dec 02:10 MYT: GAGAL 2 (YouTube link — owner; deck link 404 — repo private until the public gate),
   AMARAN 5, LULUS 35. gitleaks: 50 commits, no leaks.
+
+## Env cache limit (D15) — 2 Dec 2026, host
+
+- Before: `~/.cache/brokensince/envs` 24 envs, `du -sb` 1,446,645,295 B, unique-inode size 1,580,896,256 B (`envs_max_gb = 1.0`).
+- One `evict_envs(cache_dir("envs"), 10**9)` call: 13 envs removed oldest-first (all 11 plain-pandas envs from the first
+  bisect sessions plus `2.3.1+pyarrow`, `3.1.0+pyarrow`), 50 s. After: 11 envs, unique size 902,443,008 B
+  (+ one average env = 984 MB ≤ 1 GB), `du -sb` 838,029,401 B.
+- Rebuild check: `run_test("import pandas; assert __version__ == '3.1.1'", "3.1.1")` on an evicted version → `lulus`, 5.8 s
+  in the container, 9.0 s wall including the env rebuild from the uv cache; no further eviction was needed (12 envs, 941,848,026 B).
