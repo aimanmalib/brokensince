@@ -56,3 +56,14 @@
   Limitations instead.
 - **D14 (1 Dec 2026)** Demo case 2 (longest report proven by arm B) excludes demo case 1: on the final results both PRD §10
   rules picked #71567. Tie-break is mechanical (next longest), coded in `report.demo_cases` with a test.
+- **D15 (2 Dec 2026)** The env cache (`<cache>/envs`, one folder per pandas release and extras) had no size limit; on the host it
+  held 24 envs, 1.45 GB by `du -sb`. `[sandbox] envs_max_gb = 1.0` in the config is now a soft limit (GB = 10^9 bytes): before a
+  new env is built, `sandbox.evict_envs` removes the least recently used envs until the folder plus one average env fits. Size is
+  counted by unique inode across all envs, recomputed after each removal, because `uv pip install --target` hard-links many files
+  between envs (one env had 4,343 of 4,380 files with `nlink > 1`), so summing per-folder sizes would overcount and removing one
+  env frees only the inodes no other env holds. Last use = mtime of the `.brokensince-ok` marker, touched each time `build_env`
+  returns an existing env. A test run holds a shared `flock` on `<envs>/.<env>.lock` (outside the mounted folder) from before the
+  build until `docker run` ends (`use_env`); eviction takes the lock exclusively without blocking and skips envs in use. One global
+  `.evict.lock` serialises evictions between the agent thread and the MCP server. `.tmp-*` builds and the env about to be built
+  are never removed. A removed env rebuilds from the uv cache in about a second (D3). No library fitted (diskcache and cachetools
+  are key-value caches, not folders mounted into containers), so this is ~50 lines of stdlib. Undo: `envs_max_gb = 0`.

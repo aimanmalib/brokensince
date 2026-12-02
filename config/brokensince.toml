@@ -61,6 +61,9 @@ memory = "2g"
 pids_limit = 256
 timeout_s = 120
 allowed_packages = ["pandas", "numpy", "pyarrow", "pytest", "python-dateutil", "tzdata", "pytz"]
+# Soft size limit of <cache>/envs in GB (10^9 bytes), counted by unique inode (envs hard-link files). Before a new env is
+# built, the least recently used envs not held by a running test are removed. 0 = no limit (D15).
+envs_max_gb = 1.0
 
 [test_index]
 # Existing pandas tests used as style templates. Indexed at a tag BEFORE every eval fix (all fixes are in >= 3.0.1),
