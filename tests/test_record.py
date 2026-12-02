@@ -62,3 +62,16 @@ def test_shrinking_falls_back_to_shorter_text():
         return {"ok": True}
     res, used = triage._shrinking(call, "x" * 2000)
     assert res == {"ok": True} and used == 1000 and seen == [2000, 1000]
+
+
+def test_gate_uses_calibrated_threshold_per_mode(monkeypatch):
+    from brokensince import record, triage
+    monkeypatch.setenv("BROKENSINCE_SIE_MODE", "S")
+    rec = record.regex_record("```python\nimport pandas as pd\npd.Series([1])\n```")
+    d = {"kind": {"answer": "bug", "probabilities": {"bug": 0.8}},
+         "reproducible_here": {"answer": "needs_file", "probabilities": {"self_contained": 0.3, "needs_file": 0.4}}}
+    assert triage.gate(d, rec)[0] is True            # 0.3 >= 0.2 (D16)
+    d["reproducible_here"]["probabilities"]["self_contained"] = 0.1
+    assert triage.gate(d, rec)[0] is False
+    d = {"kind": {"answer": "performance", "probabilities": {"performance": 0.5}}, "reproducible_here": {"answer": "self_contained"}}
+    assert triage.gate(d, rec)[0] is False           # kind rule kept

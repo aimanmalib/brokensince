@@ -135,6 +135,6 @@ def gate(decision: dict, rec: BugRecord) -> tuple[bool, str]:
         return False, f"SIE Decide classifies this as '{kind}', not a reproducible bug"
     rep = decision.get("reproducible_here", {})
     p_self = rep.get("probabilities", {}).get("self_contained", 1.0)
-    if rep.get("answer") != "self_contained" and p_self < config.load()["thresholds"]["reproducible_min"]:
+    if rep.get("answer") != "self_contained" and p_self < sie.options()["reproducible_min"]:
         return False, f"SIE Decide: example looks '{rep.get('answer')}' (self_contained p={p_self:.2f}); ask for what is missing"
     return True, "go"

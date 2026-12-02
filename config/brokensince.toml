@@ -30,11 +30,13 @@ score = "Qwen/Qwen3-Reranker-4B"
 # candidates shown to the agent. Mode L: MiniLM cosine. Mode S: Qwen3 reranker relevance, cut at its own 0.5 boundary (D12).
 [sie.options.S]
 extract_labels = false
+reproducible_min = 0.2   # D16: calibrated on eval/calibration.json (GLiNER2.5-Decide); largest value stopping 0/60 real bugs
 duplicate_field = "rerank"
 duplicate_min = 0.5
 
 [sie.options.L]
 extract_labels = true
+reproducible_min = 0.50  # set at H2 for laya
 duplicate_field = "cosine"
 duplicate_min = 0.80
 
@@ -46,7 +48,6 @@ score = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
 [thresholds]
 guard_block_probability = 0.80   # Decide "unsafe" probability at or above this blocks the snippet
-reproducible_min = 0.50          # self_contained probability below this = do not call Claude
 field_min_confidence = 0.40
 
 [agent]

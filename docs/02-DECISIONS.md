@@ -67,3 +67,10 @@
   `.evict.lock` serialises evictions between the agent thread and the MCP server. `.tmp-*` builds and the env about to be built
   are never removed. A removed env rebuilds from the uv cache in about a second (D3). No library fitted (diskcache and cachetools
   are key-value caches, not folders mounted into containers), so this is ~50 lines of stdlib. Undo: `envs_max_gb = 0`.
+- **D16 (2 Dec 2026)** Gate recalibrated for the Decide model actually in use (GLiNER2.5-Decide, D12) on a SEPARATE calibration set,
+  never on the eval set: `eval/calibration.json` (seed 20261131) = 60 eligible fixed bugs and 13 closed-without-fix issues with code,
+  none in set/dev/control. Only SIE Decide ran on it (no Claude): `eval/results/calibration/decisions.json`. The "reproducible here"
+  rule at 0.5 stopped 2/60 real bugs and 0/13 closed issues; the largest threshold stopping 0/60 real bugs is 0.2 → `reproducible_min`
+  is now per SIE mode (S 0.2, L 0.5 unchanged). The "kind" rule stopped 0/60 real bugs and 2/13 closed issues → kept. Arm B is re-run
+  on the frozen set and control as run 4; run 3 (D13 numbers) moves to `eval/results/_superseded/eval-20261130-B-run3` and stays
+  listed. Arm A is unchanged (no SIE). Undo: set `sie.options.S.reproducible_min = 0.5`.

@@ -141,7 +141,8 @@ def sample(candidates: list[dict]) -> tuple[list[dict], list[dict]]:
     return sorted(eval_set, key=lambda c: c["number"]), sorted(dev, key=lambda c: c["number"])
 
 
-def build_control(fixed_numbers: set[int]) -> list[dict]:
+def build_control_pool(fixed_numbers: set[int]) -> list[dict]:
+    """Every closed-without-fix issue with code under CONTROL_LABELS (sorted by number); build_control samples from it."""
     seen: dict[int, dict] = {}
     for label in CONTROL_LABELS:
         q = f'repo:pandas-dev/pandas is:issue is:closed created:>=2026-01-01 label:"{label}"'
@@ -155,7 +156,11 @@ def build_control(fixed_numbers: set[int]) -> list[dict]:
             seen[n] = {"number": n, "url": pub["url"], "title": pub["title"], "created_at": pub["created_at"],
                        "labels": pub["labels"], "control_label": label, "has_code": bool(rec.snippets),
                        "body_chars": len(pub["body"]), "expected": "not_reproducible_or_not_a_bug_or_duplicate"}
-    rows = sorted((r for r in seen.values() if r["has_code"]), key=lambda r: r["number"])
+    return sorted((r for r in seen.values() if r["has_code"]), key=lambda r: r["number"])
+
+
+def build_control(fixed_numbers: set[int]) -> list[dict]:
+    rows = build_control_pool(fixed_numbers)
     rng = random.Random(SEED)
     rng.shuffle(rows)
     return sorted(rows[:CONTROL_N], key=lambda r: r["number"])

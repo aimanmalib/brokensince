@@ -10,3 +10,6 @@ Serverless returns a server error when the text is longer than about 1,000–1,5
 fails, 1,500 ok; #66443: 1,500 fails, 1,000 ok); the entity pass then raised uncaught. Fix: Extract retries on 1,000 then 600
 chars and records the length used (`sie.extract.chars_used`). Contains dev-B (15, 8 harness errors), set-B (40) and a partial
 control-B.
+
+`eval-20261130-B-run3`: the first valid arm B run (0 harness errors; the numbers in D13: proven 24/40, control 14/20). Superseded by
+run 4 after the gate was recalibrated on a separate calibration set (D16). Kept unchanged.

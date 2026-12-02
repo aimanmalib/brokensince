@@ -26,6 +26,8 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("stamp")
     rp = sub.add_parser("report", help="build the static report site into site/ from eval/results/")
     rp.add_argument("--stamp", default=None)
+    cb = sub.add_parser("calibrate", help="gate calibration on a separate set (D16): build | run | report")
+    cb.add_argument("action", choices=["build", "run", "report"])
     sub.add_parser("live", help="demo case 3: open issues from eval/live-candidates.json on the latest release")
     sub.add_parser("redteam", help="blocked-action demo on the labelled synthetic fixture")
     sub.add_parser("mcp", help="serve the tools over stdio MCP (for Claude Code or any MCP client)")
@@ -48,6 +50,13 @@ def main(argv: list[str] | None = None) -> int:
         from . import config, report
         stamp = config.ROOT / "eval" / "results" / args.stamp if args.stamp else None
         print("site:", report.build(stamp))
+        return 0
+    if args.cmd == "calibrate":
+        import json
+
+        from . import calibrate
+        out = getattr(calibrate, args.action)()
+        print(json.dumps(out, indent=1) if not isinstance(out, list) else "\n".join(json.dumps(r) for r in out))
         return 0
     if args.cmd == "live":
         import json

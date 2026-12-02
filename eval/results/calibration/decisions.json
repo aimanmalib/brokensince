@@ -1,0 +1,2630 @@
+{
+ "60104": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.824,
+     "enhancement": 0.029,
+     "usage_question": 0.069,
+     "docs": 0.058,
+     "performance": 0.021
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.468,
+     "needs_file": 0.284,
+     "needs_network": 0.064,
+     "platform_specific": 0.092,
+     "needs_gui": 0.092
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.373
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "60677": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.855,
+     "enhancement": 0.027,
+     "usage_question": 0.063,
+     "docs": 0.032,
+     "performance": 0.023
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.498,
+     "needs_file": 0.229,
+     "needs_network": 0.072,
+     "platform_specific": 0.108,
+     "needs_gui": 0.092
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.238
+   },
+   "usage": {
+    "input_tokens": 302,
+    "credits_charged": 9,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "9.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "60699": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.822,
+     "enhancement": 0.036,
+     "usage_question": 0.063,
+     "docs": 0.049,
+     "performance": 0.031
+    }
+   },
+   "reproducible_here": {
+    "answer": "needs_file",
+    "probabilities": {
+     "self_contained": 0.398,
+     "needs_file": 0.43,
+     "needs_network": 0.045,
+     "platform_specific": 0.068,
+     "needs_gui": 0.059
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.332
+   },
+   "usage": {
+    "input_tokens": 307,
+    "credits_charged": 9,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "9.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "61086": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.9,
+     "enhancement": 0.018,
+     "usage_question": 0.035,
+     "docs": 0.03,
+     "performance": 0.017
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.513,
+     "needs_file": 0.229,
+     "needs_network": 0.069,
+     "platform_specific": 0.103,
+     "needs_gui": 0.086
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.316
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "61191": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.798,
+     "enhancement": 0.031,
+     "usage_question": 0.106,
+     "docs": 0.043,
+     "performance": 0.023
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.511,
+     "needs_file": 0.221,
+     "needs_network": 0.068,
+     "platform_specific": 0.099,
+     "needs_gui": 0.101
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.306
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "61581": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.843,
+     "enhancement": 0.034,
+     "usage_question": 0.061,
+     "docs": 0.04,
+     "performance": 0.023
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.488,
+     "needs_file": 0.238,
+     "needs_network": 0.067,
+     "platform_specific": 0.101,
+     "needs_gui": 0.106
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.255
+   },
+   "usage": {
+    "input_tokens": 230,
+    "credits_charged": 7,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "7.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "61671": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.876,
+     "enhancement": 0.019,
+     "usage_question": 0.05,
+     "docs": 0.038,
+     "performance": 0.017
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.555,
+     "needs_file": 0.196,
+     "needs_network": 0.068,
+     "platform_specific": 0.094,
+     "needs_gui": 0.087
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.327
+   },
+   "usage": {
+    "input_tokens": 368,
+    "credits_charged": 11,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "61676": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.776,
+     "enhancement": 0.072,
+     "usage_question": 0.055,
+     "docs": 0.066,
+     "performance": 0.031
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.494,
+     "needs_file": 0.233,
+     "needs_network": 0.07,
+     "platform_specific": 0.108,
+     "needs_gui": 0.095
+    }
+   },
+   "is_regression": {
+    "answer": true,
+    "p_yes": 0.561
+   },
+   "usage": {
+    "input_tokens": 347,
+    "credits_charged": 10,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "10.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "61807": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.869,
+     "enhancement": 0.021,
+     "usage_question": 0.065,
+     "docs": 0.028,
+     "performance": 0.018
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.539,
+     "needs_file": 0.204,
+     "needs_network": 0.067,
+     "platform_specific": 0.101,
+     "needs_gui": 0.089
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.179
+   },
+   "usage": {
+    "input_tokens": 392,
+    "credits_charged": 11,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "62008": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.822,
+     "enhancement": 0.034,
+     "usage_question": 0.058,
+     "docs": 0.053,
+     "performance": 0.033
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.474,
+     "needs_file": 0.236,
+     "needs_network": 0.076,
+     "platform_specific": 0.109,
+     "needs_gui": 0.105
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.273
+   },
+   "usage": {
+    "input_tokens": 383,
+    "credits_charged": 11,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "62169": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.831,
+     "enhancement": 0.032,
+     "usage_question": 0.075,
+     "docs": 0.038,
+     "performance": 0.025
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.497,
+     "needs_file": 0.236,
+     "needs_network": 0.067,
+     "platform_specific": 0.108,
+     "needs_gui": 0.091
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.265
+   },
+   "usage": {
+    "input_tokens": 317,
+    "credits_charged": 9,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "9.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "62316": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.808,
+     "enhancement": 0.032,
+     "usage_question": 0.075,
+     "docs": 0.059,
+     "performance": 0.026
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.498,
+     "needs_file": 0.206,
+     "needs_network": 0.071,
+     "platform_specific": 0.133,
+     "needs_gui": 0.093
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.315
+   },
+   "usage": {
+    "input_tokens": 389,
+    "credits_charged": 11,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "62343": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.829,
+     "enhancement": 0.036,
+     "usage_question": 0.059,
+     "docs": 0.048,
+     "performance": 0.03
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.502,
+     "needs_file": 0.238,
+     "needs_network": 0.065,
+     "platform_specific": 0.107,
+     "needs_gui": 0.088
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.435
+   },
+   "usage": {
+    "input_tokens": 359,
+    "credits_charged": 11,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "62682": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.943,
+     "enhancement": 0.01,
+     "usage_question": 0.031,
+     "docs": 0.013,
+     "performance": 0.003
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.635,
+     "needs_file": 0.166,
+     "needs_network": 0.044,
+     "platform_specific": 0.07,
+     "needs_gui": 0.086
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.364
+   },
+   "usage": {
+    "input_tokens": 347,
+    "credits_charged": 10,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "10.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "62710": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.81,
+     "enhancement": 0.044,
+     "usage_question": 0.06,
+     "docs": 0.05,
+     "performance": 0.036
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.465,
+     "needs_file": 0.258,
+     "needs_network": 0.073,
+     "platform_specific": 0.104,
+     "needs_gui": 0.1
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.374
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "62775": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.806,
+     "enhancement": 0.041,
+     "usage_question": 0.081,
+     "docs": 0.044,
+     "performance": 0.028
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.473,
+     "needs_file": 0.239,
+     "needs_network": 0.075,
+     "platform_specific": 0.103,
+     "needs_gui": 0.109
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.307
+   },
+   "usage": {
+    "input_tokens": 388,
+    "credits_charged": 11,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "62864": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.846,
+     "enhancement": 0.032,
+     "usage_question": 0.055,
+     "docs": 0.04,
+     "performance": 0.028
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.502,
+     "needs_file": 0.228,
+     "needs_network": 0.059,
+     "platform_specific": 0.088,
+     "needs_gui": 0.124
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.244
+   },
+   "usage": {
+    "input_tokens": 377,
+    "credits_charged": 11,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "63205": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.834,
+     "enhancement": 0.033,
+     "usage_question": 0.058,
+     "docs": 0.046,
+     "performance": 0.028
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.493,
+     "needs_file": 0.242,
+     "needs_network": 0.061,
+     "platform_specific": 0.097,
+     "needs_gui": 0.107
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.406
+   },
+   "usage": {
+    "input_tokens": 402,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "63283": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.788,
+     "enhancement": 0.037,
+     "usage_question": 0.063,
+     "docs": 0.061,
+     "performance": 0.051
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.505,
+     "needs_file": 0.211,
+     "needs_network": 0.068,
+     "platform_specific": 0.122,
+     "needs_gui": 0.094
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.296
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "63304": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.814,
+     "enhancement": 0.034,
+     "usage_question": 0.064,
+     "docs": 0.061,
+     "performance": 0.027
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.406,
+     "needs_file": 0.283,
+     "needs_network": 0.085,
+     "platform_specific": 0.107,
+     "needs_gui": 0.118
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.476
+   },
+   "usage": {
+    "input_tokens": 393,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "63419": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.825,
+     "enhancement": 0.024,
+     "usage_question": 0.043,
+     "docs": 0.047,
+     "performance": 0.061
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.477,
+     "needs_file": 0.211,
+     "needs_network": 0.072,
+     "platform_specific": 0.151,
+     "needs_gui": 0.089
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.458
+   },
+   "usage": {
+    "input_tokens": 360,
+    "credits_charged": 11,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "63429": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.801,
+     "enhancement": 0.033,
+     "usage_question": 0.097,
+     "docs": 0.043,
+     "performance": 0.025
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.484,
+     "needs_file": 0.231,
+     "needs_network": 0.07,
+     "platform_specific": 0.115,
+     "needs_gui": 0.1
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.313
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "63876": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.667,
+     "enhancement": 0.143,
+     "usage_question": 0.062,
+     "docs": 0.099,
+     "performance": 0.028
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.507,
+     "needs_file": 0.222,
+     "needs_network": 0.066,
+     "platform_specific": 0.106,
+     "needs_gui": 0.099
+    }
+   },
+   "is_regression": {
+    "answer": true,
+    "p_yes": 0.628
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "63936": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.858,
+     "enhancement": 0.028,
+     "usage_question": 0.045,
+     "docs": 0.039,
+     "performance": 0.031
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.524,
+     "needs_file": 0.233,
+     "needs_network": 0.058,
+     "platform_specific": 0.097,
+     "needs_gui": 0.089
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.303
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "64060": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.803,
+     "enhancement": 0.041,
+     "usage_question": 0.064,
+     "docs": 0.058,
+     "performance": 0.034
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.458,
+     "needs_file": 0.244,
+     "needs_network": 0.078,
+     "platform_specific": 0.116,
+     "needs_gui": 0.104
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.339
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "64320": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.913,
+     "enhancement": 0.016,
+     "usage_question": 0.031,
+     "docs": 0.025,
+     "performance": 0.015
+    }
+   },
+   "reproducible_here": {
+    "answer": "platform_specific",
+    "probabilities": {
+     "self_contained": 0.215,
+     "needs_file": 0.137,
+     "needs_network": 0.033,
+     "platform_specific": 0.577,
+     "needs_gui": 0.038
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.464
+   },
+   "usage": {
+    "input_tokens": 404,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "64428": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.818,
+     "enhancement": 0.035,
+     "usage_question": 0.064,
+     "docs": 0.049,
+     "performance": 0.033
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.478,
+     "needs_file": 0.214,
+     "needs_network": 0.064,
+     "platform_specific": 0.112,
+     "needs_gui": 0.133
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.383
+   },
+   "usage": {
+    "input_tokens": 404,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "64524": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.749,
+     "enhancement": 0.042,
+     "usage_question": 0.097,
+     "docs": 0.098,
+     "performance": 0.014
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.462,
+     "needs_file": 0.201,
+     "needs_network": 0.076,
+     "platform_specific": 0.144,
+     "needs_gui": 0.117
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.331
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "64702": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.871,
+     "enhancement": 0.024,
+     "usage_question": 0.055,
+     "docs": 0.031,
+     "performance": 0.019
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.456,
+     "needs_file": 0.293,
+     "needs_network": 0.062,
+     "platform_specific": 0.09,
+     "needs_gui": 0.099
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.235
+   },
+   "usage": {
+    "input_tokens": 358,
+    "credits_charged": 11,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "64969": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.835,
+     "enhancement": 0.055,
+     "usage_question": 0.044,
+     "docs": 0.04,
+     "performance": 0.026
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.493,
+     "needs_file": 0.264,
+     "needs_network": 0.062,
+     "platform_specific": 0.094,
+     "needs_gui": 0.087
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.339
+   },
+   "usage": {
+    "input_tokens": 389,
+    "credits_charged": 11,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "65100": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.802,
+     "enhancement": 0.06,
+     "usage_question": 0.049,
+     "docs": 0.047,
+     "performance": 0.043
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.545,
+     "needs_file": 0.189,
+     "needs_network": 0.068,
+     "platform_specific": 0.107,
+     "needs_gui": 0.09
+    }
+   },
+   "is_regression": {
+    "answer": true,
+    "p_yes": 0.813
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "65118": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.859,
+     "enhancement": 0.025,
+     "usage_question": 0.047,
+     "docs": 0.038,
+     "performance": 0.031
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.53,
+     "needs_file": 0.221,
+     "needs_network": 0.064,
+     "platform_specific": 0.091,
+     "needs_gui": 0.095
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.49
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "65140": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.811,
+     "enhancement": 0.039,
+     "usage_question": 0.063,
+     "docs": 0.055,
+     "performance": 0.032
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.5,
+     "needs_file": 0.223,
+     "needs_network": 0.066,
+     "platform_specific": 0.108,
+     "needs_gui": 0.103
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.354
+   },
+   "usage": {
+    "input_tokens": 390,
+    "credits_charged": 11,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "65220": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.797,
+     "enhancement": 0.047,
+     "usage_question": 0.073,
+     "docs": 0.055,
+     "performance": 0.029
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.444,
+     "needs_file": 0.263,
+     "needs_network": 0.076,
+     "platform_specific": 0.118,
+     "needs_gui": 0.099
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.305
+   },
+   "usage": {
+    "input_tokens": 282,
+    "credits_charged": 8,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "8.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "65333": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.846,
+     "enhancement": 0.032,
+     "usage_question": 0.052,
+     "docs": 0.044,
+     "performance": 0.027
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.429,
+     "needs_file": 0.316,
+     "needs_network": 0.063,
+     "platform_specific": 0.104,
+     "needs_gui": 0.088
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.317
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "65345": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.808,
+     "enhancement": 0.039,
+     "usage_question": 0.07,
+     "docs": 0.051,
+     "performance": 0.031
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.515,
+     "needs_file": 0.224,
+     "needs_network": 0.067,
+     "platform_specific": 0.11,
+     "needs_gui": 0.084
+    }
+   },
+   "is_regression": {
+    "answer": true,
+    "p_yes": 0.542
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "65458": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.833,
+     "enhancement": 0.031,
+     "usage_question": 0.061,
+     "docs": 0.045,
+     "performance": 0.03
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.496,
+     "needs_file": 0.254,
+     "needs_network": 0.059,
+     "platform_specific": 0.095,
+     "needs_gui": 0.096
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.375
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "65500": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.828,
+     "enhancement": 0.034,
+     "usage_question": 0.055,
+     "docs": 0.044,
+     "performance": 0.039
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.409,
+     "needs_file": 0.253,
+     "needs_network": 0.089,
+     "platform_specific": 0.133,
+     "needs_gui": 0.116
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.377
+   },
+   "usage": {
+    "input_tokens": 403,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "65550": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.795,
+     "enhancement": 0.045,
+     "usage_question": 0.061,
+     "docs": 0.062,
+     "performance": 0.037
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.469,
+     "needs_file": 0.241,
+     "needs_network": 0.071,
+     "platform_specific": 0.117,
+     "needs_gui": 0.103
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.336
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "65654": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.862,
+     "enhancement": 0.035,
+     "usage_question": 0.041,
+     "docs": 0.041,
+     "performance": 0.021
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.486,
+     "needs_file": 0.265,
+     "needs_network": 0.063,
+     "platform_specific": 0.095,
+     "needs_gui": 0.091
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.362
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "65664": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.842,
+     "enhancement": 0.031,
+     "usage_question": 0.06,
+     "docs": 0.044,
+     "performance": 0.023
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.545,
+     "needs_file": 0.213,
+     "needs_network": 0.064,
+     "platform_specific": 0.094,
+     "needs_gui": 0.085
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.321
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "65710": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.855,
+     "enhancement": 0.03,
+     "usage_question": 0.047,
+     "docs": 0.043,
+     "performance": 0.026
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.528,
+     "needs_file": 0.218,
+     "needs_network": 0.068,
+     "platform_specific": 0.101,
+     "needs_gui": 0.085
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.367
+   },
+   "usage": {
+    "input_tokens": 398,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "65810": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.901,
+     "enhancement": 0.024,
+     "usage_question": 0.032,
+     "docs": 0.023,
+     "performance": 0.02
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.379,
+     "needs_file": 0.254,
+     "needs_network": 0.039,
+     "platform_specific": 0.262,
+     "needs_gui": 0.066
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.416
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "66069": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.874,
+     "enhancement": 0.028,
+     "usage_question": 0.046,
+     "docs": 0.035,
+     "performance": 0.017
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.534,
+     "needs_file": 0.189,
+     "needs_network": 0.06,
+     "platform_specific": 0.127,
+     "needs_gui": 0.09
+    }
+   },
+   "is_regression": {
+    "answer": true,
+    "p_yes": 0.723
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "66105": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.823,
+     "enhancement": 0.045,
+     "usage_question": 0.051,
+     "docs": 0.052,
+     "performance": 0.029
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.497,
+     "needs_file": 0.229,
+     "needs_network": 0.071,
+     "platform_specific": 0.1,
+     "needs_gui": 0.104
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.447
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "66142": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.78,
+     "enhancement": 0.046,
+     "usage_question": 0.067,
+     "docs": 0.067,
+     "performance": 0.04
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.457,
+     "needs_file": 0.257,
+     "needs_network": 0.074,
+     "platform_specific": 0.113,
+     "needs_gui": 0.098
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.402
+   },
+   "usage": {
+    "input_tokens": 402,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "66151": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.857,
+     "enhancement": 0.028,
+     "usage_question": 0.049,
+     "docs": 0.04,
+     "performance": 0.025
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.473,
+     "needs_file": 0.251,
+     "needs_network": 0.063,
+     "platform_specific": 0.1,
+     "needs_gui": 0.114
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.488
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "66192": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.838,
+     "enhancement": 0.031,
+     "usage_question": 0.063,
+     "docs": 0.045,
+     "performance": 0.022
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.492,
+     "needs_file": 0.238,
+     "needs_network": 0.065,
+     "platform_specific": 0.107,
+     "needs_gui": 0.098
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.392
+   },
+   "usage": {
+    "input_tokens": 272,
+    "credits_charged": 8,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "8.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "66287": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.851,
+     "enhancement": 0.036,
+     "usage_question": 0.046,
+     "docs": 0.043,
+     "performance": 0.025
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.504,
+     "needs_file": 0.236,
+     "needs_network": 0.069,
+     "platform_specific": 0.105,
+     "needs_gui": 0.086
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.429
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "66289": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.862,
+     "enhancement": 0.028,
+     "usage_question": 0.05,
+     "docs": 0.035,
+     "performance": 0.026
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.487,
+     "needs_file": 0.225,
+     "needs_network": 0.072,
+     "platform_specific": 0.108,
+     "needs_gui": 0.108
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.3
+   },
+   "usage": {
+    "input_tokens": 403,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "66356": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.778,
+     "enhancement": 0.035,
+     "usage_question": 0.056,
+     "docs": 0.103,
+     "performance": 0.029
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.452,
+     "needs_file": 0.254,
+     "needs_network": 0.086,
+     "platform_specific": 0.117,
+     "needs_gui": 0.091
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.387
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "66522": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.815,
+     "enhancement": 0.053,
+     "usage_question": 0.045,
+     "docs": 0.051,
+     "performance": 0.035
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.505,
+     "needs_file": 0.233,
+     "needs_network": 0.066,
+     "platform_specific": 0.096,
+     "needs_gui": 0.099
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.245
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "66527": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.86,
+     "enhancement": 0.03,
+     "usage_question": 0.049,
+     "docs": 0.04,
+     "performance": 0.021
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.443,
+     "needs_file": 0.255,
+     "needs_network": 0.081,
+     "platform_specific": 0.118,
+     "needs_gui": 0.103
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.254
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "66550": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.877,
+     "enhancement": 0.021,
+     "usage_question": 0.05,
+     "docs": 0.029,
+     "performance": 0.024
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.491,
+     "needs_file": 0.206,
+     "needs_network": 0.087,
+     "platform_specific": 0.138,
+     "needs_gui": 0.078
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.265
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "66622": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.906,
+     "enhancement": 0.018,
+     "usage_question": 0.031,
+     "docs": 0.029,
+     "performance": 0.016
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.485,
+     "needs_file": 0.239,
+     "needs_network": 0.069,
+     "platform_specific": 0.117,
+     "needs_gui": 0.09
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.334
+   },
+   "usage": {
+    "input_tokens": 402,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "66657": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.783,
+     "enhancement": 0.04,
+     "usage_question": 0.044,
+     "docs": 0.057,
+     "performance": 0.076
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.454,
+     "needs_file": 0.279,
+     "needs_network": 0.067,
+     "platform_specific": 0.114,
+     "needs_gui": 0.086
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.335
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "66709": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.811,
+     "enhancement": 0.041,
+     "usage_question": 0.06,
+     "docs": 0.051,
+     "performance": 0.037
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.479,
+     "needs_file": 0.261,
+     "needs_network": 0.062,
+     "platform_specific": 0.105,
+     "needs_gui": 0.093
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.36
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "67024": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.884,
+     "enhancement": 0.026,
+     "usage_question": 0.042,
+     "docs": 0.032,
+     "performance": 0.016
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.529,
+     "needs_file": 0.201,
+     "needs_network": 0.053,
+     "platform_specific": 0.121,
+     "needs_gui": 0.095
+    }
+   },
+   "is_regression": {
+    "answer": true,
+    "p_yes": 0.523
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "70991": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.781,
+     "enhancement": 0.043,
+     "usage_question": 0.056,
+     "docs": 0.089,
+     "performance": 0.031
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.472,
+     "needs_file": 0.242,
+     "needs_network": 0.074,
+     "platform_specific": 0.121,
+     "needs_gui": 0.092
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.298
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "71769": {
+  "kind": "fixed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.828,
+     "enhancement": 0.028,
+     "usage_question": 0.06,
+     "docs": 0.058,
+     "performance": 0.026
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.392,
+     "needs_file": 0.365,
+     "needs_network": 0.068,
+     "platform_specific": 0.098,
+     "needs_gui": 0.077
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.361
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "64007": {
+  "kind": "closed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.846,
+     "enhancement": 0.029,
+     "usage_question": 0.049,
+     "docs": 0.043,
+     "performance": 0.034
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.508,
+     "needs_file": 0.224,
+     "needs_network": 0.09,
+     "platform_specific": 0.097,
+     "needs_gui": 0.083
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.368
+   },
+   "usage": {
+    "input_tokens": 403,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "64012": {
+  "kind": "closed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.892,
+     "enhancement": 0.022,
+     "usage_question": 0.047,
+     "docs": 0.025,
+     "performance": 0.014
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.546,
+     "needs_file": 0.221,
+     "needs_network": 0.056,
+     "platform_specific": 0.095,
+     "needs_gui": 0.081
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.312
+   },
+   "usage": {
+    "input_tokens": 287,
+    "credits_charged": 9,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "9.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "64038": {
+  "kind": "closed",
+  "decision": {
+   "kind": {
+    "answer": "enhancement",
+    "probabilities": {
+     "bug": 0.058,
+     "enhancement": 0.821,
+     "usage_question": 0.055,
+     "docs": 0.047,
+     "performance": 0.019
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.467,
+     "needs_file": 0.203,
+     "needs_network": 0.058,
+     "platform_specific": 0.093,
+     "needs_gui": 0.178
+    }
+   },
+   "is_regression": {
+    "answer": true,
+    "p_yes": 0.501
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "64298": {
+  "kind": "closed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.84,
+     "enhancement": 0.027,
+     "usage_question": 0.05,
+     "docs": 0.043,
+     "performance": 0.04
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.421,
+     "needs_file": 0.311,
+     "needs_network": 0.078,
+     "platform_specific": 0.11,
+     "needs_gui": 0.08
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.367
+   },
+   "usage": {
+    "input_tokens": 404,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "64511": {
+  "kind": "closed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.871,
+     "enhancement": 0.027,
+     "usage_question": 0.041,
+     "docs": 0.039,
+     "performance": 0.021
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.482,
+     "needs_file": 0.24,
+     "needs_network": 0.065,
+     "platform_specific": 0.11,
+     "needs_gui": 0.102
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.317
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "64738": {
+  "kind": "closed",
+  "decision": {
+   "kind": {
+    "answer": "enhancement",
+    "probabilities": {
+     "bug": 0.047,
+     "enhancement": 0.828,
+     "usage_question": 0.062,
+     "docs": 0.045,
+     "performance": 0.017
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.535,
+     "needs_file": 0.211,
+     "needs_network": 0.067,
+     "platform_specific": 0.09,
+     "needs_gui": 0.097
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.418
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "65223": {
+  "kind": "closed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.78,
+     "enhancement": 0.047,
+     "usage_question": 0.075,
+     "docs": 0.07,
+     "performance": 0.028
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.529,
+     "needs_file": 0.214,
+     "needs_network": 0.067,
+     "platform_specific": 0.101,
+     "needs_gui": 0.09
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.364
+   },
+   "usage": {
+    "input_tokens": 345,
+    "credits_charged": 10,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "10.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "65889": {
+  "kind": "closed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.81,
+     "enhancement": 0.036,
+     "usage_question": 0.064,
+     "docs": 0.064,
+     "performance": 0.026
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.514,
+     "needs_file": 0.222,
+     "needs_network": 0.067,
+     "platform_specific": 0.101,
+     "needs_gui": 0.096
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.292
+   },
+   "usage": {
+    "input_tokens": 315,
+    "credits_charged": 9,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "9.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "65895": {
+  "kind": "closed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.586,
+     "enhancement": 0.079,
+     "usage_question": 0.133,
+     "docs": 0.113,
+     "performance": 0.09
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.333,
+     "needs_file": 0.26,
+     "needs_network": 0.073,
+     "platform_specific": 0.241,
+     "needs_gui": 0.093
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.355
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "66012": {
+  "kind": "closed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.91,
+     "enhancement": 0.018,
+     "usage_question": 0.034,
+     "docs": 0.025,
+     "performance": 0.013
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.45,
+     "needs_file": 0.224,
+     "needs_network": 0.06,
+     "platform_specific": 0.126,
+     "needs_gui": 0.14
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.186
+   },
+   "usage": {
+    "input_tokens": 368,
+    "credits_charged": 11,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "66017": {
+  "kind": "closed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.893,
+     "enhancement": 0.021,
+     "usage_question": 0.028,
+     "docs": 0.044,
+     "performance": 0.015
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.491,
+     "needs_file": 0.235,
+     "needs_network": 0.064,
+     "platform_specific": 0.113,
+     "needs_gui": 0.097
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.288
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "66035": {
+  "kind": "closed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.843,
+     "enhancement": 0.032,
+     "usage_question": 0.057,
+     "docs": 0.047,
+     "performance": 0.021
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.53,
+     "needs_file": 0.209,
+     "needs_network": 0.063,
+     "platform_specific": 0.095,
+     "needs_gui": 0.103
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.263
+   },
+   "usage": {
+    "input_tokens": 371,
+    "credits_charged": 11,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "has_snippet": true
+ },
+ "67023": {
+  "kind": "closed",
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.869,
+     "enhancement": 0.026,
+     "usage_question": 0.041,
+     "docs": 0.036,
+     "performance": 0.028
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.51,
+     "needs_file": 0.222,
+     "needs_network": 0.062,
+     "platform_specific": 0.088,
+     "needs_gui": 0.119
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.348
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-11-29-production-bootstrap-v63",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "has_snippet": true
+ }
+}
