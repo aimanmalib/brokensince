@@ -80,6 +80,9 @@ def run(set_name: str, arm: str, out: str | None = None, limit: int | None = Non
             except Exception as exc:  # one broken issue must not end the run; it counts as not reproduced
                 res = {"issue": item["number"], "arm": arm, "verdict": "harness_error",
                        "error": f"{type(exc).__name__}: {exc}"[:500], "checks": {}}
+            if quota_hit(res):  # an account limit is not an agent answer: keep no result, stop, resume later (D17)
+                print(f"#{item['number']}: Claude account limit hit; nothing recorded. Resume with --out {stamp}", flush=True)
+                break
             res["sie_calls"] = _sie_calls(folder / f"{item['number']}.sie.jsonl")
             path.write_text(json.dumps(_slim(res), indent=1, default=str))
             done += 1
@@ -96,6 +99,11 @@ def run(set_name: str, arm: str, out: str | None = None, limit: int | None = Non
     from . import metrics
     metrics.write_summary(folder.parent)
     return folder.parent
+
+
+def quota_hit(res: dict) -> bool:
+    err = ((res.get("agent") or {}).get("error") or "").lower()
+    return "hit your" in err and "limit" in err
 
 
 def collect(folder: Path) -> int:

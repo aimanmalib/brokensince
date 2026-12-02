@@ -43,3 +43,10 @@ def test_sets_match_frozen_hashes():
     from brokensince import evaluate
     for name in ("dev", "set", "control"):
         evaluate.check_frozen(name)
+
+
+def test_quota_error_is_not_a_result():
+    from brokensince import evaluate
+    assert evaluate.quota_hit({"agent": {"error": "ResultError: You've hit your 5-hour limit · resets 7pm (UTC)"}})
+    assert not evaluate.quota_hit({"agent": {"error": "TimeoutError"}})
+    assert not evaluate.quota_hit({"verdict": "reproduced"})
