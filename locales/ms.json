@@ -86,5 +86,6 @@
  "demo_regression": "Regresi",
  "demo_messy": "Laporan paling bersepah",
  "demo_live": "Isu terbuka, minggu ini",
- "arm_live": "SIE + Claude, isu terbuka pada keluaran terkini"
+ "arm_live": "SIE + Claude, isu terbuka pada keluaran terkini",
+ "test_title_draft": "Ujian yang ejen draf (tidak dijalankan sebagai bukti)"
 }

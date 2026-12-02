@@ -86,5 +86,6 @@
  "demo_regression": "Regression",
  "demo_messy": "Messiest report",
  "demo_live": "Open issue, this week",
- "arm_live": "SIE + Claude, open issue on the latest release"
+ "arm_live": "SIE + Claude, open issue on the latest release",
+ "test_title_draft": "Test the agent drafted (not run as proof)"
 }

@@ -352,7 +352,7 @@ def case(n: int, runs: dict[str, dict], releases: list[str], loc: dict) -> str:
                      f'<p class="proof">{proof_text(x, loc)} {since_text(x, loc)}</p>{strip(x, releases, loc)}'
                      f'<p class="note">{t(loc, "cost_line", tin=ag.get("tokens_in", 0), tout=ag.get("tokens_out", 0), turns=ag.get("turns") or 0, secs=x.get("seconds"))}</p>'
                      + (f'<p>{t(loc, "dup_named", n=x["duplicate_of"])}</p>' if x.get("duplicate_of") else "")
-                     + (f'<h3>{t(loc, "test_title")}</h3><pre><code>{esc(x["test_code"])}</code></pre>' if x.get("test_code") else "")
+                     + (f'<h3>{t(loc, "test_title" if x.get("verdict") == "reproduced" else "test_title_draft")}</h3><pre><code>{esc(x["test_code"])}</code></pre>' if x.get("test_code") else "")
                      + (f'<h3>{t(loc, "explain_title")}</h3><p>{esc(x["explanation"])}</p>' if x.get("explanation") else "")
                      + (f'<h3>{t(loc, "reply_title")}</h3><blockquote>{esc(x["reply_draft"])}</blockquote>' if x.get("reply_draft") else "")
                      + f'<h3>{t(loc, "log_title")}</h3>{log_table(x.get("_actions", []), loc)}</section>')

@@ -64,7 +64,7 @@ code.hash { word-break: break-all; font-size: .8rem; }
 pre { background: var(--code-bg); border: 1px solid var(--rule); border-radius: 8px; padding: .9rem 1rem; overflow-x: auto;
   line-height: 1.5; max-width: 100%; }
 pre.orig { white-space: pre-wrap; word-break: break-word; max-height: 32rem; overflow-y: auto; font-size: .8rem; }
-blockquote { margin: 0; padding: .9rem 1.1rem; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; max-width: 70ch; }
+blockquote { overflow-wrap: anywhere; margin: 0; padding: .9rem 1.1rem; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; max-width: 70ch; }
 .blocked { font-weight: 600; color: var(--fail); }
 .conf { display: inline-block; min-width: 3.2em; padding: 0 .35em; border-radius: 4px;
   background: color-mix(in srgb, var(--accent) calc(var(--c) * 28%), transparent); }
