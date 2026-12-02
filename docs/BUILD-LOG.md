@@ -69,3 +69,14 @@ Measured facts only; each line says how it was measured.
   (+ one average env = 984 MB ≤ 1 GB), `du -sb` 838,029,401 B.
 - Rebuild check: `run_test("import pandas; assert __version__ == '3.1.1'", "3.1.1")` on an evicted version → `lulus`, 5.8 s
   in the container, 9.0 s wall including the env rebuild from the uv cache; no further eviction was needed (12 envs, 941,848,026 B).
+
+## Gate recalibration and run 4 — 2–3 Dec 2026
+
+- Calibration (D16): 73 issues outside every evaluation set, SIE Decide only; "reproducible here" at 0.5 stopped 2/60 real bugs and
+  0/13 closed reports; at 0.2 it stops 0/60. Kind rule: 0/60 real bugs, 2/13 closed reports.
+- Arm B run 4 on the frozen set and control: proven 27/40 (run 3: 24; arm A: 28), control correct 14/20 (arm A: 9), 3 duplicates
+  named, 1 fixed bug stopped by the gate (#65837, "performance"), 0 agent or harness errors after re-running 22 issues that had hit a
+  Claude 5-hour limit (D17). Frontier tokens per proof 23,151 (A 22,779). SIE 432 calls, $0.040.
+- Video re-rendered off the host (`video/render-jauh.sh`: Depot via `berat`, 49 s render; loudnorm under `berat` hos): 153.5 s,
+  V3–V5 LULUS. Site 124 pages, 0 overflow on WebKit iPhone 13 (reply drafts with long tokens now wrap).
+- `semak_hantar` 3 Dec 00:15 MYT: GAGAL 1 (YouTube link, owner), LULUS 37. `repo_awam_perlu` set from the organiser's FAQ.
