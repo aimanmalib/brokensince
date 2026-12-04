@@ -65,7 +65,7 @@
  "col_source": "Sumber",
  "col_conf": "Keyakinan",
  "decision_title": "Keputusan SIE",
- "decision_line": "Jenis {kind}; contoh {example}; regresi {reg} (p = {p}).",
+ "decision_line": "Jenis {kind}; contoh {example}; pelapor kata ia berfungsi pada keluaran lebih awal: {reg} (p = {p}).",
  "original_title": "Laporan seperti ditulis",
  "test_title": "Ujian yang gagal",
  "reply_title": "Draf balasan (tidak dihantar)",

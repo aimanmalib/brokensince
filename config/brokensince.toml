@@ -18,6 +18,11 @@ local_cpus = "2"
 local_memory = "10g"
 timeout_s = 300
 daily_call_budget = 5000
+# Extract (gliner2) rejects text that does not fit one window and says so in the response body (INPUT_TOO_LONG, D18).
+# Then the report is split at paragraph / code-block boundaries into items of at most this many characters, each item is
+# extracted, and the fields are merged. extract_max_chunks caps the extra SIE calls per pass.
+extract_chunk_chars = 900
+extract_max_chunks = 4
 
 # First available model per task (PRD R4). Mode L uses the small fallbacks to stay inside the disk budget (D2).
 [sie.models.S]

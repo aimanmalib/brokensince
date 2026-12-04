@@ -65,7 +65,7 @@
  "col_source": "Source",
  "col_conf": "Confidence",
  "decision_title": "SIE decision",
- "decision_line": "Kind {kind}; example {example}; regression {reg} (p = {p}).",
+ "decision_line": "Kind {kind}; example {example}; reporter says it worked in an earlier release: {reg} (p = {p}).",
  "original_title": "The report as written",
  "test_title": "The failing test",
  "reply_title": "Reply draft (not posted)",

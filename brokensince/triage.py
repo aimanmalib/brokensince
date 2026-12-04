@@ -50,40 +50,106 @@ def clean_text(title: str, body: str, limit: int = 2500) -> str:
     return f"{title}\n\n{text}"[:limit]
 
 
-EXTRACT_LENGTHS = (None, 1000, 600)  # gliner2 on Serverless returns a server error above ~1,000-1,500 chars (measured 30 Nov)
+def _failed(res) -> str | None:
+    """Why an SIE call gave no result, or None. Extract reports INPUT_TOO_LONG in the response body, not as an exception (D18)."""
+    if not isinstance(res, dict):
+        return "no result"
+    err = res.get("error")
+    if not err:
+        return None
+    return f"{err.get('code')}: {err.get('message')}" if isinstance(err, dict) else str(err)
 
 
-def _shrinking(call, text: str) -> tuple[dict, int]:
-    """Try the full text, then shorter prefixes. Returns (result, chars used); raises the last error if all fail."""
-    last: Exception | None = None
-    for limit in EXTRACT_LENGTHS:
-        part = text if limit is None else text[:limit]
-        if limit is not None and limit >= len(text):
+def split_items(text: str, size: int, max_items: int) -> list[str]:
+    """Items of at most `size` chars cut at paragraph / code-block boundaries (then lines, then a hard cut); first `max_items` kept."""
+    pieces: list[tuple[str, str]] = []  # (text, separator before it)
+    for para in re.split(r"\n[ \t]*\n", text):
+        if not para.strip():
             continue
+        if len(para) <= size:
+            pieces.append((para.strip("\n"), "\n\n"))
+            continue
+        sep = "\n\n"
+        for line in para.splitlines():
+            while len(line) > size:
+                pieces.append((line[:size], sep))
+                line, sep = line[size:], ""
+            if line.strip():
+                pieces.append((line, sep))
+            sep = "\n"
+    items: list[str] = []
+    cur = ""
+    for piece, sep in pieces:
+        if cur and len(cur) + len(sep) + len(piece) > size:
+            items.append(cur)
+            cur = piece
+        else:
+            cur = f"{cur}{sep}{piece}" if cur else piece
+    if cur:
+        items.append(cur)
+    return items[:max_items]
+
+
+def _extract(call, text: str) -> tuple[list[dict], dict]:
+    """The whole text first; if SIE rejects it, one call per item from split_items. Returns (results that worked, info).
+
+    Raises RuntimeError with the last reason when nothing worked."""
+    try:
+        res = call(text)
+        err = _failed(res)
+    except Exception as exc:
+        res, err = None, f"{type(exc).__name__}: {exc}"
+    if err is None:
+        return [res], {"chars": len(text), "items": 1}
+    opts = config.load()["sie"]
+    size = int(opts["extract_chunk_chars"])
+    if len(text) <= size:
+        raise RuntimeError(err)
+    items = split_items(text, size, int(opts["extract_max_chunks"]))
+    ok, errors = [], [err]
+    for item in items:
         try:
-            return call(part), len(part)
+            out = call(item)
+            e = _failed(out)
         except Exception as exc:
-            last = exc
-    raise last or RuntimeError("no text")
+            out, e = None, f"{type(exc).__name__}: {exc}"
+        if e is None:
+            ok.append(out)
+        else:
+            errors.append(e)
+    if not ok:
+        raise RuntimeError(errors[-1])
+    return ok, {"chars": sum(len(i) for i in items), "items": len(items), "items_ok": len(ok), "whole_text_error": err[:200]}
+
+
+def _usage(results: list[dict]) -> dict | None:
+    total: dict = {}
+    for r in results:
+        for k, v in ((r.get("request") or {}).get("usage") or {}).items():
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                total[k] = total.get(k, 0) + v
+    return total or None
 
 
 def sie_record(title: str, body: str) -> tuple[BugRecord, dict]:
     """Regex record first (show_versions lines are exact), then SIE Extract fills or overrides the prose fields."""
     rec = record.regex_record(body)
     text = clean_text(title, body)
-    used = {}
+    used: dict = {}
+    results: list[dict] = []
+    error = None
     try:
-        res, used["schema"] = _shrinking(lambda t: sie.extract_schema(t, EXTRACT_SCHEMA, labels=EXTRACT_LABELS), text)
+        results, used["schema"] = _extract(lambda t: sie.extract_schema(t, EXTRACT_SCHEMA, labels=EXTRACT_LABELS), text)
     except Exception as exc:  # one failed SIE call must not end the issue; the regex record and entity pass still stand
-        res = {"error": f"{type(exc).__name__}: {exc}"[:200]}
-    data = res.get("data") or {}
-    ents = res.get("entities") or []
+        error = f"{type(exc).__name__}: {exc}"[:200]
+    ents = [e for r in results for e in (r.get("entities") or [])]
     if not ents and not sie.options()["extract_labels"]:  # gliner2: schema and labels are separate passes
         try:
-            out, used["labels"] = _shrinking(lambda t: sie.extract_entities(t, EXTRACT_LABELS), text)
-            ents = out.get("entities") or []
+            outs, used["labels"] = _extract(lambda t: sie.extract_entities(t, EXTRACT_LABELS), text)
+            ents = [e for r in outs for e in (r.get("entities") or [])]
+            results = results + outs
         except Exception as exc:
-            res.setdefault("error", f"entities {type(exc).__name__}: {exc}"[:200])
+            error = error or f"entities {type(exc).__name__}: {exc}"[:200]
     min_conf = config.load()["thresholds"]["field_min_confidence"]
 
     def conf_for(value: str) -> float:
@@ -91,24 +157,27 @@ def sie_record(title: str, body: str) -> tuple[BugRecord, dict]:
         return round(max(hits), 3) if hits else 0.5
 
     for key, attr in _FIELD_MAP.items():
-        value = data.get(key)
-        if not value or not isinstance(value, str):
+        values = [v for r in results for v in [(r.get("data") or {}).get(key)] if v and isinstance(v, str)]
+        if not values:
             continue
         current = getattr(rec, attr)
         if current is not None and current.source == "regex" and current.confidence >= 1.0:
             continue  # an exact show_versions line beats any model
-        conf = conf_for(value)
         if attr == "error_type":
-            value = value.split(":")[0].strip().split(".")[-1]
-            if not re.fullmatch(r"[A-Z]\w*(Error|Exception|Warning)", value):
+            values = [v.split(":")[0].strip().split(".")[-1] for v in values]
+            values = [v for v in values if re.fullmatch(r"[A-Z]\w*(Error|Exception|Warning)", v)]
+            if not values:
                 continue
+        value = max(values, key=conf_for)  # highest confidence; the earliest item wins a tie
+        conf = conf_for(value)
         if conf >= min_conf:
             setattr(rec, attr, Field(value[:400], "sie", conf))
     apis = sorted({e["text"].split(".")[-1].strip("`()") for e in ents
                    if e.get("label") == "pandas function or method" and e.get("score", 0) >= min_conf
                    and not e["text"].strip("`").startswith("_")})
     rec.api_names = sorted(set(rec.api_names) | {a for a in apis if re.fullmatch(r"[A-Za-z_]\w*", a)})
-    meta = {"model": res.get("model"), "error": res.get("error"), "chars_used": used, "chars_total": len(text), "usage": (res.get("request") or {}).get("usage"),
+    model = next((r.get("model") for r in results if r.get("model")), None) or sie.models()["extract"]
+    meta = {"model": model, "error": error, "chars_used": used, "chars_total": len(text), "usage": _usage(results),
             "entities": [{"text": e["text"], "label": e["label"], "score": round(e["score"], 3)} for e in ents[:40]]}
     return rec, meta
 

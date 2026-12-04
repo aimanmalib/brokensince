@@ -79,3 +79,14 @@
   `eval/results/_superseded/eval-20261130-B-run4-quota/` and the issues were re-run on another of the owner's accounts
   (`CLAUDE_CONFIG_DIR`, account rotation decided by the owner, PELAN-KUOTA P4). `evaluate.run` now records nothing and stops when
   an account limit is hit, so a quota error can never count as an agent answer. Arm A, dev A and dev B had no such errors (checked).
+- **D18 (4 Dec 2026)** SIE Extract (gliner2 on Serverless) rejects a text that does not fit one window by returning
+  `{"error": {"code": "INPUT_TOO_LONG"}}` in the response body, not by raising. The old `_shrinking` only retried on an exception, so
+  run 4 kept the error payload as the result: 17/60 arm B issues had no Extract. `triage._extract` now treats an `error` key as a
+  failure and then splits the text at paragraph / code-block boundaries into items of at most `sie.extract_chunk_chars` (900),
+  at most `sie.extract_max_chunks` (4) per pass, extracts each and merges the fields (highest entity confidence wins, the earliest
+  item breaks a tie; entities are pooled). The fixed-length prefixes (`EXTRACT_LENGTHS`) are gone. Measured with
+  `brokensince extract-check` (SIE only, no sandbox, no Claude): `eval/results/extract-dev-20261204/` and
+  `eval/results/extract-set-control-20261204/` — issues with no Extract went from 8/15 (dev) and 24/60 (set + control, same day) to
+  0/15 and 0/60. Also: a bare `AssertionError:` line before a closing fence no longer becomes `error_message` "```" (#65778), and the
+  Decide `is_regression` answer is labelled "reporter says it worked in an earlier release" (it is what the report claims, not a
+  proof). Run 4 numbers stay published until run 5 (both arms, same code) replaces them. Undo: revert the commit.

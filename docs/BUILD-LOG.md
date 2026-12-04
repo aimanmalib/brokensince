@@ -80,3 +80,13 @@ Measured facts only; each line says how it was measured.
 - Video re-rendered off the host (`video/render-jauh.sh`: Depot via `berat`, 49 s render; loudnorm under `berat` hos): 153.5 s,
   V3–V5 LULUS. Site 124 pages, 0 overflow on WebKit iPhone 13 (reply drafts with long tokens now wrap).
 - `semak_hantar` 3 Dec 00:15 MYT: GAGAL 1 (YouTube link, owner), LULUS 37. `repo_awam_perlu` set from the organiser's FAQ.
+
+## SIE Extract fix (D18) — 4 Dec 2026, host
+- Run 4 arm B: 17/60 issues had no Extract (error payload INPUT_TOO_LONG kept as the result). After the fix, `extract-check` on the
+  same day: dev 15 issues — whole text accepted 7, rescued by splitting 8, no Extract 0, 16 fields from SIE; set + control 60 issues
+  — whole text accepted 36, rescued 24, no Extract 0, 47 fields from SIE (#71567: `expected` now from SIE; #65778: `actual`,
+  `error_type`, `expected`). SIE credits 335 + 1119, 102 s for 60 issues.
+- Regression tests: error payload → split + merge; all items fail → regex record kept; item size and boundaries; bare exception line.
+  Sabotage: `err = None` in place of `_failed(res)` → 2 tests red; old `record.py` → `test_bare_exception_line_is_not_a_message` red.
+- Site regenerated from run 4 (label only): 124 pages, 0 overflow on WebKit iPhone 13 and at 320 px.
+- Run 5 (both arms) not started: free disk 19 GB, under the 20 GB floor for sandbox runs.

@@ -323,7 +323,7 @@ def record_html(r: dict, loc: dict) -> str:
     d = sie.get("decision") or {}
     dec = ""
     if d:
-        dec = (f'<h3>{t(loc, "decision_title")}</h3><p>{t(loc, "decision_line", kind=d["kind"]["answer"], example=d["reproducible_here"]["answer"], reg=d["is_regression"]["answer"], p=d["is_regression"]["p_yes"])}</p>')
+        dec = (f'<h3>{t(loc, "decision_title")}</h3><p>{t(loc, "decision_line", kind=d["kind"]["answer"], example=d["reproducible_here"]["answer"], reg=t(loc, "yes" if d["is_regression"]["answer"] else "no"), p=d["is_regression"]["p_yes"])}</p>')
     return (f'<section><h2>{t(loc, "record_title")}</h2><p class="note">{t(loc, "record_note")}</p><div class="scroll"><table>'
             f'<thead><tr><th scope="col">{t(loc, "col_field")}</th><th scope="col">{t(loc, "col_value")}</th>'
             f'<th scope="col">{t(loc, "col_source")}</th><th scope="col">{t(loc, "col_conf")}</th></tr></thead>'

@@ -1,0 +1,264 @@
+{
+ "sets": [
+  "dev"
+ ],
+ "model": "fastino/gliner2-large-v1",
+ "mode": "S",
+ "chunk_chars": 900,
+ "max_chunks": 4,
+ "at": "2026-12-04T21:22:20Z",
+ "rows": [
+  {
+   "set": "dev",
+   "issue": 61204,
+   "chars": 1560,
+   "whole_text_ok": true,
+   "items": 1,
+   "items_ok": 1,
+   "extract_ok": true,
+   "sie_fields": [
+    "error_type",
+    "expected"
+   ],
+   "error": null,
+   "usage": {
+    "input_tokens": 952,
+    "credits_charged": 18
+   }
+  },
+  {
+   "set": "dev",
+   "issue": 62051,
+   "chars": 614,
+   "whole_text_ok": true,
+   "items": 1,
+   "items_ok": 1,
+   "extract_ok": true,
+   "sie_fields": [
+    "error_message"
+   ],
+   "error": null,
+   "usage": {
+    "input_tokens": 544,
+    "credits_charged": 12
+   }
+  },
+  {
+   "set": "dev",
+   "issue": 63071,
+   "chars": 773,
+   "whole_text_ok": true,
+   "items": 1,
+   "items_ok": 1,
+   "extract_ok": true,
+   "sie_fields": [
+    "reported_version"
+   ],
+   "error": null,
+   "usage": {
+    "input_tokens": 434,
+    "credits_charged": 10
+   }
+  },
+  {
+   "set": "dev",
+   "issue": 63993,
+   "chars": 1008,
+   "whole_text_ok": true,
+   "items": 1,
+   "items_ok": 1,
+   "extract_ok": true,
+   "sie_fields": [
+    "expected"
+   ],
+   "error": null,
+   "usage": {
+    "input_tokens": 676,
+    "credits_charged": 14
+   }
+  },
+  {
+   "set": "dev",
+   "issue": 64188,
+   "chars": 703,
+   "whole_text_ok": true,
+   "items": 1,
+   "items_ok": 1,
+   "extract_ok": true,
+   "sie_fields": [],
+   "error": null,
+   "usage": {
+    "input_tokens": 386,
+    "credits_charged": 8
+   }
+  },
+  {
+   "set": "dev",
+   "issue": 65210,
+   "chars": 2077,
+   "whole_text_ok": false,
+   "items": 3,
+   "items_ok": 3,
+   "extract_ok": true,
+   "sie_fields": [],
+   "error": null,
+   "usage": {
+    "input_tokens": 1266,
+    "credits_charged": 26
+   }
+  },
+  {
+   "set": "dev",
+   "issue": 65833,
+   "chars": 1147,
+   "whole_text_ok": true,
+   "items": 1,
+   "items_ok": 1,
+   "extract_ok": true,
+   "sie_fields": [],
+   "error": null,
+   "usage": {
+    "input_tokens": 786,
+    "credits_charged": 16
+   }
+  },
+  {
+   "set": "dev",
+   "issue": 65894,
+   "chars": 2045,
+   "whole_text_ok": false,
+   "items": 3,
+   "items_ok": 3,
+   "extract_ok": true,
+   "sie_fields": [
+    "error_message"
+   ],
+   "error": null,
+   "usage": {
+    "input_tokens": 1526,
+    "credits_charged": 32
+   }
+  },
+  {
+   "set": "dev",
+   "issue": 66443,
+   "chars": 2500,
+   "whole_text_ok": false,
+   "items": 3,
+   "items_ok": 3,
+   "extract_ok": true,
+   "sie_fields": [
+    "expected"
+   ],
+   "error": null,
+   "usage": {
+    "input_tokens": 1632,
+    "credits_charged": 34
+   }
+  },
+  {
+   "set": "dev",
+   "issue": 66518,
+   "chars": 2368,
+   "whole_text_ok": false,
+   "items": 4,
+   "items_ok": 4,
+   "extract_ok": true,
+   "sie_fields": [
+    "error_message",
+    "error_type"
+   ],
+   "error": null,
+   "usage": {
+    "input_tokens": 1406,
+    "credits_charged": 32
+   }
+  },
+  {
+   "set": "dev",
+   "issue": 66551,
+   "chars": 2500,
+   "whole_text_ok": false,
+   "items": 3,
+   "items_ok": 3,
+   "extract_ok": true,
+   "sie_fields": [
+    "error_message",
+    "error_type",
+    "expected",
+    "reported_version"
+   ],
+   "error": null,
+   "usage": {
+    "input_tokens": 1380,
+    "credits_charged": 30
+   }
+  },
+  {
+   "set": "dev",
+   "issue": 66552,
+   "chars": 2500,
+   "whole_text_ok": false,
+   "items": 4,
+   "items_ok": 3,
+   "extract_ok": true,
+   "sie_fields": [
+    "expected",
+    "reported_version"
+   ],
+   "error": null,
+   "usage": {
+    "input_tokens": 1529,
+    "credits_charged": 31
+   }
+  },
+  {
+   "set": "dev",
+   "issue": 66697,
+   "chars": 2500,
+   "whole_text_ok": false,
+   "items": 4,
+   "items_ok": 4,
+   "extract_ok": true,
+   "sie_fields": [],
+   "error": null,
+   "usage": {
+    "input_tokens": 1662,
+    "credits_charged": 32
+   }
+  },
+  {
+   "set": "dev",
+   "issue": 67066,
+   "chars": 2142,
+   "whole_text_ok": false,
+   "items": 3,
+   "items_ok": 3,
+   "extract_ok": true,
+   "sie_fields": [
+    "error_message"
+   ],
+   "error": null,
+   "usage": {
+    "input_tokens": 1296,
+    "credits_charged": 28
+   }
+  },
+  {
+   "set": "dev",
+   "issue": 69037,
+   "chars": 835,
+   "whole_text_ok": true,
+   "items": 1,
+   "items_ok": 1,
+   "extract_ok": true,
+   "sie_fields": [],
+   "error": null,
+   "usage": {
+    "input_tokens": 624,
+    "credits_charged": 12
+   }
+  }
+ ],
+ "seconds": 33.1
+}

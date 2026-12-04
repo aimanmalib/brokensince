@@ -10,7 +10,7 @@ from dataclasses import asdict, dataclass, field
 
 FENCE_RE = re.compile(r"```[ \t]*(?:python|py|python3|pycon|ipython)?[ \t]*\r?\n(.*?)```", re.S | re.I)
 _VER_LINE = r"^\s*{name}\s*:\s*([0-9][^\s]*)"
-_EXC_RE = re.compile(r"^\s*([A-Z][A-Za-z]*(?:Error|Exception|Warning))\s*:\s*(.+)$", re.M)
+_EXC_RE = re.compile(r"^[ \t]*([A-Z][A-Za-z]*(?:Error|Exception|Warning))[ \t]*:[ \t]*(.*)$", re.M)  # one line only
 _OS_RE = re.compile(r"^\s*OS\s*:\s*(\S+)", re.M)
 _REPORTED_RE = re.compile(r"\bpandas\s*(?:version|==|v)?\s*:?\s*([23]\.\d+\.\d+(?:\.dev\S*)?)", re.I)
 
@@ -89,6 +89,8 @@ def regex_record(body: str) -> BugRecord:
     m = _EXC_RE.search(body or "")
     if m:
         rec.error_type = Field(m.group(1), "regex", 0.7)
-        rec.error_message = Field(m.group(2).strip()[:300], "regex", 0.7)
+        msg = m.group(2).strip()
+        if msg and not msg.startswith("```"):  # a bare "AssertionError:" before a closing fence has no message (#65778)
+            rec.error_message = Field(msg[:300], "regex", 0.7)
     rec.api_names = sorted(set(re.findall(r"\b(?:pd|df|ser|s|DataFrame|Series)\.([a-z_][a-z0-9_]*)\(", body or "")))
     return rec
