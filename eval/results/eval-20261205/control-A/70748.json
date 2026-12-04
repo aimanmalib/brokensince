@@ -1,0 +1,64 @@
+{
+ "issue": 70748,
+ "url": "https://github.com/pandas-dev/pandas/issues/70748",
+ "title": "BUG: describe() raises for numeric ExtensionArrays whose scalars can't be cast to float (e.g. pint-pandas)",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/70748-A-5544c0",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 28160,
+  "tokens_out": 4784,
+  "model": "claude-sonnet-5-5",
+  "seconds": 46.8
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.1": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "3.0.1",
+ "verdict": "reproduced",
+ "explanation": "pint-pandas isn't available in the sandbox, so I used a small custom numeric ExtensionArray as a stand-in. Its reductions return Quantity-like scalars that can't be cast to float and that numpy sees as sequences. On pandas 3.0.1, describe() fails in describe_numeric_1d at Series(d, ..., dtype=Float64Dtype()). It raises the same ValueError as the report (\"setting an array element with a sequence\") from _coerce_to_data_and_mask. The test passes once describe() stops forcing Float64 for non-masked extension dtypes. I did not run it on any other pandas release.",
+ "reply_draft": "Thanks for the detailed report. I reproduced this on pandas 3.0.1 with a minimal numeric ExtensionArray whose reductions return unit-bearing, non-float-castable scalars. describe_numeric_1d forces Float64Dtype() for every non-Arrow ExtensionDtype, which fails for these scalars. Option 1 (Float64Dtype only for BaseMaskedDtype, dtype=None otherwise) looks reasonable to me. A PR would be welcome, and the attached test could serve as a regression test.",
+ "test_code": "import numpy as np\nimport pandas as pd\nfrom pandas.api.extensions import ExtensionArray, ExtensionDtype\n\n\nclass Q:\n    def __init__(self, v):\n        self.v = float(v)\n\n    def __float__(self):\n        raise TypeError(\"cannot convert Quantity with units to float\")\n\n    def __len__(self):\n        return 1\n\n    def __getitem__(self, i):\n        if i != 0:\n            raise IndexError(i)\n        return self.v\n\n    def __repr__(self):\n        return f\"{self.v} meter\"\n\n\nclass MDtype(ExtensionDtype):\n    name = \"meterx\"\n    type = Q\n    na_value = np.nan\n    _is_numeric = True\n\n    @classmethod\n    def construct_array_type(cls):\n        return MArr\n\n\nclass MArr(ExtensionArray):\n    def __init__(self, data):\n        self._d = np.asarray(data, dtype=float)\n\n    @classmethod\n    def _from_sequence(cls, scalars, *, dtype=None, copy=False):\n        return cls([s.v if isinstance(s, Q) else s for s in scalars])\n\n    @property\n    def dtype(self):\n        return MDtype()\n\n    def __len__(self):\n        return len(self._d)\n\n    def __getitem__(self, i):\n        if isinstance(i, (int, np.integer)):\n            return Q(self._d[i])\n        return MArr(self._d[i])\n\n    def isna(self):\n        return np.isnan(self._d)\n\n    def take(self, indices, allow_fill=False, fill_value=None):\n        from pandas.api.extensions import take\n        return MArr(take(self._d, indices, allow_fill=allow_fill,\n                         fill_value=np.nan if allow_fill else None))\n\n    def copy(self):\n        return MArr(self._d.copy())\n\n    @classmethod\n    def _concat_same_type(cls, to_concat):\n        return cls(np.concatenate([x._d for x in to_concat]))\n\n    @property\n    def nbytes(self):\n        return self._d.nbytes\n\n    def _reduce(self, name, *, skipna=True, keepdims=False, **kw):\n        if name == \"count\":\n            return int((~np.isnan(self._d)).sum())\n        if name == \"std\":\n            return Q(np.nanstd(self._d, ddof=kw.get(\"ddof\", 1)))\n        return Q(getattr(np, \"nan\" + name)(self._d))\n\n    def _quantile(self, qs, interpolation):\n        return MArr(np.quantile(self._d, qs, method=interpolation))\n\n\ndef test_describe_non_float_scalars():\n    s = pd.Series(MArr([1.0, 2.0, 3.0]))\n    s.describe()\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "TypeError",
+   "code_sha256": "db9529cbb0dd1356"
+  },
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError",
+   "code_sha256": "9a1e4b43e20ee256"
+  }
+ ],
+ "seconds": 62.7,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

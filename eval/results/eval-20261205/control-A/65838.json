@@ -1,0 +1,47 @@
+{
+ "issue": 65838,
+ "url": "https://github.com/pandas-dev/pandas/issues/65838",
+ "title": "BUG: DataFrame constructor mutates original Index when created from Index",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65838-A-9e6f00",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 13153,
+  "tokens_out": 1425,
+  "model": "claude-sonnet-5-5",
+  "seconds": 23.2
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "3.0.3",
+ "verdict": "needs_info",
+ "explanation": "On pandas 3.0.3 the report's example does not show any mutation. The report's code only prints idx and never modifies anything. I also tried modifying the DataFrame after building it from an Int64 Index (default copy and copy=False) and from an Int64 Series. In every case the original object was unchanged, and all tests passed. The report gives no concrete failing operation or output, and it does not cover the 2D or datetime-like extension array cases it mentions.",
+ "reply_draft": "Thanks for the report. I couldn't reproduce this on pandas 3.0.3. After pd.DataFrame(pd.Index([1,2,3,4], dtype=\"Int64\")), the original Index stays unchanged, even after I set a value in the DataFrame. The same holds for an Int64 Series, with and without copy=False. Could you share a minimal snippet that shows the actual versus expected output? Please say which operation modifies the original and which dtype it involves (for example 2D or datetime-like extension arrays). Please also include your pd.show_versions() output.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\ndef test_df_from_index_independent():\n    idx = pd.Index([1, 2, 3, 4], dtype=\"Int64\")\n    expected = idx.copy()\n    df = pd.DataFrame(idx)\n    df.iloc[0, 0] = 100\n    tm.assert_index_equal(idx, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "4b78e336e87c36d2"
+  },
+  {
+   "version": "3.0.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "7d892765afde5ee7"
+  }
+ ],
+ "seconds": 23.4,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

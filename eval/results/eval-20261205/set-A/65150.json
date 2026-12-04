@@ -1,0 +1,74 @@
+{
+ "issue": 65150,
+ "url": "https://github.com/pandas-dev/pandas/issues/65150",
+ "title": "BUG: pd.to_timedelta ignores unit value for certain float values",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65150-A-26a76b",
+ "fixed_in": "3.0.3",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12017,
+  "tokens_out": 1036,
+  "model": "claude-sonnet-5-5",
+  "seconds": 15.7
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.0.3",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.2": "gagal",
+    "2.2.3": "lulus",
+    "2.3.2": "lulus",
+    "3.0.0": "gagal",
+    "2.3.3": "lulus"
+   }
+  }
+ },
+ "reported_version": "3.0.2",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.2, pd.to_timedelta([1.0, 1.01], unit=\"s\") returns 1 ns for the first element instead of 1 s. The unit is ignored for the 1.0 element when the input is a list. The test fails with an AssertionError that matches the report.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.2. pd.to_timedelta([1.0, 1.01], unit=\"s\") gives 1 ns for the first element instead of 1 s. The unit seems to be ignored for the integer-valued float when the input is a list. The reporter suspects #63533, which sounds plausible. The attached test asserts the correct result.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_to_timedelta_float_list_unit():\n    result = pd.to_timedelta([1.0, 1.01], unit=\"s\")\n    expected = pd.TimedeltaIndex([\"0 days 00:00:01\", \"0 days 00:00:01.010000\"])\n    tm.assert_index_equal(result, expected, exact=False)\n    assert result[0] == pd.Timedelta(seconds=1)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "987e8ddb7d41ea0c"
+  }
+ ],
+ "seconds": 68.5,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

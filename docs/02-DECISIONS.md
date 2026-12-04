@@ -90,3 +90,10 @@
   0/15 and 0/60. Also: a bare `AssertionError:` line before a closing fence no longer becomes `error_message` "```" (#65778), and the
   Decide `is_regression` answer is labelled "reporter says it worked in an earlier release" (it is what the report claims, not a
   proof). Run 4 numbers stay published until run 5 (both arms, same code) replaces them. Undo: revert the commit.
+- **D19 (5 Dec 2026)** Run 5 replaces run 4 as the published result: both arms re-run on the frozen set and control with the same
+  code (D18 Extract fix included), mode S, `eval/results/eval-20261205/`. Fixed bugs proven: A 28/40, B 27/40 (unchanged).
+  Control correct: A 9/20, B 12/20 (run 4: 14/20; #65375 and #70748 now reproduced by the agent instead of turned away). Arm B
+  issues with at least one field from SIE Extract: 20/60 → 32/60 (fields 25 → 47). SIE 574 calls, $0.047. The lower control
+  number is published as it came out; run 4 (with arm A of 30 Nov) is kept unchanged in
+  `eval/results/_superseded/eval-20261130-run4/` with the reason. The video still quotes run 4 (14/20) until the v2 render.
+  Undo: `git mv` the run-4 folder back and revert the regeneration commit.

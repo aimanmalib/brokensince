@@ -1,0 +1,40 @@
+{
+ "issue": 66009,
+ "url": "https://github.com/pandas-dev/pandas/issues/66009",
+ "title": "BUG: Series.combine_first incorrectly handles duplicate indices instead of raising ValueError",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66009-A-ca76f3",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11871,
+  "tokens_out": 1618,
+  "model": "claude-sonnet-5-5",
+  "seconds": 20.7
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "3.0.3",
+ "verdict": "not_a_bug",
+ "explanation": "On 3.0.3 the example runs without error and returns [1.0, 20.0, 3.0] on index [0, 0, 1]. That is the correct element-wise combine, because the two indexes are identical and no reindexing is needed. Pandas only raises \"cannot reindex on an axis with duplicate labels\" when it has to align different indexes. Arithmetic such as s1 + s2 with identical duplicate indexes also works. I found no wrong value, and the report doesn't describe one. It argues only that an error should be raised. A test written for a ValueError would pass or fail depending on that design choice, not on a defect. Duplicate indexes that differ between the two Series would be a separate case.",
+ "reply_draft": "Thanks for the report! I ran your example on pandas 3.0.3. With identical indexes the two Series are already aligned, so no reindexing happens and the result [1.0, 20.0, 3.0] is correct. The \"cannot reindex on an axis with duplicate labels\" error only applies when the indexes differ and alignment is needed. Binary operations such as s1 + s2 behave the same way. So I don't think this is a bug. If you have a case where the indexes differ and the result is wrong or inconsistent, please share it and we can look at that.",
+ "test_code": "import pandas as pd\nimport numpy as np\n\n\ndef test_combine_first_duplicate_index_same_labels():\n    s1 = pd.Series([1.0, np.nan, 3.0], index=[0, 0, 1])\n    s2 = pd.Series([10.0, 20.0, 30.0], index=[0, 0, 1])\n    res = s1.combine_first(s2)\n    expected = pd.Series([1.0, 20.0, 3.0], index=[0, 0, 1])\n    pd.testing.assert_series_equal(res, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "50d0a31c43b26d46"
+  }
+ ],
+ "seconds": 20.8,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

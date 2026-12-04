@@ -1,0 +1,61 @@
+{
+ "issue": 62816,
+ "url": "https://github.com/pandas-dev/pandas/issues/62816",
+ "title": "BUG: `.unstack(sort=False)` reorders columns labels without the column values",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/62816-A-36f6e1",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 14073,
+  "tokens_out": 1476,
+  "model": "claude-sonnet-5-5",
+  "seconds": 18.3
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "gagal",
+   "exc_type": "AssertionError"
+  },
+  "proof": false,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.0": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "2.3.0",
+ "verdict": "reproduced",
+ "explanation": "Reproduced on pandas 2.3.0. Series.unstack(sort=False) returns column labels (CA/NY) that don't match the data. After sorting the result's index and columns, it differs from the default unstack(): the CA column is [2,0,0,1,0,1] instead of [0,2,1,1,0,2].",
+ "reply_draft": "Thanks for the report. I can reproduce this on 2.3.0. With sort=False, the column labels of Series.unstack don't match the values. If you sort the result's index and columns, it differs from plain unstack(). A minimal test is attached. Could a maintainer look at the unstacking code path that handles sort=False?",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_unstack_sort_false_labels():\n    df = pd.DataFrame({\n        \"Department\": [\"HR\", \"HR\", \"Finance\", \"Finance\", \"IT\", \"IT\", \"Finance\", \"HR\", \"IT\", \"Finance\"],\n        \"Gender\": [\"F\", \"M\", \"M\", \"F\", \"M\", \"F\", \"M\", \"F\", \"M\", \"F\"],\n        \"Location\": [\"NY\", \"CA\", \"CA\", \"NY\", \"CA\", \"NY\", \"CA\", \"CA\", \"CA\", \"NY\"],\n    })\n    s = df.value_counts(subset=[\"Department\", \"Gender\", \"Location\"])\n    result = s.unstack(fill_value=0, sort=False)\n    expected = s.unstack(fill_value=0)\n    result = result.sort_index().sort_index(axis=1)\n    tm.assert_frame_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "0261f0be016ed655"
+  }
+ ],
+ "seconds": 36.4,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

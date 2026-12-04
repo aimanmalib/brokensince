@@ -1,0 +1,81 @@
+{
+ "issue": 65837,
+ "url": "https://github.com/pandas-dev/pandas/issues/65837",
+ "title": "PERF: Big slowdown of searchsorted on pd.Series",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65837-A-a841b9",
+ "fixed_in": "3.0.5",
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 15123,
+  "tokens_out": 1491,
+  "model": "claude-sonnet-5-5",
+  "seconds": 29.1
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.0.5",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.3": "gagal",
+    "2.2.3": "lulus",
+    "2.3.3": "lulus",
+    "3.0.1": "gagal",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.3",
+ "verdict": "reproduced",
+ "explanation": "Series.searchsorted on a 2M-element sorted string Series takes about 65 ms per call or more on 3.0.3, against well under 50 ms on 2.3.3. The test fails on 3.0.3 with an AssertionError on the timing threshold and passes on 2.3.3. The slowdown is probably a per-call cost proportional to the array length (for example a conversion or copy) rather than an O(log n) binary search. I did not profile it to confirm. The 0.05 s threshold is timing-based, so it may be somewhat machine-dependent.",
+ "reply_draft": "Thanks for the report. I reproduced the slowdown. On a 2M-element sorted string Series, searchsorted takes noticeably longer on pandas 3.0.3 than on 2.3.3, where it is effectively instant. It looks like the call does work proportional to the array length instead of a pure binary search. Would you be interested in profiling it or opening a PR?",
+ "test_code": "import time\nimport pandas as pd\n\ndef test_searchsorted_str_fast():\n    vals = [\"A\" + str(i) for i in range(1, 2000)]\n    data = [v for v in vals for _ in range(1000)]\n    s = pd.Series(data)\n    t = time.perf_counter()\n    for _ in range(3):\n        s.searchsorted(\"A1500\", \"left\")\n    assert (time.perf_counter() - t) / 3 < 0.05\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "8b9ccd3cb7f69e92"
+  },
+  {
+   "version": "2.3.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "8b9ccd3cb7f69e92"
+  }
+ ],
+ "seconds": 105.1,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

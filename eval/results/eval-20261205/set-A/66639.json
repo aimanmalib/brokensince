@@ -1,0 +1,74 @@
+{
+ "issue": 66639,
+ "url": "https://github.com/pandas-dev/pandas/issues/66639",
+ "title": "BUG: read_csv(sep=None) raises TypeError instead of falling back to the python engine",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66639-A-22e2fd",
+ "fixed_in": "3.0.6",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13211,
+  "tokens_out": 1269,
+  "model": "claude-sonnet-5-5",
+  "seconds": 24.1
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError"
+  },
+  "fixed": {
+   "version": "3.0.6",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.5": "gagal",
+    "2.2.3": "lulus",
+    "2.3.3": "lulus",
+    "3.0.1": "gagal",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.5, read_csv(sep=None) with the default engine raises TypeError: object of type 'NoneType' has no len() from the C parser (TextReader.__cinit__), instead of falling back to the python engine with a ParserWarning. This matches the report. The fallback branch in _clean_options was removed along with delim_whitespace.",
+ "reply_draft": "Thanks for the detailed report. I reproduced this on 3.0.5: read_csv(io.StringIO(\"a;b\\n1;2\\n\"), sep=None) raises TypeError (\"object of type 'NoneType' has no len()\") from the C parser. The cause is likely the removed `sep is None` fallback in _clean_options. A fix would restore the python-engine fallback with a ParserWarning, raise a ValueError for engine=\"c\" and engine=\"pyarrow\" with sep=None, and keep the docs consistent. A PR is welcome.",
+ "test_code": "import io\nimport pandas as pd\nimport pandas._testing as tm\n\n\ndef test_sep_none_falls_back_to_python():\n    with tm.assert_produces_warning(pd.errors.ParserWarning):\n        result = pd.read_csv(io.StringIO(\"a;b\\n1;2\\n\"), sep=None)\n    expected = pd.DataFrame({\"a\": [1], \"b\": [2]})\n    tm.assert_frame_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError",
+   "code_sha256": "537ecadef4a31f42"
+  }
+ ],
+ "seconds": 86.9,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

@@ -89,4 +89,10 @@ Measured facts only; each line says how it was measured.
 - Regression tests: error payload → split + merge; all items fail → regex record kept; item size and boundaries; bare exception line.
   Sabotage: `err = None` in place of `_failed(res)` → 2 tests red; old `record.py` → `test_bare_exception_line_is_not_a_message` red.
 - Site regenerated from run 4 (label only): 124 pages, 0 overflow on WebKit iPhone 13 and at 320 px.
-- Run 5 (both arms) not started: free disk 19 GB, under the 20 GB floor for sandbox runs.
+- Run 5 (both arms, D19) — 4 Dec 21:45–23:31 UTC, host, `nice -n 10`, free disk 20 GB: set-B 40.5 min, control-B 13.1, set-A 40.6,
+  control-A 11.2; 0 harness errors, 0 Claude account-limit stops. Proven A 28/40, B 27/40; control A 9/20, B 12/20 (run 4: 14).
+  Arm B issues with a field from SIE Extract: run 4 20/60 (25 fields) → run 5 32/60 (47 fields); issues with no Extract 17/60 → 0/60
+  (`extract-check`, D18). SIE 574 calls, $0.047. Run 4 → `eval/results/_superseded/eval-20261130-run4/` (README.md has the reason).
+- Regenerated from run 5: README table + plain reading + limitations, site (124 pages, 0 overflow on WebKit iPhone 13 and at 320 px,
+  screenshots `docs/img/site-index.png`, `site-case-iphone.png`), deck (8 slides), entry numbers and form draft. Video not re-rendered
+  here (still says 14/20): the v2 video replaces it.

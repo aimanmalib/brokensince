@@ -3,7 +3,7 @@
 **Workflow:** Maintainers of large open-source libraries triage bug reports by hand: read a long issue, rebuild the reporter's environment, try the snippet, look for duplicates, then ask for what is missing. pandas closed 1,260 bug reports in 2026.
 **Input:** A GitHub issue as people actually write it: prose, partial code, tracebacks and `pd.show_versions()` dumps.
 **Action:** BrokenSince extracts a typed bug record with SIE, filters what it cannot reproduce, finds duplicates and the closest existing tests, writes a minimal pytest, runs it in a network-less sandbox across released versions, and returns a failing test, the first release that broke, and a reply draft for a human to approve.
-**Proof:** The test must fail on the reported release with the reported error and pass on the release that fixed it. On 40 real, fixed pandas bugs: 27 proven with SIE, 28 without. On 20 reports closed without a fix: 14 answered correctly with SIE, 9 without.
+**Proof:** The test must fail on the reported release with the reported error and pass on the release that fixed it. On 40 real, fixed pandas bugs: 27 proven with SIE, 28 without. On 20 reports closed without a fix: 12 answered correctly with SIE, 9 without.
 
 Problem statement: Do real engineering work end to end using SIE, and prove it worked
 
@@ -24,26 +24,26 @@ Problem statement: Do real engineering work end to end using SIE, and prove it w
 ## Results
 
 Frozen sets, one SIE mode (Serverless), same model, turn limit, sandbox and releases for both arms
-(`eval/results/eval-20261130/summary.md`). Arm A = Claude alone on the raw issue. Arm B = SIE first, then Claude.
+(`eval/results/eval-20261205/summary.md`, run 5). Arm A = Claude alone on the raw issue. Arm B = SIE first, then Claude.
 
 | | Claude alone (A) | SIE + Claude (B) |
 |---|---|---|
 | **40 fixed pandas bugs:** proven by the harness (fails on reported, passes on fixing release) | **28** | 27 |
 | Regressions dated to an adjacent release pair, confirmed twice | 11 of 12 proven | 10 of 11 proven |
-| Tests that failed for the wrong reason | 3 of 33 | 4 of 33 |
-| Frontier tokens per proven reproduction | 22,779 | 23,151 |
+| Tests that failed for the wrong reason | 3 of 34 | 4 of 33 |
+| Frontier tokens per proven reproduction | 23,189 | 23,677 |
 | Stopped by SIE before any Claude call (wrong: these are real bugs) | 0 | 1 |
-| **20 reports closed without a fix:** answered correctly (cannot reproduce / not a bug / duplicate) | 9 | **14** |
+| **20 reports closed without a fix:** answered correctly (cannot reproduce / not a bug / duplicate) | 9 | **12** |
 | Earlier duplicate named by issue number | 0 | 3 |
 | Stopped by SIE before any Claude call (all right) | 0 | 2 |
-| SIE cost for all 60 issues | $0 | $0.040 (432 calls) |
+| SIE cost for all 60 issues | $0 | $0.047 (574 calls) |
 
 What this says, plainly: on reports that are real bugs, both arms prove about the same number (27 vs 28). On reports that
-should be turned away, SIE + Claude is right far more often (14 vs 9): it names the earlier duplicate (#64047 → #63993,
+should be turned away, SIE + Claude is right more often (12 vs 9): it names the earlier duplicate (#64047 → #63993,
 #65518 → #63879, #65804 → #65518) and stops reports that are not bugs before Claude spends a token. The SIE gate threshold was
 calibrated on a separate set of 73 issues (60 fixed bugs, 13 closed without a fix; none in the evaluation sets) after the Decide
-model changed; it was never tuned on the evaluation set. Every earlier run, including the one before calibration (24/40, 14/20)
-and invalid ones, is kept in `eval/results/_superseded/` with the reason.
+model changed; it was never tuned on the evaluation set. Every earlier run, including run 4 (27/40, 14/20, before SIE Extract was
+fixed), the one before calibration (24/40, 14/20) and invalid ones, is kept in `eval/results/_superseded/` with the reason.
 
 <img src="docs/img/site-index.png" alt="Report site index: what BrokenSince is, how a result counts, and the measured table" width="720">
 
@@ -121,7 +121,8 @@ Frozen before any evaluation run (`eval/FROZEN.json`; `brokensince eval` refuses
 - pandas only, Linux x86-64 wheels, Python 3.12, releases 2.2.3 and later. Bugs on 32-bit, Windows or macOS are out of reach.
 - A proven test asserts the behaviour the agent believes is right; when the fix chose a different behaviour, the test still fails
   on the fixing release and the case counts as not proven.
-- SIE Serverless `gliner2-large-v1` fails on texts over about 1,000 characters; Extract retries on shorter text (D12, BUILD-LOG).
+- SIE Serverless `gliner2-large-v1` rejects texts over about 1,000 characters; Extract splits the report into parts and merges the
+  fields (D18). In run 5, 32 of 60 arm B issues had at least one field from SIE (47 fields); run 4 had 20 (25 fields).
 
 ## AI use
 

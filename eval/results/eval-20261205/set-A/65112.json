@@ -1,0 +1,74 @@
+{
+ "issue": 65112,
+ "url": "https://github.com/pandas-dev/pandas/issues/65112",
+ "title": "BUG: Regression when using `.str[...]` accessor on `ArrowExtensionArray`",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65112-A-0c9723",
+ "fixed_in": "3.0.5",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12425,
+  "tokens_out": 981,
+  "model": "claude-sonnet-5-5",
+  "seconds": 44.0
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AttributeError"
+  },
+  "fixed": {
+   "version": "3.0.5",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.2": "gagal",
+    "2.2.3": "lulus",
+    "2.3.2": "lulus",
+    "3.0.0": "gagal",
+    "2.3.3": "lulus"
+   }
+  }
+ },
+ "reported_version": "3.0.2",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.2, Series.convert_dtypes(dtype_backend=\"pyarrow\") gives an ArrowExtensionArray. Calling .str[0] on it raises AttributeError because ArrowExtensionArray has no _str_getitem. The test fails with that error.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.2: `.str[0]` on a string Series converted with `convert_dtypes(dtype_backend=\"pyarrow\")` raises AttributeError because `ArrowExtensionArray` has no `_str_getitem`. Adding `_str_getitem` to `ArrowStringArrayMixin` or `ArrowExtensionArray` looks like the right fix.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_str_getitem_arrow_backend():\n    x = pd.Series([\"abc\"])\n    conv = x.convert_dtypes(dtype_backend=\"pyarrow\")\n    result = conv.str[0]\n    assert result.astype(object).tolist() == [\"a\"]\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AttributeError",
+   "code_sha256": "4199d35662bb5d4a"
+  }
+ ],
+ "seconds": 126.8,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

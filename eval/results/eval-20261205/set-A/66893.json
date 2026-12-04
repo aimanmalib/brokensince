@@ -1,0 +1,74 @@
+{
+ "issue": 66893,
+ "url": "https://github.com/pandas-dev/pandas/issues/66893",
+ "title": "BUG: `groupby(...).indices` / `get_group()` return the wrong group with `sort=False` + Categorical key + multiple keys",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66893-A-b1ed34",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13398,
+  "tokens_out": 1182,
+  "model": "claude-sonnet-5-5",
+  "seconds": 19.5
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.5": "gagal",
+    "2.2.3": "lulus",
+    "2.3.3": "lulus",
+    "3.0.1": "gagal",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.5, get_group((0, \"low\")) returns the \"mid@0\" row. The test fails with an AssertionError. With sort=False, observed=False and a Categorical key, .indices pairs labels in category order with row positions in first-appearance order. I did not run the test on other releases.",
+ "reply_draft": "Thanks for the clear report. I reproduced this on pandas 3.0.5. With sort=False, observed=False and a Categorical key among several keys, GroupBy.indices pairs labels with the wrong row positions, so get_group returns another group's rows. .groups is unaffected. A minimal test is attached.",
+ "test_code": "import pandas as pd\n\ndef test_indices_match_groups():\n    cats = [\"low\", \"mid\"]\n    rows = [(x, g, f\"{g}@{x}\") for x in [0, 1, 2] for g in [\"mid\", \"low\"]]\n    df = pd.DataFrame(rows, columns=[\"x\", \"g\", \"tag\"])\n    df[\"g\"] = pd.Categorical(df[\"g\"], categories=cats, ordered=True)\n    gb = df.groupby([\"x\", \"g\"], sort=False, observed=False)\n    for cat in cats:\n        assert gb.get_group((0, cat))[\"tag\"].item() == f\"{cat}@0\"\n    for k, v in gb.indices.items():\n        assert df.iloc[v][\"tag\"].item() == f\"{k[1]}@{k[0]}\"\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "6cde8ed173a25fab"
+  }
+ ],
+ "seconds": 73.6,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

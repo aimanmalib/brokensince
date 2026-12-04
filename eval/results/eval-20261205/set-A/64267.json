@@ -1,0 +1,66 @@
+{
+ "issue": 64267,
+ "url": "https://github.com/pandas-dev/pandas/issues/64267",
+ "title": "BUG: Error message when using pd.col() and power operator ** in new expression syntax",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64267-A-17de9b",
+ "fixed_in": "3.0.2",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12820,
+  "tokens_out": 1042,
+  "model": "claude-sonnet-5-5",
+  "seconds": 36.3
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError"
+  },
+  "fixed": {
+   "version": "3.0.2",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since_bounded",
+   "first_broken": "3.0.0",
+   "bound": "2.3.3",
+   "runs": {
+    "3.0.1": "gagal",
+    "2.2.3": "lain",
+    "2.3.0": "lain",
+    "2.3.1": "lain",
+    "2.3.2": "lain",
+    "2.3.3": "lain",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.1",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.1, `Expression ** int` raises TypeError: unsupported operand type(s) for ** or pow(). The test fails with that error. The Expression class has no __pow__ (or __rpow__) defined.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.1. `pd.col(...) ** 2` raises a TypeError because `Expression` doesn't implement `__pow__` (or `__rpow__`). Your multiplication workaround is valid in the meantime. Adding the power operators to Expression looks like a reasonable fix.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_col_pow():\n    df = pd.DataFrame({'height': [170, 180], 'weight': [70, 80]})\n    result = df.assign(bmi=pd.col('weight') / (pd.col('height') / 100) ** 2)\n    expected = df.assign(bmi=df['weight'] / (df['height'] / 100) ** 2)\n    tm.assert_frame_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError",
+   "code_sha256": "0b51837197007e3e"
+  }
+ ],
+ "seconds": 90.1,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

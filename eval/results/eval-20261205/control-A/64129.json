@@ -1,0 +1,47 @@
+{
+ "issue": 64129,
+ "url": "https://github.com/pandas-dev/pandas/issues/64129",
+ "title": "BUG: unique().item() query no longer possible since unique() method no longer returns array",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64129-A-0a198e",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 13509,
+  "tokens_out": 2137,
+  "model": "claude-sonnet-5-5",
+  "seconds": 28.0
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "3.0.0",
+ "verdict": "not_a_bug",
+ "explanation": "On 3.0.0 the snippet raises AttributeError ('StringArray' object has no attribute 'item'; the sandbox has no pyarrow, so it isn't ArrowStringArray). On 2.3.3 it passes. The harness graded the failure as gagal_lain, so it doesn't count as a match for the report. The cause is the new default string dtype in 3.0. Series.unique() on str dtype returns an ExtensionArray, and the docs say unique() returns ndarray or ExtensionArray. `.item()` was only available because the old object-dtype result was a numpy array. It was never part of the documented API for the return value of unique(). ExtensionArray has no `.item()`, so this is a consequence of the documented return type, not a regression to fix.",
+ "reply_draft": "Thanks for the report. In pandas 3.0 the default string dtype is `str`, and `Series.unique()` returns an ExtensionArray for it. Previously the object-dtype result was a numpy array, which happens to have `.item()`. The documented return type of `unique()` is \"ndarray or ExtensionArray\", so `.item()` isn't guaranteed. Wrapping the result works, e.g. `pd.Series(s.unique()).item()`. Alternatively, `s.drop_duplicates().item()` keeps the Series and raises ValueError unless there is exactly one value. If you'd like `.item()` added to ExtensionArray, please open that as a separate feature request.",
+ "test_code": "import pandas as pd\n\ndef test_unique_item():\n    df = pd.DataFrame([\n        {\"person\": \"John\", \"userName\": \"Johnny1234\"},\n        {\"person\": \"Jane\", \"userName\": \"Jane3\"},\n    ])\n    person = df.query(\"userName == 'Johnny1234'\")[\"person\"].unique().item()\n    assert person == \"John\"\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AttributeError",
+   "code_sha256": "eca76f832e885392"
+  },
+  {
+   "version": "2.3.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "eca76f832e885392"
+  }
+ ],
+ "seconds": 28.1,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

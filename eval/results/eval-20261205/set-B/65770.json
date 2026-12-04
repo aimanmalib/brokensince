@@ -1,0 +1,307 @@
+{
+ "issue": 65770,
+ "url": "https://github.com/pandas-dev/pandas/issues/65770",
+ "title": "BUG: assert_series_equal ignores check_series_type=False for ndarray subclass-backed Series on exact comparison path",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65770-B-9413ea",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.3.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.13.12",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.2.5",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "22.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd \nimport numpy as np\n\nclass OtherArray(np.ndarray):\n    pass \n\narr = np.array([1])\n\nleft = pd.Series(arr)\nright = pd.Series(arr.view(OtherArray))\n\nassert left.equals(right) \npd.testing.assert_series_equal(left, right, check_series_type=False)"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": {
+    "value": "AssertionError",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "error_message": {
+    "value": "assert_series_equal ignores check_series_type=False",
+    "source": "sie",
+    "confidence": 0.623
+   },
+   "api_names": [
+    "Series",
+    "assert_series_equal"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 2192,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    },
+    "labels": {
+     "chars": 2192,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    }
+   },
+   "chars_total": 2196,
+   "usage": {
+    "input_tokens": 1300,
+    "credits_charged": 26
+   },
+   "entities": [
+    {
+     "text": "assert_series_equal",
+     "label": "exception name",
+     "score": 0.623
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.592
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.558
+    },
+    {
+     "text": "assert_series_equal",
+     "label": "exception name",
+     "score": 0.504
+    },
+    {
+     "text": "assert_series_equal",
+     "label": "pandas function or method",
+     "score": 0.576
+    },
+    {
+     "text": "AssertionError",
+     "label": "exception name",
+     "score": 0.874
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.509
+    },
+    {
+     "text": "pd.testing.assert_series_equal",
+     "label": "pandas function or method",
+     "score": 0.626
+    },
+    {
+     "text": "AssertionError",
+     "label": "exception name",
+     "score": 0.998
+    },
+    {
+     "text": "AssertionError",
+     "label": "exception name",
+     "score": 0.998
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.863,
+     "enhancement": 0.028,
+     "usage_question": 0.047,
+     "docs": 0.044,
+     "performance": 0.018
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.554,
+     "needs_file": 0.221,
+     "needs_network": 0.052,
+     "platform_specific": 0.09,
+     "needs_gui": 0.084
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.312
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 63205,
+    "title": "BUG: Unexpected `TypeError` for subclasses of `np.ndarray` in `comparison_op`",
+    "state": "closed",
+    "cosine": 0.715,
+    "rerank": 0.925
+   },
+   {
+    "number": 62008,
+    "title": "BUG: `assert_series_equal` broken with `check_category_order=False` for arrays with null values",
+    "state": "closed",
+    "cosine": 0.82,
+    "rerank": 0.859
+   },
+   {
+    "number": 63904,
+    "title": "BUG: assert_frame_equal changes behavior in 3.0 for nested arrays without documentation",
+    "state": "closed",
+    "cosine": 0.681,
+    "rerank": 0.792
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 63205,
+    "title": "BUG: Unexpected `TypeError` for subclasses of `np.ndarray` in `comparison_op`",
+    "state": "closed",
+    "cosine": 0.715,
+    "rerank": 0.925
+   },
+   {
+    "number": 62008,
+    "title": "BUG: `assert_series_equal` broken with `check_category_order=False` for arrays with null values",
+    "state": "closed",
+    "cosine": 0.82,
+    "rerank": 0.859
+   },
+   {
+    "number": 63904,
+    "title": "BUG: assert_frame_equal changes behavior in 3.0 for nested arrays without documentation",
+    "state": "closed",
+    "cosine": 0.681,
+    "rerank": 0.792
+   },
+   {
+    "number": 64528,
+    "title": "ENH: Check type of objects in assert_series_equal",
+    "state": "open",
+    "cosine": 0.727,
+    "rerank": 0.272
+   },
+   {
+    "number": 61935,
+    "title": "BUG: `assert_index_equal(CategoricalIndex, CategoricalIndex, check_categorical=True, exact=False)` raises TypeError instead of AssertionError",
+    "state": "closed",
+    "cosine": 0.737,
+    "rerank": 0.216
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/util/test_assert_series_equal.py",
+    "name": "test_series_equal_series_type",
+    "score": 0.997,
+    "source": "def test_series_equal_series_type():\n    class MySeries(Series):\n        pass\n\n    s1 = Series([1, 2])\n    s2 = Series([1, 2])\n    s3 = MySeries([1, 2])\n\n    tm.assert_series_equal(s1, s2, check_series_type=False)\n    tm.assert_series_equal(s1, s2, check_series_type=True)\n\n    tm.assert_series_equal(s1, s3, check_series_type=False)\n    tm.assert_series_equal(s3, s1, check_series_type=False)\n\n    with pytest.raises(AssertionError, match=\"Series classes are different\"):\n        tm.assert_series_equal(s1, s3, check_series_type=True)\n\n    with pytest.raises(AssertionError, match=\"Series classes are different\"):\n        tm.assert_series_equal(s3, s1, check_series_type=True)"
+   },
+   {
+    "file": "pandas/tests/util/test_assert_series_equal.py",
+    "name": "test_assert_series_equal_check_exact_index_default",
+    "score": 0.995,
+    "source": "def test_assert_series_equal_check_exact_index_default(left_idx, right_idx):\n    # GH#57067\n    ser1 = Series(np.zeros(6, dtype=int), left_idx)\n    ser2 = Series(np.zeros(6, dtype=int), right_idx)\n    tm.assert_series_equal(ser1, ser2)\n    tm.assert_frame_equal(ser1.to_frame(), ser2.to_frame())"
+   },
+   {
+    "file": "pandas/tests/util/test_assert_series_equal.py",
+    "name": "test_ea_and_numpy_no_dtype_check",
+    "score": 0.987,
+    "source": "def test_ea_and_numpy_no_dtype_check(val, check_exact, dtype):\n    # GH#56651\n    left = Series([1, 2, val], dtype=dtype)\n    right = Series(pd.array([1, 2, val]))\n    tm.assert_series_equal(left, right, check_dtype=False, check_exact=check_exact)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12552,
+  "tokens_out": 1057,
+  "model": "claude-sonnet-5-5",
+  "seconds": 16.9
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "gagal",
+   "exc_type": "AssertionError"
+  },
+  "proof": false,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.1": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "2.3.1",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.3.1, assert_series_equal(check_series_type=False) fails with \"Series classes are different [left]: ndarray [right]: OtherArray\" when one Series is backed by an ndarray subclass. The check is on the backing array classes, so check_series_type=False is ignored. The test fails with AssertionError as reported. None of the listed earlier issues is the same bug.",
+ "reply_draft": "Thanks for the report. I can reproduce this on pandas 2.3.1. assert_series_equal with check_series_type=False still fails when one Series is backed by an ndarray subclass. The exact comparison path compares the backing array classes, and the message \"Series classes are different\" is misleading because it shows ndarray vs OtherArray. The comparison should skip the class check when check_series_type=False. A PR with a test is welcome.",
+ "test_code": "import numpy as np\nimport pandas as pd\n\n\nclass OtherArray(np.ndarray):\n    pass\n\n\ndef test_assert_series_equal_ndarray_subclass():\n    arr = np.array([1])\n    left = pd.Series(arr)\n    right = pd.Series(arr.view(OtherArray))\n    pd.testing.assert_series_equal(left, right, check_series_type=False)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "68815d35e807e605"
+  }
+ ],
+ "seconds": 40.6,
+ "sie_calls": {
+  "calls": 13,
+  "seconds": 5.1,
+  "by_task": {
+   "extract": 8,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 77,
+  "usd": 0.00077
+ }
+}

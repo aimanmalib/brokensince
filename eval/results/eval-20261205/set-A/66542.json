@@ -1,0 +1,73 @@
+{
+ "issue": 66542,
+ "url": "https://github.com/pandas-dev/pandas/issues/66542",
+ "title": "BUG: to_datetime raises bare AssertionError for invalid errors= value",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66542-A-c3f4e6",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 6,
+  "subtype": "success",
+  "tokens_in": 35608,
+  "tokens_out": 2056,
+  "model": "claude-sonnet-5-5",
+  "seconds": 48.9
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": false
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.5, pd.to_datetime([\"2024-01-01\"], errors=\"bogus\") raises a bare AssertionError from strptime.pyx:387 (array_strptime) instead of a ValueError. The test expects the ValueError that to_timedelta gives. It fails on 3.0.5 with the AssertionError and should pass once to_datetime validates errors at entry. Caveat: all four variants I ran (plain call, pytest.raises with and without match, and try/except) failed with the AssertionError, but the sandbox labelled each one \"gagal_lain\", not \"gagal_sepadan\". I believe the classifier expects a different exception type, since the correct behaviour is a ValueError. I did not change the test to force a match.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.5: pd.to_datetime([\"2024-01-01\"], errors=\"bogus\") raises a bare AssertionError from array_strptime. to_timedelta raises \"ValueError: errors must be one of 'raise', or 'coerce'.\" for the same input. Validating `errors` at the top of to_datetime, as to_timedelta does, looks like the right fix. A regression test would call to_datetime with an invalid errors value on both the list and scalar paths and expect a ValueError. Please go ahead with a PR.",
+ "test_code": "import pandas as pd\nimport pytest\n\n\ndef test_to_datetime_invalid_errors():\n    with pytest.raises(ValueError, match=\"errors must be one of\"):\n        pd.to_datetime([\"2024-01-01\"], errors=\"bogus\")\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AssertionError",
+   "code_sha256": "d7da1fe94f228c39"
+  },
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AssertionError",
+   "code_sha256": "5deb4f569a1d73b0"
+  },
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AssertionError",
+   "code_sha256": "7d4fc263a83ecc77"
+  },
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AssertionError",
+   "code_sha256": "2082f3826f266538"
+  }
+ ],
+ "seconds": 58.7,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

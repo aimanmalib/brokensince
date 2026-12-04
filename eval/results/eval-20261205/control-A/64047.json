@@ -1,0 +1,70 @@
+{
+ "issue": 64047,
+ "url": "https://github.com/pandas-dev/pandas/issues/64047",
+ "title": "BUG: Reindexing with fill_value",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64047-A-f1bd45",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11838,
+  "tokens_out": 1031,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.6
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.0": "gagal",
+    "2.2.3": "lulus",
+    "2.3.1": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "3.0.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.0, reindexing columns of a string-dtype DataFrame with fill_value raises AssertionError: 2 from make_na_array (assert ncols == 1) in internals/managers.py, when more than one new column is added. Expected: the new columns are filled with \"test\".",
+ "reply_draft": "Thanks for the report! I reproduced this on 3.0.0. Reindexing the columns of a string-dtype DataFrame with fill_value, when it adds two or more new columns, hits `assert ncols == 1` in `make_na_array`. The new columns should be filled with \"test\". A fix would need to make the string-dtype path of `make_na_array` handle more than one column. Marking this as a bug.",
+ "test_code": "import pandas as pd\n\ndef test_reindex_fill_value():\n    df = pd.DataFrame(data=[\"HELLO\"], index=range(1, 10)[:1], columns=[\"c\"], dtype=\"string\")\n    res = df.reindex(columns=[\"a\", \"b\", \"c\"], fill_value=\"test\")\n    assert list(res.columns) == [\"a\", \"b\", \"c\"]\n    assert res[\"a\"].iloc[0] == \"test\"\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "4b5ea4153dbfdfd2"
+  }
+ ],
+ "seconds": 67.2,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

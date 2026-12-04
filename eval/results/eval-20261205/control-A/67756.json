@@ -1,0 +1,32 @@
+{
+ "issue": 67756,
+ "url": "https://github.com/pandas-dev/pandas/issues/67756",
+ "title": "API: `.value_counts(normalize=False)` should return unsigned integers",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/67756-A-38cf94",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 2,
+  "subtype": "success",
+  "tokens_in": 5094,
+  "tokens_out": 953,
+  "model": "claude-sonnet-5-5",
+  "seconds": 11.3
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "3.0.5",
+ "verdict": "not_a_bug",
+ "explanation": "The issue is a question and API design proposal, not a bug. value_counts returns int64 counts by design. It matches the rest of pandas, where counting and indexing results (size, count, nunique and so on) use signed int64. Signed ints also avoid surprising underflow when users subtract counts, and unsigned dtypes cause problems with mixed arithmetic and NumPy type promotion. No incorrect value or error is reported, so no failing test can honestly be written. I did not run a test in the sandbox.",
+ "reply_draft": "Thanks for the question. value_counts returning int64 is intentional. pandas uses signed int64 for counts across the API (count, size, nunique and so on). Signed ints avoid wraparound when counts are subtracted or compared with other signed values, and they avoid unsigned/signed promotion problems (for example uint64 with int64 promotes to float64). Nothing here is incorrect, so this isn't a bug. If you'd like to propose changing the dtype of counts across pandas, it would need a wider API discussion, and I'd suggest opening it as a separate enhancement or discussion thread.",
+ "test_code": "import pandas as pd\n\ndef test_value_counts_dtype():\n    # Current, intended behaviour: counts are int64. A request for unsigned dtype is an API proposal, not a defect.\n    assert pd.Series(['a', 'b']).value_counts().dtype == \"int64\"\n",
+ "duplicate_of": null,
+ "agent_test_runs": [],
+ "seconds": 11.4,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

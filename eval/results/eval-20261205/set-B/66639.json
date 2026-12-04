@@ -1,0 +1,321 @@
+{
+ "issue": 66639,
+ "url": "https://github.com/pandas-dev/pandas/issues/66639",
+ "title": "BUG: read_csv(sep=None) raises TypeError instead of falling back to the python engine",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66639-B-8a2e87",
+ "fixed_in": "3.0.6",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.2.3",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import io\nimport pandas as pd\n\npd.read_csv(io.StringIO(\"a;b\\n1;2\\n\"), sep=None)",
+    "if sep is None and not delim_whitespace:\n    fallback_reason = \"sep=None with delim_whitespace=False\"\n    engine = \"python\""
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": {
+    "value": "TypeError",
+    "source": "sie",
+    "confidence": 0.898
+   },
+   "error_message": {
+    "value": "object of type 'NoneType' has no len()",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "api_names": [
+    "read_csv"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 2496,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    },
+    "labels": {
+     "chars": 2496,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    }
+   },
+   "chars_total": 2500,
+   "usage": {
+    "input_tokens": 1602,
+    "credits_charged": 32
+   },
+   "entities": [
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.933
+    },
+    {
+     "text": "TypeError",
+     "label": "exception name",
+     "score": 0.898
+    },
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.95
+    },
+    {
+     "text": "ParserWarning",
+     "label": "exception name",
+     "score": 0.851
+    },
+    {
+     "text": "ValueError",
+     "label": "exception name",
+     "score": 0.926
+    },
+    {
+     "text": "TypeError",
+     "label": "exception name",
+     "score": 0.881
+    },
+    {
+     "text": "pd.read_csv",
+     "label": "pandas function or method",
+     "score": 0.547
+    },
+    {
+     "text": "GH-58668",
+     "label": "exception name",
+     "score": 0.629
+    },
+    {
+     "text": "delim_whitespace",
+     "label": "exception name",
+     "score": 0.614
+    },
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.531
+    },
+    {
+     "text": "pd.read_csv",
+     "label": "pandas function or method",
+     "score": 0.525
+    },
+    {
+     "text": "ValueError",
+     "label": "exception name",
+     "score": 0.693
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.891,
+     "enhancement": 0.025,
+     "usage_question": 0.038,
+     "docs": 0.029,
+     "performance": 0.017
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.478,
+     "needs_file": 0.231,
+     "needs_network": 0.074,
+     "platform_specific": 0.137,
+     "needs_gui": 0.081
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.354
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62635,
+    "title": "BUG: read_csv with pyarrow engine cannot handle single-line CSV files",
+    "state": "closed",
+    "cosine": 0.71,
+    "rerank": 0.707
+   },
+   {
+    "number": 64655,
+    "title": "BUG: C engine of `read_csv` converts `1 ,` to an integer",
+    "state": "closed",
+    "cosine": 0.708,
+    "rerank": 0.682
+   },
+   {
+    "number": 62881,
+    "title": "BUG: pd.read_csv crashes when CSV contains \"2e06918610327a\" in version 2.3.3",
+    "state": "closed",
+    "cosine": 0.704,
+    "rerank": 0.639
+   },
+   {
+    "number": 63167,
+    "title": "BUG: read_csv segmentation fault in version 2.3.3",
+    "state": "closed",
+    "cosine": 0.691,
+    "rerank": 0.619
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62635,
+    "title": "BUG: read_csv with pyarrow engine cannot handle single-line CSV files",
+    "state": "closed",
+    "cosine": 0.71,
+    "rerank": 0.707
+   },
+   {
+    "number": 64655,
+    "title": "BUG: C engine of `read_csv` converts `1 ,` to an integer",
+    "state": "closed",
+    "cosine": 0.708,
+    "rerank": 0.682
+   },
+   {
+    "number": 62881,
+    "title": "BUG: pd.read_csv crashes when CSV contains \"2e06918610327a\" in version 2.3.3",
+    "state": "closed",
+    "cosine": 0.704,
+    "rerank": 0.639
+   },
+   {
+    "number": 63167,
+    "title": "BUG: read_csv segmentation fault in version 2.3.3",
+    "state": "closed",
+    "cosine": 0.691,
+    "rerank": 0.619
+   },
+   {
+    "number": 63599,
+    "title": "ENH: read_csv raises ParserError or hangs on certain malformed inputs",
+    "state": "closed",
+    "cosine": 0.719,
+    "rerank": 0.376
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/io/parser/common/test_read_errors.py",
+    "name": "test_open_file",
+    "score": 0.999,
+    "source": "def test_open_file(all_parsers, temp_file):\n    # GH 39024\n    parser = all_parsers\n\n    msg = \"Could not determine delimiter\"\n    err = csv.Error\n    if parser.engine == \"c\":\n        msg = \"object of type 'NoneType' has no len\"\n        err = TypeError\n    elif parser.engine == \"pyarrow\":\n        msg = \"'utf-8' codec can't decode byte 0xe4\"\n        err = ValueError\n\n    file = Path(temp_file)\n    file.write_bytes(b\"\\xe4\\na\\n1\")\n\n    with tm.assert_produces_warning(None):\n        # should not trigger a ResourceWarning\n        with pytest.raises(err, match=msg):\n            parser.read_csv(file, sep=None, encoding_errors=\"replace\")"
+   },
+   {
+    "file": "pandas/tests/io/parser/test_python_parser_only.py",
+    "name": "test_single_line",
+    "score": 0.978,
+    "source": "def test_single_line(python_parser_only):\n    # see gh-6607: sniff separator\n    parser = python_parser_only\n    result = parser.read_csv(StringIO(\"1,2\"), names=[\"a\", \"b\"], header=None, sep=None)\n\n    expected = DataFrame({\"a\": [1], \"b\": [2]})\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/io/parser/test_unsupported.py",
+    "name": "test_python_engine",
+    "score": 0.974,
+    "source": "def test_python_engine(self, python_engine):\n        from pandas.io.parsers.readers import _python_unsupported as py_unsupported\n\n        data = \"\"\"1,2,3,,\n1,2,3,4,\n1,2,3,4,5\n1,2,,,\n1,2,3,4,\"\"\"\n\n        for default in py_unsupported:\n            msg = (\n                f\"The {default!r} option is not \"\n                f\"supported with the {python_engine!r} engine\"\n            )\n\n            kwargs = {default: object()}\n            with pytest.raises(ValueError, match=msg):\n                read_csv(StringIO(data), engine=python_engine, **kwargs)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13268,
+  "tokens_out": 1084,
+  "model": "claude-sonnet-5-5",
+  "seconds": 15.0
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError"
+  },
+  "fixed": {
+   "version": "3.0.6",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.5": "gagal",
+    "2.2.3": "lulus",
+    "2.3.3": "lulus",
+    "3.0.1": "gagal",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.5, read_csv(StringIO(\"a;b\\n1;2\\n\"), sep=None) raises TypeError: object of type 'NoneType' has no len() from the C parser, instead of falling back to the python engine to sniff the separator. The failure matches the reported exception. None of the listed earlier issues is the same bug.",
+ "reply_draft": "Thanks for the report. I reproduced this on 3.0.5: read_csv(io.StringIO(\"a;b\\n1;2\\n\"), sep=None) raises TypeError: object of type 'NoneType' has no len(). The attached test expects sep=None to fall back to the python engine and return the sniffed DataFrame. The cause looks like the fallback removed in the delim_whitespace cleanup (GH-58668). The fallback should be restored for the default engine, with a clear ValueError for engine=\"c\" and for engine=\"pyarrow\". A PR would be welcome.",
+ "test_code": "import io\nimport pandas as pd\nimport pandas._testing as tm\n\n\ndef test_read_csv_sep_none_falls_back_to_python():\n    result = pd.read_csv(io.StringIO(\"a;b\\n1;2\\n\"), sep=None)\n    expected = pd.DataFrame({\"a\": [1], \"b\": [2]})\n    tm.assert_frame_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError",
+   "code_sha256": "17dc76139867ecb6"
+  }
+ ],
+ "seconds": 79.1,
+ "sie_calls": {
+  "calls": 13,
+  "seconds": 5.3,
+  "by_task": {
+   "extract": 8,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 106,
+  "usd": 0.00106
+ }
+}

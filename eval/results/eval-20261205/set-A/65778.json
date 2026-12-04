@@ -1,0 +1,61 @@
+{
+ "issue": 65778,
+ "url": "https://github.com/pandas-dev/pandas/issues/65778",
+ "title": "BUG: `DataFrame.to_dict(orient=\"index\", into=...)` does not apply `into` to nested mappings",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65778-A-99ba1c",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 15336,
+  "tokens_out": 923,
+  "model": "claude-sonnet-5-5",
+  "seconds": 16.5
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.3": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.3, df.to_dict(\"index\", into=MyDict) returns a MyDict for the outer mapping, but the nested row mappings are plain dicts. The test fails with an AssertionError on out[0], as the report describes.",
+ "reply_draft": "Thanks for the report and the detailed analysis. I reproduced this on 3.0.3: with orient=\"index\", `into` is applied only to the outer mapping, and the row mappings are plain dicts. Using `into_c` for the nested mappings in all three return paths looks like the right fix. A PR would be welcome.",
+ "test_code": "import pandas as pd\n\n\nclass MyDict(dict):\n    pass\n\n\ndef test_to_dict_index_into_nested():\n    df = pd.DataFrame({\"A\": [1, 2], \"B\": [\"x\", \"y\"]})\n    out = df.to_dict(\"index\", into=MyDict)\n    assert isinstance(out, MyDict)\n    assert isinstance(out[0], MyDict)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "d780faee4b97b55c"
+  }
+ ],
+ "seconds": 37.2,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

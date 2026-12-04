@@ -1,0 +1,4 @@
+{"ts": 1796426183.857, "tool": "run_test", "args_sha256": "0b8bbe94edb7eeb7", "allowed": true, "reason": "lulus", "seconds": 4.9, "version": "3.0.6", "status": "lulus", "exc_type": null}
+{"ts": 1796426193.323, "tool": "run_test", "args_sha256": "f35c72a9030d82d2", "allowed": true, "reason": "lulus", "seconds": 6.53, "version": "3.1.2", "status": "lulus", "exc_type": null}
+{"ts": 1796426198.14, "tool": "run_test", "args_sha256": "acc5150290890421", "allowed": true, "reason": "lain", "seconds": 4.77, "version": "3.0.6", "status": "lain", "exc_type": "ModuleNotFoundError"}
+{"ts": 1796426203.028, "tool": "write_report", "args_sha256": "f4218ec48f2f3c03", "allowed": true, "reason": "cannot_reproduce", "seconds": 0}

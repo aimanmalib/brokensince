@@ -1,0 +1,40 @@
+{
+ "issue": 64037,
+ "url": "https://github.com/pandas-dev/pandas/issues/64037",
+ "title": "BUG: wrong type nan values series",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64037-A-f77c95",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 10932,
+  "tokens_out": 1119,
+  "model": "claude-sonnet-5-5",
+  "seconds": 19.8
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "3.0.0",
+ "verdict": "not_a_bug",
+ "explanation": "Documented behaviour. Missing values are not instances of the dtype. In 3.0 the default str dtype uses np.nan (a float) as its missing value, and Int64 uses pd.NA. On 3.0.0 iterating gives exactly those, and the test confirming this passes.",
+ "reply_draft": "Thanks for the report. This is expected. In pandas 3.0 the default `str` dtype uses `np.nan` as its missing-value marker, so iterating yields a float NaN for missing entries. The nullable `Int64` dtype uses `pd.NA`. A missing value is therefore never an instance of the element type. To handle it in `apply`, check for it first, for example with `pd.isna(x)`, or use `Series.map(func, na_action=\"ignore\")`. Closing as not a bug.",
+ "test_code": "import pandas as pd\n\ndef test_it():\n    s = pd.Series([1, None, 3], dtype=\"Int64\")\n    assert [type(x) for x in s][1] is type(pd.NA)\n    t = pd.Series(['100A', None, '300C'])\n    assert str(t.dtype) == \"str\"\n    assert [type(x) for x in t][1] is float\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "1994daa73d2b2a01"
+  }
+ ],
+ "seconds": 20.0,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

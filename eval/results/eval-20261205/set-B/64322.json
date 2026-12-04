@@ -1,0 +1,272 @@
+{
+ "issue": 64322,
+ "url": "https://github.com/pandas-dev/pandas/issues/64322",
+ "title": "BUG: Regression with interpolate: \"ValueError: window shape cannot be larger than input array shape\"",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64322-B-f43eae",
+ "fixed_in": "3.0.2",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.9",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\nser = pd.Series([float(\"nan\"), 1, 1, 1, 1, float(\"nan\")])\nser.interpolate(limit_direction=\"both\", limit=10)"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": {
+    "value": "ValueError",
+    "source": "sie",
+    "confidence": 0.98
+   },
+   "error_message": {
+    "value": "window shape cannot be larger than input array shape",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "api_names": [
+    "interpolate"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 619,
+     "items": 1
+    },
+    "labels": {
+     "chars": 619,
+     "items": 1
+    }
+   },
+   "chars_total": 619,
+   "usage": {
+    "input_tokens": 376,
+    "credits_charged": 8
+   },
+   "entities": [
+    {
+     "text": "interpolate",
+     "label": "pandas function or method",
+     "score": 0.954
+    },
+    {
+     "text": "ValueError",
+     "label": "exception name",
+     "score": 0.978
+    },
+    {
+     "text": "interpolate",
+     "label": "pandas function or method",
+     "score": 0.951
+    },
+    {
+     "text": "ValueError",
+     "label": "exception name",
+     "score": 0.98
+    },
+    {
+     "text": "ValueError",
+     "label": "exception name",
+     "score": 0.976
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.841,
+     "enhancement": 0.031,
+     "usage_question": 0.055,
+     "docs": 0.044,
+     "performance": 0.029
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.455,
+     "needs_file": 0.244,
+     "needs_network": 0.069,
+     "platform_specific": 0.128,
+     "needs_gui": 0.103
+    }
+   },
+   "is_regression": {
+    "answer": true,
+    "p_yes": 0.661
+   },
+   "usage": {
+    "input_tokens": 298,
+    "credits_charged": 9,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "9.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 63935,
+    "title": "BUG: 3.0.0 Regression - can no longer shuffle `Series[string]` with numpy",
+    "state": "closed",
+    "cosine": 0.643,
+    "rerank": 0.808
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 63935,
+    "title": "BUG: 3.0.0 Regression - can no longer shuffle `Series[string]` with numpy",
+    "state": "closed",
+    "cosine": 0.643,
+    "rerank": 0.808
+   },
+   {
+    "number": 62518,
+    "title": "BUG: Regression in `DataFrame.__setitem__` with DataFrame, Categorical  level of MultiIndex in pandas 3.x",
+    "state": "closed",
+    "cosine": 0.647,
+    "rerank": 0.204
+   },
+   {
+    "number": 62520,
+    "title": "BUG: Regression in Series.pow with all-NA `double[pyarrow]` values in pandas 3.x",
+    "state": "closed",
+    "cosine": 0.637,
+    "rerank": 0.159
+   },
+   {
+    "number": 63567,
+    "title": "BUG: `pd.array([float(\"nan\")], str)` does not convert to `pd.NA`",
+    "state": "closed",
+    "cosine": 0.638,
+    "rerank": 0.061
+   },
+   {
+    "number": 63832,
+    "title": "BUG: bug in pandas 3.0 with posixpath inside Series",
+    "state": "closed",
+    "cosine": 0.644,
+    "rerank": 0.024
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/series/methods/test_interpolate.py",
+    "name": "test_interp_limit_area",
+    "score": 0.965,
+    "source": "def test_interp_limit_area(self):\n        # These tests are for issue #9218 -- fill NaNs in both directions.\n        s = Series([np.nan, np.nan, 3, np.nan, np.nan, np.nan, 7, np.nan, np.nan])\n\n        expected = Series([np.nan, np.nan, 3.0, 4.0, 5.0, 6.0, 7.0, np.nan, np.nan])\n        result = s.interpolate(method=\"linear\", limit_area=\"inside\")\n        tm.assert_series_equal(result, expected)\n\n        expected = Series(\n            [np.nan, np.nan, 3.0, 4.0, np.nan, np.nan, 7.0, np.nan, np.nan]\n        )\n        result = s.interpolate(method=\"linear\", limit_area=\"inside\", limit=1)\n        tm.assert_series_equal(result, expected)\n\n        expected = Series([np.nan, np.nan, 3.0, 4.0, np.nan, 6.0, 7.0, np.nan, np.nan])\n        result = s.interpolate(\n            method=\"linear\", limit_area=\"inside\", limit_direction=\"both\", limit=1\n        )\n        tm.assert_series_equal(result, expected)\n\n        expected = Series([np.nan, np.nan, 3.0, np.nan, np.nan, np.nan, 7.0, 7.0, 7.0])\n        result = s.interpolate(method=\"linear\", limit_area=\"outside\")\n        tm.assert_series_equal(result, expected)\n\n        expected = Series(\n            [np.nan, np.nan, 3.0, np.nan, np.nan, np.nan, 7.0, 7.0, np.nan]\n        )\n        result = s.interpolate(method=\"linear\", limit_area=\"outside\", limit=1)\n        tm.assert_series_equal(result, expected)\n\n        expected = Series([np.nan, 3.0, 3.0, np.nan, np.nan, np.nan, 7.0, 7.0, np.nan])\n        result = s.interpolate(\n            method=\"linear\", limit_area=\"outside\", limit_direction=\"both\", limit=1\n        )\n        tm.assert_series_equal(result, expected)\n\n        expected = Series([3.0, 3.0, 3.0, np.nan, np.nan, np.nan, 7.0, np.nan, np.nan])\n        result = s.interpolate(\n            method=\"linear\", limit_area=\"outside\", limit_direction=\"backward\"\n        )\n        tm.assert_series_equal(result, expected)\n\n        # raises an error even if limit type is wrong.\n        msg = r\"Invalid limit_area: expecting one of \\['inside', 'outside'\\], got abc\"\n        with pytest.raises(ValueError, match=msg):\n            s.interpolate(method=\"linear\", limit_area=\"abc\")"
+   },
+   {
+    "file": "pandas/tests/series/methods/test_interpolate.py",
+    "name": "test_interp_non_timedelta_index",
+    "score": 0.962,
+    "source": "def test_interp_non_timedelta_index(self, interp_methods_ind, ind):\n        # gh 21662\n        df = pd.DataFrame([0, 1, np.nan, 3], index=ind)\n\n        method, kwargs = interp_methods_ind\n        if method == \"pchip\":\n            pytest.importorskip(\"scipy\")\n\n        if method == \"linear\":\n            result = df[0].interpolate(**kwargs)\n            expected = Series([0.0, 1.0, 2.0, 3.0], name=0, index=ind)\n            tm.assert_series_equal(result, expected)\n        else:\n            expected_error = (\n                \"Index column must be numeric or datetime type when \"\n                f\"using {method} method other than linear. \"\n                \"Try setting a numeric or datetime index column before \"\n                \"interpolating.\"\n            )\n            with pytest.raises(ValueError, match=expected_error):\n                df[0].interpolate(method=method, **kwargs)"
+   },
+   {
+    "file": "pandas/tests/series/methods/test_interpolate.py",
+    "name": "test_spline",
+    "score": 0.955,
+    "source": "def test_spline(self):\n        pytest.importorskip(\"scipy\")\n        s = Series([1, 2, np.nan, 4, 5, np.nan, 7])\n        result = s.interpolate(method=\"spline\", order=1)\n        expected = Series([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0])\n        tm.assert_series_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12321,
+  "tokens_out": 1086,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.0
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError"
+  },
+  "fixed": {
+   "version": "3.0.2",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.1": "gagal",
+    "2.2.3": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.1",
+ "verdict": "reproduced",
+ "explanation": "Reproduced on 3.0.1: interpolate with limit greater than the series length raises ValueError. In missing._interp_limit, inner() calls np.lib.stride_tricks.sliding_window_view(invalid, limit + 1), which fails when the window (limit+1) exceeds the array length. The #63935 candidate is unrelated (shuffle on Series[string]).",
+ "reply_draft": "Thanks for the report! I can reproduce this on 3.0.1. The cause is in missing._interp_limit: sliding_window_view is called with a window of limit + 1, which raises when the limit is larger than the series length. The fix is probably to handle limit >= len(invalid) (for example by clamping the window or returning early). A PR with a regression test is welcome.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_interpolate_limit_larger_than_length():\n    ser = pd.Series([float(\"nan\"), 1, 1, 1, 1, float(\"nan\")])\n    result = ser.interpolate(limit_direction=\"both\", limit=10)\n    expected = pd.Series([1.0] * 6)\n    tm.assert_series_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError",
+   "code_sha256": "43fa72426575acca"
+  }
+ ],
+ "seconds": 78.4,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 2.9,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 64,
+  "usd": 0.00064
+ }
+}

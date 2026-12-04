@@ -1,0 +1,319 @@
+{
+ "issue": 61819,
+ "url": "https://github.com/pandas-dev/pandas/issues/61819",
+ "title": "BUG: Series created from pre-2.1 legacy pickles lose their names during .copy operations",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61819-B-4df9b2",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.3.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.11.12",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.2.6",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "19.0.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\npd.Series(['a'], name='hi').to_pickle('G:/temp/test.pkl')",
+    "import pandas as pd\nser = pd.read_pickle('G:/temp/test.pkl')        # appears to work\nser2 = pd.Series(['a'], name='hi')              # works\npd.testing.assert_series_equal(ser, ser2)       # works\npd.testing.assert_series_equal(ser, ser.copy()) # Attribute \"name\" are different",
+    "# using version 2.3.0\n# read legacy pickle\nser = pd.read_pickle('G:/temp/test.pkl')\n# write out new pickle of the object\nser.to_pickle('G:/temp/ser_copy.pkl')\n# read in new pickle\nser_copy = pd.read_pickle('G:/temp/ser_copy.pkl')\npd.testing.assert_series_equal(ser, ser_copy)             # works\npd.testing.assert_series_equal(ser_copy, ser_copy.copy()) # fails, even though ser_copy is read in from a pickle created in 2.3.0)"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "Deserialize",
+    "Serialize",
+    "Series",
+    "assert_series_equal",
+    "copy",
+    "read_pickle",
+    "reindex",
+    "reindex_like",
+    "to_pickle"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 2308,
+     "items": 4,
+     "items_ok": 4,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    },
+    "labels": {
+     "chars": 2308,
+     "items": 4,
+     "items_ok": 4,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    }
+   },
+   "chars_total": 2314,
+   "usage": {
+    "input_tokens": 1366,
+    "credits_charged": 28
+   },
+   "entities": [
+    {
+     "text": "pd.read_pickle",
+     "label": "pandas function or method",
+     "score": 0.507
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.519
+    },
+    {
+     "text": "pd.testing.assert_series_equal",
+     "label": "pandas function or method",
+     "score": 0.512
+    },
+    {
+     "text": "pd.testing.assert_series_equal",
+     "label": "pandas function or method",
+     "score": 0.562
+    },
+    {
+     "text": ".reindex_like",
+     "label": "pandas function or method",
+     "score": 0.793
+    },
+    {
+     "text": ".copy",
+     "label": "pandas function or method",
+     "score": 0.956
+    },
+    {
+     "text": "#51784",
+     "label": "exception name",
+     "score": 0.888
+    },
+    {
+     "text": ".copy",
+     "label": "pandas function or method",
+     "score": 0.958
+    },
+    {
+     "text": ".reindex()",
+     "label": "pandas function or method",
+     "score": 0.848
+    },
+    {
+     "text": "read_pickle",
+     "label": "pandas function or method",
+     "score": 0.863
+    },
+    {
+     "text": "read_pickle",
+     "label": "pandas function or method",
+     "score": 0.853
+    },
+    {
+     "text": "read_pickle",
+     "label": "pandas function or method",
+     "score": 0.837
+    },
+    {
+     "text": "Serialize",
+     "label": "pandas function or method",
+     "score": 0.885
+    },
+    {
+     "text": "Deserialize",
+     "label": "pandas function or method",
+     "score": 0.922
+    },
+    {
+     "text": "Serialize",
+     "label": "pandas function or method",
+     "score": 0.871
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.884,
+     "enhancement": 0.027,
+     "usage_question": 0.038,
+     "docs": 0.031,
+     "performance": 0.019
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.488,
+     "needs_file": 0.222,
+     "needs_network": 0.063,
+     "platform_specific": 0.136,
+     "needs_gui": 0.091
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.488
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 61763,
+    "title": "BUG: StringDtype objects from pandas <2.3.0 cannot be reliably unpickled in 2.3.0.",
+    "state": "closed",
+    "cosine": 0.687,
+    "rerank": 0.934
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 61763,
+    "title": "BUG: StringDtype objects from pandas <2.3.0 cannot be reliably unpickled in 2.3.0.",
+    "state": "closed",
+    "cosine": 0.687,
+    "rerank": 0.934
+   },
+   {
+    "number": 61753,
+    "title": "BUG: Segmentation fault when misusing `VariableWindowIndexer.get_window_bounds`",
+    "state": "closed",
+    "cosine": 0.508,
+    "rerank": 0.02
+   },
+   {
+    "number": 61807,
+    "title": "BUG: union of MultiIndex throws exception for datetime and pd.Timestamp with identical values",
+    "state": "closed",
+    "cosine": 0.521,
+    "rerank": 0.009
+   },
+   {
+    "number": 61778,
+    "title": "BUG?: creating Categorical from pandas Index/Series with \"object\" dtype infers string",
+    "state": "closed",
+    "cosine": 0.552,
+    "rerank": 0.006
+   },
+   {
+    "number": 61775,
+    "title": "API/BUG: different constructor behavior for numpy vs pyarrow dt64tzs",
+    "state": "closed",
+    "cosine": 0.507,
+    "rerank": 0.005
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/copy_view/test_constructors.py",
+    "name": "test_series_from_index",
+    "score": 0.523,
+    "source": "def test_series_from_index(idx):\n    ser = Series(idx)\n    expected = idx.copy(deep=True)\n    assert np.shares_memory(get_array(ser), get_array(idx))\n    assert not ser._mgr._has_no_reference(0)\n    ser.iloc[0] = ser.iloc[1]\n    tm.assert_index_equal(idx, expected)\n\n    # forcing copy=False still gives a CoW shallow copy\n    ser = Series(idx, copy=False)\n    assert np.shares_memory(get_array(ser), get_array(idx))\n    assert not ser._mgr._has_no_reference(0)\n    ser.iloc[0] = ser.iloc[1]\n    tm.assert_index_equal(idx, expected)\n\n    # forcing copy=True still results in a copy\n    ser = Series(idx, copy=True)\n    assert not np.shares_memory(get_array(ser), get_array(idx))\n    assert ser._mgr._has_no_reference(0)"
+   },
+   {
+    "file": "pandas/tests/copy_view/test_indexing.py",
+    "name": "test_null_slice_series",
+    "score": 0.475,
+    "source": "def test_null_slice_series(backend, method):\n    _, _, Series = backend\n    s = Series([1, 2, 3], index=[\"a\", \"b\", \"c\"])\n    s_orig = s.copy()\n\n    s2 = method(s)\n\n    # we always return new objects, regardless of CoW or not\n    assert s2 is not s\n    assert s2.index is not s.index\n\n    # and those trigger CoW when mutated\n    s2.iloc[0] = 0\n    tm.assert_series_equal(s, s_orig)"
+   },
+   {
+    "file": "pandas/tests/indexes/multi/test_reindex.py",
+    "name": "test_reindex_preserves_names_when_target_is_list_or_ndarray",
+    "score": 0.472,
+    "source": "def test_reindex_preserves_names_when_target_is_list_or_ndarray(idx):\n    # GH6552\n    idx = idx.copy()\n    target = idx.copy()\n    idx.names = target.names = [None, None]\n\n    other_dtype = MultiIndex.from_product([[1, 2], [3, 4]])\n\n    # list & ndarray cases\n    assert idx.reindex([])[0].names == [None, None]\n    assert idx.reindex(np.array([]))[0].names == [None, None]\n    assert idx.reindex(target.tolist())[0].names == [None, None]\n    assert idx.reindex(target.values)[0].names == [None, None]\n    assert idx.reindex(other_dtype.tolist())[0].names == [None, None]\n    assert idx.reindex(other_dtype.values)[0].names == [None, None]\n\n    idx.names = [\"foo\", \"bar\"]\n    assert idx.reindex([])[0].names == [\"foo\", \"bar\"]\n    assert idx.reindex(np.array([]))[0].names == [\"foo\", \"bar\"]\n    assert idx.reindex(target.tolist())[0].names == [\"foo\", \"bar\"]\n    assert idx.reindex(target.values)[0].names == [\"foo\", \"bar\"]\n    assert idx.reindex(other_dtype.tolist())[0].names == [\"foo\", \"bar\"]\n    assert idx.reindex(other_dtype.values)[0].names == [\"foo\", \"bar\"]"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 14074,
+  "tokens_out": 1631,
+  "model": "claude-sonnet-5-5",
+  "seconds": 23.3
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.0": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "2.3.0",
+ "verdict": "reproduced",
+ "explanation": "Pre-2.1 pickles store _metadata=['name'] in the Series state. On 2.3.0 __setstate__ restores that old _metadata, so __finalize__ (used by copy) propagates 'name' rather than '_name', and the copy loses its name. I simulated the legacy state inline (no file needed) and the copy's name is None instead of 'hi'. The #61763 issue is about StringDtype unpickling, so it is a different bug.",
+ "reply_draft": "Thanks for the report. We reproduced this on 2.3.0 by simulating a pre-2.1 Series state. The pickled _metadata=['name'] is restored on the new object, so copy() no longer propagates the name, which is now stored as _name. A likely fix is to ignore or translate the legacy _metadata in Series.__setstate__. A PR would be welcome.",
+ "test_code": "import pandas as pd\n\ndef test_legacy_state_copy_keeps_name():\n    s = pd.Series(['a'], name='hi')\n    state = dict(s.__getstate__())\n    state['_metadata'] = ['name']\n    state.pop('_name', None)\n    state['name'] = 'hi'\n    ser = pd.Series.__new__(pd.Series)\n    ser.__setstate__(state)\n    assert ser.name == 'hi'\n    assert ser.copy().name == 'hi'\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "d1adaa707c504034"
+  }
+ ],
+ "seconds": 48.1,
+ "sie_calls": {
+  "calls": 15,
+  "seconds": 6.7,
+  "by_task": {
+   "extract": 10,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 92,
+  "usd": 0.00092
+ }
+}

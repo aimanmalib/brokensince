@@ -1,0 +1,61 @@
+{
+ "issue": 65315,
+ "url": "https://github.com/pandas-dev/pandas/issues/65315",
+ "title": "BUG: DataFrame/Series.rename silently downcasts nullable index/column dtypes to NumPy dtypes",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65315-A-dcaff4",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11910,
+  "tokens_out": 865,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.3
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.2": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.2",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.2, df.rename({1: 9}) on an Int64 index returns an int64 index instead of Int64. The test fails with an AssertionError (int64 != Int64).",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.2. Renaming labels on an Int64 index gives an int64 index, so the nullable dtype is lost. A minimal test is attached. It asserts that the index dtype is preserved after rename. A fix probably belongs in Index._transform_index, as you suggested.",
+ "test_code": "import pandas as pd\n\ndef test_rename_preserves_nullable_index():\n    df = pd.DataFrame({\"val\": [1, 2, 3]}, index=pd.Index(pd.array([1, 2, 3], dtype=\"Int64\"), name=\"id\"))\n    assert df.rename({1: 9}).index.dtype == df.index.dtype\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "4f5b3bc927cdf8e4"
+  }
+ ],
+ "seconds": 39.8,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

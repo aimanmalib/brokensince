@@ -1,0 +1,293 @@
+{
+ "issue": 64834,
+ "url": "https://github.com/pandas-dev/pandas/issues/64834",
+ "title": "BUG: bdate_range returns one less days when end and periods are given",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64834-B-9a71b1",
+ "fixed_in": "3.0.3",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.13.7",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.4.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\nassert len(pd.bdate_range(end='20260320', periods=3)) == 3\nassert len(pd.bdate_range(end='20260321', periods=3)) == 3  # fail\nassert len(pd.bdate_range(end='20260322', periods=3)) == 3  # fail"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "bdate_range"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 910,
+     "items": 1
+    },
+    "labels": {
+     "chars": 910,
+     "items": 1
+    }
+   },
+   "chars_total": 910,
+   "usage": {
+    "input_tokens": 664,
+    "credits_charged": 14
+   },
+   "entities": [
+    {
+     "text": "bdate_range",
+     "label": "pandas function or method",
+     "score": 0.972
+    },
+    {
+     "text": "bdate_range",
+     "label": "pandas function or method",
+     "score": 0.97
+    },
+    {
+     "text": "bdate_range",
+     "label": "pandas function or method",
+     "score": 0.966
+    },
+    {
+     "text": "bdate_range",
+     "label": "pandas function or method",
+     "score": 0.957
+    },
+    {
+     "text": "bdate_range",
+     "label": "pandas function or method",
+     "score": 0.974
+    },
+    {
+     "text": "bdate_range",
+     "label": "pandas function or method",
+     "score": 0.962
+    },
+    {
+     "text": "bdate_range",
+     "label": "pandas function or method",
+     "score": 0.96
+    },
+    {
+     "text": "bdate_range",
+     "label": "pandas function or method",
+     "score": 0.965
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.836,
+     "enhancement": 0.035,
+     "usage_question": 0.061,
+     "docs": 0.039,
+     "performance": 0.029
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.497,
+     "needs_file": 0.229,
+     "needs_network": 0.079,
+     "platform_specific": 0.103,
+     "needs_gui": 0.092
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.312
+   },
+   "usage": {
+    "input_tokens": 403,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 61922,
+    "title": "BUG: `date_range` gives different output ends for fixed `end` and varying `start` when `freq=\"B\"`",
+    "state": "closed",
+    "cosine": 0.766,
+    "rerank": 0.999
+   },
+   {
+    "number": 62849,
+    "title": "BUG: bdate_range with cbh fails",
+    "state": "closed",
+    "cosine": 0.734,
+    "rerank": 0.984
+   },
+   {
+    "number": 62200,
+    "title": "BUG: Behavior change in pandas 3.x with `Series.resample` and `closed=\"right\", how=\"right\"`",
+    "state": "closed",
+    "cosine": 0.677,
+    "rerank": 0.583
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 61922,
+    "title": "BUG: `date_range` gives different output ends for fixed `end` and varying `start` when `freq=\"B\"`",
+    "state": "closed",
+    "cosine": 0.766,
+    "rerank": 0.999
+   },
+   {
+    "number": 62849,
+    "title": "BUG: bdate_range with cbh fails",
+    "state": "closed",
+    "cosine": 0.734,
+    "rerank": 0.984
+   },
+   {
+    "number": 62200,
+    "title": "BUG: Behavior change in pandas 3.x with `Series.resample` and `closed=\"right\", how=\"right\"`",
+    "state": "closed",
+    "cosine": 0.677,
+    "rerank": 0.583
+   },
+   {
+    "number": 63272,
+    "title": "BUG: pd.to_datetime behaves strange (unexpected change to ns precision)",
+    "state": "closed",
+    "cosine": 0.677,
+    "rerank": 0.078
+   },
+   {
+    "number": 62161,
+    "title": "DOC: date_range/timedelta_range confusing 3 out of 4 arguments note",
+    "state": "closed",
+    "cosine": 0.663,
+    "rerank": 0.046
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/indexes/datetimes/test_date_range.py",
+    "name": "test_misc",
+    "score": 0.998,
+    "source": "def test_misc(self):\n        end = datetime(2009, 5, 13)\n        dr = bdate_range(end=end, periods=20)\n        firstDate = end - 19 * BDay()\n\n        assert len(dr) == 20\n        assert dr[0] == firstDate\n        assert dr[-1] == end"
+   },
+   {
+    "file": "pandas/tests/indexes/datetimes/test_date_range.py",
+    "name": "test_misc",
+    "score": 0.998,
+    "source": "def test_misc(self):\n        end = datetime(2009, 5, 13)\n        dr = bdate_range(end=end, periods=20, freq=\"C\")\n        firstDate = end - 19 * CDay()\n\n        assert len(dr) == 20\n        assert dr[0] == firstDate\n        assert dr[-1] == end"
+   },
+   {
+    "file": "pandas/tests/indexes/datetimes/test_date_range.py",
+    "name": "test_daterange_bug_456",
+    "score": 0.99,
+    "source": "def test_daterange_bug_456(self):\n        # GH #456\n        rng1 = bdate_range(\"12/5/2011\", \"12/5/2011\")\n        rng2 = bdate_range(\"12/2/2011\", \"12/5/2011\")\n        assert rng2._data.freq == BDay()\n\n        result = rng1.union(rng2)\n        assert isinstance(result, DatetimeIndex)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 10793,
+  "tokens_out": 965,
+  "model": "claude-sonnet-5-5",
+  "seconds": 16.0
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.0.3",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.1": "gagal",
+    "2.2.3": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.1",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.1, bdate_range(end='20260321', periods=3) (end on a Saturday) returns only 2 dates (2026-03-19, 2026-03-20) instead of 3. The test fails with AssertionError: 2 == 3. I did not check other versions, so I can't say whether this is a regression. None of the listed earlier issues is clearly the same bug.",
+ "reply_draft": "Thanks for the report! I reproduced this on pandas 3.0.1: bdate_range(end='2026-03-21', periods=3) returns only 2 dates (2026-03-19, 2026-03-20) instead of the expected 3 ending 2026-03-20. A fix should roll the end back to the previous business day when it falls on a weekend. PRs are welcome.",
+ "test_code": "import pandas as pd\n\ndef test_bdate_range_end_weekend():\n    r = pd.bdate_range(end='20260321', periods=3)\n    assert len(r) == 3\n    assert list(r.strftime('%Y-%m-%d')) == ['2026-03-18', '2026-03-19', '2026-03-20']\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "d266104ad5ad0187"
+  }
+ ],
+ "seconds": 74.2,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 3.2,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 81,
+  "usd": 0.00081
+ }
+}

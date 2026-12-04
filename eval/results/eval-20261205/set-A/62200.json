@@ -1,0 +1,46 @@
+{
+ "issue": 62200,
+ "url": "https://github.com/pandas-dev/pandas/issues/62200",
+ "title": "BUG: Behavior change in pandas 3.x with `Series.resample` and `closed=\"right\", how=\"right\"`",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/62200-A-d3abd1",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 15190,
+  "tokens_out": 1556,
+  "model": "claude-sonnet-5-5",
+  "seconds": 25.7
+ },
+ "checks": {},
+ "reported_version": "2.3.2",
+ "verdict": "cannot_reproduce",
+ "explanation": "On the reported release (2.3.2) the snippet passes, which matches the report: it says 2.3.2 works and the failure appears only on 3.0.0.dev. I ran the same test (with check_freq=False) on 3.0.0 and it fails with the reported AssertionError: the \"D\" resample gives 137 rows and the \"24h\" resample gives 136. So the behaviour change is real in 3.x, but I can't produce a test that fails on the reported 2.3.2. The change is probably linked to the fix in PR #61985 for #35248.",
+ "reply_draft": "Thanks for the report. I confirmed that this snippet passes on pandas 2.3.2. On 3.0.0 it fails as you describe: resample(\"D\", closed=\"right\", label=\"right\") returns 137 bins and resample(\"24h\", ...) returns 136 bins. The change probably comes from the #61985 fix for #35248. A maintainer will need to decide whether the new 3.x behaviour is intended or a regression.",
+ "test_code": "import pandas as pd\nimport pandas.testing\n\n\ndef test_resample():\n    index = pd.date_range(\"1-1-2000\", \"2-15-2000\", freq=\"h\").union(pd.date_range(\"4-15-2000\", \"5-15-2000\", freq=\"h\"))\n    s = pd.Series(range(len(index)), index=index)\n    left = s.resample(\"D\", label=\"right\", closed=\"right\").count()\n    right = s.resample(\"24h\", label=\"right\", closed=\"right\").count()\n    pandas.testing.assert_series_equal(left, right, check_freq=False)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.2",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "50ac93b7bdd4ec8c"
+  },
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "50ac93b7bdd4ec8c"
+  }
+ ],
+ "seconds": 25.8,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

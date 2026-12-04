@@ -1,0 +1,61 @@
+{
+ "issue": 66525,
+ "url": "https://github.com/pandas-dev/pandas/issues/66525",
+ "title": "BUG: read_csv c engine collapses distinct fields sharing a NUL-terminated prefix with dtype=object or dtype='category'",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66525-A-81b635",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 10743,
+  "tokens_out": 1044,
+  "model": "claude-sonnet-5-5",
+  "seconds": 21.8
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.5": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.5, read_csv (c engine) with dtype=object returns ['x','x','x'] instead of ['x\\x00y','x\\x00z','x']. Distinct fields sharing a prefix before the first NUL are collapsed, and here they are also truncated. The report shows a slightly different wrong value, but it is the same defect. I did not test the category case separately.",
+ "reply_draft": "Thanks for the report. I reproduced this on 3.0.5: read_csv with the c engine and dtype=object returns ['x', 'x', 'x'] for the data in your example. The expected result is ['x\\x00y', 'x\\x00z', 'x']. The cause looks like the strbox khash table keying on a NUL-terminated string, as you describe. GH-66512 should fix it.",
+ "test_code": "import pandas as pd\nfrom io import BytesIO\n\ndef test_nul_object():\n    data = b'a\\n\"x\\x00y\"\\n\"x\\x00z\"\\n\"x\"\\n'\n    res = pd.read_csv(BytesIO(data), dtype=object, keep_default_na=False)[\"a\"].tolist()\n    assert res == ['x\\x00y', 'x\\x00z', 'x']\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "0aebf7740ca9e310"
+  }
+ ],
+ "seconds": 40.0,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

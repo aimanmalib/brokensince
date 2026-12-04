@@ -1,0 +1,229 @@
+{
+ "issue": 63935,
+ "url": "https://github.com/pandas-dev/pandas/issues/63935",
+ "title": "BUG: 3.0.0 Regression - can no longer shuffle `Series[string]` with numpy",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/63935-B-519135",
+ "fixed_in": "3.0.1",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.3.3",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "# tested with cpython-3.14.2-linux-x86_64-gnu\nimport pandas as pd\nimport numpy as np\nprint(np.__version__)  # 2.4.1\nprint(pd.__version__)  # 2.3.3 / 3.0.0\n\ns = pd.Series([\"foo\", \"bar\", \"baz\"])\nrng = np.random.default_rng()\nrng.permutation(s)  # OK with 2.3.3, fails with 3.0.0"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": {
+    "value": "ValueError: array is read-only",
+    "source": "sie",
+    "confidence": 0.684
+   },
+   "api_names": [
+    "Series"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 480,
+     "items": 1
+    },
+    "labels": {
+     "chars": 480,
+     "items": 1
+    }
+   },
+   "chars_total": 480,
+   "usage": {
+    "input_tokens": 372,
+    "credits_charged": 8
+   },
+   "entities": [
+    {
+     "text": "Series",
+     "label": "pandas function or method",
+     "score": 0.563
+    },
+    {
+     "text": "ValueError: array is read-only",
+     "label": "exception name",
+     "score": 0.684
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.855,
+     "enhancement": 0.028,
+     "usage_question": 0.047,
+     "docs": 0.045,
+     "performance": 0.025
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.511,
+     "needs_file": 0.206,
+     "needs_network": 0.064,
+     "platform_specific": 0.141,
+     "needs_gui": 0.078
+    }
+   },
+   "is_regression": {
+    "answer": true,
+    "p_yes": 0.615
+   },
+   "usage": {
+    "input_tokens": 297,
+    "credits_charged": 9,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "9.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 63306,
+    "title": "BUG: Series stealing references from CategoricalIndex is invalid for read-only arrays",
+    "state": "closed",
+    "cosine": 0.673,
+    "rerank": 0.997
+   },
+   {
+    "number": 63099,
+    "title": "API: reconsider returning read-only arrays from DataFrame/Series .array/.values/__array__",
+    "state": "open",
+    "cosine": 0.646,
+    "rerank": 0.681
+   },
+   {
+    "number": 62200,
+    "title": "BUG: Behavior change in pandas 3.x with `Series.resample` and `closed=\"right\", how=\"right\"`",
+    "state": "closed",
+    "cosine": 0.635,
+    "rerank": 0.663
+   },
+   {
+    "number": 63371,
+    "title": "BUG: (pandas 3.0rc0) `str.cat` is not retaining `index` dtype",
+    "state": "closed",
+    "cosine": 0.634,
+    "rerank": 0.58
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 63306,
+    "title": "BUG: Series stealing references from CategoricalIndex is invalid for read-only arrays",
+    "state": "closed",
+    "cosine": 0.673,
+    "rerank": 0.997
+   },
+   {
+    "number": 63099,
+    "title": "API: reconsider returning read-only arrays from DataFrame/Series .array/.values/__array__",
+    "state": "open",
+    "cosine": 0.646,
+    "rerank": 0.681
+   },
+   {
+    "number": 62200,
+    "title": "BUG: Behavior change in pandas 3.x with `Series.resample` and `closed=\"right\", how=\"right\"`",
+    "state": "closed",
+    "cosine": 0.635,
+    "rerank": 0.663
+   },
+   {
+    "number": 63371,
+    "title": "BUG: (pandas 3.0rc0) `str.cat` is not retaining `index` dtype",
+    "state": "closed",
+    "cosine": 0.634,
+    "rerank": 0.58
+   },
+   {
+    "number": 63876,
+    "title": "BUG: AttributeError: 'ArrowStringArray' object has no attribute 'item'",
+    "state": "closed",
+    "cosine": 0.636,
+    "rerank": 0.2
+   }
+  ],
+  "similar_tests": []
+ },
+ "agent": {
+  "turns": 6,
+  "subtype": "success",
+  "tokens_in": 20149,
+  "tokens_out": 2039,
+  "model": "claude-sonnet-5-5",
+  "seconds": 43.1
+ },
+ "checks": {},
+ "reported_version": "2.3.3",
+ "verdict": "cannot_reproduce",
+ "explanation": "The reported release 2.3.3 works, as the report itself says, and the failure is claimed only for 3.0.0. In the sandbox (numpy 2.5.5), rng.permutation(Series[str]) also passes on 3.0.0, and rng.permuted(s) passes too. np.asarray(s) is read-only on 3.0.0 (WRITEABLE False), which is consistent with the report. Here, though, permutation copies the input and never raises. The error probably depends on numpy 2.4.1 or Python 3.14, which the sandbox does not have. I could not produce \"ValueError: array is read-only\" on any version I tried.",
+ "reply_draft": "Thanks for the report. I could not reproduce the ValueError. With numpy 2.5.5, `np.random.default_rng().permutation(pd.Series([\"foo\",\"bar\",\"baz\"]))` runs without error on pandas 3.0.0. I did confirm that `np.asarray(s)` is now read-only in 3.0.0, which matches your description. Could you share the full traceback and say whether it still fails with a different numpy version? Please also say whether it fails with `rng.shuffle(s)` or `rng.permutation(s)`. That would show where the read-only array is being modified.",
+ "test_code": "import numpy as np\nimport pandas as pd\n\n\ndef test_permutation_series_string():\n    s = pd.Series([\"foo\", \"bar\", \"baz\"])\n    rng = np.random.default_rng(0)\n    res = rng.permutation(s)\n    assert sorted(res) == [\"bar\", \"baz\", \"foo\"]\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "51c70e25bb666f66"
+  },
+  {
+   "version": "3.0.0",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "51c70e25bb666f66"
+  },
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "1eef90e8a01db808"
+  },
+  {
+   "version": "3.0.0",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "48ba318d23aebae0"
+  }
+ ],
+ "seconds": 46.2,
+ "sie_calls": {
+  "calls": 9,
+  "seconds": 5.7,
+  "by_task": {
+   "extract": 2,
+   "decide": 5,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 50,
+  "usd": 0.0005
+ }
+}

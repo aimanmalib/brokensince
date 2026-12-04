@@ -1,0 +1,82 @@
+{
+ "issue": 71567,
+ "url": "https://github.com/pandas-dev/pandas/issues/71567",
+ "title": "BUG: pd.Series.map on dtype: datetime64[us] makes underlying data values array read-only - .transform does not",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/71567-A-4dc9c7",
+ "fixed_in": "3.1.1",
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 20256,
+  "tokens_out": 1140,
+  "model": "claude-sonnet-5-5",
+  "seconds": 19.8
+ },
+ "checks": {
+  "reported": {
+   "version": "3.1.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError"
+  },
+  "fixed": {
+   "version": "3.1.1",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.1.0",
+   "last_good": "3.0.6",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.1.0": "gagal",
+    "2.2.3": "lulus",
+    "3.0.0": "lulus",
+    "3.0.3": "lulus",
+    "3.0.5": "lulus",
+    "3.0.6": "lulus"
+   }
+  }
+ },
+ "reported_version": "3.1.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.1.0 the test fails with ValueError \"Cannot modify read-only array\" when setting a value via iloc on a datetime64 Series produced by Series.map. It passes on 3.0.6, so this is a regression in 3.1.0. The result of map apparently wraps a read-only datetime array.",
+ "reply_draft": "Thanks for the report! I reproduced this on 3.1.0: after Series.map on a datetime64 Series, iloc setitem raises \"ValueError: Cannot modify read-only array\". The same code passes on 3.0.6, so it looks like a regression in 3.1.0. The result of map seems to hold a read-only datetime array. Contributions to fix are welcome.",
+ "test_code": "import pandas as pd\n\ndef test_map_then_setitem():\n    dtindex = pd.date_range(\"2026-10-24 23:56\", \"2026-10-25 00:56\", freq=\"10min\")\n    s = pd.Series(dtindex)\n    s = s.map(lambda dt: dt.replace(year=2067))\n    s.iloc[-1] = s.iloc[-1]\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.1.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError",
+   "code_sha256": "f594dce6feab62f7"
+  },
+  {
+   "version": "3.0.6",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "f594dce6feab62f7"
+  }
+ ],
+ "seconds": 85.5,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

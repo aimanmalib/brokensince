@@ -1,0 +1,3 @@
+{"ts": 1796425384.405, "tool": "run_test", "args_sha256": "d017b6267d2699c0", "allowed": true, "reason": "gagal_sepadan", "seconds": 4.68, "version": "3.0.0", "status": "gagal", "exc_type": "AssertionError"}
+{"ts": 1796425389.452, "tool": "write_report", "args_sha256": "fb500e699063af41", "allowed": true, "reason": "reproduced", "seconds": 0}
+{"ts": 1796425437.292, "tool": "bisect_releases", "args_sha256": "0bb959c7bbf911f1", "allowed": true, "reason": "broken_since_bounded", "seconds": 34.73, "bisect": {"verdict": "broken_since_bounded", "first_broken": "3.0.0", "bound": "2.3.3", "runs": {"3.0.0": "gagal", "2.2.3": "lain", "2.3.0": "lain", "2.3.1": "lain", "2.3.2": "lain", "2.3.3": "lain"}}}

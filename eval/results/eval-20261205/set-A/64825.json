@@ -1,0 +1,66 @@
+{
+ "issue": 64825,
+ "url": "https://github.com/pandas-dev/pandas/issues/64825",
+ "title": "BUG: concatenating Series with overlapping Interval names fails",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64825-A-40df62",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 5,
+  "subtype": "success",
+  "tokens_in": 30695,
+  "tokens_out": 2532,
+  "model": "claude-sonnet-5-5",
+  "seconds": 66.1
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "InvalidIndexError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": false
+ },
+ "reported_version": "3.0.1",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.1 the test fails with InvalidIndexError (\"cannot handle overlapping indices; use IntervalIndex.get_indexer_non_unique\") raised from level.get_indexer in _make_concat_multiindex, which is the same traceback as the report. The sandbox labelled the symptom \"gagal_lain\" even though the exception type and message match the report. A simplified variant of the test (len(result) == 4) passes on 3.1.2, so the bug appears to be fixed there. I did not run the full assert_series_equal version on 3.1.2.",
+ "reply_draft": "Thanks for the report and for working on a fix. I reproduced this on pandas 3.0.1. pd.concat with keys/levels set to an IntervalIndex with overlapping intervals raises InvalidIndexError in _make_concat_multiindex, because level.get_indexer is called on a non-unique IntervalIndex. The attached test asserts the expected result. Please link your PR when it is ready.",
+ "test_code": "import pandas as pd\n\n\ndef test_concat_overlapping_interval_levels():\n    value_index = pd.IntervalIndex.from_tuples([(0.0, 1.0), (1.0, 2.0)], name=\"foo\")\n    level_index = pd.IntervalIndex.from_tuples([(0.0, 10.0), (0.0, 20.0)], name=\"bar\")\n\n    values = [\n        pd.Series([1.0, 3.0], name=pd.Interval(0.0, 10.0), index=value_index),\n        pd.Series([5.0, 7.0], name=pd.Interval(0.0, 20.0), index=value_index),\n    ]\n\n    result = pd.concat(values, keys=level_index, levels=[level_index], names=[\"bar\"])\n\n    expected = pd.Series(\n        [1.0, 3.0, 5.0, 7.0],\n        index=pd.MultiIndex.from_product([level_index, value_index]),\n    )\n    pd.testing.assert_series_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "InvalidIndexError",
+   "code_sha256": "a314b63a3c7db14d"
+  },
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "InvalidIndexError",
+   "code_sha256": "d3991591ab7a50ac"
+  },
+  {
+   "version": "3.1.2",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "d3991591ab7a50ac"
+  }
+ ],
+ "seconds": 75.4,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

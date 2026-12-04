@@ -1,0 +1,74 @@
+{
+ "issue": 64044,
+ "url": "https://github.com/pandas-dev/pandas/issues/64044",
+ "title": "BUG: pd.to_timedelta unit inconsistently handled",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64044-A-010953",
+ "fixed_in": "3.0.1",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12082,
+  "tokens_out": 1173,
+  "model": "claude-sonnet-5-5",
+  "seconds": 19.6
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.0.1",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.0": "gagal",
+    "2.2.3": "lulus",
+    "2.3.1": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus"
+   }
+  }
+ },
+ "reported_version": "3.0.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.0, pd.to_timedelta([0.5, 2], unit=\"m\") returns ['00:00:30', '00:00:00.000000120'] instead of 30s and 2min. The second element is treated as 120 ns, so the unit conversion is inconsistent for mixed float/int input. My first test run failed with an AssertionError that matches this. I did not re-run the simplified final test.",
+ "reply_draft": "Thanks for the report! I can reproduce this on 3.0.0: pd.to_timedelta([0.5, 2], unit=\"m\") gives 30s and 120ns, where 2.3.3 gave 30s and 2min. Passing 0.5 or 2 alone works. This looks like a regression in the float-array conversion path, where the non-fractional values seem to be scaled wrongly. A fix and a regression test would be welcome.",
+ "test_code": "import pandas as pd\n\n\ndef test_to_timedelta_unit_m_mixed():\n    result = pd.to_timedelta([0.5, 2], unit=\"m\")\n    assert result[0] == pd.Timedelta(seconds=30)\n    assert result[1] == pd.Timedelta(minutes=2)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "80aafc9f98b0b6a5"
+  }
+ ],
+ "seconds": 71.6,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "issue": 63685,
+ "url": "https://github.com/pandas-dev/pandas/issues/63685",
+ "title": "BUG: data races when simultaneously reading data frames in multiple threads",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/63685-A-7f7af2",
+ "fixed_in": "3.0.1",
+ "sie": null,
+ "agent": {
+  "turns": 2,
+  "subtype": "success",
+  "tokens_in": 22819,
+  "tokens_out": 1277,
+  "model": "claude-sonnet-5-5",
+  "seconds": 14.3
+ },
+ "checks": {},
+ "reported_version": "2.3.3",
+ "verdict": "cannot_reproduce",
+ "explanation": "The report is a data race that was found with ThreadSanitizer on a free-threaded CPython build. Pandas and its dependencies were compiled with TSan for that build. The race is in unsynchronized lazy initialization, for example IndexEngine._ensure_mapping_populated. It doesn't produce a wrong value or an exception in normal use, and the reporter says it only shows up intermittently, depending on CPU timing. A pytest file that fails because of this race can't be written for a standard sandbox that has no TSan and probably a GIL build. With the GIL, the same script passes. I did not run the sketch test in the sandbox. I'm not claiming it passes or fails there, because it couldn't detect the race either way. Reproducing the report needs a TSan-instrumented free-threaded CPython, with pandas, numpy and Cython built under the same toolchain.",
+ "reply_draft": "Thanks for the detailed report and for the analysis of the lazy-initialization paths. We can't reproduce this in our standard test environment. The race only appears under a ThreadSanitizer-instrumented free-threaded CPython build, and it doesn't cause a wrong result or an exception that a normal pytest can assert on. Reproducing it needs a TSan build of CPython, numpy and pandas. The code paths you identified (IndexEngine._ensure_mapping_populated, BlockPlacement._as_array, and the BlockManager _blknos/_blklocs/_as_slice lazy attributes) do look unsynchronized. A fix probably needs to be validated with TSan CI rather than with a regular unit test.",
+ "test_code": "import threading\nfrom concurrent.futures import ThreadPoolExecutor\nimport numpy as np\nimport pandas as pd\n\ndef test_threaded_read():\n    data = pd.DataFrame(np.arange(12.0).reshape(4, 3))\n    b = threading.Barrier(4)\n    def closure():\n        b.wait()\n        np.testing.assert_array_equal(data, data)\n    with ThreadPoolExecutor(max_workers=4) as tpe:\n        for f in [tpe.submit(closure) for _ in range(4)]:\n            f.result()\n",
+ "duplicate_of": null,
+ "agent_test_runs": [],
+ "seconds": 14.4,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "sets": {
+  "set": {
+   "file": "set.json",
+   "sha256": "2c7208f9b2c9d0ea57c5a07f3834fc6b6f3e4cb4bd7d6113de500c1507ab40d2",
+   "n": 40
+  },
+  "control": {
+   "file": "control.json",
+   "sha256": "e16e07ca6d5e041445ee9e7ee374cbae6bd63231b40a311c1e690cee2305f0c9",
+   "n": 20
+  }
+ },
+ "chunks": [
+  {
+   "set": "set",
+   "arm": "B",
+   "ran": 40,
+   "minutes": 40.5,
+   "ended": "2026-12-04 22:25:59 UTC"
+  },
+  {
+   "set": "control",
+   "arm": "B",
+   "ran": 20,
+   "minutes": 13.1,
+   "ended": "2026-12-04 22:39:06 UTC"
+  },
+  {
+   "set": "set",
+   "arm": "A",
+   "ran": 40,
+   "minutes": 40.6,
+   "ended": "2026-12-04 23:19:42 UTC"
+  },
+  {
+   "set": "control",
+   "arm": "A",
+   "ran": 20,
+   "minutes": 11.2,
+   "ended": "2026-12-04 23:30:54 UTC"
+  }
+ ],
+ "sie_mode": "S",
+ "sie_models": {
+  "extract": "fastino/gliner2-large-v1",
+  "decide": "fastino/GLiNER2.5-Decide",
+  "encode": "BAAI/bge-m3",
+  "score": "Qwen/Qwen3-Reranker-4B"
+ },
+ "agent_model": "claude-sonnet-5-5",
+ "max_turns": 12
+}

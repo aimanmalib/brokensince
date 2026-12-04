@@ -1,0 +1,212 @@
+{
+ "issue": 65765,
+ "url": "https://github.com/pandas-dev/pandas/issues/65765",
+ "title": "BUG: pivot_table with multiple values and margins=True return result of margins not correct",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65765-B-acadc6",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import pandas as pd\ndataset = pd.read_csv('my_dataset.csv')\npd.pivot_table(dataset, index='Country', columns='Purchased',  values=['Salary', 'Age'], aggfunc={'Salary': 'sum', 'Age': 'mean'}, margins=True)"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "pivot_table",
+    "read_csv"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 730,
+     "items": 1
+    },
+    "labels": {
+     "chars": 730,
+     "items": 1
+    }
+   },
+   "chars_total": 730,
+   "usage": {
+    "input_tokens": 496,
+    "credits_charged": 10
+   },
+   "entities": [
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.6
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.826,
+     "enhancement": 0.033,
+     "usage_question": 0.06,
+     "docs": 0.047,
+     "performance": 0.035
+    }
+   },
+   "reproducible_here": {
+    "answer": "needs_file",
+    "probabilities": {
+     "self_contained": 0.345,
+     "needs_file": 0.371,
+     "needs_network": 0.073,
+     "platform_specific": 0.098,
+     "needs_gui": 0.112
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.282
+   },
+   "usage": {
+    "input_tokens": 358,
+    "credits_charged": 11,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 63314,
+    "title": "BUG: large pivot_table has incorrect output with Python 3.14",
+    "state": "closed",
+    "cosine": 0.68,
+    "rerank": 0.988
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 63314,
+    "title": "BUG: large pivot_table has incorrect output with Python 3.14",
+    "state": "closed",
+    "cosine": 0.68,
+    "rerank": 0.988
+   },
+   {
+    "number": 62169,
+    "title": "BUG: Index.get_level_values() does not handle boolean, pd.NA, np.nan, or pd.NaT `level` correctly",
+    "state": "closed",
+    "cosine": 0.594,
+    "rerank": 0.012
+   },
+   {
+    "number": 63180,
+    "title": "BUG: Wrong Results for `Rolling.sem`",
+    "state": "closed",
+    "cosine": 0.615,
+    "rerank": 0.009
+   },
+   {
+    "number": 64322,
+    "title": "BUG: Regression with interpolate: \"ValueError: window shape cannot be larger than input array shape\"",
+    "state": "closed",
+    "cosine": 0.594,
+    "rerank": 0.008
+   },
+   {
+    "number": 62477,
+    "title": "BUG: incorrect `cumsum` results for pyarrow on windows",
+    "state": "open",
+    "cosine": 0.61,
+    "rerank": 0.008
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/reshape/test_pivot.py",
+    "name": "test_margins_casted_to_float",
+    "score": 0.999,
+    "source": "def test_margins_casted_to_float(self):\n        # GH 24893\n        df = DataFrame(\n            {\n                \"A\": [2, 4, 6, 8],\n                \"B\": [1, 4, 5, 8],\n                \"C\": [1, 3, 4, 6],\n                \"D\": [\"X\", \"X\", \"Y\", \"Y\"],\n            }\n        )\n\n        result = pivot_table(df, index=\"D\", margins=True)\n        expected = DataFrame(\n            {\"A\": [3.0, 7.0, 5], \"B\": [2.5, 6.5, 4.5], \"C\": [2.0, 5.0, 3.5]},\n            index=Index([\"X\", \"Y\", \"All\"], name=\"D\"),\n        )\n        tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/reshape/test_pivot.py",
+    "name": "test_pivot_table_with_margins_and_numeric_columns",
+    "score": 0.999,
+    "source": "def test_pivot_table_with_margins_and_numeric_columns(self):\n        # GH 26568\n        df = DataFrame([[\"a\", \"x\", 1], [\"a\", \"y\", 2], [\"b\", \"y\", 3], [\"b\", \"z\", 4]])\n        df.columns = [10, 20, 30]\n\n        result = df.pivot_table(\n            index=10, columns=20, values=30, aggfunc=\"sum\", fill_value=0, margins=True\n        )\n\n        expected = DataFrame([[1, 2, 0, 3], [0, 3, 4, 7], [1, 5, 4, 10]])\n        expected.columns = [\"x\", \"y\", \"z\", \"All\"]\n        expected.index = [\"a\", \"b\", \"All\"]\n        expected.columns.name = 20\n        expected.index.name = 10\n\n        tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/reshape/test_pivot.py",
+    "name": "test_margins_no_values_no_cols",
+    "score": 0.999,
+    "source": "def test_margins_no_values_no_cols(self, data):\n        # Regression test on pivot table: no values or cols passed.\n        result = data[[\"A\", \"B\"]].pivot_table(\n            index=[\"A\", \"B\"], aggfunc=len, margins=True\n        )\n        result_list = result.tolist()\n        assert sum(result_list[:-1]) == result_list[-1]"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11411,
+  "tokens_out": 1755,
+  "model": "claude-sonnet-5-5",
+  "seconds": 23.6
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.3": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "inferred",
+ "reported_version": "3.0.3",
+ "verdict": "reproduced",
+ "explanation": "The attached CSV wasn't available, so I rebuilt the common Data.csv (Country/Age/Salary/Purchased) inline. The Spain row with a NaN Age has Salary 52000. On pandas 3.0.3 the Salary margin for Spain is 109000.0 (48000+61000), not 161000.0. The margin computation seems to drop rows where another value column (Age) is NaN, so that row's Salary is left out. The test fails with an AssertionError that matches the reported wrong value. I did not run it on other versions. The match with #63314 (Python 3.14 large pivot_table) is weak, so I did not mark a duplicate.",
+ "reply_draft": "Thanks for the report! I couldn't open the attached CSV, so I rebuilt an equivalent dataset inline. With it I can reproduce the problem on 3.0.3. When one of the value columns (Age) is NaN in a row, that row's Salary is left out of the margins sum. Spain's Salary margin comes out as 109000 instead of 161000. A minimal test is attached for a maintainer to look at.",
+ "test_code": "import numpy as np\nimport pandas as pd\n\n\ndef test_pivot_margins_multiple_values_nan_in_other_value():\n    df = pd.DataFrame({\n        \"Country\": [\"France\",\"Spain\",\"Germany\",\"Spain\",\"Germany\",\"France\",\"Spain\",\"France\",\"Germany\",\"France\"],\n        \"Age\": [44,27,30,38,40,35,np.nan,48,50,37],\n        \"Salary\": [72000,48000,54000,61000,np.nan,58000,52000,79000,83000,67000],\n        \"Purchased\": [\"No\",\"Yes\",\"No\",\"No\",\"Yes\",\"Yes\",\"No\",\"Yes\",\"No\",\"Yes\"],\n    })\n    result = pd.pivot_table(df, index=\"Country\", columns=\"Purchased\",\n                            values=[\"Salary\", \"Age\"],\n                            aggfunc={\"Salary\": \"sum\", \"Age\": \"mean\"}, margins=True)\n    assert result.loc[\"Spain\", (\"Salary\", \"All\")] == 161000.0\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "c7675d55ea3a2824"
+  }
+ ],
+ "seconds": 50.2,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 4.1,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 91,
+  "usd": 0.00091
+ }
+}

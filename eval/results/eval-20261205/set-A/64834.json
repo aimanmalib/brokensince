@@ -1,0 +1,74 @@
+{
+ "issue": 64834,
+ "url": "https://github.com/pandas-dev/pandas/issues/64834",
+ "title": "BUG: bdate_range returns one less days when end and periods are given",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64834-A-d29a8f",
+ "fixed_in": "3.0.3",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11538,
+  "tokens_out": 936,
+  "model": "claude-sonnet-5-5",
+  "seconds": 21.6
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.0.3",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.1": "gagal",
+    "2.2.3": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.1",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.1, bdate_range(end='20260321', periods=3) returns 2 elements (2026-03-19, 2026-03-20) instead of 3 when end falls on a weekend. The test fails with AssertionError (2 == 3), which matches the report.",
+ "reply_draft": "Thanks for the report! I reproduced this on 3.0.1: bdate_range(end='20260321', periods=3) returns only 2 dates when end falls on a weekend. A test is attached. A fix would need to roll end back to the previous business day before generating the periods.",
+ "test_code": "import pandas as pd\n\ndef test_bdate_range_end_weekend():\n    assert len(pd.bdate_range(end='20260321', periods=3)) == 3\n    assert len(pd.bdate_range(end='20260322', periods=3)) == 3\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "845c4840b71849f8"
+  }
+ ],
+ "seconds": 70.5,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

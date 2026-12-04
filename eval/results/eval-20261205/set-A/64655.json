@@ -1,0 +1,74 @@
+{
+ "issue": 64655,
+ "url": "https://github.com/pandas-dev/pandas/issues/64655",
+ "title": "BUG: C engine of `read_csv` converts `1 ,` to an integer",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64655-A-082eda",
+ "fixed_in": "3.0.3",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11976,
+  "tokens_out": 895,
+  "model": "claude-sonnet-5-5",
+  "seconds": 25.5
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.0.3",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.1": "gagal",
+    "2.2.3": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.1",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.1, the C engine parses \"1 ,\" with thousands=\",\" as int64 1. The python engine keeps it as the string \"1 ,\". The test fails with an AssertionError (np.int64(1) != '1 ,').",
+ "reply_draft": "Thanks for the report. I reproduced this on 3.0.1. With thousands=\",\", the C engine returns the integer 1 for \"a\\n1 ,\\n\". The python engine returns the string \"1 ,\". The two engines should agree, so the C engine should treat \"1 ,\" as a string. A failing test is attached.",
+ "test_code": "import io\nimport pandas as pd\n\n\ndef test_thousands_trailing():\n    df = pd.read_csv(io.StringIO(\"a\\n1 ,\\n\"), sep=\";\", thousands=\",\", engine=\"c\")\n    assert df[\"a\"].iloc[0] == \"1 ,\"\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "c46889f6648af5e7"
+  }
+ ],
+ "seconds": 105.7,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

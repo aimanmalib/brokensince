@@ -1,0 +1,53 @@
+{
+ "issue": 70770,
+ "url": "https://github.com/pandas-dev/pandas/issues/70770",
+ "title": "BUG: str.replace/contains/match/count with \\w, \\d, \\s, \\b only match ASCII for default str dtype",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/70770-A-0febf2",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 5,
+  "subtype": "success",
+  "tokens_in": 18430,
+  "tokens_out": 1836,
+  "model": "claude-sonnet-5-5",
+  "seconds": 34.9
+ },
+ "checks": {},
+ "reported_version": "3.0.6",
+ "verdict": "cannot_reproduce",
+ "explanation": "The issue's examples pass on 3.0.6 and 3.1.2 in the sandbox. The sandbox has no pyarrow, so the default string dtype falls back to the Python-backed (re) implementation, which is Unicode-aware. The reported bug comes from the PyArrow/RE2 code path, where \\w, \\d, \\s and \\b are ASCII-only. A test using StringDtype(\"pyarrow\") fails with ModuleNotFoundError because pyarrow isn't installed. Reproducing this needs an environment with pyarrow installed (the reporter used pyarrow 25.0.1).",
+ "reply_draft": "Thanks for the report and the offered fix. I couldn't reproduce this in an environment without pyarrow, because the default string dtype then uses the Python re backend, which is Unicode-aware. Please confirm that the bug only happens with pyarrow installed (storage=\"pyarrow\"). Since you already have a fix with tests, a PR is welcome.",
+ "test_code": "import pandas as pd\n\ndef test_replace_unicode_w():\n    ser = pd.Series([\"caf\u00e9 cr\u00e8me!\", \"M\u00fcller-L\u00fcdenscheidt\", \"\u6771\u4eac 2024\"])\n    result = ser.str.replace(r\"[^\\w\\s]\", \"\", regex=True).tolist()\n    assert result == ['caf\u00e9 cr\u00e8me', 'M\u00fcllerL\u00fcdenscheidt', '\u6771\u4eac 2024']\n\ndef test_fullmatch_unicode_w():\n    assert pd.Series([\"na\u00efve\"]).str.fullmatch(r\"\\w+\")[0]\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.6",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "032593fd18ff6cb3"
+  },
+  {
+   "version": "3.1.2",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "032593fd18ff6cb3"
+  },
+  {
+   "version": "3.0.6",
+   "status": "lain",
+   "symptom": "lain",
+   "exc_type": "ModuleNotFoundError",
+   "code_sha256": "8cf2c5414b5d4399"
+  }
+ ],
+ "seconds": 35.0,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

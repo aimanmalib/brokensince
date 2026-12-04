@@ -1,0 +1,66 @@
+{
+ "issue": 67753,
+ "url": "https://github.com/pandas-dev/pandas/issues/67753",
+ "title": "BUG: IntervalArray.__arrow_array__ rejects ExtensionDtype subtypes, and ArrowIntervalType metadata cannot round-trip them",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/67753-A-de5235",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 5,
+  "subtype": "success",
+  "tokens_in": 23614,
+  "tokens_out": 2258,
+  "model": "claude-sonnet-5-5",
+  "seconds": 48.3
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "TypeError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": false
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.5, pa.array(ser) for a tz-aware IntervalDtype raises TypeError \"Conversion to arrow with subtype 'datetime64[us, Europe/Brussels]' is not supported\". This is the error in the report. The cause is IntervalArray.__arrow_array__ (interval.py:1813), where pyarrow.from_numpy_dtype rejects the DatetimeTZDtype subtype. Caveat: the sandbox classified all three of my variants as \"gagal_lain\", not \"gagal_sepadan\". These were pa.array(ser), calling __arrow_array__ directly, and a parquet round trip. Each failed with the same TypeError as the report, and I could not find out why it was classified that way. The test therefore did not get the confirmation the rules ask for. I did not test the second part of the report, the metadata round-trip failure with type_for_alias.",
+ "reply_draft": "Thanks for the detailed report. On pandas 3.0.5, pa.array(ser) with a tz-aware interval subtype raises \"TypeError: Conversion to arrow with subtype 'datetime64[us, Europe/Brussels]' is not supported\", as you describe. It comes from IntervalArray.__arrow_array__ calling pyarrow.from_numpy_dtype on an ExtensionDtype subtype. I did not check the second point, that ArrowIntervalType metadata cannot round-trip the subtype. I agree that a fix probably needs a metadata-format change, so it is worth discussing separately.",
+ "test_code": "import pandas as pd\nimport pyarrow as pa\n\n\ndef test_interval_tz_to_arrow():\n    ser = pd.Series(pd.IntervalIndex.from_breaks(pd.date_range(\"2012\", periods=5, tz=\"Europe/Brussels\")))\n    pa.array(ser)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "TypeError",
+   "code_sha256": "f124425b82ad6fd3"
+  },
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "TypeError",
+   "code_sha256": "9c4b3b7d53b649c4"
+  },
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "TypeError",
+   "code_sha256": "5d122631ca9b2681"
+  }
+ ],
+ "seconds": 66.7,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

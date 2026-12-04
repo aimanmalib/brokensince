@@ -1,0 +1,46 @@
+{
+ "issue": 64123,
+ "url": "https://github.com/pandas-dev/pandas/issues/64123",
+ "title": "BUG: Different result from str.find depending on dtype",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64123-A-df4d8c",
+ "fixed_in": "3.0.2",
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 16141,
+  "tokens_out": 1385,
+  "model": "claude-sonnet-5-5",
+  "seconds": 25.9
+ },
+ "checks": {},
+ "reported_version": "3.0.0",
+ "verdict": "cannot_reproduce",
+ "explanation": "On pandas 3.0.0 in the sandbox, the test with dtype=str passes for all four strings. The sandbox has no pyarrow, so dtype=str uses the Python-backed string array, which returns character indices. The reported bug most likely comes from the pyarrow-backed string dtype, where find appears to return byte offsets. Requesting pd.StringDtype(\"pyarrow\") fails with ImportError because pyarrow is missing, so the bug could not be tested. The bug needs an environment with pyarrow installed.",
+ "reply_draft": "Thanks for the report. We couldn't reproduce this in an environment without pyarrow. There, dtype=str uses the Python-backed string array and str.find returns character indices (1 for all four examples). The byte-offset behaviour you describe is probably specific to the pyarrow-backed string dtype. We'd need to retest with pyarrow installed. Could you confirm that pd.StringDtype(\"pyarrow\") reproduces it while pd.StringDtype(\"python\") does not?",
+ "test_code": "import pandas as pd\nimport pytest\n\n@pytest.mark.parametrize(\"t\", [\"ga\", \"\u00c1a\", \"\u6c38a\", \"\ud83d\udc0da\"])\ndef test_find(t):\n    strs = pd.Series([t], dtype=str)\n    assert strs.str.find(\"a\")[0] == t.find(\"a\")\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "0774a4610b9b048a"
+  },
+  {
+   "version": "3.0.0",
+   "status": "lain",
+   "symptom": "lain",
+   "exc_type": "ImportError",
+   "code_sha256": "a4d115d0d9046575"
+  }
+ ],
+ "seconds": 26.5,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

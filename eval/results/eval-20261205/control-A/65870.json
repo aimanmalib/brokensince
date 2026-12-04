@@ -1,0 +1,54 @@
+{
+ "issue": 65870,
+ "url": "https://github.com/pandas-dev/pandas/issues/65870",
+ "title": "BUG: DataFrame constructor mutates original Index when using CoW",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65870-A-936e8e",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 5,
+  "subtype": "success",
+  "tokens_in": 16741,
+  "tokens_out": 1945,
+  "model": "claude-sonnet-5-5",
+  "seconds": 33.1
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "3.0.3",
+ "verdict": "cannot_reproduce",
+ "explanation": "On pandas 3.0.3 the exact snippet from the report does not mutate the Index; the test passes. I also tried Int64, string, categorical and datetime Index objects, an Int64 Series, and DataFrame({'a': idx}). I changed values with iloc in each case, and the original was never modified. The report's installed-versions commit (d9cdd2ee...) may be a development build, and the box for confirming the bug on main is unchecked, so the bug may exist only there. I need the exact pandas version and the full installed-versions output to go further.",
+ "reply_draft": "Thanks for the report. I ran your snippet on pandas 3.0.3, and `idx` stays `Index([1, 2, 3], dtype='int64')` after `df.iloc[0] = 99`. I got the same result with Int64, string, categorical and datetime Index objects, and with an Int64 Series. Could you tell us the exact pandas version you used? Your installed-versions output shows a commit hash, so it may be a development build. Please also include the full installed-versions output, and say whether you can reproduce this on a released version. Thanks!",
+ "test_code": "import pandas as pd\n\ndef test_idx_not_mutated():\n    idx = pd.Index([1, 2, 3])\n    df = pd.DataFrame(idx)\n    df.iloc[0] = 99\n    assert list(idx) == [1, 2, 3]\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "cf33da03f2ecb5d1"
+  },
+  {
+   "version": "3.0.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "deecf4b45b61f425"
+  },
+  {
+   "version": "3.0.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "8f712918fd5e1d7e"
+  }
+ ],
+ "seconds": 33.3,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

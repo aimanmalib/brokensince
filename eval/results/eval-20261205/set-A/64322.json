@@ -1,0 +1,74 @@
+{
+ "issue": 64322,
+ "url": "https://github.com/pandas-dev/pandas/issues/64322",
+ "title": "BUG: Regression with interpolate: \"ValueError: window shape cannot be larger than input array shape\"",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64322-A-73d6b4",
+ "fixed_in": "3.0.2",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12103,
+  "tokens_out": 1033,
+  "model": "claude-sonnet-5-5",
+  "seconds": 27.2
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError"
+  },
+  "fixed": {
+   "version": "3.0.2",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.1": "gagal",
+    "2.2.3": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.1",
+ "verdict": "reproduced",
+ "explanation": "Reproduced on pandas 3.0.1: Series.interpolate with limit larger than the series length raises ValueError \"window shape cannot be larger than input array shape\". It comes from np.lib.stride_tricks.sliding_window_view(invalid, limit + 1) in missing._interp_limit, where the window is bigger than the array.",
+ "reply_draft": "Thanks for the report. I reproduced this on 3.0.1. When `limit` is at least the length of the Series, `_interp_limit` calls `sliding_window_view` with a window larger than the array, which raises the ValueError. A likely fix is to skip the windowing, or clip the limit to the array length, when `limit + 1 > len(invalid)`. I've attached a minimal failing test.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_interpolate_limit_larger_than_len():\n    ser = pd.Series([float(\"nan\"), 1, 1, 1, 1, float(\"nan\")])\n    result = ser.interpolate(limit_direction=\"both\", limit=10)\n    expected = pd.Series([1.0] * 6)\n    tm.assert_series_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError",
+   "code_sha256": "5b4fe4f6edb62a4a"
+  }
+ ],
+ "seconds": 80.6,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "issue": 65308,
+ "url": "https://github.com/pandas-dev/pandas/issues/65308",
+ "title": "BUG: pyarrow engine timestamp conversion fails when doing pd.read_csv",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65308-A-990119",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 10948,
+  "tokens_out": 1677,
+  "model": "claude-sonnet-5-5",
+  "seconds": 20.3
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.2": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "inferred",
+ "reported_version": "3.0.2",
+ "verdict": "reproduced",
+ "explanation": "Reproduced on 3.0.2. With engine=\"pyarrow\", read_csv yields a timestamp[s]-based column. After to_datetime, astype(\"int64\") returns seconds (1776679200) instead of nanoseconds (1776679200000000000), so to_datetime(unit=\"ns\") gives 1970-01-01 00:00:01.77. The test fails with an AssertionError showing these values. Likely cause: the resolution (unit) differs between engines, and astype int64 depends on it. I did not check the other releases.",
+ "reply_draft": "Thanks for the report. I could reproduce this on pandas 3.0.2. With engine=\"pyarrow\" the parsed column has second resolution, so astype(\"int64\") returns seconds (1776679200). Reading it back with unit=\"ns\" then gives a 1970 date. The python engine gives a different resolution, which is why the results differ. A maintainer should decide whether the engines should agree on resolution. As a workaround, call .dt.as_unit(\"ns\") before astype(\"int64\"), or pass unit=\"s\" to to_datetime.",
+ "test_code": "import io\nimport pandas as pd\nimport pandas._testing as tm\n\n\ndef test_pyarrow_timestamp_roundtrip():\n    csv_data = \"time\\n2026-04-20 10:00:00\\n2026-04-20 10:05:00\\n2026-04-20 10:10:00\\n\"\n    df = pd.read_csv(io.StringIO(csv_data), engine=\"pyarrow\")\n    df[\"time\"] = pd.to_datetime(df[\"time\"])\n    df[\"time\"] = df[\"time\"].astype(\"int64\")\n    df[\"time\"] = pd.to_datetime(df[\"time\"], unit=\"ns\")\n    expected = pd.DataFrame(\n        {\"time\": pd.to_datetime([\"2026-04-20 10:00:00\", \"2026-04-20 10:05:00\", \"2026-04-20 10:10:00\"])}\n    )\n    expected[\"time\"] = expected[\"time\"].astype(\"datetime64[ns]\")\n    tm.assert_frame_equal(df, expected, check_dtype=False)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "0efabf9ffa45e8ed"
+  }
+ ],
+ "seconds": 34.7,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

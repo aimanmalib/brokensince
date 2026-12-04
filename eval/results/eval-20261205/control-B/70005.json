@@ -1,0 +1,293 @@
+{
+ "issue": 70005,
+ "url": "https://github.com/pandas-dev/pandas/issues/70005",
+ "title": "BUG: DataFrame[tuple] returns a DataFrame instead of a Series for a unique full-depth key on a MultiIndex with duplicates",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/70005-B-906fc0",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import pandas as pd\n\ncolumns = pd.MultiIndex.from_tuples(\n    [(\"col1a\", \"col1b\"), (\"col2a\", \"col2b\"), (\"col2a\", \"col2b\")]  # duplicated (col2a, col2b)\n)\ndf = pd.DataFrame([[10, 100, 70], [15, 120, 60]], columns=columns)\n\nr = df[(\"col1a\", \"col1b\")]   # key is unique on the MultiIndex\nprint(type(r))",
+    "cols2 = pd.MultiIndex.from_tuples([(\"a\", \"b\"), (\"c\", \"d\"), (\"e\", \"f\")])\ndf2 = pd.DataFrame([[1, 2, 3], [4, 5, 6]], columns=cols2)\ntype(df2[(\"a\", \"b\")])  # pandas.core.series.Series"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "DataFrame",
+    "_getitem_multilevel",
+    "dtype",
+    "from_tuples",
+    "tolist"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 2326,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    },
+    "labels": {
+     "chars": 2326,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    }
+   },
+   "chars_total": 2330,
+   "usage": {
+    "input_tokens": 1500,
+    "credits_charged": 32
+   },
+   "entities": [
+    {
+     "text": "DataFrame",
+     "label": "exception name",
+     "score": 0.631
+    },
+    {
+     "text": "DataFrame",
+     "label": "exception name",
+     "score": 0.688
+    },
+    {
+     "text": "DataFrame",
+     "label": "exception name",
+     "score": 0.559
+    },
+    {
+     "text": "DataFrame",
+     "label": "exception name",
+     "score": 0.545
+    },
+    {
+     "text": "pd.MultiIndex.from_tuples",
+     "label": "pandas function or method",
+     "score": 0.709
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.875
+    },
+    {
+     "text": "DataFrame._getitem_multilevel",
+     "label": "pandas function or method",
+     "score": 0.529
+    },
+    {
+     "text": "GH#69959",
+     "label": "exception name",
+     "score": 0.992
+    },
+    {
+     "text": "df[key].tolist()",
+     "label": "pandas function or method",
+     "score": 0.609
+    },
+    {
+     "text": "df[key].dtype",
+     "label": "pandas function or method",
+     "score": 0.512
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.813,
+     "enhancement": 0.039,
+     "usage_question": 0.056,
+     "docs": 0.061,
+     "performance": 0.032
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.501,
+     "needs_file": 0.222,
+     "needs_network": 0.072,
+     "platform_specific": 0.1,
+     "needs_gui": 0.105
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.39
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 69959,
+    "title": "BUG: iloc assignment raises `ValueError: The truth value of a Series is ambiguous` with duplicated MultiIndex columns",
+    "state": "closed",
+    "cosine": 0.719,
+    "rerank": 0.997
+   },
+   {
+    "number": 66616,
+    "title": "DOC: \"10 minutes to pandas\" guide doesn't explain that double brackets return a DataFrame, not a Series",
+    "state": "closed",
+    "cosine": 0.711,
+    "rerank": 0.958
+   },
+   {
+    "number": 69412,
+    "title": "BUG: DataFrame.select with duplicate columns",
+    "state": "closed",
+    "cosine": 0.718,
+    "rerank": 0.956
+   },
+   {
+    "number": 66588,
+    "title": "BUG: DataFrame.stack raises a bare AssertionError when level contains duplicate entries",
+    "state": "closed",
+    "cosine": 0.714,
+    "rerank": 0.852
+   },
+   {
+    "number": 62926,
+    "title": "BUG: indexing a MultiIndex-ed DataFrame (only) with a scalar on a level and a slice on another doesn't drop a level",
+    "state": "open",
+    "cosine": 0.718,
+    "rerank": 0.845
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 69959,
+    "title": "BUG: iloc assignment raises `ValueError: The truth value of a Series is ambiguous` with duplicated MultiIndex columns",
+    "state": "closed",
+    "cosine": 0.719,
+    "rerank": 0.997
+   },
+   {
+    "number": 66616,
+    "title": "DOC: \"10 minutes to pandas\" guide doesn't explain that double brackets return a DataFrame, not a Series",
+    "state": "closed",
+    "cosine": 0.711,
+    "rerank": 0.958
+   },
+   {
+    "number": 69412,
+    "title": "BUG: DataFrame.select with duplicate columns",
+    "state": "closed",
+    "cosine": 0.718,
+    "rerank": 0.956
+   },
+   {
+    "number": 66588,
+    "title": "BUG: DataFrame.stack raises a bare AssertionError when level contains duplicate entries",
+    "state": "closed",
+    "cosine": 0.714,
+    "rerank": 0.852
+   },
+   {
+    "number": 62926,
+    "title": "BUG: indexing a MultiIndex-ed DataFrame (only) with a scalar on a level and a slice on another doesn't drop a level",
+    "state": "open",
+    "cosine": 0.718,
+    "rerank": 0.845
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/series/methods/test_tolist.py",
+    "name": "test_tolist_scalar_dtype",
+    "score": 0.006,
+    "source": "def test_tolist_scalar_dtype(values, dtype, expected_dtype):\n    # GH49890\n    ser = Series(values, dtype=dtype)\n    result_dtype = type(ser.tolist()[0])\n    assert result_dtype == expected_dtype"
+   },
+   {
+    "file": "pandas/tests/dtypes/test_common.py",
+    "name": "test_numpy_dtype",
+    "score": 0.006,
+    "source": "def test_numpy_dtype(self, dtype):\n        assert com.pandas_dtype(dtype) == np.dtype(dtype)"
+   },
+   {
+    "file": "pandas/tests/dtypes/cast/test_downcast.py",
+    "name": "test_downcast_conversion_empty",
+    "score": 0.005,
+    "source": "def test_downcast_conversion_empty(any_real_numpy_dtype):\n    dtype = any_real_numpy_dtype\n    arr = np.array([], dtype=dtype)\n    result = maybe_downcast_to_dtype(arr, np.dtype(\"int64\"))\n    tm.assert_numpy_array_equal(result, np.array([], dtype=np.int64))"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12095,
+  "tokens_out": 1037,
+  "model": "claude-sonnet-5-5",
+  "seconds": 21.7
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.6",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.6": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "inferred",
+ "reported_version": "3.0.6",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.6, df[(\"col1a\",\"col1b\")] on a MultiIndex with duplicates elsewhere returns a one-column DataFrame rather than a Series. The test fails with an AssertionError on the reported release, which matches the report. None of the listed earlier issues describes this bug, so duplicate_of is empty.",
+ "reply_draft": "Thanks for the clear report. I reproduced this on pandas 3.0.6. With a MultiIndex that has duplicates elsewhere, df[(\"col1a\", \"col1b\")] returns a one-column DataFrame, not a Series. A unique full-depth key should return a Series, as it does when the MultiIndex has no duplicates. A regression test is attached. Contributions toward a fix are welcome.",
+ "test_code": "import pandas as pd\nfrom pandas import Series\n\n\ndef test_unique_full_key_multiindex_dups_returns_series():\n    columns = pd.MultiIndex.from_tuples(\n        [(\"col1a\", \"col1b\"), (\"col2a\", \"col2b\"), (\"col2a\", \"col2b\")]\n    )\n    df = pd.DataFrame([[10, 100, 70], [15, 120, 60]], columns=columns)\n    r = df[(\"col1a\", \"col1b\")]\n    assert isinstance(r, Series)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.6",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "adc13fc24273ab93"
+  }
+ ],
+ "seconds": 42.3,
+ "sie_calls": {
+  "calls": 13,
+  "seconds": 5.3,
+  "by_task": {
+   "extract": 8,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 92,
+  "usd": 0.00092
+ }
+}

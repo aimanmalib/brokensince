@@ -1,0 +1,39 @@
+{
+ "issue": 64978,
+ "url": "https://github.com/pandas-dev/pandas/issues/64978",
+ "title": "BUG: read_parquet fails with tz aware data",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64978-A-696714",
+ "fixed_in": "3.0.3",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12735,
+  "tokens_out": 1219,
+  "model": "claude-sonnet-5-5",
+  "seconds": 26.6
+ },
+ "checks": {},
+ "reported_version": "3.0.2",
+ "verdict": "needs_info",
+ "explanation": "Could not reproduce. The sandbox has neither pyarrow nor fastparquet, so to_parquet raises ImportError before the reported bug can be reached. The reporter had both pyarrow 18.1.0 and fastparquet 2026.3.0 installed, and the AttributeError may come from the engine choice or version. The report doesn't say which engine was used or give a traceback.",
+ "reply_draft": "Thanks for the report! We couldn't reproduce this in our environment because it has no parquet engine installed. Both pyarrow and fastparquet appear in your installed versions. Could you tell us which engine read_parquet used, and whether it still fails with engine=\"pyarrow\" and with engine=\"fastparquet\"? Please also post the full traceback. The AttributeError about 'timezone' may come from fastparquet rather than pandas.",
+ "test_code": "import io\nimport pandas as pd\n\n\ndef test_tz_index_roundtrip():\n    idx = pd.date_range(\"2024-01-01\", periods=5, freq=\"D\", tz=\"Europe/Berlin\")\n    df = pd.DataFrame({\"value\": range(5, 10)}, index=idx)\n    buf = io.BytesIO()\n    df.to_parquet(buf)\n    buf.seek(0)\n    res = pd.read_parquet(buf)\n    assert str(res.index.tz) == \"Europe/Berlin\"\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.2",
+   "status": "lain",
+   "symptom": "lain",
+   "exc_type": "ImportError",
+   "code_sha256": "beec583cf49cee23"
+  }
+ ],
+ "seconds": 26.9,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

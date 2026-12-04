@@ -1,0 +1,61 @@
+{
+ "issue": 64184,
+ "url": "https://github.com/pandas-dev/pandas/issues/64184",
+ "title": "BUG: Inconsistent number conversion with leading zeros in to_numeric()",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64184-A-77900b",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11530,
+  "tokens_out": 1144,
+  "model": "claude-sonnet-5-5",
+  "seconds": 38.6
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.0": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.0, to_numeric on an object Series that is converted to float64 turns \"000000000010084566\" into 10084560.0 instead of 10084566.0. The same string converts correctly when the result is int64. The failing test asserts the correct value and fails with an AssertionError (10084560.0 != 10084566). It looks like the float parsing path loses precision when the string has many leading zeros.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.0. With a mixed Series that ends up as float64, \"000000000010084566\" converts to 10084560.0 rather than 10084566.0. The int64 path gives the correct value. It looks like the float string parser loses precision when there are many leading zeros. A fix would need to look at the string-to-float conversion in the to_numeric/maybe_convert_numeric path. Contributions are welcome.",
+ "test_code": "import pandas as pd\n\ndef test_leading_zeros_float():\n    s = pd.Series([0, 10084566.0, \"10084566\", \"000000000010084566\"])\n    res = pd.to_numeric(s)\n    assert res.iloc[3] == 10084566\n    assert res.iloc[2] == 10084566\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "f943bd60ae973ef3"
+  }
+ ],
+ "seconds": 58.7,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

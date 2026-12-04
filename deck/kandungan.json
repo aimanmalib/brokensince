@@ -5,7 +5,7 @@
  "sumber": [
   "README.md",
   "eval/pandas-bugs-2026.json",
-  "eval/results/eval-20261130/summary.md",
+  "eval/results/eval-20261205/summary.md",
   "eval/FROZEN.json"
  ],
  "tema": [
@@ -59,7 +59,7 @@
    "tajuk": "Measured, with and without SIE",
    "angka": [
     {
-     "nilai": "14/20",
+     "nilai": "12/20",
      "label": "closed-without-fix reports answered right with SIE (9/20 without)"
     },
     {
@@ -72,7 +72,7 @@
     }
    ],
    "kaki": [
-    "SIE gate calibrated on 73 separate issues, never on the evaluation set. Source: eval/results/eval-20261130/summary.md"
+    "SIE gate calibrated on 73 separate issues, never on the evaluation set. Source: eval/results/eval-20261205/summary.md"
    ]
   },
   {

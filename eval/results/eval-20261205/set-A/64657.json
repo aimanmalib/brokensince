@@ -1,0 +1,61 @@
+{
+ "issue": 64657,
+ "url": "https://github.com/pandas-dev/pandas/issues/64657",
+ "title": "BUG: DataFrame.sum() crashes on empty DataFrame with string + numeric columns",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64657-A-bdb7f3",
+ "fixed_in": "3.0.2",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11169,
+  "tokens_out": 1233,
+  "model": "claude-sonnet-5-5",
+  "seconds": 24.6
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.0.2",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.1": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.1",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.1 in the sandbox, sum() on the empty mixed string/numeric frame returns 0.0 for col1 instead of \"\". The test fails on that assertion. The sandbox did not raise the ValueError from the report, so the symptom differs from the report. The ValueError may depend on pyarrow, which the reporter had installed. The underlying problem is the same: the empty-sum result for the string column is wrong.",
+ "reply_draft": "Thanks for the report. On pandas 3.0.1 I can reproduce a problem with this example. DataFrame.sum() on the empty frame doesn't return \"\" for the string column. In my environment it returned 0.0 for col1 rather than raising the ValueError you saw, so the error may depend on your setup (for example pyarrow). A test that asserts the expected result (\"\" for col1, 0 for col2) fails on 3.0.1. Could you confirm whether pyarrow is installed in your environment?",
+ "test_code": "import pandas as pd\n\ndef test_empty_sum():\n    df = pd.DataFrame({'col1': ['x', 'y', 'z'], 'col2': [1, 2, 3]})\n    empty_df = df[df['col2'] > 5]\n    res = empty_df.sum()\n    assert res['col1'] == \"\"\n    assert res['col2'] == 0\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "7fbef3e709628364"
+  }
+ ],
+ "seconds": 43.3,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

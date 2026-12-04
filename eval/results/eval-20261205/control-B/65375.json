@@ -1,0 +1,220 @@
+{
+ "issue": 65375,
+ "url": "https://github.com/pandas-dev/pandas/issues/65375",
+ "title": "BUG:  Index `&` operator performs bitwise AND instead of set intersection for int64 dtype in v2.2.3",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65375-B-6953b9",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.2.3",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "### Pandas Version\n2.2.3\n\n### Python Version\n3.12 (\u8bf7\u66ff\u6362\u6210\u4f60\u7684\u5b9e\u9645\u7248\u672c)\n\n### Operating System\nWindows\n\n### Description\nWhen using the `&` operator on two `pd.Index` objects containing integers, the operation returns the NumPy bitwise AND result instead of the set intersection.\nThe `.intersection()` method works as expected, confirming that the `&` operator is broken.\n\n### Reproducible Code\n\nimport pandas as pd\nindA = pd.Index([1, 3, 5, 7, 9])\nindB = pd.Index([2, 3, 5, 7, 11])\nprint(indA & indB)",
+    "import pandas as pd\nindA = pd.Index([1, 3, 5, 7, 9])\nindB = pd.Index([2, 3, 5, 7, 11])\nprint(indA & indB)\n\n### Expected Behavior\n\nShould output: Index([3, 5, 7], dtype='int64')\nActual Behavior\nOutputs: Index([0, 3, 5, 7, 9], dtype='int64')\n\n### Installed Versions\n\n### Pandas Version\n2.2.3\n\n### Python Version\n3.12 (\u8bf7\u66ff\u6362\u6210\u4f60\u7684\u5b9e\u9645\u7248\u672c)\n\n### Operating System\nWindows\n\n### Description\nWhen using the `&` operator on two `pd.Index` objects containing integers, the operation returns the NumPy bitwise AND result instead of the set intersection.\nThe `.intersection()` method works as expected, confirming that the `&` operator is broken.\n\n### Reproducible Code"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "intersection"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1289,
+     "items": 1
+    },
+    "labels": {
+     "chars": 1289,
+     "items": 1
+    }
+   },
+   "chars_total": 1289,
+   "usage": {
+    "input_tokens": 832,
+    "credits_charged": 16
+   },
+   "entities": [
+    {
+     "text": ".intersection()",
+     "label": "pandas function or method",
+     "score": 0.878
+    },
+    {
+     "text": ".intersection()",
+     "label": "pandas function or method",
+     "score": 0.929
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.817,
+     "enhancement": 0.034,
+     "usage_question": 0.052,
+     "docs": 0.065,
+     "performance": 0.032
+    }
+   },
+   "reproducible_here": {
+    "answer": "platform_specific",
+    "probabilities": {
+     "self_contained": 0.292,
+     "needs_file": 0.127,
+     "needs_network": 0.057,
+     "platform_specific": 0.463,
+     "needs_gui": 0.06
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.423
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 61831,
+    "title": "BUG: Intersection of Pandas Index Object is not working properly",
+    "state": "closed",
+    "cosine": 0.793,
+    "rerank": 0.999
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 61831,
+    "title": "BUG: Intersection of Pandas Index Object is not working properly",
+    "state": "closed",
+    "cosine": 0.793,
+    "rerank": 0.999
+   },
+   {
+    "number": 62766,
+    "title": "BUG: boolean operations for Index return np.array instead of Index",
+    "state": "open",
+    "cosine": 0.704,
+    "rerank": 0.372
+   },
+   {
+    "number": 63169,
+    "title": "BUG: Index.intersection returns reference instead of new instance",
+    "state": "closed",
+    "cosine": 0.762,
+    "rerank": 0.3
+   },
+   {
+    "number": 62462,
+    "title": "BUG: cannot use index to set values in `.iloc` for `Int64[pyarrow]` Series",
+    "state": "closed",
+    "cosine": 0.636,
+    "rerank": 0.109
+   },
+   {
+    "number": 62826,
+    "title": "ENH: Bit operations on dataframes with same shapes",
+    "state": "closed",
+    "cosine": 0.681,
+    "rerank": 0.105
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/indexes/numeric/test_setops.py",
+    "name": "test_intersection",
+    "score": 0.976,
+    "source": "def test_intersection(self):\n        index = Index(range(5), dtype=np.int64)\n\n        other = Index([1, 2, 3, 4, 5])\n        result = index.intersection(other)\n        expected = Index(range(1, 5))\n        tm.assert_index_equal(result, expected)\n\n        result = other.intersection(index)\n        expected = Index(\n            np.sort(np.asarray(np.intersect1d(index.values, other.values)))\n        )\n        tm.assert_index_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/indexes/numeric/test_setops.py",
+    "name": "test_intersection_uint64_outside_int64_range",
+    "score": 0.975,
+    "source": "def test_intersection_uint64_outside_int64_range(self):\n        index_large = Index(\n            [2**63, 2**63 + 10, 2**63 + 15, 2**63 + 20, 2**63 + 25],\n            dtype=np.uint64,\n        )\n        other = Index([2**63, 2**63 + 5, 2**63 + 10, 2**63 + 15, 2**63 + 20])\n        result = index_large.intersection(other)\n        expected = Index(np.sort(np.intersect1d(index_large.values, other.values)))\n        tm.assert_index_equal(result, expected)\n\n        result = other.intersection(index_large)\n        expected = Index(\n            np.sort(np.asarray(np.intersect1d(index_large.values, other.values)))\n        )\n        tm.assert_index_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/indexes/ranges/test_setops.py",
+    "name": "test_intersection",
+    "score": 0.928,
+    "source": "def test_intersection(self, sort):\n        # intersect with Index with dtype int64\n        index = RangeIndex(start=0, stop=20, step=2)\n        other = Index(np.arange(1, 6))\n        result = index.intersection(other, sort=sort)\n        expected = Index(np.sort(np.intersect1d(index.values, other.values)))\n        tm.assert_index_equal(result, expected)\n\n        result = other.intersection(index, sort=sort)\n        expected = Index(\n            np.sort(np.asarray(np.intersect1d(index.values, other.values)))\n        )\n        tm.assert_index_equal(result, expected)\n\n        # intersect with increasing RangeIndex\n        other = RangeIndex(1, 6)\n        result = index.intersection(other, sort=sort)\n        expected = Index(np.sort(np.intersect1d(index.values, other.values)))\n        tm.assert_index_equal(result, expected, exact=\"equiv\")\n\n        # intersect with decreasing RangeIndex\n        other = RangeIndex(5, 0, -1)\n        result = index.intersection(other, sort=sort)\n        expected = Index(np.sort(np.intersect1d(index.values, other.values)))\n        tm.assert_index_equal(result, expected, exact=\"equiv\")\n\n        # reversed (GH 17296)\n        result = other.intersection(index, sort=sort)\n        tm.assert_index_equal(result, expected, exact=\"equiv\")\n\n        # GH 17296: intersect two decreasing RangeIndexes\n        first = RangeIndex(10, -2, -2)\n        other = RangeIndex(5, -4, -1)\n        expected = RangeIndex(start=4, stop=-2, step=-2)\n        result = first.intersection(other, sort=sort)\n        tm.assert_index_equal(result, expected)\n\n        # reversed\n        result = other.intersection(first, sort=sort)\n        tm.assert_index_equal(result, expected)\n\n        index = RangeIndex(5, name=\"foo\")\n\n        # intersect of non-overlapping indices\n        other = RangeIndex(5, 10, 1, name=\"foo\")\n        result = index.intersection(other, sort=sort)\n        expected = RangeIndex(0, 0, 1, name=\"foo\")\n        tm.assert_index_equal(result, expected)\n\n        other = RangeIndex(-1, -5, -1)\n        result = index.intersection(other, sort=sort)\n        expected = RangeIndex(0, 0, 1)\n        tm.assert_index_equal(result, expected)\n\n        # intersection of empty indices\n        other = RangeIndex(0, 0, 1)\n        result = index.intersection(other, sort=sort)\n        expected = RangeIndex(0, 0, 1)\n        tm.assert_index_equal(result, expected)\n\n        result = other.intersection(index, sort=sort)\n        tm.assert_index_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12324,
+  "tokens_out": 1371,
+  "model": "claude-sonnet-5-5",
+  "seconds": 18.1
+ },
+ "checks": {
+  "reported": {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.2.3, `pd.Index([1,3,5,7,9]) & pd.Index([2,3,5,7,11])` returns Index([0, 3, 5, 7, 9]), which is the elementwise bitwise AND. The reporter expects the set intersection, Index([3, 5, 7]). The test fails with an AssertionError (length 5 vs 3). I did not mark it as a duplicate of #61831, because that issue's title doesn't clearly say it is about the `&` operator.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 2.2.3. `Index([1,3,5,7,9]) & Index([2,3,5,7,11])` returns the elementwise bitwise AND, Index([0, 3, 5, 7, 9]), instead of the set intersection. `Index.intersection` gives the expected result. I've attached a minimal failing test. Note that `Index.__and__` was changed from set operation to elementwise behaviour in pandas 2.0, so maintainers may want to check whether this is intended before treating it as a bug.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_index_and_is_intersection():\n    indA = pd.Index([1, 3, 5, 7, 9])\n    indB = pd.Index([2, 3, 5, 7, 11])\n    result = indA & indB\n    expected = pd.Index([3, 5, 7], dtype=\"int64\")\n    tm.assert_index_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "aba92289955041f4"
+  }
+ ],
+ "seconds": 33.6,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 3.1,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 82,
+  "usd": 0.00082
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "issue": 65588,
+ "url": "https://github.com/pandas-dev/pandas/issues/65588",
+ "title": "BUG: `DataFrame.eval` inconsistently handles duplicated columns",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65588-A-c26c5e",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12288,
+  "tokens_out": 1161,
+  "model": "claude-sonnet-5-5",
+  "seconds": 18.8
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since_bounded",
+   "first_broken": "3.0.0",
+   "bound": "2.3.3",
+   "runs": {
+    "3.0.0": "gagal",
+    "2.2.3": "lain",
+    "2.3.0": "lain",
+    "2.3.1": "lain",
+    "2.3.2": "lain",
+    "2.3.3": "lain"
+   }
+  }
+ },
+ "reported_version": "3.0.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.0, df.eval('a == 1') with duplicated column 'a' returns a Series (only one of the duplicates), while pd.eval('a == 1', resolvers=(df,)) returns a DataFrame. The test asserts the two agree and fails with an AssertionError (type mismatch). The issue says the right fix could also be an explicit error, so the expected behaviour is a maintainer decision. I chose consistency between the two APIs.",
+ "reply_draft": "Thanks for the report. I reproduced this on 3.0.0. With duplicated column names, DataFrame.eval returns a Series for one of the duplicates, while pd.eval with resolvers=(df,) returns a DataFrame. We need to decide whether to make the two consistent or to raise an explicit error when an expression references a duplicated name. A test that checks consistency is attached.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_eval_duplicated_columns_consistent():\n    df = pd.DataFrame(\n        {\"a\": range(3), \"b\": range(10, 13), \"c\": range(3)}\n    ).rename(columns={\"b\": \"a\"})\n    expected = pd.eval(\"a == 1\", resolvers=(df,))\n    result = df.eval(\"a == 1\")\n    tm.assert_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "5ae51a4203267091"
+  }
+ ],
+ "seconds": 62.1,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

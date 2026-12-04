@@ -1,0 +1,339 @@
+{
+ "issue": 66893,
+ "url": "https://github.com/pandas-dev/pandas/issues/66893",
+ "title": "BUG: `groupby(...).indices` / `get_group()` return the wrong group with `sort=False` + Categorical key + multiple keys",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66893-B-525326",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.5",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.13.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.5.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\ncats = [\"low\", \"mid\"]\n\ndef tag(value, group):\n    return f\"{group}@{value}\"\n\n# first-appearance order in the data (mid, low) differs from the category order\nrows = [(x, g, tag(x, g)) for x in [0, 1, 2] for g in [\"mid\", \"low\"]]\n\ndf = pd.DataFrame(rows, columns=[\"x\", \"g\", \"tag\"])\ndf[\"g\"] = pd.Categorical(df[\"g\"], categories=cats, ordered=True)\n\ngb = df.groupby([\"x\", \"g\"], sort=False, observed=False)\n\nprint(\"====== gb.get_group((0, cat))\\n\")\nfor cat in cats:\n    print(f\"{cat}: {gb.get_group((0, cat))[\"tag\"].item()} (should be '{tag(0, cat)}')\")\n\n# This fails\nprint(\"\\n====== gb.indices.items()\\n\")\nfor k, v in gb.indices.items():\n    print(f\"{df.loc[v, \"tag\"].item():<7} | {tag(*k)}\")\n\n# This works as expected\nprint(\"\\n====== gb.groups.items()\\n\")\nfor k, v in gb.groups.items():\n    print(f\"{df.loc[v, \"tag\"].item():<7} | {tag(*k)}\")",
+    "grouped_data = data.groupby(grouping_vars, sort=False, as_index=False, observed=False)\n...\ndata_subset = grouped_data.get_group(pd_key)"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "Categorical",
+    "_get_index",
+    "catplot",
+    "get_group",
+    "groupby",
+    "items",
+    "tag"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 2247,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    },
+    "labels": {
+     "chars": 2247,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    }
+   },
+   "chars_total": 2251,
+   "usage": {
+    "input_tokens": 1620,
+    "credits_charged": 32
+   },
+   "entities": [
+    {
+     "text": "BUG",
+     "label": "exception name",
+     "score": 0.638
+    },
+    {
+     "text": "groupby",
+     "label": "pandas function or method",
+     "score": 0.635
+    },
+    {
+     "text": "Categorical",
+     "label": "pandas function or method",
+     "score": 0.581
+    },
+    {
+     "text": "tag",
+     "label": "pandas function or method",
+     "score": 0.506
+    },
+    {
+     "text": "groupby",
+     "label": "pandas function or method",
+     "score": 0.614
+    },
+    {
+     "text": "tag",
+     "label": "pandas function or method",
+     "score": 0.608
+    },
+    {
+     "text": "tag",
+     "label": "pandas function or method",
+     "score": 0.596
+    },
+    {
+     "text": "gb.groups.items()",
+     "label": "pandas function or method",
+     "score": 0.602
+    },
+    {
+     "text": "gb.groups.items()",
+     "label": "pandas function or method",
+     "score": 0.548
+    },
+    {
+     "text": "get_group()",
+     "label": "pandas function or method",
+     "score": 0.787
+    },
+    {
+     "text": "._get_index()",
+     "label": "pandas function or method",
+     "score": 0.712
+    },
+    {
+     "text": "data.groupby",
+     "label": "pandas function or method",
+     "score": 0.765
+    },
+    {
+     "text": "sns.catplot",
+     "label": "pandas function or method",
+     "score": 0.839
+    },
+    {
+     "text": "pd.cut",
+     "label": "exception name",
+     "score": 0.609
+    },
+    {
+     "text": "gb.get_group",
+     "label": "pandas function or method",
+     "score": 0.804
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.84,
+     "enhancement": 0.037,
+     "usage_question": 0.054,
+     "docs": 0.041,
+     "performance": 0.028
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.486,
+     "needs_file": 0.25,
+     "needs_network": 0.065,
+     "platform_specific": 0.099,
+     "needs_gui": 0.1
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.327
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 63920,
+    "title": "BUG: groupby with observed=False assigns rows with NaN categorical keys to wrong groups",
+    "state": "closed",
+    "cosine": 0.774,
+    "rerank": 0.996
+   },
+   {
+    "number": 62213,
+    "title": "BUG: Using unstacking with `sort=False` after grouping with `sort=False` incorrectly shuffles data",
+    "state": "closed",
+    "cosine": 0.713,
+    "rerank": 0.804
+   },
+   {
+    "number": 61943,
+    "title": "BUG: series.groupby(level=0) and series.groupby(pd.Grouper(level=0)) produce different orders",
+    "state": "open",
+    "cosine": 0.77,
+    "rerank": 0.554
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 63920,
+    "title": "BUG: groupby with observed=False assigns rows with NaN categorical keys to wrong groups",
+    "state": "closed",
+    "cosine": 0.774,
+    "rerank": 0.996
+   },
+   {
+    "number": 62213,
+    "title": "BUG: Using unstacking with `sort=False` after grouping with `sort=False` incorrectly shuffles data",
+    "state": "closed",
+    "cosine": 0.713,
+    "rerank": 0.804
+   },
+   {
+    "number": 61943,
+    "title": "BUG: series.groupby(level=0) and series.groupby(pd.Grouper(level=0)) produce different orders",
+    "state": "open",
+    "cosine": 0.77,
+    "rerank": 0.554
+   },
+   {
+    "number": 63913,
+    "title": "BUG: Cannot access groups when using `.groupby(dropna=False)`",
+    "state": "closed",
+    "cosine": 0.704,
+    "rerank": 0.113
+   },
+   {
+    "number": 65458,
+    "title": "BUG: `Series.values` returns inconsistent type (`ndarray` vs `MaskedArray`) depending on whether DataFrame rows are pre-sorted by groupby key",
+    "state": "closed",
+    "cosine": 0.722,
+    "rerank": 0.056
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/groupby/test_categorical.py",
+    "name": "test_groupby_categorical_indices_unused_categories",
+    "score": 0.999,
+    "source": "def test_groupby_categorical_indices_unused_categories():\n    # GH#38642\n    df = DataFrame(\n        {\n            \"key\": Categorical([\"b\", \"b\", \"a\"], categories=[\"a\", \"b\", \"c\"]),\n            \"col\": range(3),\n        }\n    )\n    grouped = df.groupby(\"key\", sort=False, observed=False)\n    result = grouped.indices\n    expected = {\n        \"b\": np.array([0, 1], dtype=\"intp\"),\n        \"a\": np.array([2], dtype=\"intp\"),\n        \"c\": np.array([], dtype=\"intp\"),\n    }\n    assert result.keys() == expected.keys()\n    for key in result.keys():\n        tm.assert_numpy_array_equal(result[key], expected[key])"
+   },
+   {
+    "file": "pandas/tests/groupby/test_categorical.py",
+    "name": "test_category_order_reducer",
+    "score": 0.995,
+    "source": "def test_category_order_reducer(\n    request, as_index, sort, observed, reduction_func, index_kind, ordered\n):\n    # GH#48749\n    if reduction_func == \"corrwith\" and not as_index and index_kind != \"single\":\n        msg = \"GH#49950 - corrwith with as_index=False may not have grouping column\"\n        request.applymarker(pytest.mark.xfail(reason=msg))\n    elif index_kind != \"range\" and not as_index:\n        pytest.skip(reason=\"Result doesn't have categories, nothing to test\")\n    df = DataFrame(\n        {\n            \"a\": Categorical([2, 1, 2, 3], categories=[1, 4, 3, 2], ordered=ordered),\n            \"b\": range(4),\n        }\n    )\n    if index_kind == \"range\":\n        keys = [\"a\"]\n    elif index_kind == \"single\":\n        keys = [\"a\"]\n        df = df.set_index(keys)\n    elif index_kind == \"multi\":\n        keys = [\"a\", \"a2\"]\n        df[\"a2\"] = df[\"a\"]\n        df = df.set_index(keys)\n    args = get_groupby_method_args(reduction_func, df)\n    gb = df.groupby(keys, as_index=as_index, sort=sort, observed=observed)\n\n    if not observed and reduction_func in [\"idxmin\", \"idxmax\"]:\n        # idxmin and idxmax are designed to fail on empty inputs\n        with pytest.raises(\n            ValueError, match=\"empty group due to unobserved categories\"\n        ):\n            getattr(gb, reduction_func)(*args)\n        return\n    if reduction_func == \"corrwith\":\n        warn = Pandas4Warning\n        warn_msg = \"DataFrameGroupBy.corrwith is deprecated\"\n    else:\n        warn = None\n        warn_msg = \"\"\n    with tm.assert_produces_warning(warn, match=warn_msg):\n        op_result = getattr(gb, reduction_func)(*args)\n    if as_index:\n        result = op_result.index.get_level_values(\"a\").categories\n    else:\n        result = op_result[\"a\"].cat.categories\n    expected = Index([1, 4, 3, 2])\n    tm.assert_index_equal(result, expected)\n\n    if index_kind == \"multi\":\n        result = op_result.index.get_level_values(\"a2\").categories\n        tm.assert_index_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/groupby/test_grouping.py",
+    "name": "test_grouper_returning_tuples",
+    "score": 0.995,
+    "source": "def test_grouper_returning_tuples(self, func):\n        # GH 22257 , both with dict and with callable\n        df = DataFrame({\"X\": [\"A\", \"B\", \"A\", \"B\"], \"Y\": [1, 4, 3, 2]})\n        mapping = dict(zip(range(4), [(\"C\", 5), (\"D\", 6)] * 2, strict=True))\n\n        if func:\n            gb = df.groupby(by=lambda idx: mapping[idx], sort=False)\n        else:\n            gb = df.groupby(by=mapping, sort=False)\n\n        name, expected = next(iter(gb))\n        assert name == (\"C\", 5)\n        result = gb.get_group(name)\n\n        tm.assert_frame_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 14022,
+  "tokens_out": 1370,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.8
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.5": "gagal",
+    "2.2.3": "lulus",
+    "2.3.3": "lulus",
+    "3.0.1": "gagal",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "Reproduced on pandas 3.0.5. With sort=False, observed=False, two keys (one Categorical) whose first-appearance order differs from category order, get_group((0, 'low')) returns the 'mid@0' row. GroupBy.indices pairs labels in category order with row groups in first-appearance order. The earlier candidates (#63920, #62213, #61943) concern different symptoms, so this is not marked as a duplicate.",
+ "reply_draft": "Thanks for the clear report. I reproduced this on 3.0.5. With sort=False and observed=False, multiple keys and a Categorical key, GroupBy.indices pairs the labels with the wrong row positions, so get_group returns another group's rows. .groups is unaffected. I've attached a minimal failing test. A fix would likely need to make the labels and the row groups in indices use the same order.",
+ "test_code": "import pandas as pd\n\n\ndef test_get_group_sort_false_categorical_multi_key():\n    cats = [\"low\", \"mid\"]\n    rows = [(x, g, f\"{g}@{x}\") for x in [0, 1, 2] for g in [\"mid\", \"low\"]]\n    df = pd.DataFrame(rows, columns=[\"x\", \"g\", \"tag\"])\n    df[\"g\"] = pd.Categorical(df[\"g\"], categories=cats, ordered=True)\n    gb = df.groupby([\"x\", \"g\"], sort=False, observed=False)\n    for x in [0, 1, 2]:\n        for cat in cats:\n            assert gb.get_group((x, cat))[\"tag\"].item() == f\"{cat}@{x}\"\n    for k, v in gb.indices.items():\n        assert df.loc[v, \"tag\"].item() == f\"{k[1]}@{k[0]}\"\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "971624f56ec7b187"
+  }
+ ],
+ "seconds": 72.5,
+ "sie_calls": {
+  "calls": 13,
+  "seconds": 6.6,
+  "by_task": {
+   "extract": 8,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 127,
+  "usd": 0.00127
+ }
+}

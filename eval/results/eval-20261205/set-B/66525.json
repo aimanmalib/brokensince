@@ -1,0 +1,279 @@
+{
+ "issue": 66525,
+ "url": "https://github.com/pandas-dev/pandas/issues/66525",
+ "title": "BUG: read_csv c engine collapses distinct fields sharing a NUL-terminated prefix with dtype=object or dtype='category'",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66525-B-c5f73d",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import pandas as pd\nfrom io import BytesIO\n\ndata = b'a\\n\"x\\x00y\"\\n\"x\\x00z\"\\n\"x\"\\n'\n\npd.read_csv(BytesIO(data), dtype=object, keep_default_na=False)[\"a\"].tolist()\n# c engine:      ['x\\x00y', 'x\\x00y', 'x\\x00y']    <- all three rows became row 1\n# python engine: ['x\\x00y', 'x\\x00z', 'x']\n\npd.read_csv(BytesIO(data), dtype=\"category\", keep_default_na=False)[\"a\"].tolist()\n# c engine:      ['x', 'x', 'x']                   <- collapsed *and* truncated\n# python engine: ['x\\x00y', 'x\\x00z', 'x']"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "read_csv",
+    "strcmp"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1795,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "ServerError: The model ran, but the response could not be returned because of an internal error. You can retry the request."
+    },
+    "labels": {
+     "chars": 1795,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "ServerError: The model ran, but the response could not be returned because of an internal error. You can retry the request."
+    }
+   },
+   "chars_total": 1799,
+   "usage": {
+    "input_tokens": 1124,
+    "credits_charged": 26
+   },
+   "entities": [
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.723
+    },
+    {
+     "text": "c engine",
+     "label": "exception name",
+     "score": 0.807
+    },
+    {
+     "text": "pd.read_csv",
+     "label": "pandas function or method",
+     "score": 0.558
+    },
+    {
+     "text": "c engine",
+     "label": "exception name",
+     "score": 0.807
+    },
+    {
+     "text": "pd.read_csv",
+     "label": "pandas function or method",
+     "score": 0.748
+    },
+    {
+     "text": "c engine",
+     "label": "exception name",
+     "score": 0.825
+    },
+    {
+     "text": "GH-34551",
+     "label": "exception name",
+     "score": 0.95
+    },
+    {
+     "text": "GH-19886",
+     "label": "exception name",
+     "score": 0.973
+    },
+    {
+     "text": "strcmp",
+     "label": "pandas function or method",
+     "score": 0.883
+    },
+    {
+     "text": "GH-66512",
+     "label": "exception name",
+     "score": 0.999
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.792,
+     "enhancement": 0.044,
+     "usage_question": 0.06,
+     "docs": 0.063,
+     "performance": 0.04
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.418,
+     "needs_file": 0.255,
+     "needs_network": 0.094,
+     "platform_specific": 0.139,
+     "needs_gui": 0.094
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.329
+   },
+   "usage": {
+    "input_tokens": 402,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 66524,
+    "title": "BUG: read_csv c engine silently truncates integer and boolean fields at an embedded NUL byte",
+    "state": "closed",
+    "cosine": 0.807,
+    "rerank": 0.995
+   },
+   {
+    "number": 64655,
+    "title": "BUG: C engine of `read_csv` converts `1 ,` to an integer",
+    "state": "closed",
+    "cosine": 0.718,
+    "rerank": 0.947
+   },
+   {
+    "number": 62881,
+    "title": "BUG: pd.read_csv crashes when CSV contains \"2e06918610327a\" in version 2.3.3",
+    "state": "closed",
+    "cosine": 0.667,
+    "rerank": 0.603
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 66524,
+    "title": "BUG: read_csv c engine silently truncates integer and boolean fields at an embedded NUL byte",
+    "state": "closed",
+    "cosine": 0.807,
+    "rerank": 0.995
+   },
+   {
+    "number": 64655,
+    "title": "BUG: C engine of `read_csv` converts `1 ,` to an integer",
+    "state": "closed",
+    "cosine": 0.718,
+    "rerank": 0.947
+   },
+   {
+    "number": 62881,
+    "title": "BUG: pd.read_csv crashes when CSV contains \"2e06918610327a\" in version 2.3.3",
+    "state": "closed",
+    "cosine": 0.667,
+    "rerank": 0.603
+   },
+   {
+    "number": 66382,
+    "title": "BUG: read_csv(dtype=\"category\") ignores dtype_backend for the c and python engines",
+    "state": "open",
+    "cosine": 0.778,
+    "rerank": 0.494
+   },
+   {
+    "number": 63630,
+    "title": "BUG: Reading from CSV files with mixed numbers and letters leads to Segmentation Fault",
+    "state": "closed",
+    "cosine": 0.661,
+    "rerank": 0.387
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/io/parser/dtypes/test_categorical.py",
+    "name": "test_categorical_dtype_high_cardinality_numeric",
+    "score": 0.99,
+    "source": "def test_categorical_dtype_high_cardinality_numeric(all_parsers, monkeypatch):\n    # see gh-18186\n    # was an issue with C parser, due to DEFAULT_BUFFER_HEURISTIC\n    parser = all_parsers\n    heuristic = 2**5\n    data = np.sort([str(i) for i in range(heuristic + 1)])\n    expected = DataFrame({\"a\": Categorical(data, ordered=True)})\n    with monkeypatch.context() as m:\n        m.setattr(libparsers, \"DEFAULT_BUFFER_HEURISTIC\", heuristic)\n        actual = parser.read_csv(StringIO(\"a\\n\" + \"\\n\".join(data)), dtype=\"category\")\n    actual[\"a\"] = actual[\"a\"].cat.reorder_categories(\n        np.sort(actual.a.cat.categories), ordered=True\n    )\n    tm.assert_frame_equal(actual, expected)"
+   },
+   {
+    "file": "pandas/tests/io/parser/dtypes/test_categorical.py",
+    "name": "test_categorical_dtype_single",
+    "score": 0.988,
+    "source": "def test_categorical_dtype_single(all_parsers, dtype, request):\n    # see gh-10153\n    parser = all_parsers\n    data = \"\"\"a,b,c\n1,a,3.4\n1,a,3.4\n2,b,4.5\"\"\"\n    expected = DataFrame(\n        {\"a\": [1, 1, 2], \"b\": Categorical([\"a\", \"a\", \"b\"]), \"c\": [3.4, 3.4, 4.5]}\n    )\n    if parser.engine == \"pyarrow\":\n        mark = pytest.mark.xfail(\n            strict=False,\n            reason=\"Flaky test sometimes gives object dtype instead of Categorical\",\n        )\n        request.applymarker(mark)\n\n    actual = parser.read_csv(StringIO(data), dtype=dtype)\n    tm.assert_frame_equal(actual, expected)"
+   },
+   {
+    "file": "pandas/tests/io/parser/dtypes/test_categorical.py",
+    "name": "test_categorical_dtype_utf16",
+    "score": 0.984,
+    "source": "def test_categorical_dtype_utf16(all_parsers, csv_dir_path):\n    # see gh-10153\n    pth = os.path.join(csv_dir_path, \"utf16_ex.txt\")\n    parser = all_parsers\n    encoding = \"utf-16\"\n    sep = \"\\t\"\n\n    expected = parser.read_csv(pth, sep=sep, encoding=encoding)\n    expected = expected.apply(Categorical)\n\n    actual = parser.read_csv(pth, sep=sep, encoding=encoding, dtype=\"category\")\n    tm.assert_frame_equal(actual, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13031,
+  "tokens_out": 1536,
+  "model": "claude-sonnet-5-5",
+  "seconds": 19.2
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.5": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.5 the C engine returns wrong values for fields with embedded NUL bytes. The object-dtype test failed with an AssertionError: ['x', 'x', 'x'] instead of ['x\\x00y', 'x\\x00z', 'x']. The reporter described ['x\\x00y']*3 for this case, so the exact wrong value differs from the report, but the data is still wrong. pytest stopped after the first failure, so I did not see the category test's result. #66524 covers a different path (integer/boolean truncation), so I did not mark this as a duplicate.",
+ "reply_draft": "Thanks for the report. I could reproduce this on 3.0.5. With the C engine, read_csv on b'a\\n\"x\\x00y\"\\n\"x\\x00z\"\\n\"x\"\\n' with dtype=object returns wrong values (I saw ['x', 'x', 'x'] rather than the expected ['x\\x00y', 'x\\x00z', 'x']). The Python engine returns the correct values. The attached test asserts the correct values for dtype=object and dtype=\"category\". It looks like the same NUL-terminated khash key root cause you describe, which GH-66512 should address.",
+ "test_code": "from io import BytesIO\nimport pandas as pd\n\nDATA = b'a\\n\"x\\x00y\"\\n\"x\\x00z\"\\n\"x\"\\n'\nEXPECTED = [\"x\\x00y\", \"x\\x00z\", \"x\"]\n\n\ndef test_object_dtype():\n    res = pd.read_csv(BytesIO(DATA), dtype=object, keep_default_na=False)\n    assert res[\"a\"].tolist() == EXPECTED\n\n\ndef test_category_dtype():\n    res = pd.read_csv(BytesIO(DATA), dtype=\"category\", keep_default_na=False)\n    assert res[\"a\"].tolist() == EXPECTED\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "09f97bbee63965bd"
+  }
+ ],
+ "seconds": 45.5,
+ "sie_calls": {
+  "calls": 13,
+  "seconds": 5.5,
+  "by_task": {
+   "extract": 8,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 2,
+  "credits": 100,
+  "usd": 0.001
+ }
+}

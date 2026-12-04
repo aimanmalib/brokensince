@@ -1,0 +1,88 @@
+{
+ "issue": 64240,
+ "url": "https://github.com/pandas-dev/pandas/issues/64240",
+ "title": "BUG: Inconsistent handling of offsets in `to_timedelta`",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64240-A-4fdc48",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 5,
+  "subtype": "success",
+  "tokens_in": 24722,
+  "tokens_out": 1903,
+  "model": "claude-sonnet-5-5",
+  "seconds": 57.2
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.1": "gagal",
+    "2.2.3": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.1",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.1, pd.to_timedelta(to_offset('h')) returns Timedelta('0 days 01:00:00'), but pd.to_timedelta(to_offset('D')) raises ValueError (\"Value must be Timedelta, string, integer, float, timedelta or convertible, not Day\"). The issue accepts either both working or both failing, so the test checks only that the two behave the same. It fails with an AssertionError on 3.0.1.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.1. to_timedelta accepts a Hour offset but raises ValueError for a Day offset. Day is no longer a Tick, which probably explains the difference. The attached test only checks that Day and Hour behave consistently, so it passes whether the fix makes both work or makes both raise a clearer error.",
+ "test_code": "import pandas as pd\nfrom pandas.tseries.frequencies import to_offset\n\n\ndef _ok(freq):\n    try:\n        pd.to_timedelta(to_offset(freq))\n        return True\n    except ValueError:\n        return False\n\n\ndef test_to_timedelta_offsets_consistent():\n    assert _ok(\"D\") == _ok(\"h\")\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "ValueError",
+   "code_sha256": "152d2227784f4c6b"
+  },
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "ValueError",
+   "code_sha256": "8a16a5064a14c54b"
+  },
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "4b62b101e825fb6d"
+  }
+ ],
+ "seconds": 112.9,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

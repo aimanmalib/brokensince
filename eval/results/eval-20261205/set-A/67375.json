@@ -1,0 +1,74 @@
+{
+ "issue": 67375,
+ "url": "https://github.com/pandas-dev/pandas/issues/67375",
+ "title": "BUG: read_csv with usecols raises IndexError in low-memory mixed-dtype warning path",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/67375-A-3654f9",
+ "fixed_in": "3.0.6",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13937,
+  "tokens_out": 1299,
+  "model": "claude-sonnet-5-5",
+  "seconds": 21.8
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "IndexError"
+  },
+  "fixed": {
+   "version": "3.0.6",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.5": "gagal",
+    "2.2.3": "lulus",
+    "2.3.3": "lulus",
+    "3.0.1": "gagal",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "Reproduced on 3.0.5: IndexError in _concatenate_chunks (c_parser_wrapper.py) at column_names[name]. With usecols, the chunk keys are original column positions (e.g. 50), but column_names only holds the selected names, so the lookup is out of range.",
+ "reply_draft": "Thanks for the report and the clear repro. I reproduced the IndexError on 3.0.5 with an inline version of your example. In _concatenate_chunks, the mixed-dtype warning path indexes column_names (only the usecols-selected names) using the column's original position. Since that position is larger than the list length, it raises. Reading should succeed and emit a DtypeWarning. A fix would need to map the chunk keys to the selected names correctly.",
+ "test_code": "import io\nimport pandas as pd\n\ndef test_usecols_mixed_lowmem():\n    n_cols, n_rows, pos, switch = 87, 20000, 50, 8192\n    cols = [f\"col_{i}\" for i in range(n_cols)]\n    cols[pos] = \"Overall_Judgment\"\n    lines = [\",\".join(cols)]\n    for i in range(n_rows):\n        row = [\"x\"] * n_cols\n        row[pos] = \"YES\" if i < switch else \"\"\n        lines.append(\",\".join(row))\n    data = \"\\n\".join(lines) + \"\\n\"\n    df = pd.read_csv(io.StringIO(data), usecols=[\"Overall_Judgment\"])\n    assert len(df) == n_rows\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "IndexError",
+   "code_sha256": "b5d293e41e70433a"
+  }
+ ],
+ "seconds": 81.7,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

@@ -1,0 +1,311 @@
+{
+ "issue": 64267,
+ "url": "https://github.com/pandas-dev/pandas/issues/64267",
+ "title": "BUG: Error message when using pd.col() and power operator ** in new expression syntax",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/64267-B-f23290",
+ "fixed_in": "3.0.2",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.13.12",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.3.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "21.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "# My environment is Win11, Python 3.13.12 and pandas 3.0.1.\n\nimport pandas as pd\n\ndf = pd.DataFrame({'height': [170, 180], 'weight': [70, 80]})\ndf = df.assign(bmi = pd.col('weight') / (pd.col('height')/100)**2)\ndf"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": {
+    "value": "TypeError",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "error_message": {
+    "value": "unsupported operand type(s) for ** or pow(): 'Expression' and 'int'",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "api_names": [
+    "DataFrame",
+    "assign",
+    "col"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1620,
+     "items": 2,
+     "items_ok": 2,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    },
+    "labels": {
+     "chars": 1620,
+     "items": 2,
+     "items_ok": 2,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    }
+   },
+   "chars_total": 1622,
+   "usage": {
+    "input_tokens": 1302,
+    "credits_charged": 26
+   },
+   "entities": [
+    {
+     "text": "pd.col()",
+     "label": "pandas function or method",
+     "score": 0.665
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.797
+    },
+    {
+     "text": "pd.col",
+     "label": "pandas function or method",
+     "score": 0.514
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.766
+    },
+    {
+     "text": "pd.col",
+     "label": "pandas function or method",
+     "score": 0.571
+    },
+    {
+     "text": "pd.col",
+     "label": "pandas function or method",
+     "score": 0.583
+    },
+    {
+     "text": "pd.col",
+     "label": "pandas function or method",
+     "score": 0.591
+    },
+    {
+     "text": "pd.col",
+     "label": "pandas function or method",
+     "score": 0.629
+    },
+    {
+     "text": "pd.col",
+     "label": "pandas function or method",
+     "score": 0.555
+    },
+    {
+     "text": "pd.col",
+     "label": "pandas function or method",
+     "score": 0.636
+    },
+    {
+     "text": "pd.col",
+     "label": "pandas function or method",
+     "score": 0.63
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.749,
+     "enhancement": 0.021,
+     "usage_question": 0.031,
+     "docs": 0.184,
+     "performance": 0.015
+    }
+   },
+   "reproducible_here": {
+    "answer": "platform_specific",
+    "probabilities": {
+     "self_contained": 0.28,
+     "needs_file": 0.109,
+     "needs_network": 0.043,
+     "platform_specific": 0.498,
+     "needs_gui": 0.071
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.332
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 63939,
+    "title": "BUG: unary operators not supported with `pd.col`",
+    "state": "closed",
+    "cosine": 0.72,
+    "rerank": 0.997
+   },
+   {
+    "number": 63322,
+    "title": "BUG: pd.col does not support & for combining conditions in .loc",
+    "state": "closed",
+    "cosine": 0.666,
+    "rerank": 0.67
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 63939,
+    "title": "BUG: unary operators not supported with `pd.col`",
+    "state": "closed",
+    "cosine": 0.72,
+    "rerank": 0.997
+   },
+   {
+    "number": 63322,
+    "title": "BUG: pd.col does not support & for combining conditions in .loc",
+    "state": "closed",
+    "cosine": 0.666,
+    "rerank": 0.67
+   },
+   {
+    "number": 63084,
+    "title": "DOC: missing docs for `pd.col` Expression objects",
+    "state": "closed",
+    "cosine": 0.629,
+    "rerank": 0.495
+   },
+   {
+    "number": 64070,
+    "title": "ENH: add `pd.col` to `pd.DataFrame.case_when`",
+    "state": "closed",
+    "cosine": 0.632,
+    "rerank": 0.346
+   },
+   {
+    "number": 63429,
+    "title": "BUG: `NotImplementedError: eq not implemented for <class 'range'>` when comparing `columns` and `range` in pandas 3.0.0rc0 with pyarrow",
+    "state": "closed",
+    "cosine": 0.636,
+    "rerank": 0.276
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/test_col.py",
+    "name": "test_expression_getitem",
+    "score": 0.899,
+    "source": "def test_expression_getitem() -> None:\n    # https://github.com/pandas-dev/pandas/pull/63439\n    df = pd.DataFrame({\"a\": [1, 2, 3]})\n    expr = pd.col(\"a\")[1]\n    expected_str = \"col('a')[1]\"\n\n    assert str(expr) == expected_str\n\n    result = df.assign(b=expr)\n    expected = pd.DataFrame({\"a\": [1, 2, 3], \"b\": [2, 2, 2]})\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/test_col.py",
+    "name": "test_property",
+    "score": 0.887,
+    "source": "def test_property() -> None:\n    # https://github.com/pandas-dev/pandas/pull/63439\n    df = pd.DataFrame({\"a\": [1, 2, 3]})\n    expr = pd.col(\"a\").index\n    expected_str = \"col('a').index\"\n\n    assert str(expr) == expected_str\n\n    result = df.assign(b=expr)\n    expected = pd.DataFrame({\"a\": [1, 2, 3], \"b\": [0, 1, 2]})\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/test_col.py",
+    "name": "test_frame_getitem",
+    "score": 0.861,
+    "source": "def test_frame_getitem() -> None:\n    # https://github.com/pandas-dev/pandas/pull/63439\n    df = pd.DataFrame({\"a\": [1, 2], \"b\": [3, 4]})\n    expr = pd.col(\"a\") == 2\n    result = df[expr]\n    expected = df.iloc[[1]]\n    tm.assert_frame_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12537,
+  "tokens_out": 1201,
+  "model": "claude-sonnet-5-5",
+  "seconds": 16.4
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError"
+  },
+  "fixed": {
+   "version": "3.0.2",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since_bounded",
+   "first_broken": "3.0.0",
+   "bound": "2.3.3",
+   "runs": {
+    "3.0.1": "gagal",
+    "2.2.3": "lain",
+    "2.3.0": "lain",
+    "2.3.1": "lain",
+    "2.3.2": "lain",
+    "2.3.3": "lain",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.1",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.1, pd.col expressions do not implement __pow__, so `(pd.col('height')/100)**2` raises TypeError: unsupported operand type(s) for ** or pow(): 'Expression' and 'int'. It is not platform specific. The test fails with that error. #63939 (unary operators) and #63322 (&) are related but different operators, so this is not a duplicate.",
+ "reply_draft": "Thanks for the report! I reproduced this on 3.0.1. pd.col's Expression doesn't implement __pow__ (or __rpow__), so `**` raises a TypeError. It isn't Windows-specific. Until it's added, you can use `pd.col('height') / 100 * (pd.col('height') / 100)`, or pass a lambda to assign. A PR adding the power operators would be welcome.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_col_pow():\n    df = pd.DataFrame({\"height\": [170, 180], \"weight\": [70, 80]})\n    result = df.assign(b=(pd.col(\"height\") / 100) ** 2)\n    expected = df.assign(b=(df[\"height\"] / 100) ** 2)\n    tm.assert_frame_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError",
+   "code_sha256": "7de54ab4db72fb82"
+  }
+ ],
+ "seconds": 79.5,
+ "sie_calls": {
+  "calls": 11,
+  "seconds": 4.3,
+  "by_task": {
+   "extract": 6,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 81,
+  "usd": 0.00081
+ }
+}

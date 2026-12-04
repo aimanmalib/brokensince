@@ -1,0 +1,57 @@
+{
+ "issue": 70005,
+ "url": "https://github.com/pandas-dev/pandas/issues/70005",
+ "title": "BUG: DataFrame[tuple] returns a DataFrame instead of a Series for a unique full-depth key on a MultiIndex with duplicates",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/70005-A-2de6bd",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11465,
+  "tokens_out": 996,
+  "model": "claude-sonnet-5-5",
+  "seconds": 13.7
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.6",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.6": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "inferred",
+ "reported_version": "3.0.6",
+ "verdict": "reproduced",
+ "explanation": "Reproduced on pandas 3.0.6: df[(\"col1a\",\"col1b\")] returns a one-column DataFrame instead of a Series when the column MultiIndex has duplicates elsewhere. The test fails with an AssertionError, matching the report.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.6. With a non-unique MultiIndex, a unique full-depth tuple key returns a one-column DataFrame rather than a Series. The attached test asserts a Series is returned and currently fails. It looks related to GH#69959, given the get_loc behaviour you describe.",
+ "test_code": "import pandas as pd\n\ndef test_unique_full_key_returns_series():\n    columns = pd.MultiIndex.from_tuples(\n        [(\"col1a\", \"col1b\"), (\"col2a\", \"col2b\"), (\"col2a\", \"col2b\")]\n    )\n    df = pd.DataFrame([[10, 100, 70], [15, 120, 60]], columns=columns)\n    r = df[(\"col1a\", \"col1b\")]\n    assert isinstance(r, pd.Series)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.6",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "9a1dc6a5534ea471"
+  }
+ ],
+ "seconds": 26.7,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

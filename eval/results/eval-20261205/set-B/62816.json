@@ -1,0 +1,256 @@
+{
+ "issue": 62816,
+ "url": "https://github.com/pandas-dev/pandas/issues/62816",
+ "title": "BUG: `.unstack(sort=False)` reorders columns labels without the column values",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/62816-B-edf5d8",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.3.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.7",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.2.6",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\n# Sample DataFrame\ndf = pd.DataFrame({\n    \"Department\": [\"HR\", \"HR\", \"Finance\", \"Finance\", \"IT\", \"IT\", \"Finance\", \"HR\", \"IT\", \"Finance\"],\n    \"Gender\": [\"F\", \"M\", \"M\", \"F\", \"M\", \"F\", \"M\", \"F\", \"M\", \"F\"],\n    \"Location\": [\"NY\", \"CA\", \"CA\", \"NY\", \"CA\", \"NY\", \"CA\", \"CA\", \"CA\", \"NY\"]\n})\n\n# Counts combinations of three columns, but wrong column labels assigned:\nprint(\n    df\n    .value_counts(subset=[\"Department\", \"Gender\", \"Location\"])\n    .unstack(fill_value=0, sort=False)\n)\n\n# output:\nLocation           CA  NY\nDepartment Gender        \nFinance    F        0   2\n           M        2   0\nHR         F        1   1\n           M        1   0\nIT         F        0   1\n           M        2   0"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": {
+    "value": "reorders columns labels without the column values",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "api_names": [
+    "DataFrame",
+    "unstack",
+    "value_counts"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 2172,
+     "items": 3,
+     "items_ok": 2,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    },
+    "labels": {
+     "chars": 2172,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    }
+   },
+   "chars_total": 2176,
+   "usage": {
+    "input_tokens": 1066,
+    "credits_charged": 22
+   },
+   "entities": [
+    {
+     "text": "BUG",
+     "label": "exception name",
+     "score": 0.885
+    },
+    {
+     "text": "DataFrame",
+     "label": "pandas function or method",
+     "score": 0.5
+    },
+    {
+     "text": "df\n    .value_counts",
+     "label": "pandas function or method",
+     "score": 0.583
+    },
+    {
+     "text": ".unstack",
+     "label": "pandas function or method",
+     "score": 0.56
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.782,
+     "enhancement": 0.036,
+     "usage_question": 0.063,
+     "docs": 0.086,
+     "performance": 0.034
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.454,
+     "needs_file": 0.231,
+     "needs_network": 0.076,
+     "platform_specific": 0.125,
+     "needs_gui": 0.115
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.346
+   },
+   "usage": {
+    "input_tokens": 404,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62213,
+    "title": "BUG: Using unstacking with `sort=False` after grouping with `sort=False` incorrectly shuffles data",
+    "state": "closed",
+    "cosine": 0.765,
+    "rerank": 1.0
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62213,
+    "title": "BUG: Using unstacking with `sort=False` after grouping with `sort=False` incorrectly shuffles data",
+    "state": "closed",
+    "cosine": 0.765,
+    "rerank": 1.0
+   },
+   {
+    "number": 62361,
+    "title": "BUG: `sort_index` failing on MultiIndex with label name when key is used",
+    "state": "closed",
+    "cosine": 0.639,
+    "rerank": 0.219
+   },
+   {
+    "number": 62340,
+    "title": "BUG: NaN categorical in multi-level column gets replaced in to_excel output",
+    "state": "closed",
+    "cosine": 0.631,
+    "rerank": 0.086
+   },
+   {
+    "number": 62008,
+    "title": "BUG: `assert_series_equal` broken with `check_category_order=False` for arrays with null values",
+    "state": "closed",
+    "cosine": 0.669,
+    "rerank": 0.023
+   },
+   {
+    "number": 61980,
+    "title": "BUG: Boolean Column Indexing Issue in Pandas",
+    "state": "open",
+    "cosine": 0.648,
+    "rerank": 0.019
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/frame/test_stack_unstack.py",
+    "name": "test_unstack_sort_false",
+    "score": 0.997,
+    "source": "def test_unstack_sort_false(frame_or_series, dtype):\n    # GH 15105\n    index = MultiIndex.from_tuples(\n        [(\"two\", \"z\", \"b\"), (\"two\", \"y\", \"a\"), (\"one\", \"z\", \"b\"), (\"one\", \"y\", \"a\")]\n    )\n    obj = frame_or_series(np.arange(1.0, 5.0), index=index, dtype=dtype)\n\n    result = obj.unstack(level=0, sort=False)\n\n    if frame_or_series is DataFrame:\n        expected_columns = MultiIndex.from_tuples([(0, \"two\"), (0, \"one\")])\n    else:\n        expected_columns = [\"two\", \"one\"]\n    expected = DataFrame(\n        [[1.0, 3.0], [2.0, 4.0]],\n        index=MultiIndex.from_tuples([(\"z\", \"b\"), (\"y\", \"a\")]),\n        columns=expected_columns,\n        dtype=dtype,\n    )\n    tm.assert_frame_equal(result, expected)\n\n    result = obj.unstack(level=-1, sort=False)\n\n    if frame_or_series is DataFrame:\n        expected_columns = MultiIndex(\n            levels=[range(1), [\"b\", \"a\"]], codes=[[0, 0], [0, 1]]\n        )\n    else:\n        expected_columns = [\"b\", \"a\"]\n\n    item = pd.NA if dtype == \"Float64\" else np.nan\n    expected = DataFrame(\n        [[1.0, item], [item, 2.0], [3.0, item], [item, 4.0]],\n        columns=expected_columns,\n        index=MultiIndex.from_tuples(\n            [(\"two\", \"z\"), (\"two\", \"y\"), (\"one\", \"z\"), (\"one\", \"y\")]\n        ),\n        dtype=dtype,\n    )\n    tm.assert_frame_equal(result, expected)\n\n    result = obj.unstack(level=[1, 2], sort=False)\n\n    if frame_or_series is DataFrame:\n        expected_columns = MultiIndex(\n            levels=[range(1), [\"z\", \"y\"], [\"b\", \"a\"]], codes=[[0, 0], [0, 1], [0, 1]]\n        )\n    else:\n        expected_columns = MultiIndex.from_tuples([(\"z\", \"b\"), (\"y\", \"a\")])\n    expected = DataFrame(\n        [[1.0, 2.0], [3.0, 4.0]],\n        index=[\"two\", \"one\"],\n        columns=expected_columns,\n        dtype=dtype,\n    )\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/frame/test_stack_unstack.py",
+    "name": "test_unstack_sort_false_nan",
+    "score": 0.993,
+    "source": "def test_unstack_sort_false_nan(levels2, expected_columns):\n    # GH#61221\n    levels1 = [\"b\", \"a\"]\n    index = MultiIndex.from_product([levels1, levels2], names=[\"level1\", \"level2\"])\n    df = DataFrame({\"value\": [0, 1, 2, 3, 4, 5, 6, 7]}, index=index)\n    result = df.unstack(level=\"level2\", sort=False)\n    expected_data = [[0, 4], [1, 5], [2, 6], [3, 7]]\n    expected = DataFrame(\n        dict(zip(expected_columns, expected_data)),\n        index=Index([\"b\", \"a\"], name=\"level1\"),\n        columns=MultiIndex.from_tuples(expected_columns, names=[None, \"level2\"]),\n    )\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/frame/test_stack_unstack.py",
+    "name": "test_stack_unsorted",
+    "score": 0.991,
+    "source": "def test_stack_unsorted(self, future_stack):\n        # GH 16925\n        PAE = [\"ITA\", \"FRA\"]\n        VAR = [\"A1\", \"A2\"]\n        TYP = [\"CRT\", \"DBT\", \"NET\"]\n        MI = MultiIndex.from_product([PAE, VAR, TYP], names=[\"PAE\", \"VAR\", \"TYP\"])\n\n        V = list(range(len(MI)))\n        DF = DataFrame(data=V, index=MI, columns=[\"VALUE\"])\n\n        DF = DF.unstack([\"VAR\", \"TYP\"])\n        DF.columns = DF.columns.droplevel(0)\n        DF.loc[:, (\"A0\", \"NET\")] = 9999\n\n        result = DF.stack([\"VAR\", \"TYP\"], future_stack=future_stack).sort_index()\n        expected = (\n            DF.sort_index(axis=1)\n            .stack([\"VAR\", \"TYP\"], future_stack=future_stack)\n            .sort_index()\n        )\n        tm.assert_series_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 14380,
+  "tokens_out": 1644,
+  "model": "claude-sonnet-5-5",
+  "seconds": 21.3
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.0": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "2.3.0",
+ "verdict": "reproduced",
+ "explanation": "Reproduced on pandas 2.3.0. With sort=False, unstack on a 3-level MultiIndex Series returns columns labelled in order of appearance (NY, CA) but the values are in sorted order, so the labels no longer match the values. The test compares the result to the default sorted unstack reindexed to the same labels. It fails with an AssertionError, e.g. column NY is [0,2,2,1,0,1] where [2,0,0,1,0,1] is expected. This looks related to the earlier #62213 (sort=False shuffling data), but that issue is about groupby(sort=False) followed by unstack, so I am not marking it as a duplicate.",
+ "reply_draft": "Thanks for the report! I reproduced this on pandas 2.3.0. With `unstack(sort=False)` the column labels are in order of appearance (NY, CA), but the values stay in sorted order (CA, NY). The labels and values no longer match. The attached test compares the result with the default sorted unstack, reindexed to the same labels, and it fails. It may be related to #62213. A fix would need to keep the column values in the same order as the unsorted labels.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_unstack_sort_false_values_match_labels():\n    df = pd.DataFrame({\n        \"Department\": [\"HR\", \"HR\", \"Finance\", \"Finance\", \"IT\", \"IT\", \"Finance\", \"HR\", \"IT\", \"Finance\"],\n        \"Gender\": [\"F\", \"M\", \"M\", \"F\", \"M\", \"F\", \"M\", \"F\", \"M\", \"F\"],\n        \"Location\": [\"NY\", \"CA\", \"CA\", \"NY\", \"CA\", \"NY\", \"CA\", \"CA\", \"CA\", \"NY\"],\n    })\n    s = df.value_counts(subset=[\"Department\", \"Gender\", \"Location\"])\n    result = s.unstack(fill_value=0, sort=False)\n    expected = s.unstack(fill_value=0).reindex(index=result.index, columns=result.columns)\n    tm.assert_frame_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "5daa69fb68b83299"
+  }
+ ],
+ "seconds": 50.7,
+ "sie_calls": {
+  "calls": 13,
+  "seconds": 6.1,
+  "by_task": {
+   "extract": 8,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 1,
+  "credits": 105,
+  "usd": 0.00105
+ }
+}

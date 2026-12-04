@@ -1,0 +1,66 @@
+{
+ "issue": 66672,
+ "url": "https://github.com/pandas-dev/pandas/issues/66672",
+ "title": "BUG: Series.unstack(sort=False) puts the NaN column first while its values stay in place",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66672-A-d083ad",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11467,
+  "tokens_out": 1240,
+  "model": "claude-sonnet-5-5",
+  "seconds": 20.6
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since_bounded",
+   "first_broken": "3.0.0",
+   "bound": "2.3.3",
+   "runs": {
+    "3.0.5": "gagal",
+    "2.2.3": "lain",
+    "2.3.0": "lain",
+    "2.3.1": "lain",
+    "2.3.2": "lain",
+    "2.3.3": "lain",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.5",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.5, Series.unstack(sort=False) returns columns [nan, 8.0, 7.0] while the values stay in place. DataFrame.unstack gives [8.0, 7.0, nan]. The test compares the two and fails with an AssertionError on the columns.",
+ "reply_draft": "Thanks for the clear report. I reproduced this on pandas 3.0.5. Series.unstack(sort=False) puts the NaN column first, but the values are not moved. DataFrame.unstack gives the correct order [8.0, 7.0, NaN]. The cause looks like the unconditional insert(0, ...) in _Unstacker.get_new_columns, as you described. A fix would make that branch honour sort=False. I've attached a minimal failing test.",
+ "test_code": "import numpy as np\nimport pandas as pd\nimport pandas._testing as tm\n\n\ndef test_series_unstack_nan_sort_false():\n    ser = pd.Series(\n        [1.0, 2.0, 3.0],\n        index=pd.MultiIndex.from_tuples(\n            [(\"r\", 8.0), (\"r\", 7.0), (\"r\", np.nan)], names=[\"x\", \"z\"]\n        ),\n    )\n    result = ser.unstack(1, sort=False)\n    expected = ser.to_frame(\"v\").unstack(1, sort=False)\n    expected.columns = expected.columns.droplevel(0)\n    tm.assert_frame_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "93969c311f3c933c"
+  }
+ ],
+ "seconds": 65.5,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

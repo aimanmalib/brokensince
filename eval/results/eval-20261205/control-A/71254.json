@@ -1,0 +1,40 @@
+{
+ "issue": 71254,
+ "url": "https://github.com/pandas-dev/pandas/issues/71254",
+ "title": "BUG: Windows fatal exception: access violation in .core.algorithms.safe_sort() with Python 3.15",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/71254-A-195b46",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 20058,
+  "tokens_out": 1128,
+  "model": "claude-sonnet-5-5",
+  "seconds": 16.5
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "3.0.6",
+ "verdict": "cannot_reproduce",
+ "explanation": "The report describes a native access violation that only occurs on Windows with Python 3.15 (GitHub Actions windows-latest). The sandbox is Linux and cannot reproduce it. The reporter's snippet passes on pandas 3.0.6 here. A Windows + Python 3.15 environment is needed.",
+ "reply_draft": "Thanks for the report. I ran your example (safe_sort and MultiIndex.from_product) on pandas 3.0.6 on Linux and it works as expected, so I can't reproduce the crash. It looks specific to Windows with Python 3.15. Could someone with a Windows + Python 3.15 setup confirm it? It would also help to know the exact numpy version and whether the crash still occurs with a numpy built for 3.15 (the traceback points at line 1545 of algorithms.py in safe_sort). Running with `python -X faulthandler` outside xdist could give a C-level trace.",
+ "test_code": "import numpy as np\nimport pandas as pd\nfrom pandas.core.algorithms import safe_sort\n\ndef test_safe_sort():\n    result = safe_sort(np.array([\"c\", \"a\", \"b\"]))\n    assert list(result) == [\"a\", \"b\", \"c\"]\n    idx = pd.MultiIndex.from_product([[\"foo1\", \"bar4\"], [2000, 2010]], names=[\"t\", \"y\"])\n    assert len(idx) == 4\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.6",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "a50903a4eb60b06f"
+  }
+ ],
+ "seconds": 16.6,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

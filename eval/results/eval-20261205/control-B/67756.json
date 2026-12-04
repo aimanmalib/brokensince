@@ -1,0 +1,198 @@
+{
+ "issue": 67756,
+ "url": "https://github.com/pandas-dev/pandas/issues/67756",
+ "title": "API: `.value_counts(normalize=False)` should return unsigned integers",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/67756-B-c26e3b",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "pd.Series(['a', 'b']).value_counts(normalize=False).dtype  # => np.int64"
+   ],
+   "expected": {
+    "value": "unsigned integers",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "value_counts"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 259,
+     "items": 1
+    },
+    "labels": {
+     "chars": 259,
+     "items": 1
+    }
+   },
+   "chars_total": 259,
+   "usage": {
+    "input_tokens": 192,
+    "credits_charged": 4
+   },
+   "entities": [
+    {
+     "text": ".value_counts",
+     "label": "pandas function or method",
+     "score": 0.524
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.579,
+     "enhancement": 0.055,
+     "usage_question": 0.272,
+     "docs": 0.063,
+     "performance": 0.032
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.5,
+     "needs_file": 0.241,
+     "needs_network": 0.065,
+     "platform_specific": 0.108,
+     "needs_gui": 0.086
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.341
+   },
+   "usage": {
+    "input_tokens": 207,
+    "credits_charged": 6,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "6.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62377,
+    "title": "ENH: add value_counts_with_normalization",
+    "state": "closed",
+    "cosine": 0.625,
+    "rerank": 0.971
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62377,
+    "title": "ENH: add value_counts_with_normalization",
+    "state": "closed",
+    "cosine": 0.625,
+    "rerank": 0.971
+   },
+   {
+    "number": 66142,
+    "title": "BUG: `Series.to_json()` wraps `np.uint64` values \u2265 `2**63` when stored in `object` dtype",
+    "state": "closed",
+    "cosine": 0.633,
+    "rerank": 0.145
+   },
+   {
+    "number": 62687,
+    "title": "API/DEPR: disallow casting nan-float to bool",
+    "state": "closed",
+    "cosine": 0.594,
+    "rerank": 0.004
+   },
+   {
+    "number": 67022,
+    "title": "BUG: Series.std returns a non-zero value for an exactly constant float64 Series",
+    "state": "closed",
+    "cosine": 0.605,
+    "rerank": 0.002
+   },
+   {
+    "number": 61903,
+    "title": "DOC: Clarify to_numeric behavior for numeric dtypes",
+    "state": "closed",
+    "cosine": 0.6,
+    "rerank": 0.001
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/groupby/methods/test_value_counts.py",
+    "name": "test_compound",
+    "score": 0.988,
+    "source": "def test_compound(\n    education_df,\n    normalize,\n    sort,\n    ascending,\n    expected_rows,\n    expected_count,\n    expected_group_size,\n    any_string_dtype,\n    using_infer_string,\n):\n    dtype = any_string_dtype\n    education_df = education_df.astype(dtype)\n    education_df.columns = education_df.columns.astype(dtype)\n    # Multiple groupby keys and as_index=False\n    gp = education_df.groupby([\"country\", \"gender\"], as_index=False, sort=False)\n    result = gp[\"education\"].value_counts(\n        normalize=normalize, sort=sort, ascending=ascending\n    )\n    expected = DataFrame()\n    for column in [\"country\", \"gender\", \"education\"]:\n        expected[column] = [education_df[column][row] for row in expected_rows]\n        expected = expected.astype(dtype)\n        expected.columns = expected.columns.astype(dtype)\n    if normalize:\n        expected[\"proportion\"] = expected_count\n        expected[\"proportion\"] /= expected_group_size\n        if dtype == \"string[pyarrow]\":\n            # TODO(nullable) also string[python] should return nullable dtypes\n            expected[\"proportion\"] = expected[\"proportion\"].convert_dtypes()\n    else:\n        expected[\"count\"] = expected_count\n        if dtype == \"string[pyarrow]\":\n            expected[\"count\"] = expected[\"count\"].convert_dtypes()\n    if using_infer_string and dtype == object:\n        expected = expected.astype(\n            {\"country\": \"str\", \"gender\": \"str\", \"education\": \"str\"}\n        )\n\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/groupby/methods/test_value_counts.py",
+    "name": "test_value_counts_sort",
+    "score": 0.981,
+    "source": "def test_value_counts_sort(sort, vc_sort, normalize):\n    # GH#55951\n    df = DataFrame({\"a\": [2, 1, 1, 1], 0: [3, 4, 3, 3]})\n    gb = df.groupby(\"a\", sort=sort)\n    result = gb.value_counts(sort=vc_sort, normalize=normalize)\n\n    if normalize:\n        values = [2 / 3, 1 / 3, 1.0]\n    else:\n        values = [2, 1, 1]\n    index = MultiIndex(\n        levels=[[1, 2], [3, 4]], codes=[[0, 0, 1], [0, 1, 0]], names=[\"a\", 0]\n    )\n    expected = Series(values, index=index, name=\"proportion\" if normalize else \"count\")\n    if sort and vc_sort:\n        taker = [0, 1, 2]\n    elif sort and not vc_sort:\n        taker = [1, 0, 2]\n    elif not sort and vc_sort:\n        taker = [0, 2, 1]\n    else:\n        taker = [2, 1, 0]\n    expected = expected.take(taker)\n\n    tm.assert_series_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/frame/methods/test_value_counts.py",
+    "name": "test_data_frame_value_counts_normalize",
+    "score": 0.979,
+    "source": "def test_data_frame_value_counts_normalize():\n    df = pd.DataFrame(\n        {\"num_legs\": [2, 4, 4, 6], \"num_wings\": [2, 0, 0, 0]},\n        index=[\"falcon\", \"dog\", \"cat\", \"ant\"],\n    )\n\n    result = df.value_counts(normalize=True)\n    expected = pd.Series(\n        data=[0.5, 0.25, 0.25],\n        index=pd.MultiIndex.from_arrays(\n            [(4, 2, 6), (0, 2, 0)], names=[\"num_legs\", \"num_wings\"]\n        ),\n        name=\"proportion\",\n    )\n\n    tm.assert_series_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 9910,
+  "tokens_out": 1207,
+  "model": "claude-sonnet-5-5",
+  "seconds": 28.9
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "3.0.5",
+ "verdict": "not_a_bug",
+ "explanation": "The test fails on 3.0.5 (dtype is int64, not unsigned), but that is not a defect. The issue is an API design question and a request to change the return dtype. value_counts returning int64 is the long-standing behaviour. Counts are also used with arithmetic and subtraction, where unsigned types risk wraparound. Changing the dtype would be a breaking API change that needs maintainer discussion. It would not be a fix for incorrect behaviour. #62377 is a different request (adding value_counts_with_normalization), so it is not a duplicate.",
+ "reply_draft": "Thanks for raising this. value_counts has returned int64 counts for a long time, and that is the current intended behaviour. Signed integers are also safer for downstream arithmetic such as differences, because unsigned types can wrap around. Switching to uint64 or uintp would be a breaking API change, so it would need a maintainer discussion and a deprecation path. I'm treating this as a design discussion, not a bug. If you have a concrete use case where int64 causes problems, please add it here.",
+ "test_code": "import pandas as pd\n\n\ndef test_value_counts_unsigned():\n    result = pd.Series([\"a\", \"b\"]).value_counts(normalize=False)\n    assert result.dtype.kind == \"u\"\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.5",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "7a26cdb8fb04a55e"
+  }
+ ],
+ "seconds": 32.2,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 3.7,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 65,
+  "usd": 0.00065
+ }
+}

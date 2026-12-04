@@ -1,0 +1,61 @@
+{
+ "issue": 65770,
+ "url": "https://github.com/pandas-dev/pandas/issues/65770",
+ "title": "BUG: assert_series_equal ignores check_series_type=False for ndarray subclass-backed Series on exact comparison path",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65770-A-74314b",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12964,
+  "tokens_out": 1053,
+  "model": "claude-sonnet-5-5",
+  "seconds": 15.7
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "gagal",
+   "exc_type": "AssertionError"
+  },
+  "proof": false,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.1": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "2.3.1",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.3.1, assert_series_equal with check_series_type=False still raises \"Series classes are different\" (ndarray vs OtherArray), because the exact-comparison path calls assert_numpy_array_equal, which checks the backing array class. Series.equals returns True.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 2.3.1. With check_series_type=False, assert_series_equal still fails with \"Series classes are different\" on the exact-comparison path. The classes in the message are the backing array classes (ndarray vs OtherArray). Passing check_series_type through to assert_numpy_array_equal, as you suggest, looks like a reasonable fix. The error message is also misleading.",
+ "test_code": "import numpy as np\nimport pandas as pd\n\n\nclass OtherArray(np.ndarray):\n    pass\n\n\ndef test_series_type_subclass():\n    arr = np.array([1])\n    left = pd.Series(arr)\n    right = pd.Series(arr.view(OtherArray))\n    assert left.equals(right)\n    pd.testing.assert_series_equal(left, right, check_series_type=False)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "c64e77bd6a34d6bb"
+  }
+ ],
+ "seconds": 33.8,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

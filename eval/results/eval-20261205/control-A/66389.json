@@ -1,0 +1,32 @@
+{
+ "issue": 66389,
+ "url": "https://github.com/pandas-dev/pandas/issues/66389",
+ "title": "ENH: Support `tz_convert` on naive timestamps when naive tz specified",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66389-A-6a2d73",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 2,
+  "subtype": "success",
+  "tokens_in": 6977,
+  "tokens_out": 905,
+  "model": "claude-sonnet-5-5",
+  "seconds": 10.2
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "3.0.3",
+ "verdict": "not_a_bug",
+ "explanation": "This is an enhancement request, not a bug. It asks for a new keyword (naive_tz) on tz_convert. Calling tz_convert on a tz-naive object raises TypeError, and the docs describe that as the intended behaviour: use tz_localize for naive values. Any test would only fail because the proposed keyword doesn't exist, so it wouldn't show a defect. I did not run a test in the sandbox.",
+ "reply_draft": "Thanks for the suggestion. tz_convert on tz-naive data raising is documented, intended behaviour, so this is a feature request rather than a bug. Adding a keyword such as naive_tz would be an API change, and the maintainers would need to discuss whether it's worth it. The current workaround is `ts.tz_localize(\"UTC\") if ts.tz is None else ts.tz_convert(\"UTC\")`. For Series and DatetimeIndex, a small helper function does the same job.",
+ "test_code": "import pandas as pd\n\ndef test_tz_convert_naive_tz_kwarg():\n    ts = pd.Timestamp(\"2024-01-01\")\n    ts.tz_convert(\"UTC\", naive_tz=\"UTC\")\n",
+ "duplicate_of": null,
+ "agent_test_runs": [],
+ "seconds": 10.3,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

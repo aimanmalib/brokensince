@@ -1,0 +1,61 @@
+{
+ "issue": 61819,
+ "url": "https://github.com/pandas-dev/pandas/issues/61819",
+ "title": "BUG: Series created from pre-2.1 legacy pickles lose their names during .copy operations",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61819-A-bee6fd",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 14381,
+  "tokens_out": 1583,
+  "model": "claude-sonnet-5-5",
+  "seconds": 22.9
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.0": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "2.3.0",
+ "verdict": "reproduced",
+ "explanation": "Simulated a pre-2.1 pickle state (instance-level _metadata=['name'] plus 'name' key) and restored it via __setstate__. On pandas 2.3.0 the object equals the original, but .copy() loses the name (name is None), failing with an AssertionError on the \"name\" attribute, as reported.",
+ "reply_draft": "Thanks for the report. We reproduced this by restoring a state dict in the pre-2.1 format (with _metadata=['name'] and 'name' in the state) via Series.__setstate__. On 2.3.0 the restored Series compares equal to the original, but .copy() drops its name. This appears to come from the legacy _metadata being set as an instance attribute and overriding the new class-level _metadata, so __finalize__ no longer copies _name. A fix in __setstate__ that handles legacy 'name' and _metadata would likely resolve it.",
+ "test_code": "import pandas as pd\n\n\ndef test_legacy_series_copy_keeps_name():\n    ser = pd.Series(['a'], name='hi')\n    state = dict(ser.__getstate__())\n    state['_metadata'] = ['name']\n    state['name'] = 'hi'\n    legacy = pd.Series.__new__(pd.Series)\n    legacy.__setstate__(state)\n    pd.testing.assert_series_equal(legacy, ser)\n    pd.testing.assert_series_equal(legacy, legacy.copy())\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "d79d024e2cebc1e6"
+  }
+ ],
+ "seconds": 44.2,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "issue": 65676,
+ "url": "https://github.com/pandas-dev/pandas/issues/65676",
+ "title": "ENH/API: Architectural Audit - Are other inplace=True methods bypassing CoW reference tracking?",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65676-A-50dd64",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13582,
+  "tokens_out": 1221,
+  "model": "claude-sonnet-5-5",
+  "seconds": 18.4
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.0.3": "gagal",
+    "2.2.3": "lulus",
+    "2.3.3": "lulus",
+    "3.0.1": "gagal",
+    "3.0.0": "gagal"
+   }
+  }
+ },
+ "reported_how": "inferred",
+ "reported_version": "3.0.3",
+ "verdict": "reproduced",
+ "explanation": "The issue is an audit proposal, not a single bug report. The one concrete defect it describes is the eval(inplace=True) CoW bypass, which is already tracked in #65664. On 3.0.3, `df.eval(\"new = old\", inplace=True)` leaves \"new\" sharing memory with \"old\", so writing to \"new\" also changes \"old\" (got [100, 2, 3]). I did not test query, where, mask, fillna, replace or clip, so the audit claims for those are unverified.",
+ "reply_draft": "Thanks for the detailed write-up. I could reproduce the underlying eval(inplace=True) aliasing on 3.0.3: after `df.eval(\"new = old\", inplace=True)`, modifying \"new\" also modifies \"old\". That bug is already tracked in #65664, with the fix in PR #65675. I didn't test the other methods you list (query, where, mask, fillna, replace, clip), so I can't say whether they are affected. Concrete reproducers for any of them would be welcome as separate issues. A shared copy_view test helper for this kind of check may be worth discussing in the PR.",
+ "test_code": "import pandas as pd\n\ndef test_eval_inplace_cow():\n    df = pd.DataFrame({\"old\": [1, 2, 3]})\n    df.eval(\"new = old\", inplace=True)\n    df.iloc[0, df.columns.get_loc(\"new\")] = 100\n    assert df[\"old\"].tolist() == [1, 2, 3]\n",
+ "duplicate_of": 65664,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "e7756193741792d7"
+  }
+ ],
+ "seconds": 69.9,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

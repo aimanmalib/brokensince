@@ -1,0 +1,56 @@
+{
+ "issue": 63581,
+ "url": "https://github.com/pandas-dev/pandas/issues/63581",
+ "title": "BUG: iloc[0] raises ValueError with SparseArray column and numpy array column",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/63581-A-276b33",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 14845,
+  "tokens_out": 1073,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.9
+ },
+ "checks": {
+  "reported": {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.2.3, iloc[0] on a frame with an object column of numpy arrays plus a SparseArray column raises ValueError from SparseArray._from_sequence in fast_xs (make_mask_object_ndarray). The reporter says it is fixed on main (3.0).",
+ "reply_draft": "Thanks for the report! We reproduced the ValueError on 2.2.3 with a minimal test. Since it is fixed in 3.0, a maintainer can decide whether a 2.x backport is worth it.",
+ "test_code": "import numpy as np\nimport pandas as pd\n\n\ndef test_iloc_sparse_and_numpy_column():\n    df = pd.DataFrame({\n        \"id\": [\"A\", \"B\"],\n        \"arr\": [np.array([1.0, 2.0]), np.array([3.0, 4.0])],\n    })\n    df[\"sparse\"] = pd.arrays.SparseArray([1, 1], fill_value=0)\n    row = df[df[\"id\"] == \"A\"].iloc[0]\n    assert row[\"id\"] == \"A\"\n    assert row[\"sparse\"] == 1\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError",
+   "code_sha256": "d2c25211194b95d6"
+  }
+ ],
+ "seconds": 30.5,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

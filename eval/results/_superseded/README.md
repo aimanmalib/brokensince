@@ -17,3 +17,7 @@ run 4 after the gate was recalibrated on a separate calibration set (D16). Kept 
 `eval-20261130-B-run4-quota`: issues of arm B run 4 where the Claude Agent SDK returned "You've hit your 5-hour limit" before any
 turn (4 in set-B, 18 in control-B, 2 Dec 23:2x MYT). Not agent results; those issues were re-run on another account of the owner
 (account rotation, PELAN-KUOTA P4) into the same run-4 folders.
+
+`eval-20261130-run4`: arm A plus arm B run 4 (proven 27/40, control 14/20). SIE Extract returned `INPUT_TOO_LONG` as a payload and was
+not retried, so 17/60 arm B issues had no Extract; fixed in `84a3858` (D18). Superseded by run 5 (`eval-20261205`, both arms, same code).
+See the folder's own README.md.

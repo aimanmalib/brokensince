@@ -1,0 +1,220 @@
+{
+ "issue": 66100,
+ "url": "https://github.com/pandas-dev/pandas/issues/66100",
+ "title": "BUG: Assignment on negative slice gives error",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66100-B-e7e0ed",
+ "fixed_in": "3.1.0",
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import pandas as pd\ns=pd.Series([2, 13, 7, 9, 3], index=['a', 'b', 'c', 'd', 'e'])\n\ns.iloc[::-2]= [11, 5, 15]\nprint(s)"
+   ],
+   "expected": {
+    "value": "a    15",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": {
+    "value": "ValueError",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "error_message": {
+    "value": "cannot set using a slice indexer with a different length than the value",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "api_names": [
+    "print"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 670,
+     "items": 1
+    },
+    "labels": {
+     "chars": 670,
+     "items": 1
+    }
+   },
+   "chars_total": 670,
+   "usage": {
+    "input_tokens": 374,
+    "credits_charged": 8
+   },
+   "entities": [
+    {
+     "text": "print",
+     "label": "pandas function or method",
+     "score": 0.55
+    },
+    {
+     "text": "ValueError",
+     "label": "exception name",
+     "score": 0.504
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.594,
+     "enhancement": 0.341,
+     "usage_question": 0.038,
+     "docs": 0.021,
+     "performance": 0.007
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.535,
+     "needs_file": 0.209,
+     "needs_network": 0.063,
+     "platform_specific": 0.097,
+     "needs_gui": 0.097
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.238
+   },
+   "usage": {
+    "input_tokens": 297,
+    "credits_charged": 9,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "9.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 63311,
+    "title": "BUG: Inconsistent behavior for `step` with slice for label-based indexing",
+    "state": "closed",
+    "cosine": 0.664,
+    "rerank": 0.982
+   },
+   {
+    "number": 62562,
+    "title": "DOC: check_array_indexer also accepts an int or a slice",
+    "state": "closed",
+    "cosine": 0.684,
+    "rerank": 0.57
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 63311,
+    "title": "BUG: Inconsistent behavior for `step` with slice for label-based indexing",
+    "state": "closed",
+    "cosine": 0.664,
+    "rerank": 0.982
+   },
+   {
+    "number": 62562,
+    "title": "DOC: check_array_indexer also accepts an int or a slice",
+    "state": "closed",
+    "cosine": 0.684,
+    "rerank": 0.57
+   },
+   {
+    "number": 61980,
+    "title": "BUG: Boolean Column Indexing Issue in Pandas",
+    "state": "open",
+    "cosine": 0.683,
+    "rerank": 0.416
+   },
+   {
+    "number": 62990,
+    "title": "BUG: Series.loc slicing raises KeyError unexpectedly",
+    "state": "closed",
+    "cosine": 0.668,
+    "rerank": 0.386
+   },
+   {
+    "number": 62926,
+    "title": "BUG: indexing a MultiIndex-ed DataFrame (only) with a scalar on a level and a slice on another doesn't drop a level",
+    "state": "open",
+    "cosine": 0.661,
+    "rerank": 0.277
+   }
+  ],
+  "similar_tests": []
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 10770,
+  "tokens_out": 1195,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.7
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.3": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.3, s.iloc[::-2] = [11, 5, 15] raises ValueError \"cannot set using a slice indexer with a different length than the value\", although the slice selects 3 elements. The error comes from check_setitem_lengths in pandas/core/indexers/utils.py, called from Block.setitem. The test asserts the expected result from the report (a=15, b=13, c=5, d=9, e=11) and fails with that ValueError.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.3. `s.iloc[::-2] = [11, 5, 15]` selects 3 elements but raises \"cannot set using a slice indexer with a different length than the value\". The length check in `check_setitem_lengths` appears to miscount slices with a negative step. Assignment should give a=15, b=13, c=5, d=9, e=11, as you expected. A PR with a fix and a test would be welcome.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_iloc_negative_step_slice_setitem():\n    s = pd.Series([2, 13, 7, 9, 3], index=[\"a\", \"b\", \"c\", \"d\", \"e\"])\n    s.iloc[::-2] = [11, 5, 15]\n    expected = pd.Series([15, 13, 5, 9, 11], index=[\"a\", \"b\", \"c\", \"d\", \"e\"])\n    tm.assert_series_equal(s, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError",
+   "code_sha256": "3dcfbc8af4936946"
+  }
+ ],
+ "seconds": 38.3,
+ "sie_calls": {
+  "calls": 6,
+  "seconds": 2.0,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 41,
+  "usd": 0.00041
+ }
+}

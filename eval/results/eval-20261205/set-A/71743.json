@@ -1,0 +1,75 @@
+{
+ "issue": 71743,
+ "url": "https://github.com/pandas-dev/pandas/issues/71743",
+ "title": "BUG: astype to a pyarrow timestamp type overwrites NaT in the original data",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/71743-A-22fc05",
+ "fixed_in": "3.1.1",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12813,
+  "tokens_out": 1114,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.1
+ },
+ "checks": {
+  "reported": {
+   "version": "3.1.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "fixed": {
+   "version": "3.1.1",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_since",
+   "first_broken": "3.0.0",
+   "last_good": "2.3.3",
+   "confirm": [
+    [
+     "lulus",
+     "gagal"
+    ],
+    [
+     "lulus",
+     "gagal"
+    ]
+   ],
+   "runs": {
+    "3.1.0": "gagal",
+    "2.2.3": "lulus",
+    "3.0.0": "gagal",
+    "2.3.1": "lulus",
+    "2.3.2": "lulus",
+    "2.3.3": "lulus"
+   }
+  }
+ },
+ "reported_version": "3.1.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.1.0, convert_dtypes(dtype_backend=\"pyarrow\") on an M8[us] column mutates the original DataFrame: NaT becomes 0 (the epoch). The test fails with an AssertionError (left [.., 0], right [.., NaT as iNaT]).",
+ "reply_draft": "Thanks for the report. I reproduced this on 3.1.0. After convert_dtypes(dtype_backend=\"pyarrow\") on an M8[us] column, the original DataFrame has NaT replaced by the epoch. This is consistent with `value_i8[dta_mask] = 0` writing into a zero-copy view of the caller's data in ArrowExtensionArray._box_pa_array. A fix would copy the data before masking, or build the mask without mutating the input. The attached test checks that the original frame is unchanged.",
+ "test_code": "import numpy as np\nimport pandas as pd\nimport pandas._testing as tm\n\n\ndef test_convert_dtypes_pyarrow_keeps_nat():\n    df = pd.DataFrame({\"a\": np.array([\"2020-01-01\", \"NaT\"], dtype=\"M8[us]\")})\n    expected = df.copy()\n    df.convert_dtypes(dtype_backend=\"pyarrow\")\n    tm.assert_frame_equal(df, expected)\n    assert df[\"a\"].isna().iloc[1]\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.1.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "dda0a654b9743b3a"
+  }
+ ],
+ "seconds": 89.8,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "issue": 65804,
+ "url": "https://github.com/pandas-dev/pandas/issues/65804",
+ "title": "BUG: pd.array does not preserve missing values when converting NumPy masked arrays",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/65804-A-60f038",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 10116,
+  "tokens_out": 989,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.0
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.3": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "inferred",
+ "reported_version": "3.0.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.3, pd.array(np.ma.array([1,2,3,4], mask=[F,T,F,T])) ignores the mask. The NA mask is all False instead of [False, True, False, True]. The test fails with an AssertionError, which matches the reported wrong value.",
+ "reply_draft": "Thanks for the report! I reproduced this on pandas 3.0.3. pd.array ignores the mask of a numpy.ma.MaskedArray, so the masked entries come back as their underlying values instead of <NA>. A fix would need to honour the mask in pd.array, as the Series and DataFrame constructors already do. A PR is welcome.",
+ "test_code": "import numpy as np\nimport pandas as pd\nimport pandas._testing as tm\n\n\ndef test_pd_array_masked():\n    arr = np.ma.array([1, 2, 3, 4], mask=[False, True, False, True])\n    result = pd.array(arr)\n    expected = pd.array([1, None, 3, None], dtype=\"Int64\")\n    tm.assert_extension_array_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "3d9aa615811f9478"
+  }
+ ],
+ "seconds": 32.0,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

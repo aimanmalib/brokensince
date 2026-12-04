@@ -1,0 +1,61 @@
+{
+ "issue": 66100,
+ "url": "https://github.com/pandas-dev/pandas/issues/66100",
+ "title": "BUG: Assignment on negative slice gives error",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/66100-A-bbb770",
+ "fixed_in": "3.1.0",
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 14971,
+  "tokens_out": 1134,
+  "model": "claude-sonnet-5-5",
+  "seconds": 23.0
+ },
+ "checks": {
+  "reported": {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError"
+  },
+  "fixed": {
+   "version": "3.1.0",
+   "status": "lulus",
+   "exc_type": null
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.0.3": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_version": "3.0.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.0.3, s.iloc[::-2] = [11, 5, 15] raises ValueError \"cannot set using a slice indexer with a different length than the value\". The slice selects 3 elements, so the lengths match. The length check in check_setitem_lengths (via length_of_indexer) appears to mishandle negative-step slices with a None start/stop. The test fails with this ValueError.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.0.3. `s.iloc[::-2]` selects 3 elements, so assigning 3 values should work, but it raises \"cannot set using a slice indexer with a different length than the value\". The length check seems to compute the wrong length for a negative-step slice with no start or stop. I've attached a minimal failing test. A PR fixing `length_of_indexer` for this case would be welcome.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_iloc_negative_step_slice_setitem():\n    s = pd.Series([2, 13, 7, 9, 3], index=list(\"abcde\"))\n    s.iloc[::-2] = [11, 5, 15]\n    expected = pd.Series([15, 13, 5, 9, 11], index=list(\"abcde\"))\n    tm.assert_series_equal(s, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError",
+   "code_sha256": "fcff285eb3acaeea"
+  }
+ ],
+ "seconds": 42.1,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

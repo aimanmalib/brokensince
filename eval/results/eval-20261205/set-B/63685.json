@@ -1,0 +1,286 @@
+{
+ "issue": 63685,
+ "url": "https://github.com/pandas-dev/pandas/issues/63685",
+ "title": "BUG: data races when simultaneously reading data frames in multiple threads",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/63685-B-2fbab4",
+ "fixed_in": "3.0.1",
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.0.dev0+2809.g944c527c0a",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.14.2+",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.5.0.dev0+git20260113.60057c0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "22.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Darwin",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import threading\n\nfrom concurrent.futures import ThreadPoolExecutor\nfrom io import StringIO\nfrom textwrap import dedent\n\nimport numpy as np\n\nfrom pandas import read_csv\n\n# From statsmodels.datasets.longley\nlongley_csv = StringIO(\n    dedent(\n        \"\"\"\"Obs\",\"GNPDEFL\",\"GNP\",\"UNEMP\",\"ARMED\",\"POP\",\"YEAR\"\n        1,83,234289,2356,1590,107608,1947\n        2,88.5,259426,2325,1456,108632,1948\n        3,88.2,258054,3682,1616,109773,1949\n        4,89.5,284599,3351,1650,110929,1950\n        5,96.2,328975,2099,3099,112075,1951\n        6,98.1,346999,1932,3594,113270,1952\n        7,99,365385,1870,3547,115094,1953\n        8,100,363112,3578,3350,116219,1954\n        9,101.2,397469,2904,3048,117388,1955\n        10,104.6,419180,2822,2857,118734,1956\n        11,108.4,442769,2936,2798,120445,1957\n        12,110.8,444546,4681,2637,121950,1958\n        13,112.6,482704,3813,2552,123366,1959\n        14,114.2,502601,3931,2514,125368,1960\n        15,115.7,518173,4806,2572,127852,1961\n        16,116.9,554894,4007,2827,130081,1962\n        \"\"\"\n    )\n)\n\ndata = read_csv(longley_csv).iloc[:, [1, 2, 3, 4, 5, 6]].astype(float)\n\nn_threads = 4\nb = threading.Barrier(n_threads)\n\n\ndef closure():\n    b.wait()\n    np.testing.assert_array_equal(data, data)\n\nwith ThreadPoolExecutor(max_workers=n_threads) as tpe:\n    futures = [tpe.submit(closure) for _ in range(n_threads)]\n    [f.result() for f in futures]"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": {
+    "value": "data races",
+    "source": "sie",
+    "confidence": 0.992
+   },
+   "api_names": [
+    "StringIO",
+    "dedent",
+    "read_csv"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 2494,
+     "items": 4,
+     "items_ok": 4,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    },
+    "labels": {
+     "chars": 2494,
+     "items": 4,
+     "items_ok": 4,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    }
+   },
+   "chars_total": 2500,
+   "usage": {
+    "input_tokens": 1548,
+    "credits_charged": 32
+   },
+   "entities": [
+    {
+     "text": "data races",
+     "label": "exception name",
+     "score": 0.992
+    },
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.989
+    },
+    {
+     "text": "StringIO",
+     "label": "pandas function or method",
+     "score": 0.872
+    },
+    {
+     "text": "dedent",
+     "label": "pandas function or method",
+     "score": 0.745
+    },
+    {
+     "text": "UNEMP",
+     "label": "exception name",
+     "score": 0.554
+    },
+    {
+     "text": "ARMED",
+     "label": "exception name",
+     "score": 0.613
+    },
+    {
+     "text": "YEAR",
+     "label": "exception name",
+     "score": 0.587
+    },
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.837
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.814,
+     "enhancement": 0.037,
+     "usage_question": 0.057,
+     "docs": 0.048,
+     "performance": 0.043
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.478,
+     "needs_file": 0.248,
+     "needs_network": 0.08,
+     "platform_specific": 0.1,
+     "needs_gui": 0.094
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.345
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62622,
+    "title": "BUG: boolean indexing gets different results during multiple runnings",
+    "state": "closed",
+    "cosine": 0.621,
+    "rerank": 0.872
+   },
+   {
+    "number": 63089,
+    "title": "BUG: read_csv results in SIGSEGV",
+    "state": "closed",
+    "cosine": 0.651,
+    "rerank": 0.768
+   },
+   {
+    "number": 62660,
+    "title": "BUG: pd.read_csv() does not work on MacOS with file, but with StringIO",
+    "state": "closed",
+    "cosine": 0.607,
+    "rerank": 0.729
+   },
+   {
+    "number": 63167,
+    "title": "BUG: read_csv segmentation fault in version 2.3.3",
+    "state": "closed",
+    "cosine": 0.619,
+    "rerank": 0.69
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62622,
+    "title": "BUG: boolean indexing gets different results during multiple runnings",
+    "state": "closed",
+    "cosine": 0.621,
+    "rerank": 0.872
+   },
+   {
+    "number": 63089,
+    "title": "BUG: read_csv results in SIGSEGV",
+    "state": "closed",
+    "cosine": 0.651,
+    "rerank": 0.768
+   },
+   {
+    "number": 62660,
+    "title": "BUG: pd.read_csv() does not work on MacOS with file, but with StringIO",
+    "state": "closed",
+    "cosine": 0.607,
+    "rerank": 0.729
+   },
+   {
+    "number": 63167,
+    "title": "BUG: read_csv segmentation fault in version 2.3.3",
+    "state": "closed",
+    "cosine": 0.619,
+    "rerank": 0.69
+   },
+   {
+    "number": 63630,
+    "title": "BUG: Reading from CSV files with mixed numbers and letters leads to Segmentation Fault",
+    "state": "closed",
+    "cosine": 0.603,
+    "rerank": 0.13
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/io/parser/test_mangle_dupes.py",
+    "name": "test_thorough_mangle_columns",
+    "score": 0.145,
+    "source": "def test_thorough_mangle_columns(all_parsers, data, expected):\n    # see gh-17060\n    parser = all_parsers\n\n    result = parser.read_csv(StringIO(data))\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/io/parser/test_header.py",
+    "name": "test_read_only_header_no_rows",
+    "score": 0.117,
+    "source": "def test_read_only_header_no_rows(all_parsers, kwargs):\n    # See gh-7773\n    parser = all_parsers\n    expected = DataFrame(columns=[\"a\", \"b\", \"c\"])\n\n    result = parser.read_csv(StringIO(\"a,b,c\"), **kwargs)\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/io/parser/test_header.py",
+    "name": "test_mangles_multi_index",
+    "score": 0.058,
+    "source": "def test_mangles_multi_index(all_parsers, data, expected):\n    # see gh-18062\n    parser = all_parsers\n\n    result = parser.read_csv(StringIO(data), header=[0, 1])\n    tm.assert_frame_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 19970,
+  "tokens_out": 2232,
+  "model": "claude-sonnet-5-5",
+  "seconds": 32.4
+ },
+ "checks": {},
+ "reported_version": "2.3.3",
+ "verdict": "cannot_reproduce",
+ "explanation": "The report doesn't give a concrete error or wrong value, only \"data races\". It was run on a free-threaded Python 3.14 dev build with a numpy dev build, on macOS. The sandbox runs pandas 2.3.3 and passes both the reporter's pattern (4 threads, shortened longley data) and a stress version (200 iterations, 8 threads). I couldn't trigger the race. It likely needs a free-threaded (no-GIL) interpreter and/or the dev builds of pandas and numpy, which the sandbox doesn't have. The report also says the reported release is 3.0.0.dev, not 2.3.3.",
+ "reply_draft": "Thanks for the report. We couldn't reproduce this on pandas 2.3.3 in a standard sandbox. The reporter's pattern (4 threads at a barrier calling np.testing.assert_array_equal on a shared DataFrame) passed, and so did a stress run of 200 iterations with 8 threads. Could you tell us the exact failure (traceback, TSAN output, or wrong values) and whether it needs a free-threaded Python build? Please also say which pandas and numpy versions show it. That would help us build a reliable test.",
+ "test_code": "import threading\nfrom concurrent.futures import ThreadPoolExecutor\nfrom io import StringIO\nimport numpy as np\nfrom pandas import read_csv\n\nCSV = '\"Obs\",\"A\",\"B\",\"C\"\\n' + \"\\n\".join(f\"{i},{i*1.5},{i*3},{i*7}\" for i in range(16)) + \"\\n\"\n\ndef test_threaded_assert_array_equal():\n    data = read_csv(StringIO(CSV)).iloc[:, [1, 2, 3]].astype(float)\n    for _ in range(200):\n        b = threading.Barrier(8)\n        def closure():\n            b.wait()\n            np.testing.assert_array_equal(data, data)\n        with ThreadPoolExecutor(max_workers=8) as tpe:\n            [f.result() for f in [tpe.submit(closure) for _ in range(8)]]\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "972a1e6935f8a930"
+  },
+  {
+   "version": "2.3.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "5fc4fa17cb00d7d7"
+  }
+ ],
+ "seconds": 46.8,
+ "sie_calls": {
+  "calls": 16,
+  "seconds": 7.9,
+  "by_task": {
+   "extract": 10,
+   "decide": 3,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 111,
+  "usd": 0.00111
+ }
+}

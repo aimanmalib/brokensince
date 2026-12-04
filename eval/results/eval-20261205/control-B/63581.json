@@ -1,0 +1,269 @@
+{
+ "issue": 63581,
+ "url": "https://github.com/pandas-dev/pandas/issues/63581",
+ "title": "BUG: iloc[0] raises ValueError with SparseArray column and numpy array column",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/63581-B-4bc1f9",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.2.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.6",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "1.26.4",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "18.1.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Darwin",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\nimport numpy as np\n\ndf = pd.DataFrame({\n    \"id\": [\"A\", \"B\"],\n    \"arr\": [np.array([1.0, 2.0]), np.array([3.0, 4.0])],  # numpy arrays\n})\ndf[\"sparse\"] = pd.arrays.SparseArray([1, 1], fill_value=0)\n\nrow = df[df[\"id\"] == \"A\"].iloc[0]  # ValueError"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": {
+    "value": "ValueError",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "error_message": {
+    "value": "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "api_names": [
+    "cls"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1689,
+     "items": 2,
+     "items_ok": 2,
+     "whole_text_error": "ServerError: The model ran, but the response could not be returned because of an internal error. You can retry the request."
+    },
+    "labels": {
+     "chars": 1689,
+     "items": 2,
+     "items_ok": 2,
+     "whole_text_error": "ServerError: The model ran, but the response could not be returned because of an internal error. You can retry the request."
+    }
+   },
+   "chars_total": 1691,
+   "usage": {
+    "input_tokens": 1092,
+    "credits_charged": 22
+   },
+   "entities": [
+    {
+     "text": "ValueError",
+     "label": "exception name",
+     "score": 0.997
+    },
+    {
+     "text": "ValueError",
+     "label": "exception name",
+     "score": 0.998
+    },
+    {
+     "text": "ValueError",
+     "label": "exception name",
+     "score": 0.997
+    },
+    {
+     "text": "cls",
+     "label": "pandas function or method",
+     "score": 0.549
+    },
+    {
+     "text": "ValueError",
+     "label": "exception name",
+     "score": 0.899
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.81,
+     "enhancement": 0.03,
+     "usage_question": 0.056,
+     "docs": 0.08,
+     "performance": 0.024
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.52,
+     "needs_file": 0.21,
+     "needs_network": 0.069,
+     "platform_specific": 0.099,
+     "needs_gui": 0.101
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.345
+   },
+   "usage": {
+    "input_tokens": 402,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62473,
+    "title": "BUG: \"boolean value of NA is ambiguous\" when doing iloc on nullable integer series",
+    "state": "open",
+    "cosine": 0.686,
+    "rerank": 0.95
+   },
+   {
+    "number": 61980,
+    "title": "BUG: Boolean Column Indexing Issue in Pandas",
+    "state": "open",
+    "cosine": 0.715,
+    "rerank": 0.585
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62473,
+    "title": "BUG: \"boolean value of NA is ambiguous\" when doing iloc on nullable integer series",
+    "state": "open",
+    "cosine": 0.686,
+    "rerank": 0.95
+   },
+   {
+    "number": 61980,
+    "title": "BUG: Boolean Column Indexing Issue in Pandas",
+    "state": "open",
+    "cosine": 0.715,
+    "rerank": 0.585
+   },
+   {
+    "number": 62462,
+    "title": "BUG: cannot use index to set values in `.iloc` for `Int64[pyarrow]` Series",
+    "state": "closed",
+    "cosine": 0.673,
+    "rerank": 0.33
+   },
+   {
+    "number": 63071,
+    "title": "BUG: DataFrame.loc[] returns object type instead of float",
+    "state": "closed",
+    "cosine": 0.68,
+    "rerank": 0.263
+   },
+   {
+    "number": 63288,
+    "title": "BUG: Adding pyarrow column to missing column changes to NaN in DataFrame addition",
+    "state": "open",
+    "cosine": 0.705,
+    "rerank": 0.036
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/arrays/string_/test_string.py",
+    "name": "test_from_sequence_no_mutate",
+    "score": 0.135,
+    "source": "def test_from_sequence_no_mutate(copy, cls, dtype):\n    nan_arr = np.array([\"a\", np.nan], dtype=object)\n    expected_input = nan_arr.copy()\n    na_arr = np.array([\"a\", pd.NA], dtype=object)\n\n    result = cls._from_sequence(nan_arr, dtype=dtype, copy=copy)\n\n    if cls is ArrowStringArray:\n        import pyarrow as pa\n\n        expected = cls(\n            pa.array(na_arr, type=pa.string(), from_pandas=True), dtype=dtype\n        )\n    elif dtype.na_value is np.nan:\n        expected = cls(nan_arr, dtype=dtype)\n    else:\n        expected = cls(na_arr, dtype=dtype)\n\n    tm.assert_extension_array_equal(result, expected)\n    tm.assert_numpy_array_equal(nan_arr, expected_input)"
+   },
+   {
+    "file": "pandas/tests/arrays/string_/test_string.py",
+    "name": "test_constructor_raises",
+    "score": 0.12,
+    "source": "def test_constructor_raises(cls):\n    if cls is pd.arrays.StringArray:\n        msg = \"StringArray requires a sequence of strings or pandas.NA\"\n        kwargs = {\"dtype\": pd.StringDtype()}\n    else:\n        msg = \"Unsupported type '<class 'numpy.ndarray'>' for ArrowExtensionArray\"\n        kwargs = {}\n\n    with pytest.raises(ValueError, match=msg):\n        cls(np.array([\"a\", \"b\"], dtype=\"S1\"), **kwargs)\n\n    with pytest.raises(ValueError, match=msg):\n        cls(np.array([]), **kwargs)\n\n    if cls is pd.arrays.StringArray:\n        # GH#45057 np.nan and None do NOT raise, as they are considered valid NAs\n        #  for string dtype\n        cls(np.array([\"a\", np.nan], dtype=object), **kwargs)\n        cls(np.array([\"a\", None], dtype=object), **kwargs)\n    else:\n        with pytest.raises(ValueError, match=msg):\n            cls(np.array([\"a\", np.nan], dtype=object), **kwargs)\n        with pytest.raises(ValueError, match=msg):\n            cls(np.array([\"a\", None], dtype=object), **kwargs)\n\n    with pytest.raises(ValueError, match=msg):\n        cls(np.array([\"a\", pd.NaT], dtype=object), **kwargs)\n\n    with pytest.raises(ValueError, match=msg):\n        cls(np.array([\"a\", np.datetime64(\"NaT\", \"ns\")], dtype=object), **kwargs)\n\n    with pytest.raises(ValueError, match=msg):\n        cls(np.array([\"a\", np.timedelta64(\"NaT\", \"ns\")], dtype=object), **kwargs)"
+   },
+   {
+    "file": "pandas/tests/arithmetic/test_numeric.py",
+    "name": "test_integer_array_add_list_like",
+    "score": 0.065,
+    "source": "def test_integer_array_add_list_like(\n    box_pandas_1d_array, box_1d_array, data, expected_data\n):\n    # GH22606 Verify operators with IntegerArray and list-likes\n    arr = array(data, dtype=\"Int64\")\n    container = box_pandas_1d_array(arr)\n    left = container + box_1d_array(data)\n    right = box_1d_array(data) + container\n\n    if Series in [box_1d_array, box_pandas_1d_array]:\n        cls = Series\n    elif Index in [box_1d_array, box_pandas_1d_array]:\n        cls = Index\n    else:\n        cls = array\n\n    expected = cls(expected_data, dtype=\"Int64\")\n\n    tm.assert_equal(left, expected)\n    tm.assert_equal(right, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 14100,
+  "tokens_out": 1172,
+  "model": "claude-sonnet-5-5",
+  "seconds": 18.2
+ },
+ "checks": {
+  "reported": {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.2.3 the reporter's example raises ValueError (truth value of an array is ambiguous). The traceback goes through BlockManager.fast_xs -> SparseArray._from_sequence -> _make_sparse -> make_mask_object_ndarray. The row is built as an object array containing numpy arrays, and the sparse mask comparison fails on it. The test fails with the reported exception. The earlier candidates (#62473, #61980) are different bugs, so this is not marked as a duplicate.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 2.2.3. df.iloc[0] fails in BlockManager.fast_xs when the frame has an object column holding numpy arrays and a SparseArray column. The row is cast to a SparseArray, and make_mask_object_ndarray hits an ambiguous array truth value. You said it's fixed on main, so it would be useful to find which change fixed it and decide whether a 2.x backport is worth doing. A regression test is attached.",
+ "test_code": "import pandas as pd\nimport numpy as np\n\n\ndef test_iloc_sparse_and_numpy_array_column():\n    df = pd.DataFrame({\n        \"id\": [\"A\", \"B\"],\n        \"arr\": [np.array([1.0, 2.0]), np.array([3.0, 4.0])],\n    })\n    df[\"sparse\"] = pd.arrays.SparseArray([1, 1], fill_value=0)\n    row = df[df[\"id\"] == \"A\"].iloc[0]\n    assert row[\"id\"] == \"A\"\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ValueError",
+   "code_sha256": "79ada94c0e6b14dc"
+  }
+ ],
+ "seconds": 34.2,
+ "sie_calls": {
+  "calls": 11,
+  "seconds": 4.6,
+  "by_task": {
+   "extract": 6,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 2,
+  "credits": 82,
+  "usd": 0.00082
+ }
+}
