@@ -20,5 +20,11 @@
   "sha256": "a1bed60a52a95c13a63728f07338cfb47849533c3aa3723f2cc25fa8b659f4f1",
   "n": 89,
   "frozen_at": "2026-12-05 00:43 UTC, before any duplicate-search run"
+ },
+ "open-20261205": {
+  "file": "open-20261205.json",
+  "sha256": "75d58f9b6c7b931144305d8865e08cdad4b86148d4a39c79dddb3fab6c8332c9",
+  "n": 20,
+  "frozen_at": "2026-12-05 03:26 UTC, before the open-queue run"
  }
 }

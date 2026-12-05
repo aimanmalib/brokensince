@@ -1,0 +1,239 @@
+{
+ "built": "2026-12-05",
+ "rule": "open, label Bug, newest first by creation date, not in any other eval file; first 20; every report is run (sandbox_note is information)",
+ "issues": [
+  {
+   "number": 72627,
+   "title": "BUG: Rolling.var/std with engine=\"numba\" give wrong results after a level shift (recompute check from #63048 is missing in the numba kernel)",
+   "created_at": "2026-12-04T13:52:29Z",
+   "labels": [
+    "Bug",
+    "Needs Triage"
+   ],
+   "reporter_version": "3.1.2",
+   "sandbox_note": null
+  },
+  {
+   "number": 72622,
+   "title": "BUG: Series.sparse.from_coo returns duplicate index entries and omits coordinates when dense_index=True",
+   "created_at": "2026-12-04T10:02:32Z",
+   "labels": [
+    "Bug",
+    "Needs Triage"
+   ],
+   "reporter_version": "3.1.2",
+   "sandbox_note": "needs_package:scipy"
+  },
+  {
+   "number": 72564,
+   "title": "BUG: Timedelta raises a numpy warning",
+   "created_at": "2026-12-03T11:26:45Z",
+   "labels": [
+    "Bug",
+    "Needs Triage"
+   ],
+   "reporter_version": "2.3.3",
+   "sandbox_note": null
+  },
+  {
+   "number": 72552,
+   "title": "BUG: mean/std of an empty complex Series emits ComplexWarning",
+   "created_at": "2026-12-03T02:42:34Z",
+   "labels": [
+    "Bug",
+    "Warnings",
+    "Reduction Operations"
+   ],
+   "reporter_version": null,
+   "sandbox_note": null
+  },
+  {
+   "number": 72550,
+   "title": "BUG: SAS7BDATReader.read(0) on an exhausted reader raises AssertionError",
+   "created_at": "2026-12-03T02:42:28Z",
+   "labels": [
+    "Bug",
+    "IO SAS"
+   ],
+   "reporter_version": null,
+   "sandbox_note": "needs_file"
+  },
+  {
+   "number": 72549,
+   "title": "BUG: read_stata(columns=tuple) raises KeyError",
+   "created_at": "2026-12-03T02:42:26Z",
+   "labels": [
+    "Bug",
+    "IO Stata"
+   ],
+   "reporter_version": null,
+   "sandbox_note": null
+  },
+  {
+   "number": 72547,
+   "title": "BUG: IntervalArray min/max raise IndexError when every value is NA",
+   "created_at": "2026-12-03T02:42:21Z",
+   "labels": [
+    "Bug",
+    "Interval",
+    "Reduction Operations"
+   ],
+   "reporter_version": null,
+   "sandbox_note": null
+  },
+  {
+   "number": 72546,
+   "title": "BUG: compression=\"infer\" ignores URLs with a query string",
+   "created_at": "2026-12-03T02:42:18Z",
+   "labels": [
+    "Bug",
+    "IO Data",
+    "IO Network"
+   ],
+   "reporter_version": null,
+   "sandbox_note": "no_code_block"
+  },
+  {
+   "number": 72517,
+   "title": "BUG: merge_ordered with left_by silently drops rows with missing group keys",
+   "created_at": "2026-12-02T06:12:58Z",
+   "labels": [
+    "Bug",
+    "Needs Triage"
+   ],
+   "reporter_version": "2.3.3",
+   "sandbox_note": null
+  },
+  {
+   "number": 72508,
+   "title": "BUG: DataFrame.to_xml raises TypeError when writing to a text buffer",
+   "created_at": "2026-12-02T02:16:19Z",
+   "labels": [
+    "Bug",
+    "IO XML"
+   ],
+   "reporter_version": null,
+   "sandbox_note": null
+  },
+  {
+   "number": 72504,
+   "title": "BUG: where/mask non-inplace still upcast",
+   "created_at": "2026-12-01T23:53:47Z",
+   "labels": [
+    "Bug",
+    "Needs Discussion",
+    "PDEP6-related"
+   ],
+   "reporter_version": null,
+   "sandbox_note": null
+  },
+  {
+   "number": 72503,
+   "title": "BUG: `pd.DataFrame.assign` fails on column named `\"self\"`.",
+   "created_at": "2026-12-01T22:41:27Z",
+   "labels": [
+    "Bug",
+    "Needs Triage"
+   ],
+   "reporter_version": "3.1.1",
+   "sandbox_note": null
+  },
+  {
+   "number": 72493,
+   "title": "BUG: DataFrame.info omits the \"+\" memory qualifier for str[python] and Sparse[object] columns",
+   "created_at": "2026-12-01T20:43:37Z",
+   "labels": [
+    "Bug",
+    "Describe/info/etc"
+   ],
+   "reporter_version": null,
+   "sandbox_note": null
+  },
+  {
+   "number": 72490,
+   "title": "BUG: timedelta_range(start, end, periods=) returns wrong values past ~104 days at ns unit",
+   "created_at": "2026-12-01T20:43:29Z",
+   "labels": [
+    "Bug",
+    "Timedelta"
+   ],
+   "reporter_version": null,
+   "sandbox_note": null
+  },
+  {
+   "number": 72489,
+   "title": "BUG: DataFrame.clip raises for a 0-d ndarray bound",
+   "created_at": "2026-12-01T20:43:27Z",
+   "labels": [
+    "Bug",
+    "Numeric Operations"
+   ],
+   "reporter_version": null,
+   "sandbox_note": null
+  },
+  {
+   "number": 72488,
+   "title": "BUG: ExcelWriter invalid-extension error shows `<property object>` instead of the engine name",
+   "created_at": "2026-12-01T20:43:24Z",
+   "labels": [
+    "Bug",
+    "Error Reporting",
+    "IO Excel"
+   ],
+   "reporter_version": null,
+   "sandbox_note": "excel_sql"
+  },
+  {
+   "number": 72487,
+   "title": "BUG: `pd.col` ufunc with keyword arguments raises TypeError",
+   "created_at": "2026-12-01T20:43:22Z",
+   "labels": [
+    "Bug",
+    "pd.col"
+   ],
+   "reporter_version": null,
+   "sandbox_note": null
+  },
+  {
+   "number": 72466,
+   "title": "PERF: parallel read_csv is ~150x slower than serial when a converter calls np.fromstring",
+   "created_at": "2026-12-01T18:56:01Z",
+   "labels": [
+    "Bug",
+    "Performance",
+    "Regression",
+    "IO CSV",
+    "Windows",
+    "Needs Triage"
+   ],
+   "reporter_version": "3.1.2",
+   "sandbox_note": "platform_specific"
+  },
+  {
+   "number": 72449,
+   "title": "BUG: cut with integer bins drops the minimum value for short datetime ranges",
+   "created_at": "2026-11-30T23:46:58Z",
+   "labels": [
+    "Bug",
+    "Datetime",
+    "Timedelta",
+    "cut",
+    "Non-Nano"
+   ],
+   "reporter_version": "3.1.2",
+   "sandbox_note": null
+  },
+  {
+   "number": 72444,
+   "title": "BUG: np.all / np.any fail on bool[pyarrow] arrays",
+   "created_at": "2026-11-30T20:26:03Z",
+   "labels": [
+    "Bug",
+    "Compat",
+    "Arrow"
+   ],
+   "reporter_version": "3.1.2",
+   "sandbox_note": null
+  }
+ ]
+}
