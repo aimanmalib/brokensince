@@ -1,0 +1,40 @@
+{
+ "issue": 61469,
+ "url": "https://github.com/pandas-dev/pandas/issues/61469",
+ "title": "BUG: pandas.pivot_table margins, dropna and observed parameters not producing expected result",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61469-A-7a1bda",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 15995,
+  "tokens_out": 1847,
+  "model": "claude-sonnet-5-5",
+  "seconds": 25.6
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "not_a_bug",
+ "explanation": "On 2.2.3 a small version of the report gives 6 rows, not 3. pivot_table with dropna=False builds the full cartesian product of the index keys, so rows for combinations that never occur are expected. The `observed` parameter only affects Categorical groupers, and these columns are object dtype, so it is ignored. `margins` only adds the \"All\" row and column. The reporter also says they are unsure whether this is a bug or an enhancement. I wrote a test that asserts the reporter's expected behaviour. It fails on 2.2.3, but it fails because of documented, intended behaviour, so I am not calling it a bug. The request is better treated as a feature request. For example, `groupby(...).agg(...).unstack(...)` followed by `reindex` of the columns gives the desired result without the cartesian blow-up.",
+ "reply_draft": "Thanks for the report. With dropna=False, pivot_table keeps the full cartesian product of the index levels. That is why you see combinations that don't exist in your data. `observed` only applies to categorical groupers, and `margins` only adds the \"All\" totals, so neither changes this. This is current intended behaviour rather than a bug.\n\nTo get only the observed combinations and still keep every column from B, you can do this:\n`df.groupby(index_cols + ['column_B_1']).agg(...).unstack('column_B_1')`\nThen `reindex` the columns to the full set you need.\n\nIf you would like pivot_table to support this directly, please open a feature request. I'm closing this as not a bug for now.",
+ "test_code": "import pandas as pd\n\ndef test_rows():\n    df = pd.DataFrame({\n        'a': ['A', 'B', 'A'],\n        'b': ['G', 'F', 'J'],\n        'c': ['1', '2', '1'],\n        'v': [1, 2, 3],\n    })\n    res = pd.pivot_table(df, index=['a', 'b'], columns=['c'], values='v',\n                         aggfunc='max', dropna=False, margins=False, observed=True)\n    assert len(res) == 3\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "60b2ba68d08c569b"
+  }
+ ],
+ "seconds": 25.9,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "issue": 61346,
+ "url": "https://github.com/pandas-dev/pandas/issues/61346",
+ "title": "BUG: assignment via loc silently fails with differing dtypes",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61346-B-3e3f2c",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.2.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.10",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "1.26.4",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "15.0.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\nprint(pd.__version__)\ndf = pd.DataFrame({'foo': ['2025-04-23', '2025-04-22']})\ndf['bar'] = pd.to_datetime(df['foo'], format='%Y-%m-%d')\ndf.loc[:, 'bar'] = df.loc[:, 'bar'].dt.strftime('%Y%m%d')\nprint(df)\n\n# Yields\n# 2.2.3\n#           foo        bar\n# 0  2025-04-23 2025-04-23\n# 1  2025-04-22 2025-04-22"
+   ],
+   "expected": {
+    "value": "20250423\n20250422",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": {
+    "value": "2025-04-23\n2025-04-22",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "DataFrame",
+    "show_versions",
+    "strftime",
+    "to_datetime"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 619,
+     "items": 1
+    },
+    "labels": {
+     "chars": 619,
+     "items": 1
+    }
+   },
+   "chars_total": 619,
+   "usage": {
+    "input_tokens": 500,
+    "credits_charged": 10
+   },
+   "entities": [
+    {
+     "text": "DataFrame",
+     "label": "pandas function or method",
+     "score": 0.701
+    },
+    {
+     "text": "strftime",
+     "label": "pandas function or method",
+     "score": 0.554
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.851,
+     "enhancement": 0.025,
+     "usage_question": 0.066,
+     "docs": 0.038,
+     "performance": 0.02
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.482,
+     "needs_file": 0.246,
+     "needs_network": 0.069,
+     "platform_specific": 0.104,
+     "needs_gui": 0.098
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.285
+   },
+   "usage": {
+    "input_tokens": 360,
+    "credits_charged": 11,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/tools/test_to_datetime.py",
+    "name": "test_dataframe_mixed",
+    "score": 0.364,
+    "source": "def test_dataframe_mixed(self, cache):\n        # mixed dtypes\n        df = DataFrame({\"year\": [2015, 2016], \"month\": [2, 3], \"day\": [4, 5]})\n        df[\"month\"] = df[\"month\"].astype(\"int8\")\n        df[\"day\"] = df[\"day\"].astype(\"int8\")\n        result = to_datetime(df, cache=cache)\n        expected = Series(\n            [Timestamp(\"20150204 00:00:00\"), Timestamp(\"20160305 00:00:00\")]\n        )\n        tm.assert_series_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/tools/test_to_datetime.py",
+    "name": "test_to_datetime_on_datetime64_series",
+    "score": 0.172,
+    "source": "def test_to_datetime_on_datetime64_series(self, cache):\n        # #2699\n        ser = Series(date_range(\"1/1/2000\", periods=10))\n\n        result = to_datetime(ser, cache=cache)\n        assert result[0] == ser[0]"
+   },
+   {
+    "file": "pandas/tests/tools/test_to_datetime.py",
+    "name": "test_to_datetime_dtarr",
+    "score": 0.089,
+    "source": "def test_to_datetime_dtarr(self, tz):\n        # DatetimeArray\n        dti = date_range(\"1965-04-03\", periods=19, freq=\"2W\", tz=tz)\n        arr = dti._data\n\n        result = to_datetime(arr)\n        assert result is arr"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11340,
+  "tokens_out": 1173,
+  "model": "claude-sonnet-5-5",
+  "seconds": 24.2
+ },
+ "checks": {
+  "reported": {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.2.3, df.loc[:, 'bar'] = <string Series> on a datetime64 column keeps the datetime dtype. The strings are silently parsed back into Timestamps, so the values are not replaced with '20250423' and '20250422'. The test fails with an AssertionError that shows the Timestamps.",
+ "reply_draft": "Thanks for the report. I can reproduce this on pandas 2.2.3. `df.loc[:, 'bar'] = ...` with string values sets values in place into the existing datetime64 column, so the strings are coerced back to datetimes. `df['bar'] = ...` replaces the column and gives the expected strings. I've attached a minimal failing test.",
+ "test_code": "import pandas as pd\n\ndef test_loc_assign_str_over_datetime():\n    df = pd.DataFrame({'foo': ['2025-04-23', '2025-04-22']})\n    df['bar'] = pd.to_datetime(df['foo'], format='%Y-%m-%d')\n    df.loc[:, 'bar'] = df.loc[:, 'bar'].dt.strftime('%Y%m%d')\n    assert list(df['bar']) == ['20250423', '20250422']\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "190defed03a939b3"
+  }
+ ],
+ "seconds": 43.3,
+ "sie_calls": {
+  "calls": 6,
+  "seconds": 3.4,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 44,
+  "usd": 0.00044
+ }
+}

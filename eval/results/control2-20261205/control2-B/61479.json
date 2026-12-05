@@ -1,0 +1,150 @@
+{
+ "issue": 61479,
+ "url": "https://github.com/pandas-dev/pandas/issues/61479",
+ "title": "BUG: read_hdf() doesn't handle datetime64[ms] properly",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61479-B-7e2b55",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.2.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.11.9.final.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "1.26.4",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "17.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\n\ndf = pd.DataFrame(\n    {\n        \"dates\": [\n            pd.to_datetime(\"2025-05-21 18:44:22\"),\n            pd.to_datetime(\"2025-05-21 19:12:42\"),\n        ],\n        \"tags\": [\n            12,\n            45,\n        ]\n    },\n)\ndf[\"dates\"] = df[\"dates\"].astype(\"datetime64[ms]\")\nprint(df.dtypes)\nprint(df)\n\ndf.to_hdf(\"dates.h5\", key=\"dates\")\ndf2 = pd.read_hdf(\"dates.h5\", key=\"dates\")\nprint(df2)\n\ndf2[\"corrected\"] = df2[\"dates\"].astype(\"i8\").astype(\"datetime64[ms]\")\nprint(df2)"
+   ],
+   "expected": {
+    "value": "Correct dates when read back",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "read_hdf",
+    "to_datetime",
+    "to_hdf"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1275,
+     "items": 1
+    },
+    "labels": {
+     "chars": 1275,
+     "items": 1
+    }
+   },
+   "chars_total": 1275,
+   "usage": {
+    "input_tokens": 884,
+    "credits_charged": 18
+   },
+   "entities": []
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.773,
+     "enhancement": 0.036,
+     "usage_question": 0.087,
+     "docs": 0.073,
+     "performance": 0.031
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.461,
+     "needs_file": 0.258,
+     "needs_network": 0.072,
+     "platform_specific": 0.111,
+     "needs_gui": 0.098
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.351
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/tools/test_to_datetime.py",
+    "name": "test_to_datetime_on_datetime64_series",
+    "score": 0.783,
+    "source": "def test_to_datetime_on_datetime64_series(self, cache):\n        # #2699\n        ser = Series(date_range(\"1/1/2000\", periods=10))\n\n        result = to_datetime(ser, cache=cache)\n        assert result[0] == ser[0]"
+   },
+   {
+    "file": "pandas/tests/tools/test_to_datetime.py",
+    "name": "test_to_datetime_dt64s",
+    "score": 0.194,
+    "source": "def test_to_datetime_dt64s(self, cache, dt):\n        assert to_datetime(dt, cache=cache) == Timestamp(dt)"
+   },
+   {
+    "file": "pandas/tests/tools/test_to_datetime.py",
+    "name": "test_datetime_invalid_datatype",
+    "score": 0.047,
+    "source": "def test_datetime_invalid_datatype(self, arg):\n        # GH13176\n        msg = \"is not convertible to datetime\"\n        with pytest.raises(TypeError, match=msg):\n            to_datetime(arg)"
+   }
+  ]
+ },
+ "agent": null,
+ "checks": {},
+ "reported_how": "no_wheel:2.2.2",
+ "verdict": "needs_info",
+ "explanation": "no usable pandas release in the report",
+ "seconds": 5.2,
+ "sie_calls": {
+  "calls": 5,
+  "seconds": 2.7,
+  "by_task": {
+   "extract": 2,
+   "decide": 1,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 51,
+  "usd": 0.00051
+ }
+}

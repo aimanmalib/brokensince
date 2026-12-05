@@ -1,0 +1,229 @@
+{
+ "issue": 63156,
+ "url": "https://github.com/pandas-dev/pandas/issues/63156",
+ "title": "BUG: groupby median() doesn't exclude NaT for datetime64 columns",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/63156-B-b08e2e",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.3.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.11.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.3.5",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\ndf = pd.DataFrame(\n    data=[\n        [1,'2025-11-18 10:00:00'],\n        [1,'2025-11-18 11:00:00'],\n        [1,'NaT'],\n        [1,'NaT']\n    ],\n    columns=['group','time']\n)\ndf['time'] = pd.to_datetime(df['time'])"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "groupby",
+    "to_datetime"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1434,
+     "items": 1
+    },
+    "labels": {
+     "chars": 1434,
+     "items": 1
+    }
+   },
+   "chars_total": 1434,
+   "usage": {
+    "input_tokens": 830,
+    "credits_charged": 16
+   },
+   "entities": []
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.741,
+     "enhancement": 0.019,
+     "usage_question": 0.054,
+     "docs": 0.169,
+     "performance": 0.018
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.469,
+     "needs_file": 0.276,
+     "needs_network": 0.066,
+     "platform_specific": 0.093,
+     "needs_gui": 0.097
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.28
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 61926,
+    "title": "BUG: Merge fails on pyarrow datetime columns",
+    "state": "closed",
+    "cosine": 0.628,
+    "rerank": 0.744
+   },
+   {
+    "number": 62052,
+    "title": "BUG: Pandas mean function fails on type pd.NA with axis=1 but not axis=0",
+    "state": "closed",
+    "cosine": 0.639,
+    "rerank": 0.597
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 61926,
+    "title": "BUG: Merge fails on pyarrow datetime columns",
+    "state": "closed",
+    "cosine": 0.628,
+    "rerank": 0.744
+   },
+   {
+    "number": 62052,
+    "title": "BUG: Pandas mean function fails on type pd.NA with axis=1 but not axis=0",
+    "state": "closed",
+    "cosine": 0.639,
+    "rerank": 0.597
+   },
+   {
+    "number": 61993,
+    "title": "BUG: Inconsistent `datetime` dtype based on how the dataframe gets initialized",
+    "state": "closed",
+    "cosine": 0.626,
+    "rerank": 0.352
+   },
+   {
+    "number": 62307,
+    "title": "BUG: `to_datetime` inconsistant between Series & DataFrame with timestamps",
+    "state": "closed",
+    "cosine": 0.642,
+    "rerank": 0.29
+   },
+   {
+    "number": 62501,
+    "title": "BUG: Inconsistent behavior of Groupby with None values with filter",
+    "state": "closed",
+    "cosine": 0.622,
+    "rerank": 0.188
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/groupby/test_groupby.py",
+    "name": "test_groupby_nat_exclude",
+    "score": 0.999,
+    "source": "def test_groupby_nat_exclude():\n    # GH 6992\n    df = DataFrame(\n        {\n            \"values\": np.random.default_rng(2).standard_normal(8),\n            \"dt\": [\n                np.nan,\n                Timestamp(\"2013-01-01\"),\n                np.nan,\n                Timestamp(\"2013-02-01\"),\n                np.nan,\n                Timestamp(\"2013-02-01\"),\n                np.nan,\n                Timestamp(\"2013-01-01\"),\n            ],\n            \"str\": [np.nan, \"a\", np.nan, \"a\", np.nan, \"a\", np.nan, \"b\"],\n        }\n    )\n    grouped = df.groupby(\"dt\")\n\n    expected = [\n        RangeIndex(start=1, stop=13, step=6),\n        RangeIndex(start=3, stop=7, step=2),\n    ]\n    keys = sorted(grouped.groups.keys())\n    assert len(keys) == 2\n    for k, e in zip(keys, expected, strict=True):\n        # grouped.groups keys are np.datetime64 with system tz\n        # not to be affected by tz, only compare values\n        tm.assert_index_equal(grouped.groups[k], e)\n\n    # confirm obj is not filtered\n    tm.assert_frame_equal(grouped._grouper.groupings[0].obj, df)\n    assert grouped.ngroups == 2\n\n    expected = {\n        Timestamp(\"2013-01-01 00:00:00\"): np.array([1, 7], dtype=np.intp),\n        Timestamp(\"2013-02-01 00:00:00\"): np.array([3, 5], dtype=np.intp),\n    }\n\n    for k in grouped.indices:\n        tm.assert_numpy_array_equal(grouped.indices[k], expected[k])\n\n    tm.assert_frame_equal(grouped.get_group(Timestamp(\"2013-01-01\")), df.iloc[[1, 7]])\n    tm.assert_frame_equal(grouped.get_group(Timestamp(\"2013-02-01\")), df.iloc[[3, 5]])\n\n    with pytest.raises(KeyError, match=r\"^NaT$\"):\n        grouped.get_group(pd.NaT)\n\n    nan_df = DataFrame(\n        {\"nan\": [np.nan, np.nan, np.nan], \"nat\": [pd.NaT, pd.NaT, pd.NaT]}\n    )\n    assert nan_df[\"nan\"].dtype == \"float64\"\n    assert nan_df[\"nat\"].dtype == \"datetime64[s]\"\n\n    for key in [\"nan\", \"nat\"]:\n        grouped = nan_df.groupby(key)\n        assert grouped.groups == {}\n        assert grouped.ngroups == 0\n        assert grouped.indices == {}\n        with pytest.raises(KeyError, match=r\"^nan$\"):\n            grouped.get_group(np.nan)\n        with pytest.raises(KeyError, match=r\"^NaT$\"):\n            grouped.get_group(pd.NaT)"
+   },
+   {
+    "file": "pandas/tests/groupby/aggregate/test_aggregate.py",
+    "name": "test_group_mean_datetime64_nat",
+    "score": 0.995,
+    "source": "def test_group_mean_datetime64_nat(input_data, expected_output):\n    # GH43132\n    data = to_datetime(Series(input_data))\n    expected = to_datetime(Series(expected_output, index=np.array([0])))\n\n    result = data.groupby([0, 0, 0]).mean()\n    tm.assert_series_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/groupby/test_timegrouper.py",
+    "name": "test_first_last_max_min_on_time_data",
+    "score": 0.989,
+    "source": "def test_first_last_max_min_on_time_data(self):\n        # GH 10295\n        # Verify that NaT is not in the result of max, min, first and last on\n        # Dataframe with datetime or timedelta values.\n        df_test = DataFrame(\n            {\n                \"dt\": [\n                    np.nan,\n                    \"2015-07-24 10:10\",\n                    \"2015-07-25 11:11\",\n                    \"2015-07-23 12:12\",\n                    np.nan,\n                ],\n                \"td\": [\n                    np.nan,\n                    timedelta(days=1),\n                    timedelta(days=2),\n                    timedelta(days=3),\n                    np.nan,\n                ],\n            }\n        )\n        df_test.dt = pd.to_datetime(df_test.dt)\n        df_test[\"group\"] = \"A\"\n        df_ref = df_test[df_test.dt.notna()]\n\n        grouped_test = df_test.groupby(\"group\")\n        grouped_ref = df_ref.groupby(\"group\")\n\n        tm.assert_frame_equal(grouped_ref.max(), grouped_test.max())\n        tm.assert_frame_equal(grouped_ref.min(), grouped_test.min())\n        tm.assert_frame_equal(grouped_ref.first(), grouped_test.first())\n        tm.assert_frame_equal(grouped_ref.last(), grouped_test.last())"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12716,
+  "tokens_out": 1233,
+  "model": "claude-sonnet-5-5",
+  "seconds": 24.4
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.3": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.3.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.3.3, groupby(...).median() on a datetime64 column with NaT returns a garbage timestamp (NaT treated as its integer value) instead of 10:30:00. The test fails with an AssertionError that shows the wrong value, which matches the report.",
+ "reply_draft": "Thanks for the report! I reproduced this on 2.3.3. GroupBy.median on a datetime64 column returns a wrong timestamp when the group contains NaT. The expected result is 2025-11-18 10:30:00, as with mean() and Series.median(). NaT appears to be treated as a valid integer value in the groupby median path. A failing test is attached, and a fix would be welcome.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_groupby_median_datetime_excludes_nat():\n    df = pd.DataFrame(\n        {\n            \"group\": [1, 1, 1, 1],\n            \"time\": pd.to_datetime(\n                [\"2025-11-18 10:00:00\", \"2025-11-18 11:00:00\", \"NaT\", \"NaT\"]\n            ),\n        }\n    )\n    result = df.groupby(\"group\").median()\n    expected = pd.DataFrame(\n        {\"time\": pd.to_datetime([\"2025-11-18 10:30:00\"])},\n        index=pd.Index([1], name=\"group\"),\n    )\n    tm.assert_frame_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "bb3ed7abb7afb11a"
+  }
+ ],
+ "seconds": 61.7,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 4.3,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 103,
+  "usd": 0.00103
+ }
+}

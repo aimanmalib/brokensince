@@ -1,0 +1,32 @@
+{
+ "issue": 62377,
+ "url": "https://github.com/pandas-dev/pandas/issues/62377",
+ "title": "ENH: add value_counts_with_normalization",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/62377-A-f69fce",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 2,
+  "subtype": "success",
+  "tokens_in": 5636,
+  "tokens_out": 665,
+  "model": "claude-sonnet-5-5",
+  "seconds": 13.3
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "2.3.2",
+ "verdict": "not_a_bug",
+ "explanation": "The issue is an enhancement request for a new function (value_counts_with_normalization). It does not describe a defect in existing behaviour, so there is nothing to reproduce. The same output can already be built with value_counts(normalize=False) and value_counts(normalize=True), then merged. The proposed snippet also uses a nonexistent `normalization` keyword; the real parameter is `normalize`.",
+ "reply_draft": "Thanks for the suggestion! This is a feature request rather than a bug, so there is no failing behaviour to reproduce. You can already get this view by calling value_counts() once with normalize=False and once with normalize=True, then joining the results. For example: counts = df.value_counts(subset).rename('count'); props = df.value_counts(subset, normalize=True).rename('proportion'); out = pd.concat([counts, props], axis=1).reset_index(). Note that the keyword is `normalize`, not `normalization`. The team can decide whether a dedicated API is worth adding.",
+ "test_code": "",
+ "duplicate_of": null,
+ "agent_test_runs": [],
+ "seconds": 13.6,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

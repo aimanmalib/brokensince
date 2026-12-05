@@ -162,3 +162,12 @@ discussion), so each named PR gets one frozen verdict in `eval/culprit-truth.jso
 sentence, which `results.json` quotes. Run 5 gives 3 such cases, under the threshold of 8 set in config (`[culprit]
 min_cases_to_publish`), so the result stays in the build log and the product claims nothing about culprits. Candidates come from a
 blobless clone (messages and paths, no file contents) to keep disk use small. Rollback: `git revert` the commit; nothing else reads it.
+
+## D27 — A second control set is drawn with the same rule, frozen first, and pooled with the first by a paired test (5 Dec 2026)
+20 closed reports cannot separate the arms (run 5: 5 issues only B right, 2 only A, exact McNemar p = 0.453). A second set of 40
+uses the `control.json` rule unchanged (closed, code block, the four control labels) except the window: the 2026 window had no unused
+report with code left, so it starts 2025-01-01, recorded in `[control2]` and in its FROZEN entry. Every issue already in any eval file
+is excluded, the draw uses a new seed, and the set was frozen in its own commit before either arm ran. The two sets are pooled by
+pairing each issue's arm A and arm B answers and testing the discordant pairs (exact McNemar), not by adding rates. The result is
+published whatever it is: 38 vs 32 of 60, p = 0.146, stated as a consistent lean, not a proven gap. Rollback: `git revert` the JB9
+commits; the frozen file and its FROZEN entry are additive and the first control set is untouched.

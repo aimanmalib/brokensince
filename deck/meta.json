@@ -35,7 +35,7 @@
   "links": []
  },
  {
-  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nMeasured, with and without SIE\n12/20\nclosed-without-fix reports answered right with SIE (9/20 without)\n27/40\nfixed bugs proven with SIE (28/40 without)\n28/66\nmaintainer-named duplicates ranked first by SIE Encode + Score (keyword search: 12/66)\n\nSIE gate calibrated on 73 separate issues, never on the evaluation set. Sources: eval/results/eval-20261205/summary.md, eval/results/duplicates-20261205/summary.md",
+  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nMeasured, with and without SIE\n12/20\nclosed-without-fix reports answered right with SIE (9/20 without); with a second frozen set of 40: 38/60 vs 32/60, exact McNemar p = 0.146\n27/40\nfixed bugs proven with SIE (28/40 without)\n28/66\nmaintainer-named duplicates ranked first by SIE Encode + Score (keyword search: 12/66)\n\nSIE gate calibrated on 73 separate issues, never on the evaluation set. Sources: eval/results/eval-20261205/summary.md, eval/results/control2-20261205/paired.md, eval/results/duplicates-20261205/summary.md",
   "links": []
  },
  {

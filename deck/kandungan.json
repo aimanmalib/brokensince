@@ -9,7 +9,8 @@
   "eval/results/duplicates-20261205/summary.md",
   "eval/FROZEN.json",
   "eval/results/open-20261205/summary.md",
-  "eval/results/eval-20261205/control-B/65518.json"
+  "eval/results/eval-20261205/control-B/65518.json",
+  "eval/results/control2-20261205/paired.md"
  ],
  "tema": [
   "brokensince/templates/style.css"
@@ -76,7 +77,7 @@
    "angka": [
     {
      "nilai": "12/20",
-     "label": "closed-without-fix reports answered right with SIE (9/20 without)"
+     "label": "closed-without-fix reports answered right with SIE (9/20 without); with a second frozen set of 40: 38/60 vs 32/60, exact McNemar p = 0.146"
     },
     {
      "nilai": "27/40",
@@ -88,7 +89,7 @@
     }
    ],
    "kaki": [
-    "SIE gate calibrated on 73 separate issues, never on the evaluation set. Sources: eval/results/eval-20261205/summary.md, eval/results/duplicates-20261205/summary.md"
+    "SIE gate calibrated on 73 separate issues, never on the evaluation set. Sources: eval/results/eval-20261205/summary.md, eval/results/control2-20261205/paired.md, eval/results/duplicates-20261205/summary.md"
    ]
   },
   {

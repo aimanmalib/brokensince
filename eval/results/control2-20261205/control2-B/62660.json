@@ -1,0 +1,147 @@
+{
+ "issue": 62660,
+ "url": "https://github.com/pandas-dev/pandas/issues/62660",
+ "title": "BUG: pd.read_csv() does not work on MacOS with file, but with StringIO",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/62660-B-bf27fd",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.3.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.10.19",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.2.6",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "21.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Darwin",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\nimport io\n\nnames = [f\"head{x:02}\" for x in range(1, 11)]\n\n# NOT WORKING\nwith pd.read_csv(\n    \"_data/random_data.csv\",\n    sep=\";\",\n    names=names,\n    encoding=\"utf-8\",\n    index_col=False,\n    on_bad_lines=\"skip\",\n    chunksize=2,\n    engine=\"python\",\n) as reader:\n    for chunk in reader:\n        print(chunk)\n\n#   head01      head02      head03      head04      head05      head06      head07      head08      head09      head10\n# 0      99  Wg1H2ivHFZ  BDpXoeOhKH  VohJYsnCV8  BtTuebP0nT  fmBHwP4IFV  TOg9YJp1h6  ooVM44HkzP  DSZqukVH3K  hU3NZQBuri\n# 1      99  gzxEh5ieKn  HCAIPudvKj  YqTUuDKH8O  5383zSS6E6  7Nr9Ckatuo  tqfCuCh52l  JFK0cfq9mz  yyQsQGC6t3  Xc44lIK4BQ\n#    head01      head02      head03      head04      head05      head06      head07      head08      head09      head10\n# 2      99  M1XNbLOYG9  px78EDlwlW  gHdirv59k9  VRJgi4m1H0  vSFkaCbImk  IM9V0UCLBa  vjnpAidejp  chcpZKpn48  UlAzuehJo5\n# 3      99  diWUN45qqP  16HJxD3wdU  0WvoDOwKBx  XHO9L6qVWX  94DhLCUEA7  vdQ0wFx2u3  ZeF0SOPSsc  gJfA44ZSdQ  y7rHFlT77G\n#    head01      head02      head03      head04      head05      head06      head07      head08      head09      head10\n# 4      99  XsqKrPi1eO  AouPwLJ8cx  qERFA7G6oE  2xcUukUfKQ  TWXUS2GNWQ  wEJ5Xz6Bzf  8G5eEJDsEo  84Gm40s4nh  wvZixCSZ5X\n# 5      99  ul1YLwdMLJ  9zE2XgrLmV  LVccZLrNGl  dE6PWSqbYB  3ltSdpDsTf  5QfymfMUM7  KkxipJLtLE  hoWZps7wS6  oCrfsk9CsV\n# /Users/thomas/Projekte/Entwicklung/Python/pandas_verifier/pandas_reader.py:52: ParserWarning: Length of header or names does not match length of data. This leads to a loss of data with index_col=False.\n#   for chunk in reader:\n...\n\n# WORKING\nsim_csv = io.StringIO(\n    \"\"\"99;Wg1H2ivHFZ;BDpXoeOhKH;VohJYsnCV8;BtTuebP0nT;fmBHwP4IFV;TOg9YJp1h6;ooVM44HkzP;DSZqukVH3K;hU3NZQBuri\n99;gzxEh5ieKn;HCAIPudvKj;YqTUuDKH8O;5383zSS6E6;7Nr9Ckatuo;tqfCuCh52l;JFK0cfq9mz;yyQsQGC6t3;Xc44lIK4BQ\n99;M1XNbLOYG9;px78EDlwlW;gHdirv59k9;VRJgi4m1H0;vSFkaCbImk;IM9V0UCLBa;vjnpAidejp;chcpZKpn48;UlAzuehJo5\n99;diWUN45qqP;16HJxD3wdU;0WvoDOwKBx;XHO9L6qVWX;94DhLCUEA7;vdQ0wFx2u3;ZeF0SOPSsc;gJfA44ZSdQ;y7rHFlT77G\n99;XsqKrPi1eO;AouPwLJ8cx;qERFA7G6oE;2xcUukUfKQ;TWXUS2GNWQ;wEJ5Xz6Bzf;8G5eEJDsEo;84Gm40s4nh;wvZixCSZ5X\n99;ul1YLwdMLJ;9zE2XgrLmV;LVccZLrNGl;dE6PWSqbYB;3ltSdpDsTf;5QfymfMUM7;KkxipJLtLE;hoWZps7wS6;oCrfsk9CsV;\n99;cQuqcgc9az;XyE3OYqhRw;HPELcHKBtt;PRR5qLpw1H;FZrXAWdRSZ;gJPL5W6C0Z;uFKnbdtpvS;4j1qBslPc0;imCvulSmhS\n99;NzVF74lO9E;M28U9jb3oA;oAAlFQVUVt;6fkOztILHW;MZm20agksL;O0Yik187u6;ZgZMQMkjZc;yHMeT4HPEe;dppbphuT4b;;\n99;bnNrfhGWri;HUxtRlvdKU;gyEjO0V1a3;xHh4SgJIfC;lawQnZfiAP;6FiB0bfmh2;shxKCWvV4Z;LmA6ZOidGv;rS8ZGBXQsx;;NF4cRa7bVJ\n99;nuziDImo99;arsFldtXRS;DQpoylF0mE;qCh4S3O8hG;PdUexdXCwW;C9GUnzSXi0;ygMAcHTUCp;vH03yILzGm;1m3pSV7Eg0\"\"\"\n)\n\nnames = [f\"head{x:02}\" for x in range(1, 11)]\n\nwith pd.read_csv(\n    sim_csv,\n    names=names,\n    chunksize=2,\n    on_bad_lines=\"warn\",\n    engine=\"python\",\n    delimiter=\";\",\n) as reader:\n    for chunk in reader:\n        print(chunk)\n\n#   head01      head02      head03      head04      head05      head06      head07      head08      head09      head10\n# 0      99  Wg1H2ivHFZ  BDpXoeOhKH  VohJYsnCV8  BtTuebP0nT  fmBHwP4IFV  TOg9YJp1h6  ooVM44HkzP  DSZqukVH3K  hU3NZQBuri\n# 1      99  gzxEh5ieKn  HCAIPudvKj  YqTUuDKH8O  5383zSS6E6  7Nr9Ckatuo  tqfCuCh52l  JFK0cfq9mz  yyQsQGC6t3  Xc44lIK4BQ\n#    head01      head02      head03      head04      head05      head06      head07      head08      head09      head10\n# 2      99  M1XNbLOYG9  px78EDlwlW  gHdirv59k9  VRJgi4m1H0  vSFkaCbImk  IM9V0UCLBa  vjnpAidejp  chcpZKpn48  UlAzuehJo5\n# 3      99  diWUN45qqP  16HJxD3wdU  0WvoDOwKBx  XHO9L6qVWX  94DhLCUEA7  vdQ0wFx2u3  ZeF0SOPSsc  gJfA44ZSdQ  y7rHFlT77G\n# /Users/thomas/Projekte/Entwicklung/Python/pandas_verifier/pandas_reader_2.py:36: ParserWarning: Skipping line 6: Expected 10 fields in line 6, saw 11\n\n#   for chunk in reader:\n..."
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "StringIO",
+    "read_csv",
+    "reader"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 2496,
+     "items": 4,
+     "items_ok": 2,
+     "whole_text_error": "ServerError: The model ran, but the response could not be returned because of an internal error. You can retry the request."
+    },
+    "labels": {
+     "chars": 2496,
+     "items": 4,
+     "items_ok": 4,
+     "whole_text_error": "ServerError: The model ran, but the response could not be returned because of an internal error. You can retry the request."
+    }
+   },
+   "chars_total": 2500,
+   "usage": {
+    "input_tokens": 1497,
+    "credits_charged": 32
+   },
+   "entities": [
+    {
+     "text": "pd.read_csv",
+     "label": "pandas function or method",
+     "score": 0.847
+    },
+    {
+     "text": "pd.read_csv",
+     "label": "pandas function or method",
+     "score": 0.731
+    },
+    {
+     "text": "reader",
+     "label": "pandas function or method",
+     "score": 0.755
+    },
+    {
+     "text": "io.StringIO",
+     "label": "pandas function or method",
+     "score": 0.705
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.821,
+     "enhancement": 0.031,
+     "usage_question": 0.072,
+     "docs": 0.048,
+     "performance": 0.029
+    }
+   },
+   "reproducible_here": {
+    "answer": "platform_specific",
+    "probabilities": {
+     "self_contained": 0.196,
+     "needs_file": 0.239,
+     "needs_network": 0.026,
+     "platform_specific": 0.5,
+     "needs_gui": 0.039
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.257
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": false,
+   "reason": "SIE Decide: example looks 'platform_specific' (self_contained p=0.20); ask for what is missing"
+  }
+ },
+ "agent": null,
+ "checks": {},
+ "verdict": "needs_info",
+ "explanation": "SIE Decide: example looks 'platform_specific' (self_contained p=0.20); ask for what is missing",
+ "stopped_before_frontier": true,
+ "seconds": 5.3,
+ "sie_calls": {
+  "calls": 11,
+  "seconds": 5.3,
+  "by_task": {
+   "extract": 10,
+   "decide": 1
+  },
+  "failed": 4,
+  "credits": 44,
+  "usd": 0.00044
+ }
+}

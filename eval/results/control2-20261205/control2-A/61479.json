@@ -1,0 +1,20 @@
+{
+ "issue": 61479,
+ "url": "https://github.com/pandas-dev/pandas/issues/61479",
+ "title": "BUG: read_hdf() doesn't handle datetime64[ms] properly",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61479-A-006065",
+ "fixed_in": null,
+ "sie": null,
+ "agent": null,
+ "checks": {},
+ "reported_how": "no_wheel:2.2.2",
+ "verdict": "needs_info",
+ "explanation": "no usable pandas release in the report",
+ "seconds": 0.0,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

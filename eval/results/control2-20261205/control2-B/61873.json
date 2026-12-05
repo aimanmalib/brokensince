@@ -1,0 +1,219 @@
+{
+ "issue": 61873,
+ "url": "https://github.com/pandas-dev/pandas/issues/61873",
+ "title": "BUG:float_precision type hints differ in release version from github and docs pandas==2.3.1",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61873-B-cc16bd",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.3.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.13.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.2.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "python -m venv venv\nsource ./venv/scripts/activate\npython -m pip install pandas==2.3.1\n\n\nOpen a modern ide like pycharm and type\n\n\npd.read_csv(path, float_precision='round_trip')\n\nand you will see type check erroring because the code is different."
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "read_csv"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1476,
+     "items": 1
+    },
+    "labels": {
+     "chars": 1476,
+     "items": 1
+    }
+   },
+   "chars_total": 1476,
+   "usage": {
+    "input_tokens": 892,
+    "credits_charged": 18
+   },
+   "entities": [
+    {
+     "text": "pd.read_csv",
+     "label": "pandas function or method",
+     "score": 0.724
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.81,
+     "enhancement": 0.021,
+     "usage_question": 0.059,
+     "docs": 0.09,
+     "performance": 0.02
+    }
+   },
+   "reproducible_here": {
+    "answer": "platform_specific",
+    "probabilities": {
+     "self_contained": 0.279,
+     "needs_file": 0.162,
+     "needs_network": 0.04,
+     "platform_specific": 0.446,
+     "needs_gui": 0.073
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.296
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [
+   {
+    "number": 61763,
+    "title": "BUG: StringDtype objects from pandas <2.3.0 cannot be reliably unpickled in 2.3.0.",
+    "state": "closed",
+    "cosine": 0.63,
+    "rerank": 0.04
+   },
+   {
+    "number": 61819,
+    "title": "BUG: Series created from pre-2.1 legacy pickles lose their names during .copy operations",
+    "state": "closed",
+    "cosine": 0.571,
+    "rerank": 0.02
+   },
+   {
+    "number": 61844,
+    "title": "ENH: Backport free-threading support to 2.3",
+    "state": "closed",
+    "cosine": 0.578,
+    "rerank": 0.017
+   },
+   {
+    "number": 61758,
+    "title": "BUG: user expected pd.isna to be False for NaNs with Float64Dtype",
+    "state": "closed",
+    "cosine": 0.586,
+    "rerank": 0.007
+   },
+   {
+    "number": 61831,
+    "title": "BUG: Intersection of Pandas Index Object is not working properly",
+    "state": "closed",
+    "cosine": 0.576,
+    "rerank": 0.006
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/io/parser/test_c_parser_only.py",
+    "name": "test_float_precision_round_trip_with_text",
+    "score": 0.982,
+    "source": "def test_float_precision_round_trip_with_text(c_parser_only):\n    # see gh-15140\n    parser = c_parser_only\n    df = parser.read_csv(StringIO(\"a\"), header=None, float_precision=\"round_trip\")\n    tm.assert_frame_equal(df, DataFrame({0: [\"a\"]}))"
+   },
+   {
+    "file": "pandas/tests/io/parser/common/test_float.py",
+    "name": "test_scientific_no_exponent",
+    "score": 0.897,
+    "source": "def test_scientific_no_exponent(all_parsers_all_precisions):\n    # see gh-12215\n    df = DataFrame.from_dict({\"w\": [\"2e\"], \"x\": [\"3E\"], \"y\": [\"42e\"], \"z\": [\"632E\"]})\n    data = df.to_csv(index=False)\n    parser, precision = all_parsers_all_precisions\n\n    df_roundtrip = parser.read_csv(StringIO(data), float_precision=precision)\n    tm.assert_frame_equal(df_roundtrip, df)"
+   },
+   {
+    "file": "pandas/tests/io/parser/dtypes/test_dtypes_basic.py",
+    "name": "test_skip_whitespace",
+    "score": 0.735,
+    "source": "def test_skip_whitespace(c_parser_only, float_precision):\n    DATA = \"\"\"id\\tnum\\t\n1\\t1.2 \\t\n1\\t 2.1\\t\n2\\t 1\\t\n2\\t 1.2 \\t\n\"\"\"\n    df = c_parser_only.read_csv(\n        StringIO(DATA),\n        float_precision=float_precision,\n        sep=\"\\t\",\n        header=0,\n        dtype={1: np.float64},\n    )\n    tm.assert_series_equal(df.iloc[:, 1], pd.Series([1.2, 2.1, 1.0, 1.2], name=\"num\"))"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11140,
+  "tokens_out": 1135,
+  "model": "claude-sonnet-5-5",
+  "seconds": 162.1
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.1": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.3.1",
+ "verdict": "reproduced",
+ "explanation": "In pandas 2.3.1, the read_csv float_precision annotation is Literal['high', 'legacy'] | None. It omits 'round_trip', which the docs and the implementation accept. The test fails with an AssertionError on 2.3.1. The reporter's question about why a fix from early 2024 is missing is probably because it was only merged to main (3.0) and not backported to 2.3.x.",
+ "reply_draft": "Thanks for the report. We confirmed that in 2.3.1 the float_precision type hint on read_csv is Literal[\"high\", \"legacy\"] | None. It leaves out \"round_trip\", even though that value is documented and works at runtime. The fix is on main but it looks like it was not backported to the 2.3.x branch. We'll check whether a backport is practical. Until then, you can silence the type checker with a cast or a \"# type: ignore\" comment.",
+ "test_code": "import inspect\nimport pandas.io.parsers.readers as readers\n\n\ndef test_float_precision_hint_includes_round_trip():\n    ann = inspect.signature(readers.read_csv).parameters[\"float_precision\"].annotation\n    assert \"round_trip\" in str(ann)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "20423bcd6e4ec0d9"
+  }
+ ],
+ "seconds": 219.8,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 16.5,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 84,
+  "usd": 0.00084
+ }
+}

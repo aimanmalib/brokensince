@@ -1,0 +1,40 @@
+{
+ "issue": 61180,
+ "url": "https://github.com/pandas-dev/pandas/issues/61180",
+ "title": "BUG: Performance issue with fillna() after merging DataFrames",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61180-A-1ecfd9",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13469,
+  "tokens_out": 1697,
+  "model": "claude-sonnet-5-5",
+  "seconds": 28.6
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "3.0.0",
+ "verdict": "not_a_bug",
+ "explanation": "The report gives no concrete performance number or wrong result. The only observable misbehaviour is that nulls remain after `df[col].fillna(..., inplace=True)`. In pandas 3.0 this is documented Copy-on-Write behaviour: chained inplace operations never update the parent. pandas emits a ChainedAssignmentError warning that says so. It is not related to merge or to performance.",
+ "reply_draft": "Thanks for the report. The issue doesn't describe a concrete performance regression or a wrong result, and we couldn't isolate one. The nulls that remain after `merged_df['Name'].fillna('Unknown', inplace=True)` are expected in pandas 3.0. Under Copy-on-Write, `df[col]` behaves as a copy, so inplace methods called on it never update the original DataFrame. pandas warns about this with a ChainedAssignmentError. Please use `merged_df['Name'] = merged_df['Name'].fillna('Unknown')` or `merged_df.fillna({'Name': 'Unknown', 'Age': 0})` instead. If you still see slow performance, please open a new issue with timings and a smaller reproducible comparison against an earlier version. Closing as not a bug.",
+ "test_code": "import pandas as pd\n\ndef test_fillna_after_merge():\n    df1 = pd.DataFrame({'ID': range(10), 'Name': ['a', None] * 5})\n    df2 = pd.DataFrame({'ID': range(5, 15), 'Age': [None, 20, 30, 40, 50] * 2})\n    m = pd.merge(df1, df2, on='ID', how='outer')\n    m['Name'].fillna('Unknown', inplace=True)\n    m['Age'].fillna(0, inplace=True)\n    assert m['Name'].isnull().sum() == 0\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "c87c00aabbd84940"
+  }
+ ],
+ "seconds": 29.0,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "issue": 62414,
+ "url": "https://github.com/pandas-dev/pandas/issues/62414",
+ "title": "ENH: Disable sorting groups by default in `groupby`",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/62414-A-2a7b7d",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 2,
+  "subtype": "success",
+  "tokens_in": 5264,
+  "tokens_out": 644,
+  "model": "claude-sonnet-5-5",
+  "seconds": 13.3
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "2.3.2",
+ "verdict": "not_a_bug",
+ "explanation": "The issue asks to change the default of groupby's `sort` parameter from True to False. That is a feature or API change request. It does not report a defect. The current default, sort=True, is documented behaviour, so no test can fail because of a bug. Changing it would also be a backwards-incompatible change that the maintainers would have to decide on.",
+ "reply_draft": "Thanks for the suggestion. `groupby(sort=True)` is the documented default, so this is a request to change the API and not a bug. Changing the default would alter the result order for existing users, which is a significant backwards-compatibility concern. You can already pass `sort=False` explicitly when you don't need sorted groups, and that skips the sorting cost. We'll leave this open as an enhancement discussion for the maintainers to decide on.",
+ "test_code": "# No test: this is an enhancement request, not a bug.\n",
+ "duplicate_of": null,
+ "agent_test_runs": [],
+ "seconds": 13.7,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

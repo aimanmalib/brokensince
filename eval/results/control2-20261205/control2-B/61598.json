@@ -1,0 +1,175 @@
+{
+ "issue": 61598,
+ "url": "https://github.com/pandas-dev/pandas/issues/61598",
+ "title": "BUG: Dangerous inconsistency: `~` operator changes behavior based on context outside a target.",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61598-B-12f6f7",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.2.3",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import pandas as pd\ndf = pd.DataFrame({\n   ...:     'A': [1, 9, 6, 2, 7],\n   ...:     'B': [6, 1, 3, 6, 3],\n   ...:     'C': [2, 8, 4, 4, 4]\n   ...: }, index=list('abcde'))\ndf.apply(lambda x: ~((x['B'] > 3) & (x['C'] < 8)), axis=1)\ndf['vals'] = df.apply(lambda x: ~((x['B'] > 3) & (x['C'] < 8)), axis=1)\ndf.apply(lambda x: ~((x['B'] > 3) & (x['C'] < 8)), axis=1)"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "DataFrame",
+    "apply",
+    "dataframe"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 2496,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    },
+    "labels": {
+     "chars": 2496,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    }
+   },
+   "chars_total": 2500,
+   "usage": {
+    "input_tokens": 1954,
+    "credits_charged": 40
+   },
+   "entities": [
+    {
+     "text": "DataFrame",
+     "label": "pandas function or method",
+     "score": 0.555
+    },
+    {
+     "text": "dataframe",
+     "label": "pandas function or method",
+     "score": 0.602
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.818
+    },
+    {
+     "text": "df.apply",
+     "label": "pandas function or method",
+     "score": 0.827
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.81,
+     "enhancement": 0.041,
+     "usage_question": 0.061,
+     "docs": 0.061,
+     "performance": 0.027
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.43,
+     "needs_file": 0.221,
+     "needs_network": 0.082,
+     "platform_specific": 0.152,
+     "needs_gui": 0.114
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.334
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/apply/test_frame_apply.py",
+    "name": "test_apply_category_equalness",
+    "score": 0.003,
+    "source": "def test_apply_category_equalness(val):\n    # Check if categorical comparisons on apply, GH 21239\n    df_values = [\"asd\", None, 12, \"asd\", \"cde\", np.nan]\n    df = DataFrame({\"a\": df_values}, dtype=\"category\")\n\n    result = df.a.apply(lambda x: x == val)\n    expected = Series(\n        [False if pd.isnull(x) else x == val for x in df_values], name=\"a\"\n    )\n    # False since behavior of NaN for categorical dtype has been changed (GH 59966)\n    tm.assert_series_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/apply/test_frame_apply.py",
+    "name": "test_apply_raw_float_frame_no_reduction",
+    "score": 0.003,
+    "source": "def test_apply_raw_float_frame_no_reduction(float_frame, engine):\n    # no reduction\n    result = float_frame.apply(lambda x: x * 2, engine=engine, raw=True)\n    expected = float_frame * 2\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/groupby/test_apply.py",
+    "name": "test_apply_corner",
+    "score": 0.002,
+    "source": "def test_apply_corner(tsframe):\n    result = tsframe.groupby(lambda x: x.year, group_keys=False).apply(lambda x: x * 2)\n    expected = tsframe * 2\n    tm.assert_frame_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13451,
+  "tokens_out": 1578,
+  "model": "claude-sonnet-5-5",
+  "seconds": 31.4
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "not_a_bug",
+ "explanation": "The difference is real but it is not a pandas bug. Once the bool column 'vals' is added, each row passed to apply(axis=1) has mixed int and bool values, so it becomes an object-dtype Series. x['B'] > 3 then gives a plain Python bool instead of numpy.bool_. Python's ~ on a bool is integer inversion, so ~True is -2 and ~False is -1. The test fails on 2.2.3 with [-2, -1, -1, -2, -1], and that matches this. Python itself already deprecates ~ on bool (DeprecationWarning, removal in 3.16).",
+ "reply_draft": "Thanks for the report. This comes from Python's own behaviour, not from pandas. After you add the bool column 'vals', each row passed to apply(axis=1) has mixed dtypes and becomes an object Series. x['B'] > 3 then returns a Python bool, and ~True is -2 in Python (CPython deprecates this in 3.12+). To avoid it, use `not (...)` inside the lambda, or skip the row-wise apply and use the vectorised form: `~((df['B'] > 3) & (df['C'] < 8))`. Closing as not a bug.",
+ "test_code": "import pandas as pd\n\ndef test_it():\n    df = pd.DataFrame({'A': [1, 9, 6, 2, 7],'B': [6, 1, 3, 6, 3],'C': [2, 8, 4, 4, 4]}, index=list('abcde'))\n    f = lambda x: ~((x['B'] > 3) & (x['C'] < 8))\n    first = df.apply(f, axis=1)\n    df['vals'] = first\n    second = df.apply(f, axis=1)\n    assert second.tolist() == first.tolist()\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "bf455cc705f3f890"
+  }
+ ],
+ "seconds": 38.5,
+ "sie_calls": {
+  "calls": 12,
+  "seconds": 5.7,
+  "by_task": {
+   "extract": 8,
+   "decide": 2,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 75,
+  "usd": 0.00075
+ }
+}

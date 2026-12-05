@@ -1,0 +1,34 @@
+{
+ "sets": {
+  "control2": {
+   "file": "control2.json",
+   "sha256": "21e234f23e430aac9c6448e0cdaf5931741735b41234febb06fc4a7ab8ec3c71",
+   "n": 40
+  }
+ },
+ "chunks": [
+  {
+   "set": "control2",
+   "arm": "B",
+   "ran": 40,
+   "minutes": 28.7,
+   "ended": "2026-12-05 11:05:25 UTC"
+  },
+  {
+   "set": "control2",
+   "arm": "A",
+   "ran": 40,
+   "minutes": 19.3,
+   "ended": "2026-12-05 11:24:46 UTC"
+  }
+ ],
+ "sie_mode": "S",
+ "sie_models": {
+  "extract": "fastino/gliner2-large-v1",
+  "decide": "fastino/GLiNER2.5-Decide",
+  "encode": "BAAI/bge-m3",
+  "score": "Qwen/Qwen3-Reranker-4B"
+ },
+ "agent_model": "claude-sonnet-5-5",
+ "max_turns": 12
+}

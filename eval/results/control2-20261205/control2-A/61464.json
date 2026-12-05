@@ -1,0 +1,63 @@
+{
+ "issue": 61464,
+ "url": "https://github.com/pandas-dev/pandas/issues/61464",
+ "title": "BUG: Decimal and float-to-int conversion issues with pyarrow \u226518.0.0 in parquet and Arrow dtype tests",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61464-A-188074",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 17879,
+  "tokens_out": 1785,
+  "model": "claude-sonnet-5-5",
+  "seconds": 36.1
+ },
+ "checks": {
+  "reported": {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "reproduced",
+ "explanation": "Issue 2 (test_roundtrip_decimal) reproduces on pandas 2.2.3 with the installed pyarrow: the result column has dtype object instead of string[python]. Issue 1 does not reproduce as written. The snippet maps to a raw pa.int64() and fails with a TypeError, not ArrowInvalid. The real test uses ArrowDtype(pa.int64()) inside pytest.raises. A stricter or different pyarrow error message there looks like a test-expectation problem rather than a pandas bug, so I did not write a test for it.",
+ "reply_draft": "Thanks for the report. I reproduced the decimal parquet roundtrip (Issue 2) on pandas 2.2.3: reading back gives dtype object instead of string[python]. The float-to-int snippet (Issue 1) as written fails with a TypeError because it passes pa.int64() rather than pd.ArrowDtype(pa.int64()). It looks like a pyarrow behaviour or message change that the test needs to adapt to. It would help to report these as two separate issues.",
+ "test_code": "import pandas as pd\nimport pyarrow as pa\nfrom decimal import Decimal\n\ndef test_decimal(tmp_path):\n    p = str(tmp_path / \"decimal.pq\")\n    df = pd.DataFrame({\"a\": [Decimal(\"123.00\")]}, dtype=\"string[pyarrow]\")\n    df.to_parquet(p, schema=pa.schema([(\"a\", pa.decimal128(5))]))\n    result = pd.read_parquet(p)\n    expected = pd.DataFrame({\"a\": [\"123\"]}, dtype=\"string[python]\")\n    pd.testing.assert_frame_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "TypeError",
+   "code_sha256": "f49ef8ec2b0616ee"
+  },
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "25e5e1669a9bea26"
+  }
+ ],
+ "seconds": 47.1,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

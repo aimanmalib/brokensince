@@ -1,0 +1,55 @@
+{
+ "issue": 63255,
+ "url": "https://github.com/pandas-dev/pandas/issues/63255",
+ "title": "BUG: `pd.Series.where` incorrectly casts `<NA>` to float `NaN`",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/63255-A-56c0bf",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 14566,
+  "tokens_out": 1357,
+  "model": "claude-sonnet-5-5",
+  "seconds": 29.5
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null
+  },
+  "proof": false
+ },
+ "reported_how": "reported",
+ "reported_version": "2.3.3",
+ "verdict": "reproduced",
+ "explanation": "This is a regression. On 2.3.3 (the listed release) the test passes, and the result keeps pd.NA in an object column. On 3.0.0 it fails with an AssertionError: `Series.where(..., other=pd.NA)` on a string column returns float NaN (`assert nan is <NA>`). The report's 3.0.0.dev output matches this. The bug first shows up in the 3.0 series, probably because the new default string dtype converts pd.NA to NaN.",
+ "reply_draft": "Thanks for the report. We reproduced this as a regression. On 2.3.3, `pd.Series(['aa']).where(pd.Series([False]), other=pd.NA)` keeps `pd.NA`. On 3.0.0 the result is `NaN`. A minimal failing test is attached. We haven't investigated the cause yet.",
+ "test_code": "import pandas as pd\n\ndef test_where_na():\n    s = pd.Series(['aa'])\n    result = s.where(pd.Series([False]), other=pd.NA)\n    assert result.iloc[0] is pd.NA\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "1dfd55a1d1e9abff"
+  },
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "1dfd55a1d1e9abff"
+  }
+ ],
+ "seconds": 34.4,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

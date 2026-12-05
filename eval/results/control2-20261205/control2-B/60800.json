@@ -1,0 +1,147 @@
+{
+ "issue": 60800,
+ "url": "https://github.com/pandas-dev/pandas/issues/60800",
+ "title": "BUG: Cannot connect to odoo",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/60800-B-970b08",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import pandas as pd\npd.test()"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": {
+    "value": "Cannot connect to odoo",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "api_names": [
+    "show_versions",
+    "test"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 608,
+     "items": 1
+    },
+    "labels": {
+     "chars": 608,
+     "items": 1
+    }
+   },
+   "chars_total": 608,
+   "usage": {
+    "input_tokens": 306,
+    "credits_charged": 6
+   },
+   "entities": [
+    {
+     "text": "pd.test()",
+     "label": "pandas function or method",
+     "score": 0.672
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.738,
+     "enhancement": 0.027,
+     "usage_question": 0.164,
+     "docs": 0.044,
+     "performance": 0.027
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.428,
+     "needs_file": 0.224,
+     "needs_network": 0.118,
+     "platform_specific": 0.137,
+     "needs_gui": 0.093
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.245
+   },
+   "usage": {
+    "input_tokens": 263,
+    "credits_charged": 8,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "8.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/util/test_show_versions.py",
+    "name": "test_show_versions",
+    "score": 0.0,
+    "source": "def test_show_versions(tmpdir):\n    # GH39701\n    as_json = os.path.join(tmpdir, \"test_output.json\")\n\n    pd.show_versions(as_json=as_json)\n\n    with open(as_json, encoding=\"utf-8\") as fd:\n        # check if file output is valid JSON, will raise an exception if not\n        result = json.load(fd)\n\n    # Basic check that each version element is found in output\n    expected = {\n        \"system\": _get_sys_info(),\n        \"dependencies\": _get_dependency_info(),\n    }\n\n    assert result == expected"
+   },
+   {
+    "file": "pandas/tests/util/test_show_versions.py",
+    "name": "test_json_output_match",
+    "score": 0.0,
+    "source": "def test_json_output_match(capsys, tmpdir):\n    # GH39701\n    pd.show_versions(as_json=True)\n    result_console = capsys.readouterr().out\n\n    out_path = os.path.join(tmpdir, \"test_json.json\")\n    pd.show_versions(as_json=out_path)\n    with open(out_path, encoding=\"utf-8\") as out_fd:\n        result_file = out_fd.read()\n\n    assert result_console == result_file"
+   },
+   {
+    "file": "pandas/tests/util/test_show_versions.py",
+    "name": "test_show_versions_console_json",
+    "score": 0.0,
+    "source": "def test_show_versions_console_json(capsys):\n    # GH39701\n    pd.show_versions(as_json=True)\n    stdout = capsys.readouterr().out\n\n    # check valid json is printed to the console if as_json is True\n    result = json.loads(stdout)\n\n    # Basic check that each version element is found in output\n    expected = {\n        \"system\": _get_sys_info(),\n        \"dependencies\": _get_dependency_info(),\n    }\n\n    assert result == expected"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 2,
+  "subtype": "success",
+  "tokens_in": 6003,
+  "tokens_out": 990,
+  "model": "claude-sonnet-5-5",
+  "seconds": 14.0
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "2.2.3",
+ "verdict": "needs_info",
+ "explanation": "The report gives no specific, reproducible bug. It says pd.test() produced \"725 failed, 729 errors\" in the reporter's environment, but it doesn't say which tests failed or show any tracebacks. The Odoo connection problem can't be tested in the sandbox, which has no network, no Odoo and only pandas, numpy and pytest. The full test suite also needs optional dependencies (hypothesis, and others) and a particular environment, so a failure count alone doesn't point to a pandas defect. I didn't write a failing test, because that would mean inventing one that fails for an unrelated reason.",
+ "reply_draft": "Thanks for the report. We can't act on it yet, because \"pd.test()\" has many failures in your environment but we don't know which ones or why. Could you please provide:\n\n1. The output of pd.show_versions(), including your Python, OS and pandas versions.\n2. The names of a few failing tests and their tracebacks, for example from running `pytest --pyargs pandas -x -q`, or the short summary of failures.\n3. The exact error you get when Odoo tries to use pandas, with the full traceback, and the Odoo and Python versions it runs on.\n4. Whether optional test dependencies such as hypothesis are installed, and whether you installed pandas into a clean virtual environment.\n\nMany failures in pd.test() come from missing or mismatched optional dependencies, so this information will help us tell whether it's an environment problem or a pandas bug. A minimal snippet that fails without Odoo would be ideal. Thank you!",
+ "test_code": "import pandas as pd\n\n\ndef test_placeholder():\n    # No specific failing behaviour identified in the report\n    pass\n",
+ "duplicate_of": null,
+ "agent_test_runs": [],
+ "seconds": 20.4,
+ "sie_calls": {
+  "calls": 5,
+  "seconds": 2.0,
+  "by_task": {
+   "extract": 2,
+   "decide": 1,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 18,
+  "usd": 0.00018
+ }
+}

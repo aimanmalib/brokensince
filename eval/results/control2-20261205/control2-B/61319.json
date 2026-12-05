@@ -1,0 +1,144 @@
+{
+ "issue": 61319,
+ "url": "https://github.com/pandas-dev/pandas/issues/61319",
+ "title": "ENH: grep-like select columns of a DataFrame by a part of their names",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61319-B-e9139c",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "from typing import List, Union\nimport pandas as pd\n\n\nclass ExtendedDF(pd.DataFrame):\n    @property\n    def _constructor(self):\n        return ExtendedDF\n\n    def select_by_substr(self, substr: Union[str, List[str]], *, ignore_case: bool = True) -> Union[pd.DataFrame, 'ExtendedDF']:\n        \"\"\"grep-like select columns of a DataFrame by a part of their names.\n\n        Args:\n            substr (Union[str, List[str]]): a string or a list of strings to be used as search patterns\n            ignore_case (bool): if True (default), ignore search pattern case\n\n        Returns:\n            pd.DataFrame: a subset of the original DataFrame containing only columns that match the substring\n\n        Usage:\n\n        Consider two DataFrame objects extracted from two different sources, and thus varying in their column names:",
+    "\"\"\"\n        substr = [substr] if isinstance(substr, str) else substr\n        if ignore_case:\n            selected_cols = [col_name for col_name in self.columns for s in substr if s.casefold() in col_name.casefold()]\n        else:\n            selected_cols = [col_name for col_name in self.columns for s in substr if s in col_name]\n        selected_cols = list(set(selected_cols))\n        return self[selected_cols]"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "DataFrame",
+    "ExtendedDF",
+    "casefold",
+    "select_by_substr"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 2497,
+     "items": 3,
+     "items_ok": 1,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    },
+    "labels": {
+     "chars": 2497,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    }
+   },
+   "chars_total": 2500,
+   "usage": {
+    "input_tokens": 970,
+    "credits_charged": 20
+   },
+   "entities": [
+    {
+     "text": "select_by_substr",
+     "label": "pandas function or method",
+     "score": 0.686
+    },
+    {
+     "text": "ignore_case",
+     "label": "exception name",
+     "score": 0.818
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.673
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.749
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.723
+    },
+    {
+     "text": "ExtendedDF",
+     "label": "pandas function or method",
+     "score": 0.983
+    },
+    {
+     "text": "ExtendedDF",
+     "label": "pandas function or method",
+     "score": 0.988
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "enhancement",
+    "probabilities": {
+     "bug": 0.132,
+     "enhancement": 0.647,
+     "usage_question": 0.125,
+     "docs": 0.066,
+     "performance": 0.031
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.448,
+     "needs_file": 0.279,
+     "needs_network": 0.07,
+     "platform_specific": 0.094,
+     "needs_gui": 0.109
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.458
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": false,
+   "reason": "SIE Decide classifies this as 'enhancement', not a reproducible bug"
+  }
+ },
+ "agent": null,
+ "checks": {},
+ "verdict": "needs_info",
+ "explanation": "SIE Decide classifies this as 'enhancement', not a reproducible bug",
+ "stopped_before_frontier": true,
+ "seconds": 3.7,
+ "sie_calls": {
+  "calls": 9,
+  "seconds": 3.7,
+  "by_task": {
+   "extract": 8,
+   "decide": 1
+  },
+  "failed": 2,
+  "credits": 32,
+  "usd": 0.00032
+ }
+}

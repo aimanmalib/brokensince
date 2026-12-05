@@ -16,6 +16,11 @@ penyelenggara, 6 ialah pendua laporan lebih awal (lengan B menamakan isu asal ba
 2.x tiada keluaran lagi, dan 2 tingkah laku yang dijangka; di situ kedua-dua lengan salah
 ([`control-both-reproduced.md`](eval/results/eval-20261205/control-both-reproduced.md), Inggeris).
 
+Set kawalan kedua: 40 laporan lagi yang ditutup tanpa pembaikan, dipilih dengan peraturan yang sama dan dibekukan sebelum mana-mana
+lengan berjalan. SIE + Claude betul pada 26 dan Claude sahaja pada 23. Digabung dengan set pertama dan dipasangkan ikut isu (n = 60):
+38 lawan 32; 9 isu hanya lengan B betul, 3 hanya lengan A. Ujian McNemar tepat p = 0.146, jadi arahnya konsisten tetapi belum
+signifikan secara statistik ([`paired.md`](eval/results/control2-20261205/paired.md), Inggeris).
+
 Carian pendua diukur sendiri (tanpa Claude): bagi 66 laporan pandas yang ditutup penyelenggara dengan «Duplicate of #N», SIE
 Encode + SIE Score meletakkan isu yang dinamakan di tempat pertama bagi 28 (carian kata kunci BM25: 12) dan dalam tiga teratas
 bagi 37 (BM25: 23) ([`summary.md`](eval/results/duplicates-20261205/summary.md), Inggeris).

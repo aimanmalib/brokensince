@@ -1,0 +1,68 @@
+{
+ "issue": 61310,
+ "url": "https://github.com/pandas-dev/pandas/issues/61310",
+ "title": "BUG: no last function in window rolling",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61310-A-a80089",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 7,
+  "subtype": "success",
+  "tokens_in": 29501,
+  "tokens_out": 2015,
+  "model": "claude-sonnet-5-5",
+  "seconds": 62.5
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "not_a_bug",
+ "explanation": "On pandas 2.2.3, Rolling.last() raises AttributeError (\"'Rolling' object has no attribute 'last'\"). The sandbox did not accept this as a match for the reported bug (symptom gagal_lain). The same call works on 3.0.0 and 3.1.2. Rolling.first/last were added as new methods in the 3.0 line, so 2.2.3 never had them. The reporter read the dev docs (docs/dev), which describe a method that isn't in the 2.2.3 release they ran. The docs mismatch is expected for a dev-docs-versus-release gap, not a regression or a defect in the released code.",
+ "reply_draft": "Thanks for the report! Rolling.first() and Rolling.last() were added in pandas 3.0, so they don't exist in 2.2.3. The page you linked is the dev documentation, which describes unreleased features. The snippet from the docs runs on 3.0.0 and later releases. Upgrading to pandas 3.0 or newer (or the main branch) should give you the method. The stable 2.2 docs don't list it. Closing as not a bug, but please reopen if it still fails on 3.0 or later.",
+ "test_code": "import pandas as pd\n\n\ndef test_rolling_last():\n    s = pd.Series(range(5))\n    s.rolling(3).last()\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AttributeError",
+   "code_sha256": "2719c1e4d00f3a38"
+  },
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AttributeError",
+   "code_sha256": "7fa5afc41d31b23a"
+  },
+  {
+   "version": "3.0.0",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "fa839a0ef772fdb6"
+  },
+  {
+   "version": "3.1.2",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "fa839a0ef772fdb6"
+  },
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AttributeError",
+   "code_sha256": "ecfb35a840bfc969"
+  }
+ ],
+ "seconds": 62.9,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

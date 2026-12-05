@@ -1,0 +1,158 @@
+{
+ "issue": 61365,
+ "url": "https://github.com/pandas-dev/pandas/issues/61365",
+ "title": "BUG: Constructing series with Timedelta object results in datetime series",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61365-B-3b88ae",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.2.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.2.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\ntest = pd.Series([pd.Timedelta(\"NaT\")])\nprint(test)"
+   ],
+   "expected": {
+    "value": "timedelta64",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": []
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 469,
+     "items": 1
+    },
+    "labels": {
+     "chars": 469,
+     "items": 1
+    }
+   },
+   "chars_total": 469,
+   "usage": {
+    "input_tokens": 240,
+    "credits_charged": 6
+   },
+   "entities": []
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.816,
+     "enhancement": 0.028,
+     "usage_question": 0.093,
+     "docs": 0.045,
+     "performance": 0.018
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.507,
+     "needs_file": 0.212,
+     "needs_network": 0.066,
+     "platform_specific": 0.107,
+     "needs_gui": 0.107
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.273
+   },
+   "usage": {
+    "input_tokens": 230,
+    "credits_charged": 7,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "7.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [],
+  "similar_tests": []
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 9379,
+  "tokens_out": 948,
+  "model": "claude-sonnet-5-5",
+  "seconds": 25.8
+ },
+ "checks": {
+  "reported": {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.2.3, pd.Series([pd.Timedelta(\"NaT\")]) has dtype datetime64[ns]. It should be timedelta64. The test fails with an AssertionError that shows dtype M8[ns]. pd.Timedelta(\"NaT\") returns NaT, which is the same singleton as the datetime NaT, so the constructor can't tell the two apart and infers datetime64.",
+ "reply_draft": "Thanks for the report. I can reproduce this on 2.2.3: pd.Series([pd.Timedelta(\"NaT\")]) has dtype datetime64[ns], not timedelta64. pd.Timedelta(\"NaT\") returns the generic NaT singleton, and dtype inference treats a list holding only NaT as datetime64. I've attached a minimal failing test. A fix would need to decide how to infer the dtype for NaT, so a maintainer should weigh in on that.",
+ "test_code": "import pandas as pd\n\ndef test_td_nat():\n    s = pd.Series([pd.Timedelta(\"NaT\")])\n    assert s.dtype == \"timedelta64[ns]\"\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "14b2062ef9831356"
+  }
+ ],
+ "seconds": 39.4,
+ "sie_calls": {
+  "calls": 5,
+  "seconds": 3.0,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1
+  },
+  "failed": 0,
+  "credits": 17,
+  "usd": 0.00017
+ }
+}

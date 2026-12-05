@@ -1,0 +1,203 @@
+{
+ "issue": 61071,
+ "url": "https://github.com/pandas-dev/pandas/issues/61071",
+ "title": "BUG: Potentially incorrect result of `df.rolling(window=...).mean()`",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61071-B-dbe9a1",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.2.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.8",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.2.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Darwin",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import numpy as np\nimport pandas as pd\n\nif __name__ == '__main__':    \n    values = [\n        -3.333333e-01,\n        0.,\n        1.000000e+15,\n        -4.874588e+14,\n        6.103516e-05,\n        0.,\n        1.100000e+00,\n        0.,\n        0.,\n        -8.581237e+14,\n        0.,\n        1.000000e+15,\n        0.,\n        0.,\n        0.,\n        0.,\n        0.,\n        -5.96e-03,\n        0.,\n        0.,\n    ]\n\n    s = pd.Series(values, dtype=np.float64)\n    window = 8\n\n    ground_truth = np.sum(values[-window:]) / window\n    rolling_mean_1 = s.rolling(window=window).mean()\n    rolling_mean_2 = s.iloc[1:].rolling(window=window).mean()\n\n    # >>> ground_truth\n    # np.float64(-0.000745)\n\n    # >>> rolling_mean_1.iloc[-1]\n    # np.float64(-0.01637)\n    \n    # >>> rolling_mean_2.iloc[-1]\n    # np.float64(-0.000745)\n\n    # The first number is ~22 times greater than both the last one and the ground_truth value, which is significant.\n    # >>> rolling_mean_1.iloc[-1] / rolling_mean_2.iloc[-1]\n    # np.float64(21.973154362416107)\n    # >>> rolling_mean_1.iloc[-1] / ground_truth\n    # np.float64(21.973154362416107)\n    \n    assert np.allclose(rolling_mean_2.iloc[-1], ground_truth)  # passes\n    assert np.allclose(rolling_mean_1.iloc[-1], ground_truth, rtol=0, atol=1e-2)  # fails"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "Series",
+    "allclose",
+    "rolling"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 2318,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    },
+    "labels": {
+     "chars": 2318,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    }
+   },
+   "chars_total": 2330,
+   "usage": {
+    "input_tokens": 1522,
+    "credits_charged": 32
+   },
+   "entities": [
+    {
+     "text": "BUG",
+     "label": "exception name",
+     "score": 0.727
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.542
+    },
+    {
+     "text": "rounding errors",
+     "label": "exception name",
+     "score": 0.965
+    },
+    {
+     "text": "assert np.allclose",
+     "label": "pandas function or method",
+     "score": 0.667
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.827,
+     "enhancement": 0.029,
+     "usage_question": 0.063,
+     "docs": 0.047,
+     "performance": 0.035
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.479,
+     "needs_file": 0.232,
+     "needs_network": 0.068,
+     "platform_specific": 0.098,
+     "needs_gui": 0.123
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.358
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/window/test_rolling.py",
+    "name": "test_rolling_mean_all_nan_window_floating_artifacts",
+    "score": 0.992,
+    "source": "def test_rolling_mean_all_nan_window_floating_artifacts(start, exp_values):\n    # GH#41053\n    df = DataFrame(\n        [\n            0.03,\n            0.03,\n            0.001,\n            np.nan,\n            0.002,\n            0.008,\n            np.nan,\n            np.nan,\n            np.nan,\n            np.nan,\n            np.nan,\n            np.nan,\n            0.005,\n            0.2,\n        ]\n    )\n\n    values = [\n        *exp_values,\n        0.00366666,\n        0.005,\n        0.005,\n        0.008,\n        np.nan,\n        np.nan,\n        0.005,\n        0.102500,\n    ]\n    expected = DataFrame(\n        values,\n        index=list(range(start, len(values) + start)),\n    )\n    result = df.iloc[start:].rolling(5, min_periods=0).mean()\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/window/test_rolling.py",
+    "name": "test_rolling_numerical_accuracy_jump",
+    "score": 0.991,
+    "source": "def test_rolling_numerical_accuracy_jump():\n    # GH: 32761\n    index = date_range(start=\"2020-01-01\", end=\"2020-01-02\", freq=\"60s\").append(\n        DatetimeIndex([\"2020-01-03\"])\n    )\n    data = np.random.default_rng(2).random(len(index))\n\n    df = DataFrame({\"data\": data}, index=index)\n    result = df.rolling(\"60s\").mean()\n    tm.assert_frame_equal(result, df[[\"data\"]])"
+   },
+   {
+    "file": "pandas/tests/window/test_rolling.py",
+    "name": "test_closed_fixed_binary_col",
+    "score": 0.987,
+    "source": "def test_closed_fixed_binary_col(center, step):\n    # GH 34315\n    data = [0, 1, 1, 0, 0, 1, 0, 1]\n    df = DataFrame(\n        {\"binary_col\": data},\n        index=date_range(start=\"2020-01-01\", freq=\"min\", periods=len(data)),\n    )\n\n    if center:\n        expected_data = [2 / 3, 0.5, 0.4, 0.5, 0.428571, 0.5, 0.571429, 0.5]\n    else:\n        expected_data = [np.nan, 0, 0.5, 2 / 3, 0.5, 0.4, 0.5, 0.428571]\n\n    expected = DataFrame(\n        expected_data,\n        columns=[\"binary_col\"],\n        index=date_range(start=\"2020-01-01\", freq=\"min\", periods=len(expected_data)),\n    )[::step]\n\n    rolling = df.rolling(\n        window=len(df), closed=\"left\", min_periods=1, center=center, step=step\n    )\n    result = rolling.mean()\n    tm.assert_frame_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 14082,
+  "tokens_out": 1553,
+  "model": "claude-sonnet-5-5",
+  "seconds": 28.6
+ },
+ "checks": {
+  "reported": {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "reproduced",
+ "explanation": "Reproduced on 2.2.3: the rolling mean's last value is -0.01637 versus the expected -0.000745. The rolling mean uses an online add/remove sum (Kahan-compensated). Values near 1e15 mixed with values near 1e0 or smaller lose precision in that running sum. The error stays in the sum after the large values leave the window. Starting the series at iloc[1:] gives a different accumulation order, and that result is correct. This is a floating-point accuracy limitation of the algorithm, which a maintainer may judge to be a known limitation or a bug.",
+ "reply_draft": "Thanks for the report and the self-contained example. I reproduced this on 2.2.3. The rolling mean's last value is -0.01637, and the direct sum over the window gives -0.000745. The rolling mean updates a running sum as values enter and leave the window. Values around 1e15 next to values around 1 or smaller lose precision in that sum, and the error stays after the large values leave the window. Dropping the first row changes the order of the additions, which is why the second result is correct. I've attached a minimal failing test. We'd welcome ideas on how to make the computation more robust, for example recomputing the sum when the accumulated error becomes large.",
+ "test_code": "import numpy as np\nimport pandas as pd\n\n\ndef test_rolling_mean_large_values():\n    values = [-3.333333e-01, 0., 1.000000e+15, -4.874588e+14, 6.103516e-05, 0., 1.100000e+00, 0., 0.,\n              -8.581237e+14, 0., 1.000000e+15, 0., 0., 0., 0., 0., -5.96e-03, 0., 0.]\n    s = pd.Series(values, dtype=np.float64)\n    window = 8\n    ground_truth = np.sum(values[-window:]) / window\n    result = s.rolling(window=window).mean()\n    assert np.allclose(result.iloc[-1], ground_truth, rtol=0, atol=1e-2)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "11058868beb443e4"
+  }
+ ],
+ "seconds": 44.9,
+ "sie_calls": {
+  "calls": 12,
+  "seconds": 6.2,
+  "by_task": {
+   "extract": 8,
+   "decide": 2,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 84,
+  "usd": 0.00084
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "issue": 61346,
+ "url": "https://github.com/pandas-dev/pandas/issues/61346",
+ "title": "BUG: assignment via loc silently fails with differing dtypes",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61346-A-a356be",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11934,
+  "tokens_out": 1323,
+  "model": "claude-sonnet-5-5",
+  "seconds": 28.2
+ },
+ "checks": {
+  "reported": {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.2.3, df.loc[:, 'bar'] = <string Series> on a datetime64 column keeps the datetimes (the strings are parsed back into timestamps) instead of replacing the column with the strings. The test fails with an AssertionError on 2.2.3, which matches the report.",
+ "reply_draft": "Thanks for the report. I reproduced this on 2.2.3. With `df.loc[:, 'bar'] = ...strftime('%Y%m%d')` on a datetime64 column, the new strings are cast back to the existing datetime dtype instead of replacing the column. The `loc[:, col]` setter tries to set values in place and keeps the existing dtype. Using `df['bar'] = ...` replaces the column and gives the expected strings. A minimal failing test is attached.",
+ "test_code": "import pandas as pd\n\ndef test_loc_assign_strings():\n    df = pd.DataFrame({'foo': ['2025-04-23', '2025-04-22']})\n    df['bar'] = pd.to_datetime(df['foo'], format='%Y-%m-%d')\n    df.loc[:, 'bar'] = df.loc[:, 'bar'].dt.strftime('%Y%m%d')\n    assert list(df['bar']) == ['20250423', '20250422']\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "b849bc0e9e649ad2"
+  }
+ ],
+ "seconds": 39.4,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

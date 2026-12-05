@@ -1,0 +1,32 @@
+{
+ "issue": 60714,
+ "url": "https://github.com/pandas-dev/pandas/issues/60714",
+ "title": "BUG: why arrow only work on mac arm\uff1f",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/60714-A-d127b8",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 2,
+  "subtype": "success",
+  "tokens_in": 6138,
+  "tokens_out": 941,
+  "model": "claude-sonnet-5-5",
+  "seconds": 18.4
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "2.2.3",
+ "verdict": "needs_info",
+ "explanation": "The report is a performance question (arrow conversion is fast on Mac M2 but not on x86 CentOS 7), not a deterministic pandas bug. It needs a different platform and the reporter's pickle data, and no timing can be asserted in a sandbox test. The snippet is also incomplete: it never imports pyarrow (pa) or Literal, and pd.api.types.is_dtype_backend does not exist. No wrong value or exception is described. Missing: a self-contained reproducer with data, timing numbers per platform, and the pyarrow version and wheel source on CentOS 7.",
+ "reply_draft": "Thanks for the report. This looks like a performance question rather than a pandas bug. Performance differs across CPUs and platforms, and on CentOS 7 an old glibc or a different pyarrow build can also change results. The example also doesn't run as written: `pa` and `Literal` aren't imported, and `pd.api.types.is_dtype_backend` doesn't exist. Could you provide a minimal, self-contained example with synthetic data, the timings on each platform, and the output of `pd.show_versions()` and `pyarrow.show_versions()` on the x86 machine? Usage questions are better asked on GitHub Discussions or Stack Overflow.",
+ "test_code": "import pandas as pd\n\ndef test_placeholder():\n    pass\n",
+ "duplicate_of": null,
+ "agent_test_runs": [],
+ "seconds": 19.1,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

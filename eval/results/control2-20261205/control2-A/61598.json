@@ -1,0 +1,40 @@
+{
+ "issue": 61598,
+ "url": "https://github.com/pandas-dev/pandas/issues/61598",
+ "title": "BUG: Dangerous inconsistency: `~` operator changes behavior based on context outside a target.",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61598-A-228570",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13800,
+  "tokens_out": 1709,
+  "model": "claude-sonnet-5-5",
+  "seconds": 27.4
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "2.3.0",
+ "verdict": "not_a_bug",
+ "explanation": "The difference is reproducible on 2.3.0 (dtype bool vs int64), but it is not a pandas bug. Once 'vals' (bool) is added, the frame has mixed dtypes (int64 and bool). With axis=1, each row is then an object-dtype Series holding Python ints and bools. So x['B'] > 3 gives a plain Python bool, and ~ on a Python bool is int bitwise inversion (~True == -2, ~False == -1). Python itself deprecates this (see the DeprecationWarning). Before the column is added, rows are int64 and the comparisons give numpy.bool_, where ~ is logical NOT. The fix is user-side: use `not`, or operate on columns in a vectorised way, e.g. ~((df['B'] > 3) & (df['C'] < 8)).",
+ "reply_draft": "Thanks for the report. The result comes from the row dtype. After adding the bool column 'vals', the frame has mixed dtypes, so df.apply(..., axis=1) passes each row as an object Series. x['B'] > 3 then gives a Python bool instead of numpy.bool_, and ~ on a Python bool is integer bitwise inversion (~True == -2). That is Python's own behaviour, and Python 3.12+ warns about it. Please use `not`, or vectorise: `~((df['B'] > 3) & (df['C'] < 8))`. We are closing this as not a pandas bug.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\ndef test_invert_consistent():\n    df = pd.DataFrame({'A': [1, 9, 6, 2, 7], 'B': [6, 1, 3, 6, 3], 'C': [2, 8, 4, 4, 4]}, index=list('abcde'))\n    f = lambda x: ~((x['B'] > 3) & (x['C'] < 8))\n    before = df.apply(f, axis=1)\n    df['vals'] = before\n    after = df.apply(f, axis=1)\n    tm.assert_series_equal(before, after)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "97d0fe923652559c"
+  }
+ ],
+ "seconds": 27.8,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

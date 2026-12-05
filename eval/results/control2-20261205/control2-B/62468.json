@@ -1,0 +1,231 @@
+{
+ "issue": 62468,
+ "url": "https://github.com/pandas-dev/pandas/issues/62468",
+ "title": "BUG: indexing large df silently fails non-deterministically",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/62468-B-3a7e28",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.3.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.13.7",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.3.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import numpy as np\nimport pandas as pd\n\nrng = np.random.default_rng()\nn_rows = 3000000\ntimestamps = rng.random(n_rows) * 1000\ntheta = rng.random(n_rows) * 666\nrandom_df = pd.DataFrame({\"timestamp\":timestamps, \"theta\": theta})\nrandom_df.sort_values(\"timestamp\")\nrandom_df.to_csv(\"D:\\\\random_df.csv\")\n\ntest_df = pd.read_csv(\"D:\\\\random_df.csv\")\ncurrent_time = 0\nfor trial in np.arange(0,50):\n    end_time = current_time + 10.0\n    selected_data = test_df.loc[(test_df[\"timestamp\"]>current_time) & (test_df[\"timestamp\"]<end_time),\"theta\"]\n    print(f\"trial {trial}, {selected_data.shape[0]} rows found\")\n    if selected_data.shape[0]==0:\n        selected_data = test_df.loc[(test_df[\"timestamp\"]>current_time) & (test_df[\"timestamp\"]<end_time),\"theta\"]\n        print(f\"tried again, {selected_data.shape[0]} rows found\")\n    current_time = end_time + 1.0"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": {
+    "value": "indexing large df silently fails non-deterministically",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "api_names": [
+    "DataFrame",
+    "read_csv"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1702,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "ServerError: The model ran, but the response could not be returned because of an internal error. You can retry the request."
+    },
+    "labels": {
+     "chars": 1702,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "ServerError: The model ran, but the response could not be returned because of an internal error. You can retry the request."
+    }
+   },
+   "chars_total": 1706,
+   "usage": {
+    "input_tokens": 1048,
+    "credits_charged": 24
+   },
+   "entities": [
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.561
+    },
+    {
+     "text": "pd.read_csv",
+     "label": "pandas function or method",
+     "score": 0.909
+    },
+    {
+     "text": "memory issue",
+     "label": "exception name",
+     "score": 0.587
+    },
+    {
+     "text": "error",
+     "label": "exception name",
+     "score": 0.562
+    },
+    {
+     "text": "memory issue",
+     "label": "exception name",
+     "score": 0.588
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.86,
+     "enhancement": 0.023,
+     "usage_question": 0.05,
+     "docs": 0.033,
+     "performance": 0.033
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.501,
+     "needs_file": 0.259,
+     "needs_network": 0.065,
+     "platform_specific": 0.085,
+     "needs_gui": 0.091
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.291
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [
+   {
+    "number": 61951,
+    "title": "BUG: Implicit upcast to float64 for large series (more than 1000000 rows)",
+    "state": "open",
+    "cosine": 0.668,
+    "rerank": 0.105
+   },
+   {
+    "number": 62307,
+    "title": "BUG: `to_datetime` inconsistant between Series & DataFrame with timestamps",
+    "state": "closed",
+    "cosine": 0.647,
+    "rerank": 0.104
+   },
+   {
+    "number": 61926,
+    "title": "BUG: Merge fails on pyarrow datetime columns",
+    "state": "closed",
+    "cosine": 0.686,
+    "rerank": 0.065
+   },
+   {
+    "number": 62111,
+    "title": "BUG: to_csv uses inconsistent microsecond format for datetimes with timezones",
+    "state": "closed",
+    "cosine": 0.643,
+    "rerank": 0.044
+   },
+   {
+    "number": 62309,
+    "title": "PERF: `to_numpy` is >3 orders of magnitude slower on tz aware datetimes",
+    "state": "closed",
+    "cosine": 0.662,
+    "rerank": 0.007
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/io/parser/test_index_col.py",
+    "name": "test_index_col_large_csv",
+    "score": 0.958,
+    "source": "def test_index_col_large_csv(temp_file, all_parsers, monkeypatch):\n    # https://github.com/pandas-dev/pandas/issues/37094\n    parser = all_parsers\n\n    ARR_LEN = 100\n    df = DataFrame(\n        {\n            \"a\": range(ARR_LEN + 1),\n            \"b\": np.random.default_rng(2).standard_normal(ARR_LEN + 1),\n        }\n    )\n\n    df.to_csv(temp_file, index=False)\n    with monkeypatch.context() as m:\n        m.setattr(\"pandas.core.algorithms._MINIMUM_COMP_ARR_LEN\", ARR_LEN)\n        result = parser.read_csv(temp_file, index_col=[0])\n\n    tm.assert_frame_equal(result, df.set_index(\"a\"))"
+   },
+   {
+    "file": "pandas/tests/io/parser/dtypes/test_dtypes_basic.py",
+    "name": "test_accurate_parsing_of_large_integers",
+    "score": 0.315,
+    "source": "def test_accurate_parsing_of_large_integers(all_parsers):\n    # GH#52505\n    data = \"\"\"SYMBOL,MOMENT,ID,ID_DEAL\nAAPL,20230301181139587,1925036343869802844,\nAAPL,20230301181139587,2023552585717889863,2023552585717263358\nNVDA,20230301181139587,2023552585717889863,2023552585717263359\nAMC,20230301181139587,2023552585717889863,2023552585717263360\nAMZN,20230301181139587,2023552585717889759,2023552585717263360\nMSFT,20230301181139587,2023552585717889863,2023552585717263361\nNVDA,20230301181139587,2023552585717889827,2023552585717263361\"\"\"\n    orders = all_parsers.read_csv(StringIO(data), dtype={\"ID_DEAL\": pd.Int64Dtype()})\n    assert len(orders.loc[orders[\"ID_DEAL\"] == 2023552585717263358, \"ID_DEAL\"]) == 1\n    assert len(orders.loc[orders[\"ID_DEAL\"] == 2023552585717263359, \"ID_DEAL\"]) == 1\n    assert len(orders.loc[orders[\"ID_DEAL\"] == 2023552585717263360, \"ID_DEAL\"]) == 2\n    assert len(orders.loc[orders[\"ID_DEAL\"] == 2023552585717263361, \"ID_DEAL\"]) == 2"
+   },
+   {
+    "file": "pandas/tests/io/formats/test_format.py",
+    "name": "test_string_repr_encoding",
+    "score": 0.219,
+    "source": "def test_string_repr_encoding(self, datapath):\n        filepath = datapath(\"io\", \"parser\", \"data\", \"unicode_series.csv\")\n        df = read_csv(filepath, header=None, encoding=\"latin1\")\n        repr(df)\n        repr(df[1])"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12953,
+  "tokens_out": 1743,
+  "model": "claude-sonnet-5-5",
+  "seconds": 53.2
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "2.3.2",
+ "verdict": "cannot_reproduce",
+ "explanation": "I ran a 3M-row version of the reporter's code on pandas 2.3.2 in the Linux sandbox. The CSV round trip went through an in-memory buffer instead of D:\\ files. Every one of the 50 boolean-mask .loc selections returned the same row count as the equivalent NumPy mask, so the test passed. The report describes a non-deterministic failure on Windows that points to a memory or environment problem, and it gives no error. I could not trigger it here. I could not test Windows, the 0.5GB on-disk file, or low-memory conditions. Details about the reporter's RAM, whether the problem happens without the CSV round trip, and a count comparison against NumPy would help.",
+ "reply_draft": "Thanks for the report. I ran a 3M-row version of your example on pandas 2.3.2 on Linux, with the CSV round trip done in memory. Each of the 50 .loc selections returned the same row count as the equivalent NumPy mask, so I couldn't reproduce the empty results. Could you help narrow it down?\n- Does the problem still happen if you skip the CSV and use the original DataFrame?\n- Compare the result with a NumPy mask, for example `mask = (ts > a) & (ts < b)` and then `mask.sum()`, and tell us what you find.\n- Please share how much RAM the machine has, and whether it still happens on a smaller file or with a different pandas or NumPy version.\nSince the failures are random and nothing is raised, a hardware or memory issue on that machine is also possible. A minimal example that fails reliably would help us a lot.",
+ "test_code": "import io\nimport numpy as np\nimport pandas as pd\n\n\ndef test_large_loc_selection():\n    rng = np.random.default_rng(0)\n    n = 3000000\n    df = pd.DataFrame({\"timestamp\": rng.random(n) * 1000, \"theta\": rng.random(n) * 666})\n    test_df = pd.read_csv(io.StringIO(df.to_csv()))\n    ts = test_df[\"timestamp\"].to_numpy()\n    cur = 0.0\n    for _ in range(50):\n        end = cur + 10.0\n        sel = test_df.loc[(test_df[\"timestamp\"] > cur) & (test_df[\"timestamp\"] < end), \"theta\"]\n        expected = int(((ts > cur) & (ts < end)).sum())\n        assert sel.shape[0] == expected\n        cur = end + 1.0\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.2",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "ed5e5a6ac3af17fd"
+  }
+ ],
+ "seconds": 80.1,
+ "sie_calls": {
+  "calls": 13,
+  "seconds": 6.2,
+  "by_task": {
+   "extract": 8,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 2,
+  "credits": 86,
+  "usd": 0.00086
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "issue": 61420,
+ "url": "https://github.com/pandas-dev/pandas/issues/61420",
+ "title": "ENH: Add smart_groupby() method for automatic grouping by categorical columns and aggregating numerics",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61420-A-cc14b8",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 2,
+  "subtype": "success",
+  "tokens_in": 5682,
+  "tokens_out": 547,
+  "model": "claude-sonnet-5-5",
+  "seconds": 14.5
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "2.2.3",
+ "verdict": "not_a_bug",
+ "explanation": "The issue is an enhancement request for a new DataFrame.smart_groupby() method. It does not describe a defect in existing behaviour, so there is nothing to reproduce. The reported workaround already works with the current API.",
+ "reply_draft": "Thanks for the suggestion! This is a feature request rather than a bug, so we can't write a failing test for it. The same result is available today with df.groupby(group_cols)[agg_cols].mean(), or by selecting columns with df.select_dtypes. Whether to add a new API is up to the maintainers. Because it would add a lot to the API surface, it would probably need discussion first.",
+ "test_code": "",
+ "duplicate_of": null,
+ "agent_test_runs": [],
+ "seconds": 15.4,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

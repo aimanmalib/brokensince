@@ -1,0 +1,20 @@
+{
+ "issue": 61510,
+ "url": "https://github.com/pandas-dev/pandas/issues/61510",
+ "title": "BUG: VSCode go to definition doesn't work with pandas.api.extensions.register_dataframe_accessor",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61510-A-408bad",
+ "fixed_in": null,
+ "sie": null,
+ "agent": null,
+ "checks": {},
+ "reported_how": "no_wheel:2.2.2",
+ "verdict": "needs_info",
+ "explanation": "no usable pandas release in the report",
+ "seconds": 0.1,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

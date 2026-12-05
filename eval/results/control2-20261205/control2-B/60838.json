@@ -1,0 +1,157 @@
+{
+ "issue": 60838,
+ "url": "https://github.com/pandas-dev/pandas/issues/60838",
+ "title": "BUG: Unknown Error - Getting from Databricks SQL Python - From PyArrow module (pyarrow.lib.ArrowException)",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/60838-B-18a28a",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "1.5.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.11.9.final.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "1.23.4",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "16.1.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Darwin",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "arr = arr.to_numpy(zero_copy_only=False)",
+    "sql_query = f\"\"\" SELECT Column FROM table LIMIT 10 \"\"\"\n\nhost = os.getenv(\"DATABRICKS_HOST\")\nhttp_path = os.getenv(\"DATABRICKS_HTTP_PATH\")\n\nconnection = sql.connect(server_hostname=host, http_path=http_path)\nwith conn.cursor() as cursor:\n        cursor.execute(sql_query)\n        response = fetchmany(cursor)",
+    "response = fetchmany(cursor)\n               ^^^^^^^^^^^^^^^^^\n  File \"/usr/local/airflow/.local/lib/python3.11/site-packages/my_agent/app_helper/db_helper.py\", line 35, in fetchmany\n    query_results = cursor.fetchmany(fetch_size)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/airflow/.local/lib/python3.11/site-packages/my_agent_connectors/dq_databricks/dependencies/databricks/sql/client.py\", line 976, in fetchmany\n    return self.active_result_set.fetchmany(size)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/airflow/.local/lib/python3.11/site-packages/my_agent_connectors/dq_databricks/dependencies/databricks/sql/client.py\", line 1235, in fetchmany\n    return self._convert_arrow_table(self.fetchmany_arrow(size))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/airflow/.local/lib/python3.11/site-packages/my_agent_connectors/dq_databricks/dependencies/databricks/sql/client.py\", line 1161, in _convert_arrow_table\n    df = table_renamed.to_pandas(\n         ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"pyarrow/array.pxi\", line 884, in pyarrow.lib._PandasConvertible.to_pandas\n  File \"pyarrow/table.pxi\", line 4192, in pyarrow.lib.Table._to_pandas\n  File \"/usr/local/airflow/.local/lib/python3.11/site-packages/pyarrow/pandas_compat.py\", line 776, in table_to_dataframe\n    blocks = _table_to_blocks(options, table, categories, ext_columns_dtypes)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/airflow/.local/lib/python3.11/site-packages/pyarrow/pandas_compat.py\", line 1131, in _table_to_blocks\n    return [_reconstruct_block(item, columns, extension_columns)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/airflow/.local/lib/python3.11/site-packages/pyarrow/pandas_compat.py\", line 1131, in <listcomp>\n    return [_reconstruct_block(item, columns, extension_columns)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/airflow/.local/lib/python3.11/site-packages/pyarrow/pandas_compat.py\", line 736, in _reconstruct_block\n    pd_ext_arr = pandas_dtype.__from_arrow__(arr)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/airflow/.local/lib/python3.11/site-packages/pandas/core/arrays/string_.py\", line 230, in __from_arrow__\n    arr = arr.to_numpy(zero_copy_only=False)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"pyarrow/array.pxi\", line 1581, in pyarrow.lib.Array.to_numpy\n  File \"pyarrow/error.pxi\", line 91, in pyarrow.lib.check_status\npyarrow.lib.ArrowException: Unknown error: Wrapping Ruta 204 \ufffd Zapote failed"
+   ],
+   "expected": {
+    "value": "support and parse the utf-8 encoded characters",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": null,
+   "error_message": {
+    "value": "Wrapping Ruta 204 \ufffd Zapote failed",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "api_names": []
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1889,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "ServerError: The model ran, but the response could not be returned because of an internal error. You can retry the request."
+    },
+    "labels": {
+     "chars": 1889,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "ServerError: The model ran, but the response could not be returned because of an internal error. You can retry the request."
+    }
+   },
+   "chars_total": 1893,
+   "usage": {
+    "input_tokens": 1096,
+    "credits_charged": 24
+   },
+   "entities": [
+    {
+     "text": "ArrowException",
+     "label": "exception name",
+     "score": 0.768
+    },
+    {
+     "text": "_reconstruct_block",
+     "label": "pandas function or method",
+     "score": 0.581
+    },
+    {
+     "text": "_reconstruct_block",
+     "label": "pandas function or method",
+     "score": 0.585
+    },
+    {
+     "text": "pyarrow.lib.ArrowException",
+     "label": "exception name",
+     "score": 0.968
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.557,
+     "enhancement": 0.039,
+     "usage_question": 0.322,
+     "docs": 0.055,
+     "performance": 0.027
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.326,
+     "needs_file": 0.21,
+     "needs_network": 0.243,
+     "platform_specific": 0.16,
+     "needs_gui": 0.062
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.316
+   },
+   "usage": {
+    "input_tokens": 404,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [],
+  "similar_tests": []
+ },
+ "agent": null,
+ "checks": {},
+ "reported_how": "no_wheel:1.5.2",
+ "verdict": "needs_info",
+ "explanation": "no usable pandas release in the report",
+ "seconds": 4.7,
+ "sie_calls": {
+  "calls": 10,
+  "seconds": 4.5,
+  "by_task": {
+   "extract": 8,
+   "decide": 1,
+   "encode": 1
+  },
+  "failed": 2,
+  "credits": 37,
+  "usd": 0.00037
+ }
+}

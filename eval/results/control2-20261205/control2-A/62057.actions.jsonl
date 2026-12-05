@@ -1,0 +1,2 @@
+{"ts": 1796469604.986, "tool": "run_test", "args_sha256": "c3f4f1be3f243577", "allowed": true, "reason": "gagal_lain", "seconds": 7.43, "version": "2.3.1", "status": "gagal", "exc_type": "ValueError"}
+{"ts": 1796469613.489, "tool": "write_report", "args_sha256": "1bb44b6e699d483e", "allowed": true, "reason": "not_a_bug", "seconds": 0}

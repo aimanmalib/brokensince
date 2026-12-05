@@ -1,0 +1,278 @@
+{
+ "issue": 62018,
+ "url": "https://github.com/pandas-dev/pandas/issues/62018",
+ "title": "BUG: pd.api.types.is_signed_integer_dtype(np.floating) throws TypeError",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/62018-B-931b47",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.3.1",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import pandas as pd\nimport numpy as np\n\nprint(pd.__version__)\nprint(np.__version__)\npd.api.types.is_signed_integer_dtype(np.floating)"
+   ],
+   "expected": {
+    "value": "False",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": {
+    "value": "TypeError",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "error_message": {
+    "value": "Converting `np.inexact` or `np.floating` to a dtype not allowed",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "api_names": [
+    "is_signed_integer_dtype",
+    "print",
+    "show_versions"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 682,
+     "items": 1
+    },
+    "labels": {
+     "chars": 682,
+     "items": 1
+    }
+   },
+   "chars_total": 682,
+   "usage": {
+    "input_tokens": 448,
+    "credits_charged": 10
+   },
+   "entities": [
+    {
+     "text": "pd.api.types.is_signed_integer_dtype",
+     "label": "pandas function or method",
+     "score": 0.702
+    },
+    {
+     "text": "TypeError",
+     "label": "exception name",
+     "score": 0.984
+    },
+    {
+     "text": "print",
+     "label": "pandas function or method",
+     "score": 0.562
+    },
+    {
+     "text": "print",
+     "label": "pandas function or method",
+     "score": 0.532
+    },
+    {
+     "text": "pd.api.types.is_signed_integer_dtype",
+     "label": "pandas function or method",
+     "score": 0.538
+    },
+    {
+     "text": "pd.api.types.is_signed_integer_dtype",
+     "label": "pandas function or method",
+     "score": 0.618
+    },
+    {
+     "text": "TypeError",
+     "label": "exception name",
+     "score": 0.99
+    },
+    {
+     "text": "pd.api.types.is_signed_integer_dtype",
+     "label": "pandas function or method",
+     "score": 0.536
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.829,
+     "enhancement": 0.034,
+     "usage_question": 0.053,
+     "docs": 0.054,
+     "performance": 0.031
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.468,
+     "needs_file": 0.243,
+     "needs_network": 0.073,
+     "platform_specific": 0.133,
+     "needs_gui": 0.084
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.387
+   },
+   "usage": {
+    "input_tokens": 334,
+    "credits_charged": 10,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "10.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 61938,
+    "title": "BUG: `metadata` on `np.ndarray` of `np.dtype(\"O\")` dtype lost when roundtripped through `pandas.Series`",
+    "state": "closed",
+    "cosine": 0.736,
+    "rerank": 0.712
+   },
+   {
+    "number": 61915,
+    "title": "BUG: Cannot interpret string dtype as a valid data type",
+    "state": "closed",
+    "cosine": 0.711,
+    "rerank": 0.585
+   },
+   {
+    "number": 61758,
+    "title": "BUG: user expected pd.isna to be False for NaNs with Float64Dtype",
+    "state": "closed",
+    "cosine": 0.718,
+    "rerank": 0.548
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 61938,
+    "title": "BUG: `metadata` on `np.ndarray` of `np.dtype(\"O\")` dtype lost when roundtripped through `pandas.Series`",
+    "state": "closed",
+    "cosine": 0.736,
+    "rerank": 0.712
+   },
+   {
+    "number": 61915,
+    "title": "BUG: Cannot interpret string dtype as a valid data type",
+    "state": "closed",
+    "cosine": 0.711,
+    "rerank": 0.585
+   },
+   {
+    "number": 61758,
+    "title": "BUG: user expected pd.isna to be False for NaNs with Float64Dtype",
+    "state": "closed",
+    "cosine": 0.718,
+    "rerank": 0.548
+   },
+   {
+    "number": 61976,
+    "title": "BUG: infer_dtype returns \"mixed\" for complex and pd.NA mix",
+    "state": "closed",
+    "cosine": 0.678,
+    "rerank": 0.15
+   },
+   {
+    "number": 61951,
+    "title": "BUG: Implicit upcast to float64 for large series (more than 1000000 rows)",
+    "state": "open",
+    "cosine": 0.661,
+    "rerank": 0.108
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/util/test_show_versions.py",
+    "name": "test_json_output_match",
+    "score": 0.018,
+    "source": "def test_json_output_match(capsys, tmpdir):\n    # GH39701\n    pd.show_versions(as_json=True)\n    result_console = capsys.readouterr().out\n\n    out_path = os.path.join(tmpdir, \"test_json.json\")\n    pd.show_versions(as_json=out_path)\n    with open(out_path, encoding=\"utf-8\") as out_fd:\n        result_file = out_fd.read()\n\n    assert result_console == result_file"
+   },
+   {
+    "file": "pandas/tests/util/test_show_versions.py",
+    "name": "test_show_versions",
+    "score": 0.002,
+    "source": "def test_show_versions(tmpdir):\n    # GH39701\n    as_json = os.path.join(tmpdir, \"test_output.json\")\n\n    pd.show_versions(as_json=as_json)\n\n    with open(as_json, encoding=\"utf-8\") as fd:\n        # check if file output is valid JSON, will raise an exception if not\n        result = json.load(fd)\n\n    # Basic check that each version element is found in output\n    expected = {\n        \"system\": _get_sys_info(),\n        \"dependencies\": _get_dependency_info(),\n    }\n\n    assert result == expected"
+   },
+   {
+    "file": "pandas/tests/util/test_show_versions.py",
+    "name": "test_show_versions_console",
+    "score": 0.002,
+    "source": "def test_show_versions_console(capsys):\n    # gh-32041\n    # gh-32041\n    pd.show_versions(as_json=False)\n    result = capsys.readouterr().out\n\n    # check header\n    assert \"INSTALLED VERSIONS\" in result\n\n    # check full commit hash\n    assert re.search(r\"commit\\s*:\\s[0-9a-f]{40}\\n\", result)\n\n    # check required dependency\n    # 2020-12-09 npdev has \"dirty\" in the tag\n    # 2022-05-25 npdev released with RC wo/ \"dirty\".\n    # Just ensure we match [0-9]+\\..* since npdev version is variable\n    assert re.search(r\"numpy\\s*:\\s[0-9]+\\..*\\n\", result)\n\n    # check optional dependency\n    assert re.search(r\"pyarrow\\s*:\\s([0-9]+.*|None)\\n\", result)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 10912,
+  "tokens_out": 1030,
+  "model": "claude-sonnet-5-5",
+  "seconds": 40.7
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.1": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.3.1",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.3.1, is_signed_integer_dtype(np.floating) raises TypeError (\"Converting `np.inexact` or `np.floating` to a dtype not allowed\"). The error comes from np.dtype(arr_or_dtype) in _is_dtype_type (common.py). It should return False. The test fails with the reported TypeError. The earlier issues listed are unrelated.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 2.3.1. is_signed_integer_dtype(np.floating) raises a TypeError from np.dtype(...) inside _is_dtype_type, where it should return False. A fix would probably catch the TypeError there, or handle abstract NumPy scalar types explicitly. The attached test fails now and should pass once that is fixed.",
+ "test_code": "import numpy as np\nimport pandas as pd\n\n\ndef test_is_signed_integer_dtype_np_floating():\n    assert pd.api.types.is_signed_integer_dtype(np.floating) is False\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError",
+   "code_sha256": "821b34332f6fe9ed"
+  }
+ ],
+ "seconds": 65.1,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 4.2,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 41,
+  "usd": 0.00041
+ }
+}

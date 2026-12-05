@@ -1,0 +1,157 @@
+{
+ "issue": 61316,
+ "url": "https://github.com/pandas-dev/pandas/issues/61316",
+ "title": "BUG: `.to_parquet` fails with `schema` for `string[pyarrow]` but not `string[python]`",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61316-B-6d8f88",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.2.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.10.16",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.2.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "19.0.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import random\nimport string\n\nimport pandas as pd\nimport pyarrow as pa\n\n# Gen ~1m bytes of text\ntxt = \"\".join(random.choices(string.printable, k=int(1e6)))\n\n# Gen dataframes\ndata = {\"c\": [txt] * int(5e3)}\ndf_v0 = pd.DataFrame(data, dtype=\"string[python]\")\ndf_v1 = pd.DataFrame(data, dtype=\"string[pyarrow]\")\n\n# Write to parquets using schema\nschema = pa.schema([pa.field(\"c\", pa.string())])\ndf_v0.to_parquet(path=\"df_v0.parquet\", schema=schema)\ndf_v1.to_parquet(path=\"df_v1.parquet\", schema=schema)"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "DataFrame"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 836,
+     "items": 1
+    },
+    "labels": {
+     "chars": 836,
+     "items": 1
+    }
+   },
+   "chars_total": 836,
+   "usage": {
+    "input_tokens": 604,
+    "credits_charged": 12
+   },
+   "entities": [
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.531
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.778,
+     "enhancement": 0.037,
+     "usage_question": 0.122,
+     "docs": 0.041,
+     "performance": 0.022
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.417,
+     "needs_file": 0.346,
+     "needs_network": 0.06,
+     "platform_specific": 0.09,
+     "needs_gui": 0.088
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.309
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [],
+  "similar_tests": []
+ },
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 14639,
+  "tokens_out": 1850,
+  "model": "claude-sonnet-5-5",
+  "seconds": 77.1
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "cannot_reproduce",
+ "explanation": "A small string[pyarrow] frame written with schema=pa.schema([(\"c\", pa.string())]) works on 2.2.3, so the failure is not a general schema mismatch. The report's data is about 5 GB of text (5000 rows of 1 MB each), and the traceback was removed. The failure is probably an offset overflow when large_string is cast to the 32-bit-offset string type. I tried 2200 rows of 1 MB (about 2.2 GB) in the sandbox and the process was killed for running out of memory (exit 137). I could not confirm the error, and I don't have the exception type or message.",
+ "reply_draft": "Thanks for the report. A small string[pyarrow] frame writes fine with schema=pa.schema([(\"c\", pa.string())]) on 2.2.3, so we suspect the failure comes from the data size. The column holds more than 2 GB, which is more than 32-bit string offsets can address, and the cast from large_string to string would overflow. Could you post the full traceback? Could you also confirm whether a smaller frame, such as 100 rows, works for you? Our sandbox ran out of memory at this scale, so we couldn't reproduce the error.",
+ "test_code": "import pandas as pd\nimport pyarrow as pa\n\ndef test_x(tmp_path):\n    df = pd.DataFrame({\"c\": [\"a\", \"b\"]}, dtype=\"string[pyarrow]\")\n    schema = pa.schema([pa.field(\"c\", pa.string())])\n    df.to_parquet(tmp_path / \"a.parquet\", schema=schema)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "ae8bfb96d8de123c"
+  },
+  {
+   "version": "2.2.3",
+   "status": "lain",
+   "symptom": "lain",
+   "exc_type": null,
+   "code_sha256": "1fff958e6a6e45c2"
+  }
+ ],
+ "seconds": 79.3,
+ "sie_calls": {
+  "calls": 6,
+  "seconds": 3.6,
+  "by_task": {
+   "extract": 2,
+   "decide": 3,
+   "encode": 1
+  },
+  "failed": 0,
+  "credits": 35,
+  "usd": 0.00035
+ }
+}

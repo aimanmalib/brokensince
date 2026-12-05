@@ -1,0 +1,176 @@
+{
+ "issue": 61310,
+ "url": "https://github.com/pandas-dev/pandas/issues/61310",
+ "title": "BUG: no last function in window rolling",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61310-B-1e15e1",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.2.3",
+    "source": "regex",
+    "confidence": 0.6
+   },
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "s = pd.Series(range(5))\ns.rolling(3).last()"
+   ],
+   "expected": {
+    "value": "Last",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "Series",
+    "rolling"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 537,
+     "items": 1
+    },
+    "labels": {
+     "chars": 537,
+     "items": 1
+    }
+   },
+   "chars_total": 537,
+   "usage": {
+    "input_tokens": 310,
+    "credits_charged": 6
+   },
+   "entities": [
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.65
+    },
+    {
+     "text": "AttributeError",
+     "label": "exception name",
+     "score": 0.927
+    },
+    {
+     "text": "AttributeError",
+     "label": "exception name",
+     "score": 0.933
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.789,
+     "enhancement": 0.013,
+     "usage_question": 0.03,
+     "docs": 0.158,
+     "performance": 0.009
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.474,
+     "needs_file": 0.195,
+     "needs_network": 0.064,
+     "platform_specific": 0.151,
+     "needs_gui": 0.116
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.291
+   },
+   "usage": {
+    "input_tokens": 266,
+    "credits_charged": 8,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "8.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/window/test_rolling.py",
+    "name": "test_rolling_var_correctness",
+    "score": 0.617,
+    "source": "def test_rolling_var_correctness(func, values, window, ddof, expected_values):\n    # GH: 37051, 42064, 54518, 52407, 47721\n    ts = Series(values)\n    result = getattr(ts.rolling(window=window), func)(ddof=ddof)\n    if result.last_valid_index():\n        result = result[\n            result.first_valid_index() : result.last_valid_index() + 1\n        ].reset_index(drop=True)\n    expected = Series(expected_values)\n    tm.assert_series_equal(result, expected, atol=1e-55)\n    # GH 42064\n    tm.assert_series_equal(result == 0, expected == 0)"
+   },
+   {
+    "file": "pandas/tests/window/test_rolling_functions.py",
+    "name": "test_time_rule_series",
+    "score": 0.527,
+    "source": "def test_time_rule_series(series, compare_func, roll_func, kwargs, minp):\n    win = 25\n    ser = series[::2].resample(\"B\").mean()\n    series_result = getattr(ser.rolling(window=win, min_periods=minp), roll_func)(\n        **kwargs\n    )\n    last_date = series_result.index[-1]\n    prev_date = last_date - 24 * offsets.BDay()\n\n    trunc_series = series[::2].truncate(prev_date, last_date)\n    tm.assert_almost_equal(series_result.iloc[-1], compare_func(trunc_series))"
+   },
+   {
+    "file": "pandas/tests/window/test_rolling.py",
+    "name": "test_rolling_period_index",
+    "score": 0.498,
+    "source": "def test_rolling_period_index(index, window, func, values):\n    # GH: 34225\n    ds = Series([0, 1, 2, 3, 4, 5, 6, 7, 8], index=index)\n    result = getattr(ds.rolling(window, closed=\"left\"), func)()\n    expected = Series(values, index=index)\n    tm.assert_series_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 14286,
+  "tokens_out": 1356,
+  "model": "claude-sonnet-5-5",
+  "seconds": 31.0
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "not_a_bug",
+ "explanation": "On pandas 2.2.3, s.rolling(3).last() raises AttributeError: 'Rolling' object has no attribute 'last'. The harness classified this as \"gagal_lain\", not \"gagal_sepadan\", on two attempts, so I could not get a counted reproduction. The reporter linked the docs/dev page, which describes the development version. Rolling.last appears to have been added after 2.2.3, so 2.2.3 correctly lacks it. That makes this a mismatch between dev docs and the released version, not a regression or bug in the release. I did not test a dev build.",
+ "reply_draft": "Thanks for the report! The example comes from the docs/dev page, which describes the development version. Rolling.last is not in the 2.2.3 release, so the AttributeError is expected there. Please try a development build or a release that includes the method. If it still fails on a version that documents it, let us know the exact version and we'll reopen.",
+ "test_code": "import pandas as pd\n\n\ndef test_rolling_last():\n    s = pd.Series(range(5))\n    s.rolling(3).last()\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AttributeError",
+   "code_sha256": "2719c1e4d00f3a38"
+  },
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AttributeError",
+   "code_sha256": "ecfb35a840bfc969"
+  }
+ ],
+ "seconds": 34.0,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 4.0,
+  "by_task": {
+   "extract": 2,
+   "decide": 3,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 48,
+  "usd": 0.00048
+ }
+}

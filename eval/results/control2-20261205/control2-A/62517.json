@@ -1,0 +1,40 @@
+{
+ "issue": 62517,
+ "url": "https://github.com/pandas-dev/pandas/issues/62517",
+ "title": "BUG: `DataFrame.add(Series, axis=0)` mis-broadcasts with numpy 2.3 on wide DataFrames",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/62517-A-2b06df",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12015,
+  "tokens_out": 1281,
+  "model": "claude-sonnet-5-5",
+  "seconds": 21.5
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "2.3.3",
+ "verdict": "cannot_reproduce",
+ "explanation": "The issue's example passed on pandas 2.3.3 in the sandbox. The report ties the bug to numpy 2.3.x, and probably to numexpr 2.10.2, which is installed in the reporter's environment. I didn't check which numpy version the sandbox has, and it has no numexpr. The bug is likely in numexpr's handling of the broadcast, not in pandas. I ran only one test, on 2.3.3.",
+ "reply_draft": "Thanks for the report. I ran your example on pandas 2.3.3 in a sandbox and all assertions passed. The sandbox has no numexpr, and I didn't confirm its numpy version. Could you check whether the problem goes away after `pd.set_option(\"compute.use_numexpr\", False)` or after uninstalling numexpr? Please also share the output of `np.__version__` and `numexpr.__version__`. If numexpr is the cause, the bug may need to be reported upstream, or pandas may need to avoid the numexpr path in this case.",
+ "test_code": "import numpy as np\nimport pandas as pd\nfrom numpy.testing import assert_array_equal\n\n\ndef test_add_series_axis0_wide():\n    N = 1500\n    M = 1000\n    df = pd.DataFrame(np.ones((N, M)))\n    s = pd.Series(np.linspace(1, N, N))\n    res = df.add(s, axis=0)\n    expected = np.arange(2, N + 2)\n    for i in range(M):\n        assert_array_equal(res.iloc[:, i], expected, err_msg=f\"column {i} failed\")\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "e7a91a9d6ac39862"
+  }
+ ],
+ "seconds": 21.7,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

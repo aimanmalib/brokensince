@@ -1,0 +1,32 @@
+{
+ "issue": 61319,
+ "url": "https://github.com/pandas-dev/pandas/issues/61319",
+ "title": "ENH: grep-like select columns of a DataFrame by a part of their names",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61319-A-457d7c",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 2,
+  "subtype": "success",
+  "tokens_in": 9781,
+  "tokens_out": 714,
+  "model": "claude-sonnet-5-5",
+  "seconds": 14.2
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "2.2.3",
+ "verdict": "not_a_bug",
+ "explanation": "The issue is an enhancement request, not a bug report. pandas already offers this through DataFrame.filter(like='substr') for substring matching and DataFrame.filter(regex='(?i)dist|mix') for case-insensitive matching on multiple patterns. No failing behaviour was reproduced, and I did not run the test above in the sandbox.",
+ "reply_draft": "Thanks for the suggestion! pandas already supports this: `df.filter(like='diff')` selects columns whose names contain a substring. `df.filter(regex='(?i)dist|mix')` handles several patterns with case-insensitive matching. Because of this, a new method seems unnecessary, and we'd suggest closing this issue.",
+ "test_code": "import pandas as pd\n\ndef test_filter_like():\n    df = pd.DataFrame({\"avg_diff\": [1], \"med_diff\": [2], \"Mixed\": [3]})\n    assert list(df.filter(like=\"diff\").columns) == [\"avg_diff\", \"med_diff\"]\n",
+ "duplicate_of": null,
+ "agent_test_runs": [],
+ "seconds": 14.7,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

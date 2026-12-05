@@ -1,0 +1,54 @@
+{
+ "issue": 61316,
+ "url": "https://github.com/pandas-dev/pandas/issues/61316",
+ "title": "BUG: `.to_parquet` fails with `schema` for `string[pyarrow]` but not `string[python]`",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61316-A-f3cff8",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 5,
+  "subtype": "success",
+  "tokens_in": 20824,
+  "tokens_out": 1872,
+  "model": "claude-sonnet-5-5",
+  "seconds": 66.0
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "cannot_reproduce",
+ "explanation": "Small string[pyarrow] frames, including multi-chunk ones, write fine with schema=pa.schema([pa.field(\"c\", pa.string())]) on 2.2.3. The report likely needs more than 2GB of string data (5e3 rows x 1MB), so the column would not fit in one 32-bit-offset pa.string array. A 3GB version of the test was killed by the sandbox (exit 137, out of memory) before any result. The exception text isn't in the report either. So the bug could not be checked here.",
+ "reply_draft": "Thanks for the report. Small string[pyarrow] frames write fine with schema=pa.schema([pa.field(\"c\", pa.string())]) on 2.2.3, so this looks specific to the >2GB size. I couldn't test that size because my sandbox ran out of memory. Could you paste the full traceback? My guess is the large string column overflows the 32-bit offsets of pa.string when it is cast to the supplied schema. Switching the schema to pa.large_string() may work around it.",
+ "test_code": "import pandas as pd\nimport pyarrow as pa\n\ndef test_schema(tmp_path):\n    txt = \"a\" * 1_000_000\n    df = pd.DataFrame({\"c\": [txt] * 3000}, dtype=\"string[pyarrow]\")\n    schema = pa.schema([pa.field(\"c\", pa.string())])\n    df.to_parquet(tmp_path / \"x.parquet\", schema=schema)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "91d9fdce361a14c2"
+  },
+  {
+   "version": "2.2.3",
+   "status": "lain",
+   "symptom": "lain",
+   "exc_type": null,
+   "code_sha256": "8b65cedfa90235a0"
+  },
+  {
+   "version": "2.2.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "e7620aacb11be1d0"
+  }
+ ],
+ "seconds": 66.5,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

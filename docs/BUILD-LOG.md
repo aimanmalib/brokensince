@@ -182,3 +182,13 @@ Measured facts only; each line says how it was measured.
   SIE put each culprit in the top 1.2 %, but three cases are too few to claim anything, so per PJ12 nothing goes to the README or site.
 - Cost: 93 SIE Score calls, 0 failed, 8209 credits (≈ $0.08). A first run with a looser rule (any in-range PR named = culprit) counted
   4 and was overwritten; the verdict file was written after it, from the fixing PRs' text only (noted in `eval/FROZEN.json`).
+
+## Second control set, JB9 — 5 Dec 2026, host
+- Built and frozen first (commit `803930b`): `brokensince control2 build` read every search page for the four control labels; the
+  2026 window gave 0 unused reports with code, the 2025-01-01 window a pool of 76; seed 20261205 drew 40 (26 Closing Candidate,
+  8 Needs Info, 4 Duplicate Report, 2 Usage Question). sha256 `21e234f2…` in `eval/FROZEN.json`.
+- Run (`nice -n 10`, one arm at a time, SIE mode S, same code as run 5): arm B 40 issues in 28.7 min, arm A in 19.3 min; 0 harness
+  errors, 0 account-limit stops. Arm B correct 26/40 (7 stopped by SIE before Claude, all correct), arm A 23/40. SIE 310 calls,
+  $0.0222. Frontier tokens 409,498 (B) vs 505,824 (A).
+- Pooled with run 5's control set, paired by issue (`brokensince control2 paired`): 38 vs 32 of 60; only B right 9, only A right 3;
+  exact McNemar p = 0.146 (first set alone 0.453, second alone 0.375). Published in README, README.ms, site hero and deck slide 6.

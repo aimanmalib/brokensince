@@ -1,0 +1,116 @@
+{
+ "issue": 62414,
+ "url": "https://github.com/pandas-dev/pandas/issues/62414",
+ "title": "ENH: Disable sorting groups by default in `groupby`",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/62414-B-602593",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "from functools import partial\n\npartial(df.groupby, sort=False)"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "groupby"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 874,
+     "items": 1
+    },
+    "labels": {
+     "chars": 874,
+     "items": 1
+    }
+   },
+   "chars_total": 874,
+   "usage": {
+    "input_tokens": 412,
+    "credits_charged": 8
+   },
+   "entities": [
+    {
+     "text": "groupby",
+     "label": "pandas function or method",
+     "score": 0.966
+    },
+    {
+     "text": "groupby",
+     "label": "pandas function or method",
+     "score": 0.987
+    },
+    {
+     "text": "groupby",
+     "label": "pandas function or method",
+     "score": 0.982
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "enhancement",
+    "probabilities": {
+     "bug": 0.093,
+     "enhancement": 0.529,
+     "usage_question": 0.21,
+     "docs": 0.081,
+     "performance": 0.086
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.541,
+     "needs_file": 0.195,
+     "needs_network": 0.062,
+     "platform_specific": 0.096,
+     "needs_gui": 0.106
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.323
+   },
+   "usage": {
+    "input_tokens": 316,
+    "credits_charged": 9,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "9.000000"
+   }
+  },
+  "gate": {
+   "go": false,
+   "reason": "SIE Decide classifies this as 'enhancement', not a reproducible bug"
+  }
+ },
+ "agent": null,
+ "checks": {},
+ "verdict": "needs_info",
+ "explanation": "SIE Decide classifies this as 'enhancement', not a reproducible bug",
+ "stopped_before_frontier": true,
+ "seconds": 1.1,
+ "sie_calls": {
+  "calls": 3,
+  "seconds": 1.1,
+  "by_task": {
+   "extract": 2,
+   "decide": 1
+  },
+  "failed": 0,
+  "credits": 17,
+  "usd": 0.00017
+ }
+}

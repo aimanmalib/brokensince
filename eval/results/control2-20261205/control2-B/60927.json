@@ -1,0 +1,241 @@
+{
+ "issue": 60927,
+ "url": "https://github.com/pandas-dev/pandas/issues/60927",
+ "title": "BUG: Unable to round-trip nested arrow extension types with `pa.Table.to_pandas`",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/60927-B-1e4f82",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.2.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.8",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.0.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "18.1.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pyarrow as pa\nimport cudf\nimport pandas as pd\n\nIn [19]: data = [{\"text\": \"hello\", \"list_col\": np.asarray([1, 2], dtype=\"uint32\")}]\n\nIn [20]: df = cudf.DataFrame(data)\n\nIn [21]: arrow_types_pdf = df.to_pandas(arrow_type=True)\n\nIn [22]: arrow_types_pdf\nOut[22]: \n    text list_col\n0  hello    [1 2]\n\nIn [23]: arrow_types_pdf.dtypes\nOut[23]: \ntext                    string[pyarrow]\nlist_col    list<item: uint32>[pyarrow]\ndtype: object\n\nIn [24]: pa_table = pa.Table.from_pandas(arrow_types_pdf)\n\nIn [25]: pa_table\nOut[25]: \npyarrow.Table\ntext: string\nlist_col: list<item: uint32>\n  child 0, item: uint32\n----\ntext: [[\"hello\"]]\nlist_col: [[[1,2]]]\n\nIn [26]: pa_table.to_pandas()\n---------------------------------------------------------------------------\nTypeError                                 Traceback (most recent call last)\nCell In[26], line 1\n----> 1 pa_table.to_pandas()\n\nFile /datasets/pgali/envs/cudfdev/lib/python3.12/site-packages/pyarrow/array.pxi:887, in pyarrow.lib._PandasConvertible.to_pandas()\n\nFile /datasets/pgali/envs/cudfdev/lib/python3.12/site-packages/pyarrow/table.pxi:5132, in pyarrow.lib.Table._to_pandas()\n\nFile /datasets/pgali/envs/cudfdev/lib/python3.12/site-packages/pyarrow/pandas_compat.py:783, in table_to_dataframe(options, table, categories, ignore_metadata, types_mapper)\n    780     table = _add_any_metadata(table, pandas_metadata)\n    781     table, index = _reconstruct_index(table, index_descriptors,\n    782                                       all_columns, types_mapper)\n--> 783     ext_columns_dtypes = _get_extension_dtypes(\n    784         table, all_columns, types_mapper)\n    785 else:\n    786     index = _pandas_api.pd.RangeIndex(table.num_rows)\n\nFile /datasets/pgali/envs/cudfdev/lib/python3.12/site-packages/pyarrow/pandas_compat.py:862, in _get_extension_dtypes(table, columns_metadata, types_mapper)\n    857 dtype = col_meta['numpy_type']\n    859 if dtype not in _pandas_supported_numpy_types:\n    860     # pandas_dtype is expensive, so avoid doing this for types\n    861     # that are certainly numpy dtypes\n--> 862     pandas_dtype = _pandas_api.pandas_dtype(dtype)\n    863     if isinstance(pandas_dtype, _pandas_api.extension_dtype):\n    864         if hasattr(pandas_dtype, \"__from_arrow__\"):\n\nFile /datasets/pgali/envs/cudfdev/lib/python3.12/site-packages/pyarrow/pandas-shim.pxi:148, in pyarrow.lib._PandasAPIShim.pandas_dtype()\n\nFile /datasets/pgali/envs/cudfdev/lib/python3.12/site-packages/pyarrow/pandas-shim.pxi:151, in pyarrow.lib._PandasAPIShim.pandas_dtype()\n\nFile /datasets/pgali/envs/cudfdev/lib/python3.12/site-packages/pandas/core/dtypes/common.py:1645, in pandas_dtype(dtype)\n   1640     with warnings.catch_warnings():\n   1641         # GH#51523 - Series.astype(np.integer) doesn't show\n   1642         # numpy deprecation warning of np.integer\n   1643         # Hence enabling DeprecationWarning\n   1644         warnings.simplefilter(\"always\", DeprecationWarning)\n-> 1645         npdtype = np.dtype(dtype)\n   1646 except SyntaxError as err:\n   1647     # np.dtype uses `eval` which can raise SyntaxError\n   1648     raise TypeError(f\"data type '{dtype}' not understood\") from err\n\nTypeError: data type 'list<item: uint32>[pyarrow]' not understood\n\nIn [27]: pa_table.to_pandas(ignore_metadata=True)\nOut[27]: \n    text list_col\n0  hello   [1, 2]"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": {
+    "value": "TypeError",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "error_message": {
+    "value": "data type 'list<item: uint32>[pyarrow]' not understood",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "api_names": [
+    "astype",
+    "pandas_dtype",
+    "show_versions",
+    "to_pandas"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 2494,
+     "items": 4,
+     "items_ok": 4,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    },
+    "labels": {
+     "chars": 2494,
+     "items": 4,
+     "items_ok": 4,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    }
+   },
+   "chars_total": 2500,
+   "usage": {
+    "input_tokens": 1836,
+    "credits_charged": 40
+   },
+   "entities": [
+    {
+     "text": "BUG",
+     "label": "exception name",
+     "score": 0.659
+    },
+    {
+     "text": "pa_table.to_pandas()",
+     "label": "pandas function or method",
+     "score": 0.815
+    },
+    {
+     "text": "pa_table.to_pandas()",
+     "label": "pandas function or method",
+     "score": 0.803
+    },
+    {
+     "text": "_add_any_metadata",
+     "label": "pandas function or method",
+     "score": 0.699
+    },
+    {
+     "text": "_reconstruct_index",
+     "label": "pandas function or method",
+     "score": 0.776
+    },
+    {
+     "text": "_get_extension_dtypes",
+     "label": "pandas function or method",
+     "score": 0.854
+    },
+    {
+     "text": "_pandas_supported_numpy_types",
+     "label": "exception name",
+     "score": 0.555
+    },
+    {
+     "text": "pandas_dtype",
+     "label": "pandas function or method",
+     "score": 0.623
+    },
+    {
+     "text": "pandas_dtype",
+     "label": "pandas function or method",
+     "score": 0.664
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.826,
+     "enhancement": 0.039,
+     "usage_question": 0.06,
+     "docs": 0.05,
+     "performance": 0.025
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.476,
+     "needs_file": 0.251,
+     "needs_network": 0.071,
+     "platform_specific": 0.105,
+     "needs_gui": 0.098
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.258
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/copy_view/test_astype.py",
+    "name": "test_astype_different_target_dtype",
+    "score": 0.854,
+    "source": "def test_astype_different_target_dtype(dtype):\n    if dtype == \"int32[pyarrow]\":\n        pytest.importorskip(\"pyarrow\")\n    df = DataFrame({\"a\": [1, 2, 3]})\n    df_orig = df.copy()\n    df2 = df.astype(dtype)\n\n    assert not np.shares_memory(get_array(df2, \"a\"), get_array(df, \"a\"))\n    assert df2._mgr._has_no_reference(0)\n\n    df2.iloc[0, 0] = 5\n    tm.assert_frame_equal(df, df_orig)\n\n    # mutating parent also doesn't update result\n    df2 = df.astype(dtype)\n    df.iloc[0, 0] = 100\n    tm.assert_frame_equal(df2, df_orig.astype(dtype))"
+   },
+   {
+    "file": "pandas/tests/frame/methods/test_astype.py",
+    "name": "test_astype_copies",
+    "score": 0.833,
+    "source": "def test_astype_copies(dtype):\n    # GH#50984\n    pytest.importorskip(\"pyarrow\")\n    df = DataFrame({\"a\": [1, 2, 3]}, dtype=dtype)\n    result = df.astype(\"int64[pyarrow]\")\n    df.iloc[0, 0] = 100\n    expected = DataFrame({\"a\": [1, 2, 3]}, dtype=\"int64[pyarrow]\")\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/indexes/interval/test_astype.py",
+    "name": "test_astype_invalid_dtype",
+    "score": 0.813,
+    "source": "def test_astype_invalid_dtype(self, index):\n        msg = \"data type [\\\"']fake_dtype[\\\"'] not understood\"\n        with pytest.raises(TypeError, match=msg):\n            index.astype(\"fake_dtype\")"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 17355,
+  "tokens_out": 1171,
+  "model": "claude-sonnet-5-5",
+  "seconds": 21.6
+ },
+ "checks": {
+  "reported": {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "reproduced",
+ "explanation": "Reproduced on pandas 2.2.3 without cudf. A DataFrame with an ArrowDtype(list<uint32>) column converts to a pa.Table. Calling table.to_pandas() then fails in pandas_dtype with TypeError: data type 'list<item: uint32>[pyarrow]' not understood. The pandas metadata stores the numpy_type as the ArrowDtype string, and pandas_dtype can't parse parametrized nested types like list<...>[pyarrow].",
+ "reply_draft": "Thanks for the report. We reproduced this on pandas 2.2.3 without cudf. Build a DataFrame with a column of dtype pd.ArrowDtype(pa.list_(pa.uint32())), convert it with pa.Table.from_pandas, then call to_pandas(). That raises TypeError: data type 'list<item: uint32>[pyarrow]' not understood. The cause appears to be that ArrowDtype.construct_from_string / pandas_dtype can't parse nested type strings like list<item: uint32>[pyarrow]. A minimal test is attached.",
+ "test_code": "import pandas as pd\nimport pyarrow as pa\n\n\ndef test_roundtrip_list_arrow_dtype():\n    df = pd.DataFrame(\n        {\"list_col\": pd.Series([[1, 2]], dtype=pd.ArrowDtype(pa.list_(pa.uint32())))}\n    )\n    table = pa.Table.from_pandas(df)\n    table.to_pandas()\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError",
+   "code_sha256": "c0cb5142d54ef9cc"
+  }
+ ],
+ "seconds": 39.4,
+ "sie_calls": {
+  "calls": 14,
+  "seconds": 6.7,
+  "by_task": {
+   "extract": 10,
+   "decide": 2,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 88,
+  "usd": 0.00088
+ }
+}

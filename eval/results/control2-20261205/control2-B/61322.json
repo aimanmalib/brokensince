@@ -1,0 +1,313 @@
+{
+ "issue": 61322,
+ "url": "https://github.com/pandas-dev/pandas/issues/61322",
+ "title": "BUG: memory issues with `string[pyarrow]` after sorted `pd.merge`",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61322-B-b86166",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.2.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.10.16",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.2.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "19.0.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Darwin",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import random\nimport string\n\nimport pandas as pd\nimport pyarrow as pa\n\n# Gen random data ----------------------------------------------------------------------\n\nrandom.seed(42)\ntxt = \"\".join(random.choices(string.printable, k=int(1e4)))\nnum = random.choices(range(int(1e6)), k=int(125e3))\n\n# Gen dataframes -----------------------------------------------------------------------\n\na = pd.Series(num, dtype=\"Int64\")\nb = pd.Series([txt] * int(125e3), dtype=\"string[pyarrow]\")\n\nlhs = pd.DataFrame({\"a\": a, \"b\": b})\n# Concatenation is necessary to reproduce bug (not sure why)\nlhs = pd.concat([lhs, lhs], ignore_index=True, verify_integrity=True)\n\nrhs = pd.DataFrame({\"a\": a}).drop_duplicates()\n\n# Merge with and without sorting -------------------------------------------------------\n\ndf_nosort = pd.merge(left=lhs, right=rhs, on=\"a\", sort=False)\nprint(df_nosort.memory_usage(deep=True))\n\ndf_sort = pd.merge(left=lhs, right=rhs, on=\"a\", sort=True)\nprint(df_sort.memory_usage(deep=True))\n\n# `b` cols are equal despite memory usage difference\nprint(df_nosort[\"b\"].equals(df_sort[\"b\"]))\n\n# Write to parquet files ---------------------------------------------------------------\n\nschema = pa.schema([pa.field(\"a\", pa.int64()), pa.field(\"b\", pa.string())])\n\ndf_nosort.to_parquet(\"df_nosort.parquet\", schema=schema)\ndf_sort.to_parquet(\"df_sort.parquet\", schema=schema)"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": {
+    "value": "memory issues",
+    "source": "sie",
+    "confidence": 0.595
+   },
+   "api_names": [
+    "DataFrame",
+    "Series",
+    "concat",
+    "df_sort",
+    "field",
+    "merge",
+    "to_parquet"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 2219,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    },
+    "labels": {
+     "chars": 2219,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    }
+   },
+   "chars_total": 2223,
+   "usage": {
+    "input_tokens": 1974,
+    "credits_charged": 38
+   },
+   "entities": [
+    {
+     "text": "memory issues",
+     "label": "exception name",
+     "score": 0.595
+    },
+    {
+     "text": "pd.merge",
+     "label": "pandas function or method",
+     "score": 0.573
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.752
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.773
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.833
+    },
+    {
+     "text": "bug",
+     "label": "exception name",
+     "score": 0.605
+    },
+    {
+     "text": "pd.concat",
+     "label": "pandas function or method",
+     "score": 0.604
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.823
+    },
+    {
+     "text": "pd.merge",
+     "label": "pandas function or method",
+     "score": 0.731
+    },
+    {
+     "text": "pd.merge",
+     "label": "pandas function or method",
+     "score": 0.711
+    },
+    {
+     "text": "pa.field",
+     "label": "pandas function or method",
+     "score": 0.514
+    },
+    {
+     "text": "pa.field",
+     "label": "pandas function or method",
+     "score": 0.541
+    },
+    {
+     "text": ".to_parquet",
+     "label": "pandas function or method",
+     "score": 0.812
+    },
+    {
+     "text": "df_sort",
+     "label": "pandas function or method",
+     "score": 0.891
+    },
+    {
+     "text": "df_nosort",
+     "label": "exception name",
+     "score": 0.851
+    },
+    {
+     "text": "df_sort",
+     "label": "pandas function or method",
+     "score": 0.921
+    },
+    {
+     "text": "df_nosort",
+     "label": "exception name",
+     "score": 0.933
+    },
+    {
+     "text": "df_sort",
+     "label": "pandas function or method",
+     "score": 0.947
+    },
+    {
+     "text": "df_nosort",
+     "label": "exception name",
+     "score": 0.925
+    },
+    {
+     "text": ".to_parquet",
+     "label": "pandas function or method",
+     "score": 0.818
+    },
+    {
+     "text": "df_sort",
+     "label": "pandas function or method",
+     "score": 0.935
+    },
+    {
+     "text": "df_nosort",
+     "label": "exception name",
+     "score": 0.92
+    },
+    {
+     "text": "df_nosort",
+     "label": "exception name",
+     "score": 0.883
+    },
+    {
+     "text": "df_sort",
+     "label": "pandas function or method",
+     "score": 0.928
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.777,
+     "enhancement": 0.019,
+     "usage_question": 0.038,
+     "docs": 0.04,
+     "performance": 0.126
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.453,
+     "needs_file": 0.25,
+     "needs_network": 0.071,
+     "platform_specific": 0.114,
+     "needs_gui": 0.111
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.386
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/reshape/merge/test_merge.py",
+    "name": "test_merge_arrow_string_index",
+    "score": 0.991,
+    "source": "def test_merge_arrow_string_index(any_string_dtype):\n    # GH#54894\n    pytest.importorskip(\"pyarrow\")\n    left = DataFrame({\"a\": [\"a\", \"b\"]}, dtype=any_string_dtype)\n    right = DataFrame({\"b\": 1}, index=Index([\"a\", \"c\"], dtype=any_string_dtype))\n    result = left.merge(right, left_on=\"a\", right_index=True, how=\"left\")\n    expected = DataFrame(\n        {\"a\": Series([\"a\", \"b\"], dtype=any_string_dtype), \"b\": [1, np.nan]}\n    )\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/reshape/merge/test_merge.py",
+    "name": "test_merge_string_dtype",
+    "score": 0.975,
+    "source": "def test_merge_string_dtype(self, how, expected_data, any_string_dtype):\n        # GH#40073\n        d1 = DataFrame([(\"a\",)], columns=[\"id\"], dtype=any_string_dtype)\n        d2 = DataFrame([(\"b\",)], columns=[\"id\"], dtype=any_string_dtype)\n        result = merge(d1, d2, how=how)\n        exp_idx = RangeIndex(len(expected_data))\n        expected = DataFrame(\n            expected_data, index=exp_idx, columns=[\"id\"], dtype=any_string_dtype\n        )\n        tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/reshape/merge/test_merge.py",
+    "name": "test_merge_pyarrow_datetime_duplicates",
+    "score": 0.97,
+    "source": "def test_merge_pyarrow_datetime_duplicates():\n    # GH#61926\n    pytest.importorskip(\"pyarrow\")\n\n    t = pd.date_range(\"2025-07-06\", periods=3, freq=\"h\")\n    df1 = DataFrame({\"time\": t, \"val1\": [1, 2, 3]})\n    df1 = df1.convert_dtypes(dtype_backend=\"pyarrow\")\n\n    df2 = DataFrame({\"time\": t.repeat(2), \"val2\": [10, 20, 30, 40, 50, 60]})\n    df2 = df2.convert_dtypes(dtype_backend=\"pyarrow\")\n\n    result = merge(df1, df2, on=\"time\", how=\"left\")\n\n    expected = DataFrame(\n        {\n            \"time\": t.repeat(2),\n            \"val1\": [1, 1, 2, 2, 3, 3],\n            \"val2\": [10, 20, 30, 40, 50, 60],\n        }\n    )\n    expected = expected.convert_dtypes(dtype_backend=\"pyarrow\")\n    tm.assert_frame_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 5,
+  "subtype": "success",
+  "tokens_in": 25818,
+  "tokens_out": 2989,
+  "model": "claude-sonnet-5-5",
+  "seconds": 118.6
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "cannot_reproduce",
+ "explanation": "Could not reproduce in the sandbox on pandas 2.2.3. A scaled-down version (20k rows, 1e4-char strings) passes: the sorted and unsorted merge results have similar memory usage for column b. At 50k rows and at the full 125k rows the sandbox process was killed with exit 137 (out of memory). So the full-size case can't be run here. The report's size is about 2.5 GB of string data after concat, which is above the 2 GB limit of 32-bit Arrow string offsets. The bug probably depends on that size, for example chunking or take behaviour on a large ChunkedArray. It needs a machine with several GB of free RAM, and I can't check that here.",
+ "reply_draft": "Thanks for the report. I tried a scaled-down version of your example on pandas 2.2.3. With 20k rows, the sorted and unsorted merges used about the same memory for column `b`. At 50k rows and above, my test environment ran out of memory, so I couldn't run the full-size case. The problem may only show up once the string data passes about 2 GB. Could you share the memory_usage output you saw, and say whether a smaller size still shows the difference? Could you also check whether `pa.Table.from_pandas(df_sort).nbytes` differs from the unsorted result? That would help find where the extra memory comes from.",
+ "test_code": "import random\nimport string\n\nimport pandas as pd\n\n\ndef test_sorted_merge_memory():\n    random.seed(42)\n    txt = \"\".join(random.choices(string.printable, k=int(1e4)))\n    n = 20000\n    num = random.choices(range(int(1e6)), k=n)\n    a = pd.Series(num, dtype=\"Int64\")\n    b = pd.Series([txt] * n, dtype=\"string[pyarrow]\")\n    lhs = pd.DataFrame({\"a\": a, \"b\": b})\n    lhs = pd.concat([lhs, lhs], ignore_index=True)\n    rhs = pd.DataFrame({\"a\": a}).drop_duplicates()\n    nosort = pd.merge(left=lhs, right=rhs, on=\"a\", sort=False)\n    srt = pd.merge(left=lhs, right=rhs, on=\"a\", sort=True)\n    assert srt[\"b\"].memory_usage(deep=True) <= nosort[\"b\"].memory_usage(deep=True) * 1.1\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "144b82d7bfbef06d"
+  },
+  {
+   "version": "2.2.3",
+   "status": "lain",
+   "symptom": "lain",
+   "exc_type": null,
+   "code_sha256": "85a3e8900269ddb4"
+  },
+  {
+   "version": "2.2.3",
+   "status": "lain",
+   "symptom": "lain",
+   "exc_type": null,
+   "code_sha256": "570bd485a411fcbc"
+  }
+ ],
+ "seconds": 124.2,
+ "sie_calls": {
+  "calls": 14,
+  "seconds": 7.4,
+  "by_task": {
+   "extract": 8,
+   "decide": 4,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 114,
+  "usd": 0.00114
+ }
+}

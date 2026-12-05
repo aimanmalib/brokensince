@@ -1,0 +1,56 @@
+{
+ "issue": 60919,
+ "url": "https://github.com/pandas-dev/pandas/issues/60919",
+ "title": "ENH: Make merge_asof preserve the index",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/60919-A-a6cde8",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11930,
+  "tokens_out": 1154,
+  "model": "claude-sonnet-5-5",
+  "seconds": 27.3
+ },
+ "checks": {
+  "reported": {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.2.3, merge_asof returns a fresh RangeIndex [0, 1, 2] instead of keeping the left index [2, 3, 4]. The test fails with an AssertionError that shows this. The report is labelled ENH, but the index is reset without any documentation saying so. I did not check other releases.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 2.2.3. merge_asof returns a new RangeIndex [0, 1, 2] instead of keeping the left frame's index [2, 3, 4]. I've attached a minimal failing test. Whether to preserve the left index by default or add an option is a decision for the maintainers.",
+ "test_code": "import pandas as pd\nimport datetime as dt\n\n\ndef test_merge_asof_preserves_index():\n    left = pd.DataFrame({'left_date': pd.date_range(dt.date(2025, 1, 1), dt.date(2025, 1, 5))})\n    left = left.drop([0, 1])\n    right = pd.DataFrame({\n        'right_date': pd.date_range(dt.date(2025, 1, 1), dt.date(2025, 1, 5)),\n        'value': range(5)})\n    merged = pd.merge_asof(left, right, left_on='left_date', right_on='right_date')\n    assert merged.index.tolist() == [2, 3, 4]\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "78939b63aeece71b"
+  }
+ ],
+ "seconds": 39.9,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

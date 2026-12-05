@@ -1,0 +1,117 @@
+{
+ "issue": 61420,
+ "url": "https://github.com/pandas-dev/pandas/issues/61420",
+ "title": "ENH: Add smart_groupby() method for automatic grouping by categorical columns and aggregating numerics",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61420-B-20e39c",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "group_cols = [col for col in df.columns if df[col].dtype == 'category']\nagg_cols = [col for col in df.columns if pd.api.types.is_numeric_dtype(df[col])]\ndf.groupby(group_cols)[agg_cols].mean()"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "groupby",
+    "smart_groupby"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1562,
+     "items": 1
+    },
+    "labels": {
+     "chars": 1562,
+     "items": 1
+    }
+   },
+   "chars_total": 1562,
+   "usage": {
+    "input_tokens": 704,
+    "credits_charged": 14
+   },
+   "entities": [
+    {
+     "text": "smart_groupby()",
+     "label": "pandas function or method",
+     "score": 0.885
+    },
+    {
+     "text": "pandas.DataFrame.groupby()",
+     "label": "pandas function or method",
+     "score": 0.727
+    },
+    {
+     "text": "smart_groupby()",
+     "label": "pandas function or method",
+     "score": 0.918
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "enhancement",
+    "probabilities": {
+     "bug": 0.045,
+     "enhancement": 0.749,
+     "usage_question": 0.074,
+     "docs": 0.079,
+     "performance": 0.053
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.47,
+     "needs_file": 0.229,
+     "needs_network": 0.071,
+     "platform_specific": 0.098,
+     "needs_gui": 0.133
+    }
+   },
+   "is_regression": {
+    "answer": true,
+    "p_yes": 0.528
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": false,
+   "reason": "SIE Decide classifies this as 'enhancement', not a reproducible bug"
+  }
+ },
+ "agent": null,
+ "checks": {},
+ "verdict": "needs_info",
+ "explanation": "SIE Decide classifies this as 'enhancement', not a reproducible bug",
+ "stopped_before_frontier": true,
+ "seconds": 1.9,
+ "sie_calls": {
+  "calls": 3,
+  "seconds": 1.9,
+  "by_task": {
+   "extract": 2,
+   "decide": 1
+  },
+  "failed": 0,
+  "credits": 26,
+  "usd": 0.00026
+ }
+}

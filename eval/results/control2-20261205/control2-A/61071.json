@@ -1,0 +1,56 @@
+{
+ "issue": 61071,
+ "url": "https://github.com/pandas-dev/pandas/issues/61071",
+ "title": "BUG: Potentially incorrect result of `df.rolling(window=...).mean()`",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61071-A-d8772f",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13927,
+  "tokens_out": 1209,
+  "model": "claude-sonnet-5-5",
+  "seconds": 27.1
+ },
+ "checks": {
+  "reported": {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.2.3 the test fails: the last rolling mean is -0.01637, but the expected value is -0.000745. The likely cause is floating-point error from the online add/remove algorithm. Large values (~1e15) are added and removed, so the running sum loses precision. Starting the series one row later avoids the error.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 2.2.3. The last value of rolling(8).mean() is -0.01637, and the expected value is -0.000745. The likely cause is accumulated floating-point error in the running sum: the window adds and removes values around 1e15, so small values lose precision. pandas does use Kahan summation, but it can't fully compensate for a spread this wide. I've attached a minimal test.",
+ "test_code": "import numpy as np\nimport pandas as pd\n\n\ndef test_rolling_mean():\n    values = [-3.333333e-01, 0., 1.000000e+15, -4.874588e+14, 6.103516e-05, 0., 1.100000e+00, 0., 0.,\n              -8.581237e+14, 0., 1.000000e+15, 0., 0., 0., 0., 0., -5.96e-03, 0., 0.]\n    s = pd.Series(values, dtype=np.float64)\n    window = 8\n    ground_truth = np.sum(values[-window:]) / window\n    r = s.rolling(window=window).mean()\n    assert np.allclose(r.iloc[-1], ground_truth, rtol=0, atol=1e-2)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "c752c3b050af21af"
+  }
+ ],
+ "seconds": 38.2,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

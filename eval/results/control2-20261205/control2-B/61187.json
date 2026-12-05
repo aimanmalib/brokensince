@@ -1,0 +1,231 @@
+{
+ "issue": 61187,
+ "url": "https://github.com/pandas-dev/pandas/issues/61187",
+ "title": "BUG: DataFrame.min raises TypeError when column contains mixed types (e.g., np.nan and datetime)",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61187-B-065dd3",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.2.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.7",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.2.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "19.0.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\nimport numpy as np\nimport datetime\n\ndata = {\n    \"dates\": [\n        np.nan,\n        np.nan,\n        datetime.datetime(2025, 1, 3),\n        datetime.datetime(2025, 1, 4),\n    ],\n}\n\ndf = pd.DataFrame(data)\n\ndf.min(axis=0)"
+   ],
+   "expected": {
+    "value": "skip np.nan values",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": {
+    "value": "TypeError",
+    "source": "sie",
+    "confidence": 0.722
+   },
+   "error_message": {
+    "value": "'<=' not supported between instances of 'float' and 'datetime.date'",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "api_names": [
+    "min",
+    "umr_minimum"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1550,
+     "items": 1
+    },
+    "labels": {
+     "chars": 1550,
+     "items": 1
+    }
+   },
+   "chars_total": 1550,
+   "usage": {
+    "input_tokens": 938,
+    "credits_charged": 18
+   },
+   "entities": [
+    {
+     "text": "DataFrame.min",
+     "label": "pandas function or method",
+     "score": 0.797
+    },
+    {
+     "text": "TypeError",
+     "label": "exception name",
+     "score": 0.722
+    },
+    {
+     "text": "DataFrame.min",
+     "label": "pandas function or method",
+     "score": 0.82
+    },
+    {
+     "text": "TypeError",
+     "label": "exception name",
+     "score": 0.712
+    },
+    {
+     "text": "umr_minimum",
+     "label": "pandas function or method",
+     "score": 0.566
+    },
+    {
+     "text": "TypeError",
+     "label": "exception name",
+     "score": 0.651
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.824,
+     "enhancement": 0.039,
+     "usage_question": 0.059,
+     "docs": 0.049,
+     "performance": 0.03
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.487,
+     "needs_file": 0.251,
+     "needs_network": 0.067,
+     "platform_specific": 0.101,
+     "needs_gui": 0.095
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.261
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/groupby/test_reductions.py",
+    "name": "test_min_date_with_nans",
+    "score": 0.997,
+    "source": "def test_min_date_with_nans():\n    # GH26321\n    dates = pd.to_datetime(\n        Series([\"2019-05-09\", \"2019-05-09\", \"2019-05-09\"]), format=\"%Y-%m-%d\"\n    ).dt.date\n    df = DataFrame({\"a\": [np.nan, \"1\", np.nan], \"b\": [0, 1, 1], \"c\": dates})\n\n    result = df.groupby(\"b\", as_index=False)[\"c\"].min()[\"c\"]\n    expected = pd.to_datetime(\n        Series([\"2019-05-09\", \"2019-05-09\"], name=\"c\"), format=\"%Y-%m-%d\"\n    ).dt.date\n    tm.assert_series_equal(result, expected)\n\n    result = df.groupby(\"b\")[\"c\"].min()\n    expected.index.name = \"b\"\n    tm.assert_series_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/resample/test_resampler_grouper.py",
+    "name": "test_resample_groupby_agg_object_dtype_all_nan",
+    "score": 0.988,
+    "source": "def test_resample_groupby_agg_object_dtype_all_nan(consolidate):\n    # https://github.com/pandas-dev/pandas/issues/39329\n\n    dates = date_range(\"2020-01-01\", periods=15, freq=\"D\", unit=\"ns\")\n    df1 = DataFrame({\"key\": \"A\", \"date\": dates, \"col1\": range(15), \"col_object\": \"val\"})\n    df2 = DataFrame({\"key\": \"B\", \"date\": dates, \"col1\": range(15)})\n    df = pd.concat([df1, df2], ignore_index=True)\n    if consolidate:\n        df = df._consolidate()\n\n    result = df.groupby([\"key\"]).resample(\"W\", on=\"date\").min()\n    idx = pd.MultiIndex.from_arrays(\n        [\n            [\"A\"] * 3 + [\"B\"] * 3,\n            pd.to_datetime([\"2020-01-05\", \"2020-01-12\", \"2020-01-19\"] * 2).as_unit(\n                \"ns\"\n            ),\n        ],\n        names=[\"key\", \"date\"],\n    )\n    expected = DataFrame(\n        {\n            \"col1\": [0, 5, 12] * 2,\n            \"col_object\": [\"val\"] * 3 + [np.nan] * 3,\n        },\n        index=idx,\n    )\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/groupby/aggregate/test_aggregate.py",
+    "name": "test_agg_split_object_part_datetime",
+    "score": 0.979,
+    "source": "def test_agg_split_object_part_datetime():\n    # https://github.com/pandas-dev/pandas/pull/31616\n    df = DataFrame(\n        {\n            \"A\": pd.date_range(\"2000\", periods=4),\n            \"B\": [\"a\", \"b\", \"c\", \"d\"],\n            \"C\": [1, 2, 3, 4],\n            \"D\": [\"b\", \"c\", \"d\", \"e\"],\n            \"E\": pd.date_range(\"2000\", periods=4),\n            \"F\": [1, 2, 3, 4],\n        }\n    ).astype(object)\n    result = df.groupby([0, 0, 0, 0]).min()\n    expected = DataFrame(\n        {\n            \"A\": [pd.Timestamp(\"2000\")],\n            \"B\": [\"a\"],\n            \"C\": [1],\n            \"D\": [\"b\"],\n            \"E\": [pd.Timestamp(\"2000\")],\n            \"F\": [1],\n        },\n        index=np.array([0]),\n        dtype=object,\n    )\n    tm.assert_frame_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 18122,
+  "tokens_out": 1614,
+  "model": "claude-sonnet-5-5",
+  "seconds": 30.1
+ },
+ "checks": {
+  "reported": {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "reproduced",
+ "explanation": "The reporter's exact snippet (datetime.datetime values) does not fail on 2.2.3 in the sandbox, because the constructor infers datetime64. The traceback in the report mentions datetime.date, so I used datetime.date objects. That gives an object column, and DataFrame.min fails with the reported TypeError ('<=' not supported between 'float' and 'datetime.date'). The nanops object-dtype path does not skip NaN when it calls np.minimum.reduce. Expected: NaN skipped, min is 2025-01-03.",
+ "reply_draft": "Thanks for the report. With the exact snippet (datetime.datetime values) I couldn't reproduce this on 2.2.3, since the column is inferred as datetime64. With datetime.date objects, which your traceback mentions, the column is object dtype. There DataFrame.min raises the same TypeError because NaN isn't skipped in the object reduction. We have a failing test for that case. Could you confirm that your real data contains datetime.date objects?",
+ "test_code": "import datetime\nimport numpy as np\nimport pandas as pd\n\n\ndef test_min_nan_and_date():\n    df = pd.DataFrame(\n        {\"dates\": [np.nan, np.nan, datetime.date(2025, 1, 3), datetime.date(2025, 1, 4)]}\n    )\n    result = df.min(axis=0)\n    assert result[\"dates\"] == datetime.date(2025, 1, 3)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "ed61fbf9179b18df"
+  },
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError",
+   "code_sha256": "c946733d767071aa"
+  }
+ ],
+ "seconds": 56.6,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 4.3,
+  "by_task": {
+   "extract": 2,
+   "decide": 3,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 82,
+  "usd": 0.00082
+ }
+}

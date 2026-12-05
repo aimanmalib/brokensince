@@ -1,0 +1,20 @@
+{
+ "issue": 61309,
+ "url": "https://github.com/pandas-dev/pandas/issues/61309",
+ "title": "BUG: to_latex, when escaped=True, doesn't escape columns name",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61309-A-3eae5f",
+ "fixed_in": null,
+ "sie": null,
+ "agent": null,
+ "checks": {},
+ "reported_how": "no_wheel:2.0.3",
+ "verdict": "needs_info",
+ "explanation": "no usable pandas release in the report",
+ "seconds": 0.0,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

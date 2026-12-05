@@ -1,0 +1,40 @@
+{
+ "issue": 62468,
+ "url": "https://github.com/pandas-dev/pandas/issues/62468",
+ "title": "BUG: indexing large df silently fails non-deterministically",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/62468-A-d4fd8b",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12284,
+  "tokens_out": 1297,
+  "model": "claude-sonnet-5-5",
+  "seconds": 24.7
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "2.3.2",
+ "verdict": "cannot_reproduce",
+ "explanation": "I ran the report's selection loop on pandas 2.3.2 with 3M random rows built in memory (inlined, seeded). All 50 windows returned rows and the test passed. I did not run the CSV round trip because the sandbox has no D: drive. I saw no sign of a pandas bug. The report describes a non-deterministic failure on Windows that may be tied to memory pressure or the CSV round trip. The data and the machine are not available here.",
+ "reply_draft": "Thanks for the report. I ran your selection loop on pandas 2.3.2 with 3M random rows and all 50 windows returned data. I couldn't reproduce the empty results. Could you check whether it still happens when you skip the CSV round trip and use the in-memory DataFrame? Could you also share the output of test_df.dtypes and test_df[\"timestamp\"].isna().sum() on a failing run? Whether it fails on a second machine, or with a fixed random seed, would also help. If you can give us a deterministic reproducer, we'll look again.",
+ "test_code": "import numpy as np\nimport pandas as pd\n\ndef test_select():\n    rng = np.random.default_rng(0)\n    n = 3000000\n    df = pd.DataFrame({\"timestamp\": rng.random(n) * 1000, \"theta\": rng.random(n) * 666})\n    t = 0.0\n    for _ in range(50):\n        e = t + 10.0\n        s = df.loc[(df[\"timestamp\"] > t) & (df[\"timestamp\"] < e), \"theta\"]\n        assert s.shape[0] > 0\n        t = e + 1.0\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.2",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "09139292c5cb2946"
+  }
+ ],
+ "seconds": 25.0,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

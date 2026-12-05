@@ -1,0 +1,232 @@
+{
+ "issue": 61469,
+ "url": "https://github.com/pandas-dev/pandas/issues/61469",
+ "title": "BUG: pandas.pivot_table margins, dropna and observed parameters not producing expected result",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61469-B-287c96",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.2.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.10.6",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "1.26.4",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "15.0.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\ndata = {\n    'column_A_1': ['A', 'B', 'A', None, 'D', 'B', 'A'],\n    'column_A_2': ['G', 'F', 'J', 'J', 'J', 'F', 'G'],\n    'column_A_3': ['6602', '7059', '9805', '3080', '8625', '5741', '9685'],\n    'column_A_4': ['A', 'B', 'A', None, 'A', None, 'B'],\n    'column_A_4': ['X', None, 'Y', None, 'Z', 'X', 'Y'],\n    'column_B_1': ['1', '2', '3', '4', '5', '6', '7'],\n    'column_C_1': [0, 2, 5, 9, 8, 3, 7],\n    'column_C_2': [12, 75, None, 93, 89, 23, 97],\n    'column_C_3': [789, 102, 425, 895, None, 795, None],\n    'column_C_3': [15886, 49828, None, 9898, 8085, 9707, 8049]\n}\ndf = pd.DataFrame(data)\n\npd.pivot_table(df, index=['column_A_1', 'column_A_2', 'column_A_3', 'column_A_4'], columns=['column_B_1'], values=['column_C_1', 'column_C_2', 'column_C_3'], aggfunc={'column_C_1': 'max', 'column_C_2': 'min', 'column_C_3': 'count'}, dropna=False, margins=False, observed=True)"
+   ],
+   "expected": null,
+   "actual": {
+    "value": "not producing expected result",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "DataFrame",
+    "dropna",
+    "margins",
+    "pivot_table"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 2494,
+     "items": 4,
+     "items_ok": 4,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    },
+    "labels": {
+     "chars": 2494,
+     "items": 4,
+     "items_ok": 4,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    }
+   },
+   "chars_total": 2500,
+   "usage": {
+    "input_tokens": 1840,
+    "credits_charged": 38
+   },
+   "entities": [
+    {
+     "text": "pandas.pivot_table",
+     "label": "pandas function or method",
+     "score": 0.715
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.646
+    },
+    {
+     "text": "pd.pivot_table",
+     "label": "pandas function or method",
+     "score": 0.865
+    },
+    {
+     "text": "dropna",
+     "label": "pandas function or method",
+     "score": 0.711
+    },
+    {
+     "text": "dropna",
+     "label": "pandas function or method",
+     "score": 0.772
+    },
+    {
+     "text": "margins",
+     "label": "pandas function or method",
+     "score": 0.562
+    },
+    {
+     "text": "dropna",
+     "label": "pandas function or method",
+     "score": 0.812
+    },
+    {
+     "text": "margins",
+     "label": "pandas function or method",
+     "score": 0.552
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.83,
+     "enhancement": 0.037,
+     "usage_question": 0.059,
+     "docs": 0.045,
+     "performance": 0.03
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.456,
+     "needs_file": 0.265,
+     "needs_network": 0.068,
+     "platform_specific": 0.101,
+     "needs_gui": 0.11
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.282
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/frame/methods/test_dropna.py",
+    "name": "test_dropna_categorical_interval_index",
+    "score": 0.656,
+    "source": "def test_dropna_categorical_interval_index(self):\n        # GH 25087\n        ii = pd.IntervalIndex.from_breaks([0, 2.78, 3.14, 6.28])\n        ci = pd.CategoricalIndex(ii)\n        df = DataFrame({\"A\": list(\"abc\")}, index=ci)\n\n        expected = df\n        result = df.dropna()\n        tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/frame/methods/test_dropna.py",
+    "name": "test_dropna_ignore_index",
+    "score": 0.446,
+    "source": "def test_dropna_ignore_index(self, val):\n        # GH#31725\n        df = DataFrame({\"a\": [1, 2, val]}, index=[3, 2, 1])\n        result = df.dropna(ignore_index=True)\n        expected = DataFrame({\"a\": [1, 2, val]})\n        tm.assert_frame_equal(result, expected)\n\n        df.dropna(ignore_index=True, inplace=True)\n        tm.assert_frame_equal(df, expected)"
+   },
+   {
+    "file": "pandas/tests/frame/methods/test_dropna.py",
+    "name": "test_no_nans_in_frame",
+    "score": 0.325,
+    "source": "def test_no_nans_in_frame(self, axis):\n        # GH#41965\n        df = DataFrame([[1, 2], [3, 4]], columns=pd.RangeIndex(0, 2))\n        expected = df.copy()\n        result = df.dropna(axis=axis)\n        tm.assert_frame_equal(result, expected, check_index_type=True)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 14542,
+  "tokens_out": 1846,
+  "model": "claude-sonnet-5-5",
+  "seconds": 40.7
+ },
+ "checks": {
+  "reported": {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.2.3, pivot_table with dropna=False and observed=True returns 336 rows, the full cartesian product of the index levels (including NaN), for 7 input rows. The test asserts the result has no more rows than the input and fails with 336 <= 7. The report text is truncated, so the reporter's exact expectation is inferred. I took it to be that dropna=False should keep all-NaN columns without adding impossible index combinations. The docs for dropna are vague, so a maintainer may see this as known behaviour of dropna=False.",
+ "reply_draft": "Thanks for the report. I can reproduce this on 2.2.3. With dropna=False and observed=True, a 7-row frame gives 336 rows, which is the cartesian product of the index levels. A minimal test of that is attached. Your report was cut off, so please confirm that the expected result is only the observed index combinations, with all-NaN columns kept. Maintainers should also decide whether this counts as a bug or as the intended meaning of dropna=False.",
+ "test_code": "import pandas as pd\n\ndef test_pivot_dropna_false_no_cartesian():\n    data = {\n        'a1': ['A', 'B', 'A', None, 'D', 'B', 'A'],\n        'a2': ['G', 'F', 'J', 'J', 'J', 'F', 'G'],\n        'a3': ['6602', '7059', '9805', '3080', '8625', '5741', '9685'],\n        'a4': ['X', None, 'Y', None, 'Z', 'X', 'Y'],\n        'b': ['1', '2', '3', '4', '5', '6', '7'],\n        'c1': [0, 2, 5, 9, 8, 3, 7],\n    }\n    df = pd.DataFrame(data)\n    res = pd.pivot_table(df, index=['a1', 'a2', 'a3', 'a4'], columns=['b'], values=['c1'],\n                         aggfunc={'c1': 'max'}, dropna=False, margins=False, observed=True)\n    assert len(res) <= len(df)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "a63d05eab29239f8"
+  }
+ ],
+ "seconds": 59.3,
+ "sie_calls": {
+  "calls": 14,
+  "seconds": 6.7,
+  "by_task": {
+   "extract": 10,
+   "decide": 2,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 80,
+  "usd": 0.0008
+ }
+}

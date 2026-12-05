@@ -1,0 +1,232 @@
+{
+ "issue": 61464,
+ "url": "https://github.com/pandas-dev/pandas/issues/61464",
+ "title": "BUG: Decimal and float-to-int conversion issues with pyarrow \u226518.0.0 in parquet and Arrow dtype tests",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61464-B-4e5fd7",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "pandas 2.2.3",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "Issue 1\nimport pyarrow as pa\narray = pa.array([1.5, 2.5], type=pa.float64())\narray.to_pandas(types_mapper={pa.float64(): pa.int64()}.get)\n\nArrowInvalid: Float value 1.5 was truncated converting to int64\n\n\nIssue 2 \nimport pandas as pd\nimport pyarrow as pa\nfrom decimal import Decimal\n\ndf = pd.DataFrame({\"a\": [Decimal(\"123.00\")]}, dtype=\"string[pyarrow]\")\ndf.to_parquet(\"decimal.pq\", schema=pa.schema([(\"a\", pa.decimal128(5))]))\nresult = pd.read_parquet(\"decimal.pq\")\nexpected = pd.DataFrame({\"a\": [\"123\"]}, dtype=\"string[python]\")\n\npd.testing.assert_frame_equal(result, expected)\n\nAssertionError: Attributes of DataFrame.iloc[:, 0] (column name=\"a\") are different\nAttribute \"dtype\" are different\n[left]:  object\n[right]: string[python]"
+   ],
+   "expected": {
+    "value": "Float to int casting",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": {
+    "value": "AssertionError",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "error_message": {
+    "value": "Attributes of DataFrame.iloc[:, 0] (column name=\"a\") are different",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "api_names": [
+    "DataFrame",
+    "read_parquet",
+    "test_from_arrow_respecting_given_dtype_unsafe",
+    "test_roundtrip_decimal",
+    "to_parquet"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1799,
+     "items": 2,
+     "items_ok": 2,
+     "whole_text_error": "ServerError: The model ran, but the response could not be returned because of an internal error. You can retry the request."
+    },
+    "labels": {
+     "chars": 1799,
+     "items": 2,
+     "items_ok": 2,
+     "whole_text_error": "ServerError: The model ran, but the response could not be returned because of an internal error. You can retry the request."
+    }
+   },
+   "chars_total": 1801,
+   "usage": {
+    "input_tokens": 1086,
+    "credits_charged": 22
+   },
+   "entities": [
+    {
+     "text": "ArrowInvalid",
+     "label": "exception name",
+     "score": 0.919
+    },
+    {
+     "text": "DataFrame",
+     "label": "pandas function or method",
+     "score": 0.574
+    },
+    {
+     "text": "AssertionError",
+     "label": "exception name",
+     "score": 0.92
+    },
+    {
+     "text": "DataFrame",
+     "label": "pandas function or method",
+     "score": 0.529
+    },
+    {
+     "text": "test_from_arrow_respecting_given_dtype_unsafe",
+     "label": "pandas function or method",
+     "score": 0.715
+    },
+    {
+     "text": "test_roundtrip_decimal",
+     "label": "pandas function or method",
+     "score": 0.824
+    },
+    {
+     "text": "test_from_arrow_respecting_given_dtype_unsafe",
+     "label": "pandas function or method",
+     "score": 0.733
+    },
+    {
+     "text": "test_roundtrip_decimal",
+     "label": "pandas function or method",
+     "score": 0.831
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.819,
+     "enhancement": 0.038,
+     "usage_question": 0.057,
+     "docs": 0.051,
+     "performance": 0.035
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.454,
+     "needs_file": 0.262,
+     "needs_network": 0.065,
+     "platform_specific": 0.107,
+     "needs_gui": 0.112
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.304
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/io/test_parquet.py",
+    "name": "test_roundtrip_decimal",
+    "score": 0.998,
+    "source": "def test_roundtrip_decimal(self, temp_file, pa):\n        # GH#54768\n        import pyarrow as pa\n\n        df = pd.DataFrame({\"a\": [Decimal(\"123.00\")]}, dtype=\"string[pyarrow]\")\n        df.to_parquet(temp_file, schema=pa.schema([(\"a\", pa.decimal128(5))]))\n        result = read_parquet(temp_file)\n        if pa_version_under19p0:\n            expected = pd.DataFrame({\"a\": [\"123\"]}, dtype=\"string\")\n        else:\n            expected = pd.DataFrame({\"a\": [Decimal(\"123.00\")]}, dtype=\"object\")\n        tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/io/test_fsspec.py",
+    "name": "test_arrowparquet_options",
+    "score": 0.992,
+    "source": "def test_arrowparquet_options(fsspectest):\n    \"\"\"Regression test for writing to a not-yet-existent GCS Parquet file.\"\"\"\n    pytest.importorskip(\"pyarrow\")\n    df = DataFrame({\"a\": [0]})\n    df.to_parquet(\n        \"testmem://test/test.csv\",\n        engine=\"pyarrow\",\n        compression=None,\n        storage_options={\"test\": \"parquet_write\"},\n    )\n    assert fsspectest.test[0] == \"parquet_write\"\n    read_parquet(\n        \"testmem://test/test.csv\",\n        engine=\"pyarrow\",\n        storage_options={\"test\": \"parquet_read\"},\n    )\n    assert fsspectest.test[0] == \"parquet_read\""
+   },
+   {
+    "file": "pandas/tests/extension/test_arrow.py",
+    "name": "test_from_arrow_respecting_given_dtype_unsafe",
+    "score": 0.991,
+    "source": "def test_from_arrow_respecting_given_dtype_unsafe():\n    array = pa.array([1.5, 2.5], type=pa.float64())\n    with tm.external_error_raised(pa.ArrowInvalid):\n        array.to_pandas(types_mapper={pa.float64(): ArrowDtype(pa.int64())}.get)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 20291,
+  "tokens_out": 1842,
+  "model": "claude-sonnet-5-5",
+  "seconds": 45.5
+ },
+ "checks": {
+  "reported": {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "inferred",
+ "reported_version": "2.2.3",
+ "verdict": "reproduced",
+ "explanation": "Issue 2 reproduces on pandas 2.2.3 with the installed pyarrow. read_parquet returns an object column (Decimal values) instead of string[python]. The same AssertionError as in the report is raised. Issue 1 as written does not reproduce: the snippet's types_mapper returns a pyarrow type, not a pandas dtype, so it fails with a TypeError (\"Cannot interpret 'DataType(int64)' as a data type\") instead of ArrowInvalid. The real test (test_from_arrow_respecting_given_dtype_unsafe) was not exercised. The existing pandas test already branches on pyarrow version (pa_version_under19p0), so this is a pyarrow behaviour change that the test expectations did not follow, not a pandas logic bug.",
+ "reply_draft": "Thanks for the report. We reproduced the decimal roundtrip problem (issue 2) on pandas 2.2.3 with a recent pyarrow. read_parquet returns an object column of Decimal values instead of string[python]. The float-to-int snippet (issue 1) doesn't run as written, because types_mapper has to return pandas dtypes (e.g. pd.ArrowDtype) and not pyarrow types. If you can share a corrected snippet, or the exact pyarrow version, we can look at it further. This looks like a pyarrow behaviour change, so the test expectations may need to be version-gated.",
+ "test_code": "import pandas as pd\nimport pyarrow as pa\nfrom decimal import Decimal\n\n\ndef test_roundtrip_decimal(tmp_path):\n    path = str(tmp_path / \"decimal.pq\")\n    df = pd.DataFrame({\"a\": [Decimal(\"123.00\")]}, dtype=\"string[pyarrow]\")\n    df.to_parquet(path, schema=pa.schema([(\"a\", pa.decimal128(5))]))\n    result = pd.read_parquet(path)\n    expected = pd.DataFrame({\"a\": [\"123\"]}, dtype=\"string[python]\")\n    pd.testing.assert_frame_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "TypeError",
+   "code_sha256": "c9c8f9a514c02fe9"
+  },
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "44c5c6fa9f8ea3b4"
+  }
+ ],
+ "seconds": 73.1,
+ "sie_calls": {
+  "calls": 11,
+  "seconds": 6.3,
+  "by_task": {
+   "extract": 6,
+   "decide": 3,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 2,
+  "credits": 73,
+  "usd": 0.00073
+ }
+}

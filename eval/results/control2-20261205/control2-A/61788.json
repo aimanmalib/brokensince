@@ -1,0 +1,32 @@
+{
+ "issue": 61788,
+ "url": "https://github.com/pandas-dev/pandas/issues/61788",
+ "title": "BUG: read_excel() converts the string \"None\" in an Excel file to \"NaN\"",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61788-A-d4b926",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 2,
+  "subtype": "success",
+  "tokens_in": 7937,
+  "tokens_out": 1036,
+  "model": "claude-sonnet-5-5",
+  "seconds": 12.4
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "2.3.0",
+ "verdict": "not_a_bug",
+ "explanation": "The string \"None\" is part of pandas' default NA values (added in 2.0 and listed in the na_values docs for read_csv and read_excel). read_excel therefore parses it as NaN by design. The raw readers (openpyxl and calamine) return the string because they don't apply pandas' NA handling. Passing keep_default_na=False, or na_values with a custom list, preserves \"None\". I did not run the test in the sandbox, and I did not reproduce the reporter's xlsx file, which isn't available.",
+ "reply_draft": "Thanks for the report. This is documented behaviour: since pandas 2.0, \"None\" is one of the default NA values used by read_csv and read_excel (see the na_values docs). To keep it as a string, use pd.read_excel(path, keep_default_na=False), or set na_values to a custom list that leaves out \"None\". Because this is intended, I'm treating it as not a bug.",
+ "test_code": "import io\nimport pandas as pd\n\ndef test_none_string_default_na():\n    # documented: \"None\" is in the default na_values list (since pandas 2.0)\n    df = pd.read_csv(io.StringIO(\"Header\\nAlone\\nNone\\n\"))\n    assert df[\"Header\"].isna().tolist() == [False, True]\n    df = pd.read_csv(io.StringIO(\"Header\\nAlone\\nNone\\n\"), keep_default_na=False)\n    assert df[\"Header\"].tolist() == [\"Alone\", \"None\"]\n",
+ "duplicate_of": null,
+ "agent_test_runs": [],
+ "seconds": 12.5,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

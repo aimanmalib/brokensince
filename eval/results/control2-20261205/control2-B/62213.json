@@ -1,0 +1,265 @@
+{
+ "issue": 62213,
+ "url": "https://github.com/pandas-dev/pandas/issues/62213",
+ "title": "BUG: Using unstacking with `sort=False` after grouping with `sort=False` incorrectly shuffles data",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/62213-B-52e45c",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.3.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.11.11",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.3.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Darwin",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\nmulti_index = pd.MultiIndex.from_tuples([\n    (\"A\", \"1\"),\n    (\"A\", \"2\"),\n    (\"B\", \"1\"),\n    (\"B\", \"2\"),\n    (\"C\", \"1\"),\n    (\"C\", \"2\"),\n    (\"A\", \"3\"),\n    (\"B\", \"3\"),\n    (\"C\", \"3\"),\n], names=['level_1', 'level_2'])\n\nvalues = [f\"{l1} {l2}\" for l1, l2 in multi_index]\nseries = pd.Series(values, index=multi_index, name='Example')\n\nseries.groupby(['level_1', 'level_2'], sort=False).sum().unstack('level_2', sort=False)"
+   ],
+   "expected": null,
+   "actual": {
+    "value": "incorrectly shuffles data",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "error_type": null,
+   "error_message": {
+    "value": "sort=False",
+    "source": "sie",
+    "confidence": 0.691
+   },
+   "api_names": [
+    "groupby",
+    "unstack"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1533,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    },
+    "labels": {
+     "chars": 1533,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    }
+   },
+   "chars_total": 1537,
+   "usage": {
+    "input_tokens": 1194,
+    "credits_charged": 24
+   },
+   "entities": [
+    {
+     "text": "series.groupby",
+     "label": "pandas function or method",
+     "score": 0.562
+    },
+    {
+     "text": "series.groupby",
+     "label": "pandas function or method",
+     "score": 0.613
+    },
+    {
+     "text": "series.groupby",
+     "label": "pandas function or method",
+     "score": 0.586
+    },
+    {
+     "text": "groupby",
+     "label": "pandas function or method",
+     "score": 0.977
+    },
+    {
+     "text": "unstack",
+     "label": "pandas function or method",
+     "score": 0.984
+    },
+    {
+     "text": "sort=False",
+     "label": "exception name",
+     "score": 0.691
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.843,
+     "enhancement": 0.031,
+     "usage_question": 0.052,
+     "docs": 0.044,
+     "performance": 0.029
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.457,
+     "needs_file": 0.252,
+     "needs_network": 0.069,
+     "platform_specific": 0.105,
+     "needs_gui": 0.117
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.333
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 61943,
+    "title": "BUG: series.groupby(level=0) and series.groupby(pd.Grouper(level=0)) produce different orders",
+    "state": "open",
+    "cosine": 0.645,
+    "rerank": 0.97
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 61943,
+    "title": "BUG: series.groupby(level=0) and series.groupby(pd.Grouper(level=0)) produce different orders",
+    "state": "open",
+    "cosine": 0.645,
+    "rerank": 0.97
+   },
+   {
+    "number": 62059,
+    "title": "BUG: Inconsistent behavior of `MultiIndex.union` depending on duplicates and names",
+    "state": "closed",
+    "cosine": 0.7,
+    "rerank": 0.134
+   },
+   {
+    "number": 61823,
+    "title": "BUG: drop doesn't recognise MultiIndexes",
+    "state": "closed",
+    "cosine": 0.642,
+    "rerank": 0.068
+   },
+   {
+    "number": 61980,
+    "title": "BUG: Boolean Column Indexing Issue in Pandas",
+    "state": "open",
+    "cosine": 0.633,
+    "rerank": 0.018
+   },
+   {
+    "number": 62169,
+    "title": "BUG: Index.get_level_values() does not handle boolean, pd.NA, np.nan, or pd.NaT `level` correctly",
+    "state": "closed",
+    "cosine": 0.64,
+    "rerank": 0.01
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/frame/test_stack_unstack.py",
+    "name": "test_unstack_sort_false_nan",
+    "score": 0.999,
+    "source": "def test_unstack_sort_false_nan(levels2, expected_columns):\n    # GH#61221\n    levels1 = [\"b\", \"a\"]\n    index = MultiIndex.from_product([levels1, levels2], names=[\"level1\", \"level2\"])\n    df = DataFrame({\"value\": [0, 1, 2, 3, 4, 5, 6, 7]}, index=index)\n    result = df.unstack(level=\"level2\", sort=False)\n    expected_data = [[0, 4], [1, 5], [2, 6], [3, 7]]\n    expected = DataFrame(\n        dict(zip(expected_columns, expected_data)),\n        index=Index([\"b\", \"a\"], name=\"level1\"),\n        columns=MultiIndex.from_tuples(expected_columns, names=[None, \"level2\"]),\n    )\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/groupby/methods/test_size.py",
+    "name": "test_size_sort",
+    "score": 0.971,
+    "source": "def test_size_sort(sort, by):\n    df = DataFrame(np.random.default_rng(2).choice(20, (1000, 3)), columns=list(\"ABC\"))\n    left = df.groupby(by=by, sort=sort).size()\n    right = df.groupby(by=by, sort=sort)[\"C\"].apply(lambda a: a.shape[0])\n    tm.assert_series_equal(left, right, check_names=False)"
+   },
+   {
+    "file": "pandas/tests/groupby/methods/test_value_counts.py",
+    "name": "test_compound",
+    "score": 0.968,
+    "source": "def test_compound(\n    education_df,\n    normalize,\n    sort,\n    ascending,\n    expected_rows,\n    expected_count,\n    expected_group_size,\n    any_string_dtype,\n    using_infer_string,\n):\n    dtype = any_string_dtype\n    education_df = education_df.astype(dtype)\n    education_df.columns = education_df.columns.astype(dtype)\n    # Multiple groupby keys and as_index=False\n    gp = education_df.groupby([\"country\", \"gender\"], as_index=False, sort=False)\n    result = gp[\"education\"].value_counts(\n        normalize=normalize, sort=sort, ascending=ascending\n    )\n    expected = DataFrame()\n    for column in [\"country\", \"gender\", \"education\"]:\n        expected[column] = [education_df[column][row] for row in expected_rows]\n        expected = expected.astype(dtype)\n        expected.columns = expected.columns.astype(dtype)\n    if normalize:\n        expected[\"proportion\"] = expected_count\n        expected[\"proportion\"] /= expected_group_size\n        if dtype == \"string[pyarrow]\":\n            # TODO(nullable) also string[python] should return nullable dtypes\n            expected[\"proportion\"] = expected[\"proportion\"].convert_dtypes()\n    else:\n        expected[\"count\"] = expected_count\n        if dtype == \"string[pyarrow]\":\n            expected[\"count\"] = expected[\"count\"].convert_dtypes()\n    if using_infer_string and dtype == object:\n        expected = expected.astype(\n            {\"country\": \"str\", \"gender\": \"str\", \"education\": \"str\"}\n        )\n\n    tm.assert_frame_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13909,
+  "tokens_out": 1574,
+  "model": "claude-sonnet-5-5",
+  "seconds": 61.1
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.2": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.3.2",
+ "verdict": "reproduced",
+ "explanation": "Reproduced on pandas 2.3.2. With groupby(sort=False).sum().unstack(sort=False), values land in the wrong cells. Column \"1\" is [A 1, B 2, A 3] instead of [A 1, B 1, C 1]. The test fails with an AssertionError. #61943 is about a different symptom (groupby order with level=0), so this is not marked as a duplicate.",
+ "reply_draft": "Thanks for the clear report. I reproduced this on pandas 2.3.2. When both groupby(sort=False) and unstack(sort=False) are used on this non-lexicographically ordered MultiIndex, the values end up in the wrong rows and columns. I've attached a minimal failing test. Further investigation of the unstack sort=False code path is needed.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_unstack_sort_false_after_groupby_sort_false():\n    mi = pd.MultiIndex.from_tuples(\n        [(\"A\", \"1\"), (\"A\", \"2\"), (\"B\", \"1\"), (\"B\", \"2\"), (\"C\", \"1\"),\n         (\"C\", \"2\"), (\"A\", \"3\"), (\"B\", \"3\"), (\"C\", \"3\")],\n        names=[\"level_1\", \"level_2\"],\n    )\n    values = [f\"{a} {b}\" for a, b in mi]\n    s = pd.Series(values, index=mi, name=\"Example\")\n    result = s.groupby([\"level_1\", \"level_2\"], sort=False).sum().unstack(\"level_2\", sort=False)\n    expected = pd.DataFrame(\n        [[\"A 1\", \"A 2\", \"A 3\"], [\"B 1\", \"B 2\", \"B 3\"], [\"C 1\", \"C 2\", \"C 3\"]],\n        index=pd.Index([\"A\", \"B\", \"C\"], name=\"level_1\"),\n        columns=pd.Index([\"1\", \"2\", \"3\"], name=\"level_2\"),\n    )\n    expected.columns.name = \"level_2\"\n    tm.assert_frame_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "89c14abb20318317"
+  }
+ ],
+ "seconds": 99.0,
+ "sie_calls": {
+  "calls": 13,
+  "seconds": 6.9,
+  "by_task": {
+   "extract": 8,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 105,
+  "usd": 0.00105
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "issue": 61365,
+ "url": "https://github.com/pandas-dev/pandas/issues/61365",
+ "title": "BUG: Constructing series with Timedelta object results in datetime series",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61365-A-943195",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11158,
+  "tokens_out": 931,
+  "model": "claude-sonnet-5-5",
+  "seconds": 20.9
+ },
+ "checks": {
+  "reported": {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.2.3, pd.Series([pd.Timedelta(\"NaT\")]) has dtype datetime64[ns] instead of a timedelta64 dtype. The test fails with an AssertionError showing dtype('<M8[ns]'). It also emits a NumPy DeprecationWarning about the generic timedelta unit.",
+ "reply_draft": "Thanks for the report! I reproduced this on pandas 2.2.3. pd.Series([pd.Timedelta(\"NaT\")]) infers datetime64[ns] instead of a timedelta64 dtype. Timedelta(\"NaT\") is NaT, so dtype inference appears to lose the timedelta type. A fix would need to preserve the timedelta type there. Contributions are welcome.",
+ "test_code": "import pandas as pd\n\ndef test_nat_timedelta_series():\n    s = pd.Series([pd.Timedelta(\"NaT\")])\n    assert s.dtype.kind == \"m\", s.dtype\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "bbd1f43062e584f6"
+  }
+ ],
+ "seconds": 31.1,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

@@ -77,7 +77,7 @@ def test_site_video_is_the_committed_video():
 
 
 def test_hero_numbers_come_from_the_result_files():
-    """The three hero figures equal the committed summary and duplicate results; both languages show the same numbers."""
+    """The hero figures equal the committed summary and duplicate results; both languages show the same numbers."""
     stamp = report.latest_stamp()
     m = json.loads((stamp / "summary.json").read_text())
     dup = json.loads(sorted((config.ROOT / "eval" / "results").glob("duplicates-*/results.json"))[-1].read_text())
@@ -85,6 +85,8 @@ def test_hero_numbers_come_from_the_result_files():
     want = [(m["control-B"]["M4"]["correct"], m["control-A"]["M4"]["correct"]),
             (wide["sie-score"]["hits@1"], wide["bm25"]["hits@1"]),
             (m["set-B"]["M1"]["proven"], m["set-A"]["M1"]["proven"])]
+    if pooled := report.pooled_control():   # JB9: both control sets paired, from eval/results/control2-*/paired.json
+        want.insert(1, (pooled["B_correct"], pooled["A_correct"]))
     for page in (SITE / "index.html", SITE / "ms" / "index.html"):
         figs = re.findall(r'<b class="fig">(\d+) \w+ (\d+)</b>', page.read_text())
         assert [tuple(map(int, f)) for f in figs] == want, page
@@ -111,3 +113,17 @@ def test_links_name_a_file_not_a_folder():
     bare = [f"{p.relative_to(SITE)} -> {r}" for p in PAGES for r in parse(p).refs
             if not urlsplit(r).scheme and not r.startswith("#") and (r.endswith("/") or r in ("", ".", ".."))]
     assert bare == []
+
+
+def test_pooled_hero_needs_every_issue_of_both_sets(tmp_path, monkeypatch):
+    """A partial control2 run must not reach the hero: n must equal the frozen sizes of both sets."""
+    res = tmp_path / "eval" / "results" / "control2-x"
+    res.mkdir(parents=True)
+    (tmp_path / "eval" / "FROZEN.json").write_text(json.dumps({"control": {"n": 20}, "control2": {"n": 40}}))
+    p = {"sets": [{"set": "control", "n": 20}, {"set": "control2", "n": 39}], "n": 59, "A_correct": 1, "B_correct": 2, "p": 1.0}
+    (res / "paired.json").write_text(json.dumps(p))
+    monkeypatch.setattr(config, "ROOT", tmp_path)
+    assert report.pooled_control() is None
+    p["sets"][1]["n"], p["n"] = 40, 60
+    (res / "paired.json").write_text(json.dumps(p))
+    assert report.pooled_control()["n"] == 60

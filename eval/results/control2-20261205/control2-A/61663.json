@@ -1,0 +1,57 @@
+{
+ "issue": 61663,
+ "url": "https://github.com/pandas-dev/pandas/issues/61663",
+ "title": "BUG: Incorrect guess_datetime_format response",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61663-A-6fb12b",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11956,
+  "tokens_out": 860,
+  "model": "claude-sonnet-5-5",
+  "seconds": 20.4
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.0": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.3.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.3.0, guess_datetime_format('2025-06-15T20:25:00.000000Z') returns None instead of '%Y-%m-%dT%H:%M:%S.%f%z'. The test fails with an AssertionError that matches the report.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 2.3.0: guess_datetime_format('2025-06-15T20:25:00.000000Z') returns None instead of '%Y-%m-%dT%H:%M:%S.%f%z'. A minimal failing test is attached. The cause is probably that \"20:25\" is also read as a year/day token during format guessing, but I haven't confirmed that.",
+ "test_code": "import pandas as pd\n\ndef test_guess():\n    assert pd.tseries.api.guess_datetime_format('2025-06-15T20:25:00.000000Z') == '%Y-%m-%dT%H:%M:%S.%f%z'\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "0c1f94e878a0b9a2"
+  }
+ ],
+ "seconds": 35.7,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

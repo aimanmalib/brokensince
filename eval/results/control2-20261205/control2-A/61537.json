@@ -1,0 +1,32 @@
+{
+ "issue": 61537,
+ "url": "https://github.com/pandas-dev/pandas/issues/61537",
+ "title": "BUG: use of iloc with heterogeneous DataFrame sometimes performs undocumented conversions",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61537-A-a983d0",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 2,
+  "subtype": "success",
+  "tokens_in": 8731,
+  "tokens_out": 1025,
+  "model": "claude-sonnet-5-5",
+  "seconds": 15.5
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "not_a_bug",
+ "explanation": "Selecting a row with .iloc returns a Series, which has a single dtype. For int64 and float64 columns, the common dtype is float64. For columns with bool or str, the common dtype is object. This is the standard, long-standing behaviour. The same upcasting happens in #5256 and is a design property of a Series, not a regression. The reporter's real request is for a docs change or a design change, and neither is a reproducible failure. I did not run the test in the sandbox. The test above only documents the current behaviour.",
+ "reply_draft": "Thanks for the report. A row taken with .iloc[0] is a Series, and a Series has only one dtype. pandas therefore finds a common dtype for the row. Int and float columns give float64. Adding bool or string columns gives object. This is expected behaviour and not a regression. To keep each column's dtype, select a one-row frame with df.iloc[[0]], or use df.iloc[0].to_dict() or df.itertuples(). Better documentation of this is a fair request. A docs PR that adds a note to the .iloc docstring would be welcome. I suggest we keep this issue for the docs change or close it.",
+ "test_code": "import pandas as pd\n\ndef test_iloc_row_upcast():\n    df = pd.DataFrame({\"Age\": [25, 41, 30], \"Result\": [1.2, 0.5, 0.3]})\n    # Row selection yields a single Series, which has one dtype; int+float -> float64\n    assert df.iloc[0].dtype == \"float64\"\n",
+ "duplicate_of": null,
+ "agent_test_runs": [],
+ "seconds": 15.9,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

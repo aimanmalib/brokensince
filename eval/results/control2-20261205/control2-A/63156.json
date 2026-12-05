@@ -1,0 +1,57 @@
+{
+ "issue": 63156,
+ "url": "https://github.com/pandas-dev/pandas/issues/63156",
+ "title": "BUG: groupby median() doesn't exclude NaT for datetime64 columns",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/63156-A-58869c",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12673,
+  "tokens_out": 1121,
+  "model": "claude-sonnet-5-5",
+  "seconds": 21.5
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.3": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.3.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.3.3, groupby median on a datetime64 column containing NaT returns a garbage value instead of excluding NaT. The expected result is 2025-11-18 10:30:00. The test fails with an AssertionError, which matches the report.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 2.3.3. DataFrameGroupBy.median on a datetime64 column treats NaT as a valid value, so it returns a garbage timestamp. It should skip NaT, as Series.median and groupby mean do. I've attached a minimal failing test.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_groupby_median_datetime_nat():\n    df = pd.DataFrame(\n        {\n            \"group\": [1, 1, 1, 1],\n            \"time\": pd.to_datetime(\n                [\"2025-11-18 10:00:00\", \"2025-11-18 11:00:00\", \"NaT\", \"NaT\"]\n            ),\n        }\n    )\n    result = df.groupby(\"group\").median()\n    expected = pd.DataFrame(\n        {\"time\": pd.to_datetime([\"2025-11-18 10:30:00\"])},\n        index=pd.Index([1], name=\"group\"),\n    )\n    tm.assert_frame_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "cc175f1916031be9"
+  }
+ ],
+ "seconds": 38.4,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

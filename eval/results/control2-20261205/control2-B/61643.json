@@ -1,0 +1,160 @@
+{
+ "issue": 61643,
+ "url": "https://github.com/pandas-dev/pandas/issues/61643",
+ "title": "BUG: replace value failed",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61643-B-d2f23d",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.2.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.7.final.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "1.26.4",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "16.1.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Darwin",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import numpy as np\nimport pandas as pd\n\nstart_time = '2025-06-06'\nend_time = '2025-06-09'\n\nsig1 = pd.read_parquet('data1.par')\nsig1 = sig1[(sig1.tradeDate >= start_time) & (sig1.tradeDate <= end_time)]\nsig1 = sig1.pivot(index='tradeDate', columns='ticker', values='signal_value').fillna(0)\n\nsig2 = pd.read_parquet('data2.par')\nsig2 = sig2[(sig2.tradeDate >= start_time) & (sig2.tradeDate <= end_time)]\nsig2 = sig2.pivot(index='tradeDate', columns='ticker', values='signal_value').fillna(0)\n\nsig = sig1 + sig2\n\nfilt = pd.read_feather('filter.fea').set_index('tradeDate')\nfilt.index = pd.to_datetime(filt.index)\nfilt = filt.reindex(sig.index, columns=sig.columns)\n\n# method 1: make a copy then filter\ns1 = sig.copy()\ns1.values[:] = np.where(filt == 1, s1, np.nan)\nprint(s1.count(axis=1))\n\n# method 2: directly filter\nsig.values[:] = np.where(filt == 1, sig, np.nan)\nprint(sig.count(axis=1))"
+   ],
+   "expected": {
+    "value": "Both methods should work",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": null,
+   "error_message": {
+    "value": "replace value failed",
+    "source": "sie",
+    "confidence": 0.628
+   },
+   "api_names": [
+    "read_feather",
+    "read_parquet",
+    "to_datetime"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1213,
+     "items": 1
+    },
+    "labels": {
+     "chars": 1213,
+     "items": 1
+    }
+   },
+   "chars_total": 1213,
+   "usage": {
+    "input_tokens": 938,
+    "credits_charged": 18
+   },
+   "entities": [
+    {
+     "text": "replace value",
+     "label": "exception name",
+     "score": 0.628
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.859,
+     "enhancement": 0.029,
+     "usage_question": 0.056,
+     "docs": 0.034,
+     "performance": 0.022
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.487,
+     "needs_file": 0.277,
+     "needs_network": 0.059,
+     "platform_specific": 0.086,
+     "needs_gui": 0.091
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.293
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/tools/test_to_datetime.py",
+    "name": "test_day_not_in_month_raise_value",
+    "score": 0.004,
+    "source": "def test_day_not_in_month_raise_value(self, cache, arg, format, msg):\n        # https://github.com/pandas-dev/pandas/issues/50462\n        with pytest.raises(ValueError, match=msg):\n            to_datetime(arg, errors=\"raise\", format=format, cache=cache)"
+   },
+   {
+    "file": "pandas/tests/tools/test_to_datetime.py",
+    "name": "test_invalid_iso_week_53",
+    "score": 0.002,
+    "source": "def test_invalid_iso_week_53(self, msg, s, _format):\n        # See GH#60885\n        with pytest.raises(ValueError, match=msg):\n            to_datetime(s, format=_format)"
+   },
+   {
+    "file": "pandas/tests/tools/test_to_datetime.py",
+    "name": "test_dataframe_extra_keys_raises",
+    "score": 0.002,
+    "source": "def test_dataframe_extra_keys_raises(self, df, cache):\n        # extra columns\n        msg = r\"extra keys have been passed to the datetime assemblage: \\[foo\\]\"\n        df2 = df.copy()\n        df2[\"foo\"] = 1\n        with pytest.raises(ValueError, match=msg):\n            to_datetime(df2, cache=cache)"
+   }
+  ]
+ },
+ "agent": null,
+ "checks": {},
+ "reported_how": "no_wheel:2.2.2",
+ "verdict": "needs_info",
+ "explanation": "no usable pandas release in the report",
+ "seconds": 7.7,
+ "sie_calls": {
+  "calls": 5,
+  "seconds": 2.6,
+  "by_task": {
+   "extract": 2,
+   "decide": 1,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 48,
+  "usd": 0.00048
+ }
+}

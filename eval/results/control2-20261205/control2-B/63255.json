@@ -1,0 +1,221 @@
+{
+ "issue": 63255,
+ "url": "https://github.com/pandas-dev/pandas/issues/63255",
+ "title": "BUG: `pd.Series.where` incorrectly casts `<NA>` to float `NaN`",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/63255-B-091f43",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.3.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.10.19",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "1.26.4",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "22.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\nprint(pd.__version__)\nt1 = pd.DataFrame(\n    {\n        'c0': ['aa'],\n        'c1': ['bb']\n    }\n)\n\nresult = t1.assign(c0_t1=lambda df: df['c0'].where(t1['c0'].isin(['c1']), other=pd.NA))\nprint(result)\nprint(result['c0_t1'].apply(type))"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "DataFrame"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 975,
+     "items": 1
+    },
+    "labels": {
+     "chars": 975,
+     "items": 1
+    }
+   },
+   "chars_total": 975,
+   "usage": {
+    "input_tokens": 824,
+    "credits_charged": 16
+   },
+   "entities": [
+    {
+     "text": "pd.Series.where",
+     "label": "exception name",
+     "score": 0.9
+    },
+    {
+     "text": "DataFrame",
+     "label": "pandas function or method",
+     "score": 0.583
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.775,
+     "enhancement": 0.03,
+     "usage_question": 0.063,
+     "docs": 0.106,
+     "performance": 0.026
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.462,
+     "needs_file": 0.252,
+     "needs_network": 0.073,
+     "platform_specific": 0.124,
+     "needs_gui": 0.09
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.36
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 61856,
+    "title": "BUG: Inconsistent .values NA/NaN",
+    "state": "open",
+    "cosine": 0.755,
+    "rerank": 0.991
+   },
+   {
+    "number": 62800,
+    "title": "BUG: dtype and NA mask not preserved when applying numpy ufuncs to an ArrowDtype Series",
+    "state": "closed",
+    "cosine": 0.703,
+    "rerank": 0.781
+   },
+   {
+    "number": 62052,
+    "title": "BUG: Pandas mean function fails on type pd.NA with axis=1 but not axis=0",
+    "state": "closed",
+    "cosine": 0.708,
+    "rerank": 0.658
+   },
+   {
+    "number": 62710,
+    "title": "BUG: Series with NA values are replaced with NaN when mapping over categorial data with a default providing dictionary",
+    "state": "closed",
+    "cosine": 0.722,
+    "rerank": 0.632
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 61856,
+    "title": "BUG: Inconsistent .values NA/NaN",
+    "state": "open",
+    "cosine": 0.755,
+    "rerank": 0.991
+   },
+   {
+    "number": 62800,
+    "title": "BUG: dtype and NA mask not preserved when applying numpy ufuncs to an ArrowDtype Series",
+    "state": "closed",
+    "cosine": 0.703,
+    "rerank": 0.781
+   },
+   {
+    "number": 62052,
+    "title": "BUG: Pandas mean function fails on type pd.NA with axis=1 but not axis=0",
+    "state": "closed",
+    "cosine": 0.708,
+    "rerank": 0.658
+   },
+   {
+    "number": 62710,
+    "title": "BUG: Series with NA values are replaced with NaN when mapping over categorial data with a default providing dictionary",
+    "state": "closed",
+    "cosine": 0.722,
+    "rerank": 0.632
+   },
+   {
+    "number": 63064,
+    "title": "API: Series[bool with missing] + bool consistency",
+    "state": "closed",
+    "cosine": 0.698,
+    "rerank": 0.471
+   }
+  ],
+  "similar_tests": []
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 10635,
+  "tokens_out": 1113,
+  "model": "claude-sonnet-5-5",
+  "seconds": 24.4
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "2.3.3",
+ "verdict": "cannot_reproduce",
+ "explanation": "On the reported release (2.3.3) the behaviour is already the expected one: the test asserting pd.NA is preserved passes. The report itself shows 2.3.3 giving <NA> and only the 3.0.0.dev build giving NaN. So the problem is a change in the development version (3.0, new default string dtype), not in 2.3.3. It would need to be tested on a 3.0 dev build, which is not available in the sandbox.",
+ "reply_draft": "Thanks for the report. We ran your example on pandas 2.3.3 and it returns <NA> as expected, which matches your output. The NaN result only appears on the 3.0.0.dev build, so this looks like a change in the development version, probably related to the new default string dtype. We couldn't reproduce it on 2.3.3. Could you confirm that the report is about main/3.0 only? If so, it may help to retitle the issue accordingly.",
+ "test_code": "import pandas as pd\n\ndef test_where_keeps_na():\n    t1 = pd.DataFrame({'c0': ['aa'], 'c1': ['bb']})\n    result = t1.assign(c0_t1=lambda df: df['c0'].where(t1['c0'].isin(['c1']), other=pd.NA))\n    assert result['c0_t1'].iloc[0] is pd.NA\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.3",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "04bef59f8cd9cca8"
+  }
+ ],
+ "seconds": 27.1,
+ "sie_calls": {
+  "calls": 6,
+  "seconds": 3.4,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 56,
+  "usd": 0.00056
+ }
+}

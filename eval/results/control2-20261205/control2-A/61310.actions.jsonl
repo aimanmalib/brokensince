@@ -1,0 +1,6 @@
+{"ts": 1796469052.36, "tool": "run_test", "args_sha256": "ce50c05685d92b35", "allowed": true, "reason": "gagal_lain", "seconds": 6.81, "version": "2.2.3", "status": "gagal", "exc_type": "AttributeError"}
+{"ts": 1796469062.206, "tool": "run_test", "args_sha256": "d0ac0eda593b5b32", "allowed": true, "reason": "gagal_lain", "seconds": 6.76, "version": "2.2.3", "status": "gagal", "exc_type": "AttributeError"}
+{"ts": 1796469072.385, "tool": "run_test", "args_sha256": "a16031a25ab2348f", "allowed": true, "reason": "lulus", "seconds": 6.42, "version": "3.0.0", "status": "lulus", "exc_type": null}
+{"ts": 1796469078.392, "tool": "run_test", "args_sha256": "2ad9348ba7107ec0", "allowed": true, "reason": "lulus", "seconds": 5.93, "version": "3.1.2", "status": "lulus", "exc_type": null}
+{"ts": 1796469087.442, "tool": "run_test", "args_sha256": "127b7d3250b51cd8", "allowed": true, "reason": "gagal_lain", "seconds": 5.29, "version": "2.2.3", "status": "gagal", "exc_type": "AttributeError"}
+{"ts": 1796469093.549, "tool": "write_report", "args_sha256": "1bb44b6e699d483e", "allowed": true, "reason": "not_a_bug", "seconds": 0}

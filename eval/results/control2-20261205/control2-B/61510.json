@@ -1,0 +1,166 @@
+{
+ "issue": 61510,
+ "url": "https://github.com/pandas-dev/pandas/issues/61510",
+ "title": "BUG: VSCode go to definition doesn't work with pandas.api.extensions.register_dataframe_accessor",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61510-B-7ec2b7",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.2.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.11.6.final.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.0.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Darwin",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\n@pd.api.extensions.register_dataframe_accessor(\"demo\")\nclass DemoAccessor:\n    def __init__(self, pandas_obj):\n        self._obj = pandas_obj\n\n    def say_hello(self):\n        print(\"Hello from accessor!\")",
+    "import pandas as pd\nimport sys\nimport importlib\n\n# Ensure the path to the module is in sys.path\nsys.path.append(\"my_utils\")  # Adjust this path as needed\n\nimport my_accessor\nimportlib.reload(my_accessor)\n\n# Create DataFrame and use accessor\ndf = pd.DataFrame({\"A\": [1, 2, 3]})\ndf.demo.say_hello()  # This runs fine, but \"jump to definition\" doesn't work"
+   ],
+   "expected": {
+    "value": "jump to the definition",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": null,
+   "error_message": {
+    "value": "VSCode go to definition doesn't work",
+    "source": "sie",
+    "confidence": 0.926
+   },
+   "api_names": [
+    "DataFrame",
+    "register_dataframe_accessor"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1407,
+     "items": 1
+    },
+    "labels": {
+     "chars": 1407,
+     "items": 1
+    }
+   },
+   "chars_total": 1407,
+   "usage": {
+    "input_tokens": 774,
+    "credits_charged": 16
+   },
+   "entities": [
+    {
+     "text": "VSCode go to definition",
+     "label": "exception name",
+     "score": 0.926
+    },
+    {
+     "text": "pandas.api.extensions.register_dataframe_accessor",
+     "label": "pandas function or method",
+     "score": 0.856
+    },
+    {
+     "text": "pandas.api.extensions.register_dataframe_accessor",
+     "label": "pandas function or method",
+     "score": 0.848
+    },
+    {
+     "text": "pandas.api.extensions.register_dataframe_accessor",
+     "label": "pandas function or method",
+     "score": 0.819
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.534
+    },
+    {
+     "text": "VSCode go to definition",
+     "label": "exception name",
+     "score": 0.915
+    },
+    {
+     "text": "pandas.api.extensions.register_dataframe_accessor",
+     "label": "pandas function or method",
+     "score": 0.764
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.781,
+     "enhancement": 0.042,
+     "usage_question": 0.095,
+     "docs": 0.059,
+     "performance": 0.025
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.415,
+     "needs_file": 0.268,
+     "needs_network": 0.046,
+     "platform_specific": 0.137,
+     "needs_gui": 0.133
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.29
+   },
+   "usage": {
+    "input_tokens": 404,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [],
+  "similar_tests": []
+ },
+ "agent": null,
+ "checks": {},
+ "reported_how": "no_wheel:2.2.2",
+ "verdict": "needs_info",
+ "explanation": "no usable pandas release in the report",
+ "seconds": 3.2,
+ "sie_calls": {
+  "calls": 4,
+  "seconds": 1.5,
+  "by_task": {
+   "extract": 2,
+   "decide": 1,
+   "encode": 1
+  },
+  "failed": 0,
+  "credits": 29,
+  "usd": 0.00029
+ }
+}

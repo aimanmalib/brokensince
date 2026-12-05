@@ -1,0 +1,32 @@
+{
+ "issue": 61110,
+ "url": "https://github.com/pandas-dev/pandas/issues/61110",
+ "title": "ENH: Automate reading of data in chunks",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61110-A-9056f2",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 2,
+  "subtype": "success",
+  "tokens_in": 5477,
+  "tokens_out": 720,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.3
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "2.2.3",
+ "verdict": "not_a_bug",
+ "explanation": "This is a feature request (ENH), not a bug report. It asks for a global option such as pd.chunk_size that would automatically process data in chunks. No existing behaviour is broken, so there is nothing to reproduce. Chunked reading already exists through read_csv(chunksize=...) and similar options. Automatic out-of-core processing is outside the scope of the pandas in-memory DataFrame.",
+ "reply_draft": "Thanks for the suggestion. This is a feature request rather than a bug, and pandas DataFrames are in-memory by design, so automatic chunked processing isn't something the core DataFrame can offer. For now, you can use the chunksize or iterator arguments of read_csv and similar readers, and process and write each chunk yourself. For larger-than-memory workloads, libraries such as Dask, Polars (lazy mode), or DuckDB provide this automatically. We'd suggest closing this issue unless there is a more concrete, scoped proposal.",
+ "test_code": "def test_placeholder():\n    pass\n",
+ "duplicate_of": null,
+ "agent_test_runs": [],
+ "seconds": 17.9,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

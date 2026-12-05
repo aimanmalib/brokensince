@@ -1,0 +1,56 @@
+{
+ "issue": 60927,
+ "url": "https://github.com/pandas-dev/pandas/issues/60927",
+ "title": "BUG: Unable to round-trip nested arrow extension types with `pa.Table.to_pandas`",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/60927-A-47207b",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 16702,
+  "tokens_out": 1227,
+  "model": "claude-sonnet-5-5",
+  "seconds": 30.3
+ },
+ "checks": {
+  "reported": {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.2.3, a DataFrame with a list<uint32> ArrowDtype column converts to a pyarrow Table without error. Calling table.to_pandas() on that table then raises TypeError: data type 'list<item: uint32>[pyarrow]' not understood. The error comes from pandas_dtype, which can't parse the stored numpy_type string. The test needs no cudf.",
+ "reply_draft": "Thanks for the report. We reproduced this on pandas 2.2.3 without cudf. Build a DataFrame with a column of dtype ArrowDtype(pa.list_(pa.uint32())), convert it with pa.Table.from_pandas, then call to_pandas(). That raises TypeError: data type 'list<item: uint32>[pyarrow]' not understood from pandas_dtype. The pandas metadata stores the ArrowDtype string, and pandas_dtype can't parse it for nested types. A fix would likely go in ArrowDtype.construct_from_string or in how pandas_dtype handles these strings.",
+ "test_code": "import pandas as pd\nimport pyarrow as pa\n\n\ndef test_roundtrip():\n    df = pd.DataFrame(\n        {\"list_col\": pd.Series([[1, 2]], dtype=pd.ArrowDtype(pa.list_(pa.uint32())))}\n    )\n    table = pa.Table.from_pandas(df)\n    table.to_pandas()\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError",
+   "code_sha256": "c2a6ee604bc857fc"
+  }
+ ],
+ "seconds": 46.2,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

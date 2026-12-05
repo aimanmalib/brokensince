@@ -1,0 +1,151 @@
+{
+ "issue": 60640,
+ "url": "https://github.com/pandas-dev/pandas/issues/60640",
+ "title": "BUG: memory leak when slice series var assigning to itself",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/60640-B-ed58c0",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.2.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.8",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.2.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import gc\r\nimport pandas as pd\r\n\r\nclass Test(object):\r\n\r\n    def __init__(self, ab):\r\n        self.__a = ab\r\n\r\n\r\na = pd.Series([Test(i) for i in range(100000)])\r\na = a[-1:]\r\ngc.collect()"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "Series"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 537,
+     "items": 1
+    },
+    "labels": {
+     "chars": 537,
+     "items": 1
+    }
+   },
+   "chars_total": 537,
+   "usage": {
+    "input_tokens": 312,
+    "credits_charged": 6
+   },
+   "entities": [
+    {
+     "text": "memory leak",
+     "label": "exception name",
+     "score": 0.878
+    },
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.6
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.783,
+     "enhancement": 0.031,
+     "usage_question": 0.055,
+     "docs": 0.048,
+     "performance": 0.083
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.479,
+     "needs_file": 0.243,
+     "needs_network": 0.066,
+     "platform_specific": 0.117,
+     "needs_gui": 0.094
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.287
+   },
+   "usage": {
+    "input_tokens": 267,
+    "credits_charged": 8,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "8.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [],
+  "similar_tests": []
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 9736,
+  "tokens_out": 1189,
+  "model": "claude-sonnet-5-5",
+  "seconds": 24.1
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "not_a_bug",
+ "explanation": "The retention is real on 2.2.3: the weakref test fails because the first object is still alive after `a = a[-1:]`. It is not a leak, though. A basic slice of a Series returns a view of the same underlying NumPy array, so the original buffer and every object in it stay referenced until the view is dropped. This is standard NumPy/pandas view semantics. Nothing is lost once the last reference goes away. A `list` slice copies, which is why it behaves differently. Taking `a[-1:].copy()` releases the memory.",
+ "reply_draft": "Thanks for the report. This isn't a leak. `a[-1:]` returns a view that shares the original array, so the original data stays alive for as long as the view does. Use `a = a[-1:].copy()` to drop the rest of the data. The memory is freed once nothing references the view. Because of that, I'm going to close this as expected behavior.",
+ "test_code": "import gc, weakref\nimport pandas as pd\n\nclass Obj:\n    pass\n\ndef test_slice_frees_memory():\n    objs = [Obj() for _ in range(1000)]\n    ref = weakref.ref(objs[0])\n    a = pd.Series(objs)\n    del objs\n    a = a[-1:]\n    gc.collect()\n    assert ref() is None\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "477f31bf7777539b"
+  }
+ ],
+ "seconds": 29.3,
+ "sie_calls": {
+  "calls": 5,
+  "seconds": 3.7,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1
+  },
+  "failed": 0,
+  "credits": 19,
+  "usd": 0.00019
+ }
+}

@@ -1,0 +1,209 @@
+{
+ "issue": 61938,
+ "url": "https://github.com/pandas-dev/pandas/issues/61938",
+ "title": "BUG: `metadata` on `np.ndarray` of `np.dtype(\"O\")` dtype lost when roundtripped through `pandas.Series`",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61938-B-16ea9f",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.0.dev0+2259.gfaf3bbb1d7",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.2.6",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "21.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Darwin",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd, numpy as np\n\narr = np.array([\"a\"], dtype=np.dtype(\"O\", metadata={\"foo\":\"bar\"}))\nassert pd.Series(arr).to_numpy().dtype.metadata is not None"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "Series"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1196,
+     "items": 1
+    },
+    "labels": {
+     "chars": 1196,
+     "items": 1
+    }
+   },
+   "chars_total": 1196,
+   "usage": {
+    "input_tokens": 838,
+    "credits_charged": 16
+   },
+   "entities": [
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.554
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.737,
+     "enhancement": 0.019,
+     "usage_question": 0.043,
+     "docs": 0.184,
+     "performance": 0.017
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.529,
+     "needs_file": 0.206,
+     "needs_network": 0.072,
+     "platform_specific": 0.107,
+     "needs_gui": 0.086
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.157
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 61778,
+    "title": "BUG?: creating Categorical from pandas Index/Series with \"object\" dtype infers string",
+    "state": "closed",
+    "cosine": 0.656,
+    "rerank": 0.85
+   },
+   {
+    "number": 61763,
+    "title": "BUG: StringDtype objects from pandas <2.3.0 cannot be reliably unpickled in 2.3.0.",
+    "state": "closed",
+    "cosine": 0.679,
+    "rerank": 0.765
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 61778,
+    "title": "BUG?: creating Categorical from pandas Index/Series with \"object\" dtype infers string",
+    "state": "closed",
+    "cosine": 0.656,
+    "rerank": 0.85
+   },
+   {
+    "number": 61763,
+    "title": "BUG: StringDtype objects from pandas <2.3.0 cannot be reliably unpickled in 2.3.0.",
+    "state": "closed",
+    "cosine": 0.679,
+    "rerank": 0.765
+   },
+   {
+    "number": 61915,
+    "title": "BUG: Cannot interpret string dtype as a valid data type",
+    "state": "closed",
+    "cosine": 0.667,
+    "rerank": 0.267
+   },
+   {
+    "number": 61856,
+    "title": "BUG: Inconsistent .values NA/NaN",
+    "state": "open",
+    "cosine": 0.686,
+    "rerank": 0.214
+   },
+   {
+    "number": 61758,
+    "title": "BUG: user expected pd.isna to be False for NaNs with Float64Dtype",
+    "state": "closed",
+    "cosine": 0.666,
+    "rerank": 0.107
+   }
+  ],
+  "similar_tests": []
+ },
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 15287,
+  "tokens_out": 1654,
+  "model": "claude-sonnet-5-5",
+  "seconds": 65.4
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "2.3.1",
+ "verdict": "cannot_reproduce",
+ "explanation": "On pandas 2.3.1 (the release I was asked to test) the reporter's snippet passes, which matches the report: it says the problem does not occur on 2.3.1. On pandas 3.0.0 the same test fails with \"assert None is not None\". The cause is that Series now infers the new default string dtype (\"str\") for an object array of strings, so to_numpy() returns a fresh object array without the original dtype metadata. This is a 3.0 behaviour change, not a 2.3.1 bug, so I can't make a test that fails on 2.3.1 for the reported reason. It is probably a side effect of the string-inference change rather than a separate defect, and maintainers may decide it is expected.",
+ "reply_draft": "Thanks for the report. I ran your snippet on pandas 2.3.1, where it passes, as you described. On 3.0.0 it fails with \"assert None is not None\". With the new default string dtype, pd.Series(arr) infers \"str\" for an object array of strings, so to_numpy() builds a new object array and the dtype metadata is lost. It looks like a side effect of the string-inference change. Would you check whether it still happens with pd.options.future.infer_string = False on 3.0? That would confirm the cause. Maintainers can then decide whether it needs a fix or is expected.",
+ "test_code": "import numpy as np\nimport pandas as pd\n\n\ndef test_object_metadata_preserved():\n    arr = np.array([\"a\"], dtype=np.dtype(\"O\", metadata={\"foo\": \"bar\"}))\n    assert pd.Series(arr).to_numpy().dtype.metadata is not None\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.1",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "bdaeb2b3efdc4621"
+  },
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "bdaeb2b3efdc4621"
+  }
+ ],
+ "seconds": 71.3,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 4.8,
+  "by_task": {
+   "extract": 2,
+   "decide": 3,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 54,
+  "usd": 0.00054
+ }
+}

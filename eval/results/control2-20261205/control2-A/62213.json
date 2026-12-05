@@ -1,0 +1,57 @@
+{
+ "issue": 62213,
+ "url": "https://github.com/pandas-dev/pandas/issues/62213",
+ "title": "BUG: Using unstacking with `sort=False` after grouping with `sort=False` incorrectly shuffles data",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/62213-A-2fd2a4",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12819,
+  "tokens_out": 1124,
+  "model": "claude-sonnet-5-5",
+  "seconds": 28.2
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.2": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.3.2",
+ "verdict": "reproduced",
+ "explanation": "Reproduced on pandas 2.3.2: after groupby(sort=False).sum().unstack(sort=False), values land in the wrong row/column (e.g. 'B 1' appears at row A, column 3). The test fails with an AssertionError.",
+ "reply_draft": "Thanks for the clear report. I reproduced this on pandas 2.3.2. With both groupby(sort=False) and unstack(sort=False), values end up in the wrong row and column. The attached test checks that every cell equals \"<row> <col>\", and it currently fails. A maintainer should look at how unstack builds its result when sort=False and the index levels are not lexicographically sorted.",
+ "test_code": "import pandas as pd\n\ndef test_unstack_nosort():\n    mi = pd.MultiIndex.from_tuples([(\"A\",\"1\"),(\"A\",\"2\"),(\"B\",\"1\"),(\"B\",\"2\"),(\"C\",\"1\"),(\"C\",\"2\"),(\"A\",\"3\"),(\"B\",\"3\"),(\"C\",\"3\")], names=['level_1','level_2'])\n    s = pd.Series([f\"{a} {b}\" for a, b in mi], index=mi, name='Example')\n    res = s.groupby(['level_1','level_2'], sort=False).sum().unstack('level_2', sort=False)\n    for r in res.index:\n        for c in res.columns:\n            assert res.loc[r, c] == f\"{r} {c}\"\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "7c203b0ee0c7fbbe"
+  }
+ ],
+ "seconds": 45.0,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

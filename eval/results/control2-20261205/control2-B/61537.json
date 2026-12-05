@@ -1,0 +1,186 @@
+{
+ "issue": 61537,
+ "url": "https://github.com/pandas-dev/pandas/issues/61537",
+ "title": "BUG: use of iloc with heterogeneous DataFrame sometimes performs undocumented conversions",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61537-B-25e6ee",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.2.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.10",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.2.6",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\nd = {\n    'Name': ['Bob', 'John', 'Alice'],\n    'Age': [25, 41, 30],\n    'Result': [1.2, 0.5, 0.3],\n    'Ok': [True, False, True],\n}\ndf = pd.DataFrame(data=d)\n\nprint()\nprint('------ test 1 ------')\nprint(df)\nprint()\nprint('first row')\nprint(df.iloc[0])\n\n\nd = {\n    'Age': [25, 41, 30],\n    'Result': [1.2, 0.5, 0.3],\n    'Ok': [True, False, True],\n}\ndf = pd.DataFrame(data=d)\n\nprint()\nprint('------ test 2 ------')\nprint(df)\nprint()\nprint('first row')\nprint(df.iloc[0])\n\n\nd = {\n    'Age': [25, 41, 30],\n    'Result': [1.2, 0.5, 0.3],\n}\ndf = pd.DataFrame(data=d)\n\nprint()\nprint('------ test 3 ------')\nprint(df)\nprint()\nprint('first row')\nprint(df.iloc[0])"
+   ],
+   "expected": null,
+   "actual": {
+    "value": "undocumented conversions",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "DataFrame",
+    "iloc"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 2496,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    },
+    "labels": {
+     "chars": 2496,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    }
+   },
+   "chars_total": 2500,
+   "usage": {
+    "input_tokens": 1538,
+    "credits_charged": 32
+   },
+   "entities": [
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.783
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.857
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.857
+    },
+    {
+     "text": ".iloc",
+     "label": "pandas function or method",
+     "score": 0.983
+    },
+    {
+     "text": "type conversions",
+     "label": "pandas function or method",
+     "score": 0.646
+    },
+    {
+     "text": "type conversions",
+     "label": "pandas function or method",
+     "score": 0.673
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.828,
+     "enhancement": 0.032,
+     "usage_question": 0.069,
+     "docs": 0.045,
+     "performance": 0.025
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.478,
+     "needs_file": 0.253,
+     "needs_network": 0.067,
+     "platform_specific": 0.095,
+     "needs_gui": 0.107
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.341
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/indexing/test_iloc.py",
+    "name": "test_iloc_setitem_axis_argument",
+    "score": 0.989,
+    "source": "def test_iloc_setitem_axis_argument(self, has_ref):\n        # GH45032\n        df = DataFrame([[6, \"c\", 10], [7, \"d\", 11], [8, \"e\", 12]])\n        df[1] = df[1].astype(object)\n        if has_ref:\n            view = df[:]\n        expected = DataFrame([[6, \"c\", 10], [7, \"d\", 11], [5, 5, 5]])\n        expected[1] = expected[1].astype(object)\n        df.iloc(axis=0)[2] = 5\n        tm.assert_frame_equal(df, expected)\n\n        df = DataFrame([[6, \"c\", 10], [7, \"d\", 11], [8, \"e\", 12]])\n        df[1] = df[1].astype(object)\n        if has_ref:\n            view = df[:]  # noqa: F841\n        expected = DataFrame([[6, \"c\", 5], [7, \"d\", 5], [8, \"e\", 5]])\n        expected[1] = expected[1].astype(object)\n        df.iloc(axis=1)[2] = 5\n        tm.assert_frame_equal(df, expected)"
+   },
+   {
+    "file": "pandas/tests/indexing/test_iloc.py",
+    "name": "test_iloc_getitem_categorical_values",
+    "score": 0.896,
+    "source": "def test_iloc_getitem_categorical_values(self):\n        # GH#14580\n        # test iloc() on Series with Categorical data\n\n        ser = Series([1, 2, 3]).astype(\"category\")\n\n        # get slice\n        result = ser.iloc[0:2]\n        expected = Series([1, 2]).astype(CategoricalDtype([1, 2, 3]))\n        tm.assert_series_equal(result, expected)\n\n        # get list of indexes\n        result = ser.iloc[[0, 1]]\n        expected = Series([1, 2]).astype(CategoricalDtype([1, 2, 3]))\n        tm.assert_series_equal(result, expected)\n\n        # get boolean array\n        result = ser.iloc[[True, False, False]]\n        expected = Series([1]).astype(CategoricalDtype([1, 2, 3]))\n        tm.assert_series_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 2,
+  "subtype": "success",
+  "tokens_in": 8388,
+  "tokens_out": 1077,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.6
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "not_a_bug",
+ "explanation": "Selecting a single row with iloc returns a Series, which has one dtype. pandas finds a common dtype for the row: int64 + float64 gives float64, and anything mixed with strings or bools gives object. This is documented (see DataFrame.iloc / DataFrame.dtypes / \"Selecting a row of mixed dtypes\" notes, and the same behaviour as DataFrame.loc/.T). No wrong value is returned (25 -> 25.0 is lossless), so this is expected. I did not run the sandbox because the behaviour is documented and no failing test would be correct. To keep dtypes per column, use df.iloc[[0]] (a DataFrame), df.iloc[0:1], or df.astype(object).iloc[0].",
+ "reply_draft": "Thanks for the report. This is expected behaviour: df.iloc[0] returns a Series, which can only hold one dtype, so pandas picks a common dtype for the row (int64 + float64 -> float64; with strings or bools -> object). If you need to keep per-column dtypes, select a DataFrame instead, e.g. df.iloc[[0]] or df.iloc[0:1], or use df.astype(object).iloc[0] if you want object values. Closing as not a bug, though a docs clarification would be welcome.",
+ "test_code": "import pandas as pd\n\ndef test_iloc_row_dtype():\n    df = pd.DataFrame({\"Age\": [25, 41, 30], \"Result\": [1.2, 0.5, 0.3]})\n    # Documented: a row of mixed int/float columns is upcast to a common dtype (float64)\n    assert df.iloc[0].dtype == \"float64\"\n",
+ "duplicate_of": null,
+ "agent_test_runs": [],
+ "seconds": 22.8,
+ "sie_calls": {
+  "calls": 11,
+  "seconds": 4.1,
+  "by_task": {
+   "extract": 8,
+   "decide": 1,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 48,
+  "usd": 0.00048
+ }
+}

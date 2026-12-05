@@ -1,0 +1,230 @@
+{
+ "issue": 61180,
+ "url": "https://github.com/pandas-dev/pandas/issues/61180",
+ "title": "BUG: Performance issue with fillna() after merging DataFrames",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61180-B-39a79f",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.13.2.final.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "1.26.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\nimport numpy as np\nimport time\n\n# Create two large DataFrames with missing data\nnp.random.seed(0)\nsize = 1_000_000\n\ndf1 = pd.DataFrame({\n    'ID': range(size),\n    'Name': np.random.choice(['Alice', 'Bob', 'Charlie', 'David', 'Eve', None], size)\n})\n\ndf2 = pd.DataFrame({\n    'ID': range(size // 2, size * 3 // 2),  # Overlapping and new IDs\n    'Age': np.random.choice([None, 20, 30, 40, 50, 60], size)\n})\n\n# Measure time for merge operation\nstart_time = time.time()\nmerged_df = pd.merge(df1, df2, on='ID', how='outer')\nmerge_time = time.time() - start_time\nprint(f\"Merge time: {merge_time:.2f} seconds\")\n\n# Measure time for fillna operation\nstart_time = time.time()\nmerged_df['Name'].fillna('Unknown', inplace=True)\nmerged_df['Age'].fillna(0, inplace=True)\nfillna_time = time.time() - start_time\nprint(f\"Fillna time: {fillna_time:.2f} seconds\")\n\n# Print some statistics\nprint(f\"Total rows after merge: {len(merged_df)}\")\nprint(f\"Null values in 'Name' after fillna: {merged_df['Name'].isnull().sum()}\")\nprint(f\"Null values in 'Age' after fillna: {merged_df['Age'].isnull().sum()}\")"
+   ],
+   "expected": {
+    "value": "merging DataFrames",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": {
+    "value": "unexpected behavior and performance issues",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "Fillna",
+    "fillna",
+    "merge"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 2024,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    },
+    "labels": {
+     "chars": 2024,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    }
+   },
+   "chars_total": 2028,
+   "usage": {
+    "input_tokens": 1200,
+    "credits_charged": 24
+   },
+   "entities": [
+    {
+     "text": "fillna()",
+     "label": "pandas function or method",
+     "score": 0.732
+    },
+    {
+     "text": "fillna",
+     "label": "pandas function or method",
+     "score": 0.625
+    },
+    {
+     "text": "fillna",
+     "label": "pandas function or method",
+     "score": 0.532
+    },
+    {
+     "text": "fillna",
+     "label": "pandas function or method",
+     "score": 0.517
+    },
+    {
+     "text": "Fillna",
+     "label": "pandas function or method",
+     "score": 0.603
+    },
+    {
+     "text": "fillna",
+     "label": "pandas function or method",
+     "score": 0.595
+    },
+    {
+     "text": "fillna",
+     "label": "pandas function or method",
+     "score": 0.618
+    },
+    {
+     "text": "fillna",
+     "label": "pandas function or method",
+     "score": 0.671
+    },
+    {
+     "text": "fillna()",
+     "label": "pandas function or method",
+     "score": 0.604
+    },
+    {
+     "text": "fillna()",
+     "label": "pandas function or method",
+     "score": 1.0
+    },
+    {
+     "text": "fillna()",
+     "label": "pandas function or method",
+     "score": 1.0
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.505,
+     "enhancement": 0.017,
+     "usage_question": 0.026,
+     "docs": 0.025,
+     "performance": 0.427
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.489,
+     "needs_file": 0.243,
+     "needs_network": 0.07,
+     "platform_specific": 0.09,
+     "needs_gui": 0.107
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.372
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/frame/methods/test_fillna.py",
+    "name": "test_fillna_nonconsolidated_frame",
+    "score": 0.984,
+    "source": "def test_fillna_nonconsolidated_frame():\n    # https://github.com/pandas-dev/pandas/issues/36495\n    df = DataFrame(\n        [\n            [1, 1, 1, 1.0],\n            [2, 2, 2, 2.0],\n            [3, 3, 3, 3.0],\n        ],\n        columns=[\"i1\", \"i2\", \"i3\", \"f1\"],\n    )\n    df_nonconsol = df.pivot(index=\"i1\", columns=\"i2\")\n    result = df_nonconsol.fillna(0)\n    assert result.isna().sum().sum() == 0"
+   },
+   {
+    "file": "pandas/tests/reshape/merge/test_multi.py",
+    "name": "test_merge_na_keys",
+    "score": 0.981,
+    "source": "def test_merge_na_keys(self):\n        data = [\n            [1950, \"A\", 1.5],\n            [1950, \"B\", 1.5],\n            [1955, \"B\", 1.5],\n            [1960, \"B\", np.nan],\n            [1970, \"B\", 4.0],\n            [1950, \"C\", 4.0],\n            [1960, \"C\", np.nan],\n            [1965, \"C\", 3.0],\n            [1970, \"C\", 4.0],\n        ]\n\n        frame = DataFrame(data, columns=[\"year\", \"panel\", \"data\"])\n\n        other_data = [\n            [1960, \"A\", np.nan],\n            [1970, \"A\", np.nan],\n            [1955, \"A\", np.nan],\n            [1965, \"A\", np.nan],\n            [1965, \"B\", np.nan],\n            [1955, \"C\", np.nan],\n        ]\n        other = DataFrame(other_data, columns=[\"year\", \"panel\", \"data\"])\n\n        result = frame.merge(other, how=\"outer\")\n\n        expected = frame.fillna(-999).merge(other.fillna(-999), how=\"outer\")\n        expected = expected.replace(-999, np.nan)\n\n        tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/copy_view/test_interp_fillna.py",
+    "name": "test_fillna",
+    "score": 0.98,
+    "source": "def test_fillna():\n    df = DataFrame({\"a\": [1.5, np.nan], \"b\": 1})\n    df_orig = df.copy()\n\n    df2 = df.fillna(5.5)\n    assert np.shares_memory(get_array(df, \"b\"), get_array(df2, \"b\"))\n    assert df2.index is not df.index\n    assert df2.columns is not df.columns\n\n    df2.iloc[0, 1] = 100\n    tm.assert_frame_equal(df_orig, df)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 14188,
+  "tokens_out": 1460,
+  "model": "claude-sonnet-5-5",
+  "seconds": 23.3
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "3.0.0",
+ "verdict": "not_a_bug",
+ "explanation": "The report is vague: it gives no concrete wrong value and no measured slowdown. I ran a small version of the example on 3.0.0. The nulls remained after `m['Name'].fillna(..., inplace=True)`, and pandas emitted a ChainedAssignmentError warning. Under Copy-on-Write, an inplace method on a chained `df[col]` never updates the parent frame. This is documented behaviour. The performance claim has no numbers and no comparison against another version. The merge and fillna themselves are not shown to be slow.",
+ "reply_draft": "Thanks for the report. In pandas 3.0, Copy-on-Write is always on. `df[col].fillna(value, inplace=True)` therefore acts on a temporary copy and never changes `df`. pandas warns about this with a ChainedAssignmentError. Please use `df[col] = df[col].fillna(value)` or `df.fillna({col: value}, inplace=True)` instead. If you still see a real slowdown, please share timings and a comparison against an earlier pandas version, using the non-chained form. Closing as not a bug.",
+ "test_code": "import pandas as pd\n\ndef test_fillna_after_merge():\n    df1 = pd.DataFrame({'ID': range(10), 'Name': ['a', None] * 5})\n    df2 = pd.DataFrame({'ID': range(5, 15), 'Age': [None, 20.0] * 5})\n    m = pd.merge(df1, df2, on='ID', how='outer')\n    m['Name'].fillna('Unknown', inplace=True)\n    m['Age'].fillna(0, inplace=True)\n    assert m['Name'].isnull().sum() == 0\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "05987a24e0ebb9ef"
+  }
+ ],
+ "seconds": 29.7,
+ "sie_calls": {
+  "calls": 12,
+  "seconds": 5.3,
+  "by_task": {
+   "extract": 8,
+   "decide": 2,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 69,
+  "usd": 0.00069
+ }
+}

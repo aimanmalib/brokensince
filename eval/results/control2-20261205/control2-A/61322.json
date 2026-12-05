@@ -1,0 +1,56 @@
+{
+ "issue": 61322,
+ "url": "https://github.com/pandas-dev/pandas/issues/61322",
+ "title": "BUG: memory issues with `string[pyarrow]` after sorted `pd.merge`",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61322-A-de1e7b",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 15249,
+  "tokens_out": 1803,
+  "model": "claude-sonnet-5-5",
+  "seconds": 31.7
+ },
+ "checks": {
+  "reported": {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.2.3",
+ "verdict": "reproduced",
+ "explanation": "On 2.2.3 the string[pyarrow] column from merge(sort=True) reports different deep memory usage than from sort=False (10081382 vs 10080132 bytes) for identical data. The difference here is small. I did not reproduce the to_parquet failure, which probably needs more than 2GB of string data (an offset overflow). The test therefore only covers symptom 2, the memory difference, and may be fragile.",
+ "reply_draft": "Thanks for the report. With a smaller example on 2.2.3, the string[pyarrow] column from merge(sort=True) has a different deep memory usage than the one from sort=False, even though the values are equal. That is consistent with the sorted path building the result differently, for example through a take on a chunked array. I could not reproduce the to_parquet failure at small scale. It likely needs more than 2GB of string data, so it may be an offset overflow. A maintainer should check that case.",
+ "test_code": "import pandas as pd\n\ndef test_merge_sort_memory():\n    txt = \"x\" * 1000\n    n = 5000\n    a = pd.Series(range(n), dtype=\"Int64\")\n    b = pd.Series([txt] * n, dtype=\"string[pyarrow]\")\n    lhs = pd.DataFrame({\"a\": a, \"b\": b})\n    lhs = pd.concat([lhs, lhs], ignore_index=True)\n    rhs = pd.DataFrame({\"a\": a}).drop_duplicates()\n    ns = pd.merge(lhs, rhs, on=\"a\", sort=False)\n    s = pd.merge(lhs, rhs, on=\"a\", sort=True)\n    assert s[\"b\"].memory_usage(deep=True) == ns[\"b\"].memory_usage(deep=True)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.2.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "9aba078c5c2b5eee"
+  }
+ ],
+ "seconds": 43.9,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

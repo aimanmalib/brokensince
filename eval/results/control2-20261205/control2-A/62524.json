@@ -1,0 +1,57 @@
+{
+ "issue": 62524,
+ "url": "https://github.com/pandas-dev/pandas/issues/62524",
+ "title": "BUG: Inconsistent runtime typing for Index[num] * list[timestamp]",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/62524-A-42d0b8",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11728,
+  "tokens_out": 966,
+  "model": "claude-sonnet-5-5",
+  "seconds": 19.5
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.2": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.3.2",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.3.2, Index([1]) * [timedelta(days=1)] returns an object-dtype Index, not a TimedeltaIndex. Multiplying by a scalar timedelta does return a TimedeltaIndex. The test fails with an AssertionError on the first assert.",
+ "reply_draft": "Thanks for the report. I reproduced this on 2.3.2. Index([1]) * [timedelta(days=1)] returns an object-dtype Index, while the scalar case returns a TimedeltaIndex. A list of timedeltas should probably be inferred to timedelta64 before the arithmetic, so the result matches the scalar case. I've attached a failing test.",
+ "test_code": "import pandas as pd\nfrom datetime import timedelta\n\ndef test_it():\n    assert isinstance(pd.Index([1]) * [timedelta(days=1)], pd.TimedeltaIndex)\n    assert isinstance(pd.Index([1]) * [pd.Timedelta(1, \"D\")], pd.TimedeltaIndex)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "8b55a8460aac17d0"
+  }
+ ],
+ "seconds": 33.9,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

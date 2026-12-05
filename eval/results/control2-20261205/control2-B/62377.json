@@ -1,0 +1,122 @@
+{
+ "issue": 62377,
+ "url": "https://github.com/pandas-dev/pandas/issues/62377",
+ "title": "ENH: add value_counts_with_normalization",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/62377-B-a17ee0",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "def value_counts_with_normalization(self, subset=None,sort=True, ascending=False, dropna=True,percentage = False):\n    ----\n    non_normalized_df = self.value_counts(subset = subset\n                 ,sort = True,ascending=ascending\n                ,dropna = dropna, normalization = False).reset_index()\n   \n    normalized_df = self.value_counts(subset = subset,sort = True,ascending=ascending,dropna = dropna, normalization = False).reset_index()\n    multiplier = 100 if percentage else 1\n    normalized_df['proportion'] = normalized_df['proportion']*multiplier\nreturn non_normalized_df.merge(normalized_df , on = subset)"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "value_counts",
+    "value_counts_with_normalization"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1284,
+     "items": 1
+    },
+    "labels": {
+     "chars": 1284,
+     "items": 1
+    }
+   },
+   "chars_total": 1284,
+   "usage": {
+    "input_tokens": 684,
+    "credits_charged": 14
+   },
+   "entities": [
+    {
+     "text": "value_counts_with_normalization",
+     "label": "pandas function or method",
+     "score": 0.742
+    },
+    {
+     "text": "value_counts_with_normalization",
+     "label": "pandas function or method",
+     "score": 0.715
+    },
+    {
+     "text": "value_counts",
+     "label": "pandas function or method",
+     "score": 0.532
+    },
+    {
+     "text": "value_counts",
+     "label": "pandas function or method",
+     "score": 0.575
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "enhancement",
+    "probabilities": {
+     "bug": 0.157,
+     "enhancement": 0.653,
+     "usage_question": 0.1,
+     "docs": 0.06,
+     "performance": 0.029
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.429,
+     "needs_file": 0.196,
+     "needs_network": 0.046,
+     "platform_specific": 0.087,
+     "needs_gui": 0.242
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.346
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": false,
+   "reason": "SIE Decide classifies this as 'enhancement', not a reproducible bug"
+  }
+ },
+ "agent": null,
+ "checks": {},
+ "verdict": "needs_info",
+ "explanation": "SIE Decide classifies this as 'enhancement', not a reproducible bug",
+ "stopped_before_frontier": true,
+ "seconds": 2.1,
+ "sie_calls": {
+  "calls": 3,
+  "seconds": 2.1,
+  "by_task": {
+   "extract": 2,
+   "decide": 1
+  },
+  "failed": 0,
+  "credits": 26,
+  "usd": 0.00026
+ }
+}

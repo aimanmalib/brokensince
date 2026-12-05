@@ -1,0 +1,55 @@
+{
+ "issue": 61938,
+ "url": "https://github.com/pandas-dev/pandas/issues/61938",
+ "title": "BUG: `metadata` on `np.ndarray` of `np.dtype(\"O\")` dtype lost when roundtripped through `pandas.Series`",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61938-A-f801b7",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 13313,
+  "tokens_out": 1459,
+  "model": "claude-sonnet-5-5",
+  "seconds": 27.0
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.1",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null
+  },
+  "proof": false
+ },
+ "reported_how": "inferred",
+ "reported_version": "2.3.1",
+ "verdict": "reproduced",
+ "explanation": "The test passes on 2.3.1, the release named in the task, which matches the issue text saying 2.3.1 is fine. It fails on 3.0.0 with the reported AssertionError (metadata is None). The cause is that Series now infers the new str dtype from an object array of strings, so to_numpy() returns a fresh object array without the dtype metadata. The regression starts in 3.0.0, not 2.3.1.",
+ "reply_draft": "Thanks for the report. I can reproduce this on pandas 3.0.0 but not on 2.3.1, which matches what you described. The Series is now inferred as the new `str` dtype, so `to_numpy()` returns a new object array and the original dtype metadata is lost. A minimal test is `pd.Series(np.array([\"a\"], dtype=np.dtype(\"O\", metadata={\"foo\": \"bar\"}))).to_numpy().dtype.metadata is not None`. The maintainers will need to decide whether preserving this metadata is intended behavior for the string dtype.",
+ "test_code": "import pandas as pd, numpy as np\n\ndef test_meta():\n    arr = np.array([\"a\"], dtype=np.dtype(\"O\", metadata={\"foo\": \"bar\"}))\n    assert pd.Series(arr).to_numpy().dtype.metadata is not None\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.1",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "6c8fc4a50d286893"
+  },
+  {
+   "version": "3.0.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "6c8fc4a50d286893"
+  }
+ ],
+ "seconds": 32.5,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

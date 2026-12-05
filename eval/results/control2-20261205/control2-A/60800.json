@@ -1,0 +1,32 @@
+{
+ "issue": 60800,
+ "url": "https://github.com/pandas-dev/pandas/issues/60800",
+ "title": "BUG: Cannot connect to odoo",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/60800-A-cc8a9c",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 2,
+  "subtype": "success",
+  "tokens_in": 5551,
+  "tokens_out": 768,
+  "model": "claude-sonnet-5-5",
+  "seconds": 16.0
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "2.2.3",
+ "verdict": "needs_info",
+ "explanation": "The report has no specific, reproducible bug. It only says that pd.test() gave many failures and errors (725 failed, 729 errors) and that pandas could not connect to an Odoo module. It gives no traceback, no failing test names, no pd.show_versions() output, no platform and no Odoo details. The full test suite also depends on the environment (optional dependencies, locale, platform, hypothesis and so on), so it can't be turned into one minimal test in the sandbox. No pandas behaviour was shown to be wrong, so I did not run a test.",
+ "reply_draft": "Thanks for the report. We can't act on it yet because it doesn't point to a specific pandas bug. Could you please provide:\n1. The output of pd.show_versions(), including your OS and Python version.\n2. The names of a few failing tests from pd.test() and their tracebacks. Many failures often come from missing optional dependencies or from the environment.\n3. The exact error you get when connecting to Odoo, and a minimal code snippet that uses pandas to reproduce it.\nWith that we can look into it. Thanks!",
+ "test_code": "import pandas as pd\n\ndef test_placeholder():\n    pass\n",
+ "duplicate_of": null,
+ "agent_test_runs": [],
+ "seconds": 16.6,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

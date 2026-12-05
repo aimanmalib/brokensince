@@ -1,0 +1,231 @@
+{
+ "issue": 62057,
+ "url": "https://github.com/pandas-dev/pandas/issues/62057",
+ "title": "DOC: DataFrame.to_feather() does not accept *all* file-like objects",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/62057-B-a68acc",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "read_feather",
+    "source": "sie",
+    "confidence": 0.964
+   },
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "with open('/tmp/foo', 'wb') as handle:\n    df.to_feather(handle)",
+    "with self.client.write(self._path(name)) as writer:\n    df.to_feather(writer)\n\nTraceback (most recent call last):\n  File \"/home/chris/ram-system/.venv/lib/python3.10/site-packages/pyarrow/feather.py\", line 186, in write_feather\n    _feather.write_feather(table, dest, compression=compression,\nAttributeError: 'AsyncWriter' object has no attribute 'closed'\nValueError: I/O operation on closed file"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": {
+    "value": "AttributeError",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "error_message": {
+    "value": "'AsyncWriter' object has no attribute 'closed'",
+    "source": "regex",
+    "confidence": 0.7
+   },
+   "api_names": [
+    "read",
+    "read_feather",
+    "to_feather",
+    "write_dataframe"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 2496,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "ServerError: The model ran, but the response could not be returned because of an internal error. You can retry the request."
+    },
+    "labels": {
+     "chars": 2496,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "ServerError: The model ran, but the response could not be returned because of an internal error. You can retry the request."
+    }
+   },
+   "chars_total": 2500,
+   "usage": {
+    "input_tokens": 1400,
+    "credits_charged": 28
+   },
+   "entities": [
+    {
+     "text": "DataFrame.to_feather()",
+     "label": "pandas function or method",
+     "score": 0.859
+    },
+    {
+     "text": "AttributeError",
+     "label": "exception name",
+     "score": 0.906
+    },
+    {
+     "text": "ValueError",
+     "label": "exception name",
+     "score": 0.901
+    },
+    {
+     "text": "hdfs.ext.dataframe.write_dataframe",
+     "label": "pandas function or method",
+     "score": 0.675
+    },
+    {
+     "text": "read_feather",
+     "label": "pandas function or method",
+     "score": 0.964
+    },
+    {
+     "text": "read()",
+     "label": "pandas function or method",
+     "score": 0.511
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.626,
+     "enhancement": 0.02,
+     "usage_question": 0.056,
+     "docs": 0.283,
+     "performance": 0.015
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.413,
+     "needs_file": 0.354,
+     "needs_network": 0.059,
+     "platform_specific": 0.105,
+     "needs_gui": 0.069
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.259
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [
+   {
+    "number": 61930,
+    "title": "PERF: `DataFrame.copy(deep=True)` returns a view on the original pyarrow buffer",
+    "state": "closed",
+    "cosine": 0.6,
+    "rerank": 0.0
+   },
+   {
+    "number": 61991,
+    "title": "BUG: Python Package fails to load for some users, but not others.",
+    "state": "closed",
+    "cosine": 0.6,
+    "rerank": 0.0
+   },
+   {
+    "number": 61940,
+    "title": "BUG: Using `/` operator with a `Path` and `Series` of string dtype fails",
+    "state": "closed",
+    "cosine": 0.621,
+    "rerank": 0.0
+   },
+   {
+    "number": 61772,
+    "title": "BUG: Calling dict(df.groupby(...)) raises TypeError: 'str' object is not callable despite valid inputs",
+    "state": "open",
+    "cosine": 0.606,
+    "rerank": 0.0
+   },
+   {
+    "number": 61937,
+    "title": "BUG: `Index` accepts lists as values",
+    "state": "open",
+    "cosine": 0.591,
+    "rerank": 0.0
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/io/excel/test_readers.py",
+    "name": "test_close_from_py_localpath",
+    "score": 0.837,
+    "source": "def test_close_from_py_localpath(self, read_ext):\n        # GH31467\n        str_path = os.path.join(\"test1\" + read_ext)\n        with open(str_path, \"rb\") as f:\n            x = pd.read_excel(f, sheet_name=\"Sheet1\", index_col=0)\n            del x\n            # should not throw an exception because the passed file was closed\n            f.read()"
+   },
+   {
+    "file": "pandas/tests/io/excel/test_readers.py",
+    "name": "test_raises_bytes_input",
+    "score": 0.749,
+    "source": "def test_raises_bytes_input(self, engine, read_ext):\n        # GH 53830\n        msg = \"Expected file path name or file-like object\"\n        with pytest.raises(TypeError, match=msg):\n            with open(\"test1\" + read_ext, \"rb\") as f:\n                pd.read_excel(f.read(), engine=engine)"
+   },
+   {
+    "file": "pandas/tests/io/json/test_readlines.py",
+    "name": "test_readjson_chunks_closes",
+    "score": 0.498,
+    "source": "def test_readjson_chunks_closes(chunksize, temp_file):\n    df = DataFrame({\"A\": [1, 2, 3], \"B\": [4, 5, 6]})\n    df.to_json(temp_file, lines=True, orient=\"records\")\n    reader = JsonReader(\n        temp_file,\n        orient=None,\n        typ=\"frame\",\n        dtype=True,\n        convert_axes=True,\n        convert_dates=True,\n        keep_default_dates=True,\n        precise_float=False,\n        date_unit=None,\n        encoding=None,\n        lines=True,\n        chunksize=chunksize,\n        compression=None,\n        nrows=None,\n    )\n    with reader:\n        reader.read()\n    assert reader.handles.handle.closed, (\n        f\"didn't close stream with chunksize = {chunksize}\"\n    )"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12725,
+  "tokens_out": 1724,
+  "model": "claude-sonnet-5-5",
+  "seconds": 69.7
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "2.3.1",
+ "verdict": "not_a_bug",
+ "explanation": "This is a documentation issue, not a functional pandas bug. I ran a minimal write-only file-like object (no `closed` attribute) on pandas 2.3.1. It fails inside pyarrow.feather.write_feather with \"ValueError: I/O operation on closed file\". The unraisable cause is \"AttributeError: 'Writer' object has no attribute 'closed'\", the same as in the report. The sandbox classified the failure as gagal_lain, because the raised exception is ValueError and not the AttributeError the report lists. The failure comes from pyarrow, which only documents a local path as `dest`. pandas just passes the handle through. The reporter agrees it isn't supposed to work. What remains is the pandas docstring wording, \"file-like object implementing a binary write() function\", which is broader than what pyarrow supports.",
+ "reply_draft": "Thanks for the report. I tried a minimal write-only file-like object with no `closed` attribute on pandas 2.3.1. It fails inside pyarrow.feather.write_feather, which treats the handle as a NativeFile and checks `closed`. pandas only forwards the handle, so the limit comes from pyarrow, which documents only a local path for `dest`. Real files and BytesIO work. The pandas docstring is the part that is too broad. A docs change would be welcome, for example saying the object must behave like a standard io binary stream, with a `closed` attribute. As a workaround, write to a BytesIO and then copy its bytes to your HDFS writer.",
+ "test_code": "import io\nimport pandas as pd\n\n\nclass Writer:\n    def __init__(self):\n        self._b = io.BytesIO()\n\n    def write(self, data):\n        return self._b.write(data)\n\n    def flush(self):\n        pass\n\n\ndef test_to_feather_file_like_without_closed():\n    df = pd.DataFrame({\"a\": [1, 2, 3]})\n    w = Writer()\n    df.to_feather(w)\n    assert len(w._b.getvalue()) > 0\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.1",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "ValueError",
+   "code_sha256": "0130f4353c15ce33"
+  }
+ ],
+ "seconds": 79.6,
+ "sie_calls": {
+  "calls": 13,
+  "seconds": 7.2,
+  "by_task": {
+   "extract": 8,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 2,
+  "credits": 78,
+  "usd": 0.00078
+ }
+}

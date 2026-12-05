@@ -1,0 +1,57 @@
+{
+ "issue": 62018,
+ "url": "https://github.com/pandas-dev/pandas/issues/62018",
+ "title": "BUG: pd.api.types.is_signed_integer_dtype(np.floating) throws TypeError",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/62018-A-3fc062",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 10110,
+  "tokens_out": 903,
+  "model": "claude-sonnet-5-5",
+  "seconds": 22.2
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.1": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.3.1",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.3.1, is_signed_integer_dtype(np.floating) raises TypeError (\"Converting `np.inexact` or `np.floating` to a dtype not allowed\"). The error comes from np.dtype(arr_or_dtype) in _is_dtype_type. The test fails with that TypeError on 2.3.1.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 2.3.1. is_signed_integer_dtype(np.floating) raises a TypeError from np.dtype() inside _is_dtype_type. It should return False. A fix would likely catch that TypeError in _is_dtype_type, or handle abstract numpy scalar types directly. A PR would be welcome.",
+ "test_code": "import numpy as np\nimport pandas as pd\n\n\ndef test_is_signed_integer_dtype_np_floating():\n    assert pd.api.types.is_signed_integer_dtype(np.floating) is False\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError",
+   "code_sha256": "821b34332f6fe9ed"
+  }
+ ],
+ "seconds": 38.3,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

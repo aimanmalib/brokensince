@@ -1,0 +1,203 @@
+{
+ "issue": 61788,
+ "url": "https://github.com/pandas-dev/pandas/issues/61788",
+ "title": "BUG: read_excel() converts the string \"None\" in an Excel file to \"NaN\"",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61788-B-6b93fb",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.3.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.11.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.1.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "20.0.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Darwin",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\nexcel_file = \"string_list.xlsx\"\n\ndf_openpyxl = pd.read_excel(excel_file, engine=\"openpyxl\")\ndf_calamine = pd.read_excel(excel_file, engine=\"calamine\")\n\nprint(\"openpyxl engine\")\nprint(\"===============\")\nprint(df_openpyxl)\n\nprint(\"calamine engine\")\nprint(\"===============\")\nprint(df_calamine)"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "read_excel"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1476,
+     "items": 1
+    },
+    "labels": {
+     "chars": 1476,
+     "items": 1
+    }
+   },
+   "chars_total": 1476,
+   "usage": {
+    "input_tokens": 1006,
+    "credits_charged": 20
+   },
+   "entities": [
+    {
+     "text": "read_excel()",
+     "label": "pandas function or method",
+     "score": 0.89
+    },
+    {
+     "text": "read_excel()",
+     "label": "pandas function or method",
+     "score": 0.904
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.847,
+     "enhancement": 0.025,
+     "usage_question": 0.056,
+     "docs": 0.05,
+     "performance": 0.023
+    }
+   },
+   "reproducible_here": {
+    "answer": "needs_file",
+    "probabilities": {
+     "self_contained": 0.354,
+     "needs_file": 0.369,
+     "needs_network": 0.063,
+     "platform_specific": 0.118,
+     "needs_gui": 0.095
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.37
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [
+   {
+    "number": 61780,
+    "title": "BUG: tz_localize(None) with Arrow timestamp",
+    "state": "closed",
+    "cosine": 0.455,
+    "rerank": 0.005
+   },
+   {
+    "number": 61758,
+    "title": "BUG: user expected pd.isna to be False for NaNs with Float64Dtype",
+    "state": "closed",
+    "cosine": 0.582,
+    "rerank": 0.003
+   },
+   {
+    "number": 61763,
+    "title": "BUG: StringDtype objects from pandas <2.3.0 cannot be reliably unpickled in 2.3.0.",
+    "state": "closed",
+    "cosine": 0.532,
+    "rerank": 0.003
+   },
+   {
+    "number": 61778,
+    "title": "BUG?: creating Categorical from pandas Index/Series with \"object\" dtype infers string",
+    "state": "closed",
+    "cosine": 0.476,
+    "rerank": 0.001
+   },
+   {
+    "number": 61772,
+    "title": "BUG: Calling dict(df.groupby(...)) raises TypeError: 'str' object is not callable despite valid inputs",
+    "state": "open",
+    "cosine": 0.508,
+    "rerank": 0.001
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/io/excel/test_xlrd.py",
+    "name": "test_nan_in_xls",
+    "score": 0.998,
+    "source": "def test_nan_in_xls(datapath):\n    # GH 54564\n    path = datapath(\"io\", \"data\", \"excel\", \"test6.xls\")\n\n    expected = pd.DataFrame({0: np.r_[0, 2].astype(\"int64\"), 1: np.r_[1, np.nan]})\n\n    result = pd.read_excel(path, header=None)\n\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/io/excel/test_readers.py",
+    "name": "test_pass_none_type",
+    "score": 0.996,
+    "source": "def test_pass_none_type(self, datapath):\n        # GH 58159\n        f_path = datapath(\"io\", \"data\", \"excel\", \"test_none_type.xlsx\")\n\n        with pd.ExcelFile(f_path) as excel:\n            parsed = pd.read_excel(\n                excel,\n                sheet_name=\"Sheet1\",\n                keep_default_na=True,\n                na_values=[\"nan\", \"None\", \"abcd\"],\n                dtype=\"boolean\",\n                engine=\"openpyxl\",\n            )\n        expected = DataFrame(\n            {\"Test\": [True, None, False, None, False, None, True]},\n            dtype=\"boolean\",\n        )\n\n        tm.assert_frame_equal(parsed, expected)"
+   },
+   {
+    "file": "pandas/tests/io/excel/test_readers.py",
+    "name": "test_excel_passes_na_filter",
+    "score": 0.994,
+    "source": "def test_excel_passes_na_filter(self, read_ext, na_filter):\n        # gh-25453\n        kwargs = {}\n\n        if na_filter is not None:\n            kwargs[\"na_filter\"] = na_filter\n\n        with pd.ExcelFile(\"test5\" + read_ext) as excel:\n            parsed = pd.read_excel(\n                excel,\n                sheet_name=\"Sheet1\",\n                keep_default_na=True,\n                na_values=[\"apple\"],\n                **kwargs,\n            )\n\n        if na_filter is False:\n            expected = [[\"1.#QNAN\"], [1], [\"nan\"], [\"apple\"], [\"rabbit\"]]\n        else:\n            expected = [[np.nan], [1], [np.nan], [np.nan], [\"rabbit\"]]\n\n        expected = DataFrame(expected, columns=[\"Test\"])\n        tm.assert_frame_equal(parsed, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 2,
+  "subtype": "success",
+  "tokens_in": 7304,
+  "tokens_out": 1171,
+  "model": "claude-sonnet-5-5",
+  "seconds": 23.0
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "2.3.0",
+ "verdict": "not_a_bug",
+ "explanation": "\"None\" is one of the default NA strings in pandas (added in 2.0), documented under na_values/keep_default_na in read_excel. The conversion to NaN is therefore the documented behaviour, not a bug. The reporter's outside checks of openpyxl and calamine only show those libraries return the raw string, before pandas applies its NA parsing. The behaviour can be turned off with keep_default_na=False, optionally with na_values set. I did not run the test in the sandbox, and no file was needed.",
+ "reply_draft": "Thanks for the report! This is documented behaviour. Since pandas 2.0, \"None\" is part of the default set of strings treated as NA by read_excel (see the na_values and keep_default_na docs). openpyxl and calamine return the raw string, and pandas then applies its NA parsing. To keep \"None\" as a string, use pd.read_excel(file, keep_default_na=False, na_values=[\"\"]), which keeps \"None\" but still treats empty cells as NaN. Closing as not a bug, but feel free to follow up if the docs could be clearer.",
+ "test_code": "import io\nimport pandas as pd\n\ndef test_none_string_default_na():\n    buf = io.BytesIO()\n    pd.DataFrame({\"Header\": [\"Alone\", \"None\"]}).to_excel(buf, index=False)\n    buf.seek(0)\n    # documented: \"None\" is in the default na_values; opt out explicitly\n    result = pd.read_excel(buf, keep_default_na=False, na_values=[\"\"])\n    assert result[\"Header\"].tolist() == [\"Alone\", \"None\"]\n",
+ "duplicate_of": null,
+ "agent_test_runs": [],
+ "seconds": 31.5,
+ "sie_calls": {
+  "calls": 6,
+  "seconds": 3.4,
+  "by_task": {
+   "extract": 2,
+   "decide": 1,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 81,
+  "usd": 0.00081
+ }
+}

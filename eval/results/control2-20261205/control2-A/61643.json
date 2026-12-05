@@ -1,0 +1,20 @@
+{
+ "issue": 61643,
+ "url": "https://github.com/pandas-dev/pandas/issues/61643",
+ "title": "BUG: replace value failed",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61643-A-98dd1e",
+ "fixed_in": null,
+ "sie": null,
+ "agent": null,
+ "checks": {},
+ "reported_how": "no_wheel:2.2.2",
+ "verdict": "needs_info",
+ "explanation": "no usable pandas release in the report",
+ "seconds": 0.1,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

@@ -1,0 +1,207 @@
+{
+ "issue": 61663,
+ "url": "https://github.com/pandas-dev/pandas/issues/61663",
+ "title": "BUG: Incorrect guess_datetime_format response",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61663-B-3908f1",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.3.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.10.12",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "1.26.4",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\nprint(pd.tseries.api.guess_datetime_format('2025-06-15T21:25:00.000000Z'))\nprint(pd.tseries.api.guess_datetime_format('2025-06-15T20:24:00.000000Z'))\nprint(pd.tseries.api.guess_datetime_format('2025-06-15T20:25:00.000000Z'))\n\n# %Y-%m-%dT%H:%M:%S.%f%z\n# %Y-%m-%dT%H:%M:%S.%f%z\n# None"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": {
+    "value": "Incorrect guess_datetime_format",
+    "source": "sie",
+    "confidence": 0.978
+   },
+   "api_names": [
+    "guess_datetime_format"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 763,
+     "items": 1
+    },
+    "labels": {
+     "chars": 763,
+     "items": 1
+    }
+   },
+   "chars_total": 763,
+   "usage": {
+    "input_tokens": 576,
+    "credits_charged": 12
+   },
+   "entities": [
+    {
+     "text": "guess_datetime_format",
+     "label": "pandas function or method",
+     "score": 0.978
+    },
+    {
+     "text": "guess_datetime_format",
+     "label": "pandas function or method",
+     "score": 0.958
+    },
+    {
+     "text": "guess_datetime_format",
+     "label": "pandas function or method",
+     "score": 0.954
+    },
+    {
+     "text": "guess_datetime_format",
+     "label": "pandas function or method",
+     "score": 0.957
+    },
+    {
+     "text": "guess_datetime_format",
+     "label": "pandas function or method",
+     "score": 0.971
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.856,
+     "enhancement": 0.021,
+     "usage_question": 0.075,
+     "docs": 0.029,
+     "performance": 0.018
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.517,
+     "needs_file": 0.212,
+     "needs_network": 0.072,
+     "platform_specific": 0.104,
+     "needs_gui": 0.096
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.293
+   },
+   "usage": {
+    "input_tokens": 399,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/tslibs/test_parsing.py",
+    "name": "test_guess_datetime_format_f",
+    "score": 0.995,
+    "source": "def test_guess_datetime_format_f(input):\n    # https://github.com/pandas-dev/pandas/issues/49043\n    result = parsing.guess_datetime_format(input)\n    expected = \"%Y-%m-%dT%H:%M:%S.%f\"\n    assert result == expected"
+   },
+   {
+    "file": "pandas/tests/tslibs/test_parsing.py",
+    "name": "test_guess_datetime_format_wrong_type_inputs",
+    "score": 0.994,
+    "source": "def test_guess_datetime_format_wrong_type_inputs(invalid_type_dt):\n    # A datetime string must include a year, month and a day for it to be\n    # guessable, in addition to being a string that looks like a datetime.\n    with pytest.raises(\n        TypeError,\n        match=r\"^Argument 'dt_str' has incorrect type \\(expected str, got .*\\)$\",\n    ):\n        parsing.guess_datetime_format(invalid_type_dt)"
+   },
+   {
+    "file": "pandas/tests/tslibs/test_parsing.py",
+    "name": "test_guess_datetime_format_no_padding",
+    "score": 0.993,
+    "source": "def test_guess_datetime_format_no_padding(string, fmt, dayfirst, warning):\n    # see gh-11142\n    msg = (\n        rf\"Parsing dates in {fmt} format when dayfirst=False \\(the default\\) \"\n        \"was specified. \"\n        \"Pass `dayfirst=True` or specify a format to silence this warning.\"\n    )\n    with tm.assert_produces_warning(warning, match=msg):\n        result = parsing.guess_datetime_format(string, dayfirst=dayfirst)\n    assert result == fmt"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 10507,
+  "tokens_out": 875,
+  "model": "claude-sonnet-5-5",
+  "seconds": 48.4
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.0": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.3.0",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.3.0, guess_datetime_format('2025-06-15T20:25:00.000000Z') returns None instead of '%Y-%m-%dT%H:%M:%S.%f%z'. The test fails with an AssertionError (None == expected), which matches the report.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 2.3.0: guess_datetime_format('2025-06-15T20:25:00.000000Z') returns None, while the neighbouring timestamps return '%Y-%m-%dT%H:%M:%S.%f%z'. I've added a minimal failing test. A fix would need to look at how the parser handles the 20:25 time with the Z suffix.",
+ "test_code": "import pandas as pd\n\n\ndef test_guess_datetime_format_z():\n    result = pd.tseries.api.guess_datetime_format('2025-06-15T20:25:00.000000Z')\n    assert result == '%Y-%m-%dT%H:%M:%S.%f%z'\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.0",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "1c3a7ca98e710dad"
+  }
+ ],
+ "seconds": 75.5,
+ "sie_calls": {
+  "calls": 6,
+  "seconds": 2.6,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 32,
+  "usd": 0.00032
+ }
+}

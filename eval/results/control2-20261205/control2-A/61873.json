@@ -1,0 +1,64 @@
+{
+ "issue": 61873,
+ "url": "https://github.com/pandas-dev/pandas/issues/61873",
+ "title": "BUG:float_precision type hints differ in release version from github and docs pandas==2.3.1",
+ "arm": "A",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61873-A-ce0d58",
+ "fixed_in": null,
+ "sie": null,
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 18752,
+  "tokens_out": 1296,
+  "model": "claude-sonnet-5-5",
+  "seconds": 26.8
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.1": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.3.1",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.3.1 the read_csv annotation for float_precision is \"Literal['high', 'legacy'] | None\". It omits 'round_trip', which the docs list as a valid value. The test fails with an AssertionError on 2.3.1.",
+ "reply_draft": "Thanks for the report. I confirmed that in pandas 2.3.1 the float_precision annotation on read_csv is Literal['high', 'legacy'] | None, so it doesn't include 'round_trip' even though the docs list it. The fix you linked looks like it was made on main only and wasn't backported to the 2.3.x branch. Could a maintainer confirm whether a backport is wanted?",
+ "test_code": "import inspect\nimport pandas as pd\n\n\ndef test_float_precision_hint_has_round_trip():\n    ann = inspect.signature(pd.read_csv).parameters[\"float_precision\"].annotation\n    assert \"round_trip\" in str(ann)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.1",
+   "status": "lain",
+   "symptom": "lain",
+   "exc_type": "NameError",
+   "code_sha256": "98e141ae145f5682"
+  },
+  {
+   "version": "2.3.1",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "f06a0537274b1410"
+  }
+ ],
+ "seconds": 43.0,
+ "sie_calls": {
+  "calls": 0,
+  "seconds": 0.0,
+  "by_task": {}
+ }
+}

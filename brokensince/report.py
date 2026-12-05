@@ -323,12 +323,26 @@ def index(m: dict, results: dict, releases: list[str], loc: dict) -> str:
 
 # ---------- hero (index top): measured numbers, the rule-picked regression, the demo video, the case page ----------
 
+def pooled_control() -> dict | None:
+    """JB9: both control sets paired by issue (newest eval/results/control2-*/paired.json), only when every issue has both arms."""
+    runs = sorted((config.ROOT / "eval" / "results").glob("control2-*/paired.json"))
+    if not runs:
+        return None
+    p = json.loads(runs[-1].read_text())
+    frozen = json.loads((config.ROOT / "eval" / "FROZEN.json").read_text())
+    full = sum(frozen[s["set"]]["n"] for s in p["sets"])
+    return p if p["n"] == full else None
+
+
 def hero_figures(m: dict, loc: dict) -> list[tuple[str, str]]:
     """(figure, sentence) pairs, only from complete runs in the committed result files; a missing source drops its line."""
     out = []
     ca, cb = m.get("control-A"), m.get("control-B")
     if ca and cb and ca["ran"] == ca["n"] and cb["ran"] == cb["n"]:
         out.append((t(loc, "fig_vs", x=cb["M4"]["correct"], y=ca["M4"]["correct"]), t(loc, "hero_control", n=cb["n"])))
+    if pooled := pooled_control():
+        out.append((t(loc, "fig_vs", x=pooled["B_correct"], y=pooled["A_correct"]),
+                    t(loc, "hero_control_pooled", n=pooled["n"], sets=len(pooled["sets"]), p=f'{pooled["p"]:.3f}')))
     runs = sorted((config.ROOT / "eval" / "results").glob("duplicates-*/results.json"))
     if runs and (wide := json.loads(runs[-1].read_text())["indexes"].get("wide")):
         out.append((t(loc, "fig_vs", x=wide["arms"]["sie-score"]["hits@1"], y=wide["arms"]["bm25"]["hits@1"]),

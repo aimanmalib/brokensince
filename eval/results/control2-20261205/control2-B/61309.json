@@ -1,0 +1,156 @@
+{
+ "issue": 61309,
+ "url": "https://github.com/pandas-dev/pandas/issues/61309",
+ "title": "BUG: to_latex, when escaped=True, doesn't escape columns name",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/61309-B-d3e9f9",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.0.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.8.10.final.0",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "1.24.4",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\ndf = pd.DataFrame(data=[{\"hello\":\"world\"}])\ndf.columns.name = \"hello_world\"\ndf.to_latex(\"table.tex\",escape=True)"
+   ],
+   "expected": {
+    "value": "df.columns.name should be escaped",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "DataFrame",
+    "to_latex"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 363,
+     "items": 1
+    },
+    "labels": {
+     "chars": 363,
+     "items": 1
+    }
+   },
+   "chars_total": 363,
+   "usage": {
+    "input_tokens": 232,
+    "credits_charged": 6
+   },
+   "entities": [
+    {
+     "text": "DataFrame",
+     "label": "pandas function or method",
+     "score": 0.621
+    },
+    {
+     "text": "to_latex",
+     "label": "pandas function or method",
+     "score": 0.506
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.797,
+     "enhancement": 0.035,
+     "usage_question": 0.065,
+     "docs": 0.076,
+     "performance": 0.026
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.469,
+     "needs_file": 0.27,
+     "needs_network": 0.062,
+     "platform_specific": 0.1,
+     "needs_gui": 0.099
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.262
+   },
+   "usage": {
+    "input_tokens": 227,
+    "credits_charged": 7,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "7.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/io/formats/test_to_latex.py",
+    "name": "test_to_latex_escape_special_chars_in_column_name",
+    "score": 0.999,
+    "source": "def test_to_latex_escape_special_chars_in_column_name(self):\n        df = DataFrame({\"A\": [1, 2, 3], \"B\": [\"a\", \"b\", \"c\"]})\n        df.columns.name = \"_^~\"\n        result = df.to_latex(escape=True)\n        expected = _dedent(\n            r\"\"\"\n            \\begin{tabular}{lrl}\n            \\toprule\n            \\_\\textasciicircum \\textasciitilde  & A & B \\\\\n            \\midrule\n            0 & 1 & a \\\\\n            1 & 2 & b \\\\\n            2 & 3 & c \\\\\n            \\bottomrule\n            \\end{tabular}\n            \"\"\"\n        )\n        assert result == expected"
+   },
+   {
+    "file": "pandas/tests/io/formats/test_to_latex.py",
+    "name": "test_to_latex_escape_special_chars_in_index_names",
+    "score": 0.999,
+    "source": "def test_to_latex_escape_special_chars_in_index_names(self):\n        # https://github.com/pandas-dev/pandas/issues/61309\n        # https://github.com/pandas-dev/pandas/issues/57362\n        index = \"&%$#_{}}~^\\\\\"\n        df = DataFrame({index: [1, 2, 3]}).set_index(index)\n        result = df.to_latex(escape=True)\n        expected = _dedent(\n            r\"\"\"\n            \\begin{tabular}{l}\n            \\toprule\n            \\&\\%\\$\\#\\_\\{\\}\\}\\textasciitilde \\textasciicircum \\textbackslash  \\\\\n            \\midrule\n            1 \\\\\n            2 \\\\\n            3 \\\\\n            \\bottomrule\n            \\end{tabular}\n            \"\"\"\n        )\n        assert result == expected"
+   },
+   {
+    "file": "pandas/tests/io/formats/test_to_latex.py",
+    "name": "test_to_latex_escape_default",
+    "score": 0.997,
+    "source": "def test_to_latex_escape_default(self, df_with_symbols):\n        # gh50871: in v2.0 escape is False by default (styler.format.escape=None)\n        default = df_with_symbols.to_latex()\n        specified_true = df_with_symbols.to_latex(escape=True)\n        assert default != specified_true"
+   }
+  ]
+ },
+ "agent": null,
+ "checks": {},
+ "reported_how": "no_wheel:2.0.3",
+ "verdict": "needs_info",
+ "explanation": "no usable pandas release in the report",
+ "seconds": 3.2,
+ "sie_calls": {
+  "calls": 5,
+  "seconds": 2.7,
+  "by_task": {
+   "extract": 2,
+   "decide": 1,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 48,
+  "usd": 0.00048
+ }
+}

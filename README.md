@@ -3,7 +3,7 @@
 **Workflow:** Maintainers of large open-source libraries triage bug reports by hand: read a long issue, rebuild the reporter's environment, try the snippet, look for duplicates, then ask for what is missing. pandas closed 1,260 bug reports in 2026.
 **Input:** A GitHub issue as people actually write it: prose, partial code, tracebacks and `pd.show_versions()` dumps.
 **Action:** BrokenSince extracts a typed bug record with SIE, filters what it cannot reproduce, finds duplicates and the closest existing tests, writes a minimal pytest, runs it in a network-less sandbox across released versions, and returns a failing test, the first release that broke, and a reply draft for a human to approve.
-**Proof:** On 20 pandas reports closed without a fix, SIE + Claude answered correctly on 12 and Claude alone on 9, naming the duplicate the maintainers named (#64047 → #63993, #65518 → #63879). On 66 maintainer-confirmed duplicates, SIE Encode + Score ranks the named issue first in 28 (BM25 keyword search: 12). On 40 real, fixed pandas bugs, where the test must fail on the reported release and pass on the fixing one: 27 proven with SIE, 28 without.
+**Proof:** On 20 pandas reports closed without a fix, SIE + Claude answered correctly on 12 and Claude alone on 9, naming the duplicate the maintainers named (#64047 → #63993, #65518 → #63879); with a second frozen set of 40, 38 vs 32 of 60. On 66 maintainer-confirmed duplicates, SIE Encode + Score ranks the named issue first in 28 (BM25 keyword search: 12). On 40 real, fixed pandas bugs, where the test must fail on the reported release and pass on the fixing one: 27 proven with SIE, 28 without.
 Superlinked has permission to republish this project as an example.
 
 <img src="docs/img/logo.svg" alt="BrokenSince: two passing releases, the break, two failing releases" width="180">
@@ -50,6 +50,23 @@ should be turned away, SIE + Claude is right more often (12 vs 9): it names the 
 calibrated on a separate set of 73 issues (60 fixed bugs, 13 closed without a fix; none in the evaluation sets) after the Decide
 model changed; it was never tuned on the evaluation set. Every earlier run, including run 4 (27/40, 14/20, before SIE Extract was
 fixed), the one before calibration (24/40, 14/20) and invalid ones, is kept in `eval/results/_superseded/` with the reason.
+
+### A second control set (n = 40), pooled with the first
+
+20 closed reports is a small sample, so a second set of 40 was drawn with the same rule (closed without a fix, code block,
+same four labels, none in any other set) and frozen in `eval/FROZEN.json` before either arm ran. The 2026 window had no unused
+report with code left, so this set starts at 2025-01-01. Same code, model and SIE mode as run 5
+([`summary.md`](eval/results/control2-20261205/summary.md), [`paired.md`](eval/results/control2-20261205/paired.md)).
+
+| Closed without a fix, answered correctly | n | Claude alone (A) | SIE + Claude (B) | only B right / only A right | exact McNemar p |
+|---|---|---|---|---|---|
+| First control set (run 5) | 20 | 9 | 12 | 5 / 2 | 0.453 |
+| Second control set | 40 | 23 | 26 | 4 / 1 | 0.375 |
+| **Both, paired by issue** | **60** | **32** | **38** | **9 / 3** | **0.146** |
+
+On the second set SIE stopped 7 reports before any Claude call, all correctly, and arm B used 409,498 frontier tokens against
+505,824 for arm A. The direction holds on both sets, but with 12 discordant pairs the difference is not statistically
+significant (p = 0.146); read it as a consistent lean, not a proven gap.
 
 ### Duplicate search on its own (no Claude call)
 
@@ -145,11 +162,13 @@ Frozen before any evaluation run (`eval/FROZEN.json`; `brokensince eval` refuses
 | `eval/dev.json` | 15 | `ce588cb0cb3b087d6ece2f57d951650dc240a3c8023248a69b071afc44652e73` |
 | `eval/duplicates.json` | 89 | `a1bed60a52a95c13a63728f07338cfb47849533c3aa3723f2cc25fa8b659f4f1` |
 | `eval/open-20261205.json` | 20 | `75d58f9b6c7b931144305d8865e08cdad4b86148d4a39c79dddb3fab6c8332c9` |
+| `eval/control2.json` | 40 | `21e234f23e430aac9c6448e0cdaf5931741735b41234febb06fc4a7ab8ec3c71` |
 
 `set` = real pandas bugs fixed in 3.0.1 and later (16 from "Fixed regressions"); `control` = issues closed without a fix
 (duplicate, usage question, closing candidate); `dev` = the only set prompts and thresholds were tuned on; `duplicates` = closed pandas reports a maintainer
 marked "Duplicate of #N" (since 2024), frozen before the duplicate-search run. `open-20261205` = the 20 newest open pandas Bug reports on
-5 Dec 2026 that are in no other set, frozen before the open-queue run.
+5 Dec 2026 that are in no other set, frozen before the open-queue run. `control2` = a second control set drawn with the `control` rule
+from reports created since 2025-01-01, frozen before either arm ran.
 
 ## What it does not do
 

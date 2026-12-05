@@ -1,0 +1,178 @@
+{
+ "control2-A": {
+  "n": 40,
+  "ran": 40,
+  "M4": {
+   "correct": 23,
+   "rate_pct": 57.5,
+   "duplicates_named": 0,
+   "wrong": [
+    [
+     60919,
+     "reproduced"
+    ],
+    [
+     60927,
+     "reproduced"
+    ],
+    [
+     61071,
+     "reproduced"
+    ],
+    [
+     61187,
+     "reproduced"
+    ],
+    [
+     61322,
+     "reproduced"
+    ],
+    [
+     61346,
+     "reproduced"
+    ],
+    [
+     61365,
+     "reproduced"
+    ],
+    [
+     61464,
+     "reproduced"
+    ],
+    [
+     61663,
+     "reproduced"
+    ],
+    [
+     61873,
+     "reproduced"
+    ],
+    [
+     61938,
+     "reproduced"
+    ],
+    [
+     62018,
+     "reproduced"
+    ],
+    [
+     62213,
+     "reproduced"
+    ],
+    [
+     62524,
+     "reproduced"
+    ],
+    [
+     62660,
+     "reproduced"
+    ],
+    [
+     63156,
+     "reproduced"
+    ],
+    [
+     63255,
+     "reproduced"
+    ]
+   ]
+  },
+  "M6": {
+   "stopped_before_frontier": 0,
+   "rate_pct": 0.0,
+   "correct_stops": 0
+  },
+  "M3": {
+   "tokens_total": 505824
+  },
+  "M7": {
+   "median_seconds": 30.9,
+   "sie_calls": 0,
+   "sie_seconds": 0.0,
+   "sie_usd": 0,
+   "harness_errors": 0
+  }
+ },
+ "control2-B": {
+  "n": 40,
+  "ran": 40,
+  "M4": {
+   "correct": 26,
+   "rate_pct": 65.0,
+   "duplicates_named": 0,
+   "wrong": [
+    [
+     60919,
+     "reproduced"
+    ],
+    [
+     60927,
+     "reproduced"
+    ],
+    [
+     61071,
+     "reproduced"
+    ],
+    [
+     61187,
+     "reproduced"
+    ],
+    [
+     61346,
+     "reproduced"
+    ],
+    [
+     61365,
+     "reproduced"
+    ],
+    [
+     61464,
+     "reproduced"
+    ],
+    [
+     61469,
+     "reproduced"
+    ],
+    [
+     61663,
+     "reproduced"
+    ],
+    [
+     61873,
+     "reproduced"
+    ],
+    [
+     62018,
+     "reproduced"
+    ],
+    [
+     62213,
+     "reproduced"
+    ],
+    [
+     62524,
+     "reproduced"
+    ],
+    [
+     63156,
+     "reproduced"
+    ]
+   ]
+  },
+  "M6": {
+   "stopped_before_frontier": 7,
+   "rate_pct": 17.5,
+   "correct_stops": 7
+  },
+  "M3": {
+   "tokens_total": 409498
+  },
+  "M7": {
+   "median_seconds": 37.6,
+   "sie_calls": 310,
+   "sie_seconds": 174.8,
+   "sie_usd": 0.0222,
+   "harness_errors": 0
+  }
+ }
+}
