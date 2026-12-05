@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#72488 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BrokenSince">
+<meta property="og:title" content="#72488 · BrokenSince">
+<meta property="og:description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<meta property="og:url" content="https://aimanmalib.github.io/brokensince/case/72488.html">
+<meta property="og:image" content="https://aimanmalib.github.io/brokensince/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style-d8c250b0.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">BrokenSince</a>
+<a class="lang" href="../ms/case/72488.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../index.html">All cases</a></p><h1><span class="num">#72488</span> BUG: ExcelWriter invalid-extension error shows `&lt;property object&gt;` instead of the engine name</h1><p><a href="https://github.com/pandas-dev/pandas/issues/72488" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude, open report on the release its reporter used: needs info</h2><p class="proof">Not proven by the harness. Not dated.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">33359 input / 3282 output tokens, 7 turns, 61.2 s.</p><h3>Test the agent drafted (not run as proof)</h3><pre><code>import pytest
+from pandas.io.excel._xlsxwriter import XlsxWriter
+
+
+def test_check_extension_message_has_engine_name():
+    with pytest.raises(ValueError, match=&quot;Invalid extension&quot;) as excinfo:
+        XlsxWriter.check_extension(&quot;.xlsm&quot;)
+    msg = str(excinfo.value)
+    if &quot;&#x27;xlsxwriter&#x27;&quot; not in msg:
+        raise ValueError(f&quot;engine name missing from message: {msg}&quot;)
+</code></pre><h3>Agent&#x27;s explanation</h3><p>The reporter&#x27;s example (pd.ExcelWriter(&quot;f.xlsm&quot;, engine=&quot;xlsxwriter&quot;)) needs xlsxwriter, which the sandbox doesn&#x27;t have. It fails with ModuleNotFoundError before reaching check_extension, because XlsxWriter.__init__ imports xlsxwriter first. openpyxl is also missing. I called the classmethod directly with XlsxWriter.check_extension(&quot;.xlsm&quot;) on pandas 3.1.2. It raised &quot;Invalid extension for engine &#x27;&lt;property object at 0x...&gt;&#x27;: &#x27;xlsm&#x27;&quot;, which matches the report and the cause described there (cls.engine is a property on a classmethod, at _base.py:1445). The harness classified every test I ran as gagal_lain, including this one, so I could not get a validated gagal_sepadan result. I am not claiming a verified reproduction through the public API. The bug looks real from the direct call.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. With pandas 3.1.2 and no xlsxwriter installed, calling XlsxWriter.check_extension(&quot;.xlsm&quot;) directly gives &quot;Invalid extension for engine &#x27;&lt;property object at 0x...&gt;&#x27;: &#x27;xlsm&#x27;&quot;. That matches your description of cls.engine being the property rather than the engine name. I couldn&#x27;t run the full pd.ExcelWriter(&quot;f.xlsm&quot;, engine=&quot;xlsxwriter&quot;) example in my sandbox because xlsxwriter isn&#x27;t installed there. A maintainer with xlsxwriter available should confirm it end to end. Your suggested fix (cls._engine) looks reasonable, and a test asserting the engine name appears in the message would be welcome.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.1.2</code></td><td>yes</td><td>passes</td><td class="num">4.98</td></tr><tr class="ok"><td><code>run_test</code> <code>3.1.2</code></td><td>yes</td><td>fails for another reason</td><td class="num">4.8</td></tr><tr class="ok"><td><code>run_test</code> <code>3.1.2</code></td><td>yes</td><td>fails for another reason</td><td class="num">4.94</td></tr><tr class="ok"><td><code>run_test</code> <code>3.1.2</code></td><td>yes</td><td>fails for another reason</td><td class="num">4.77</td></tr><tr class="ok"><td><code>run_test</code> <code>3.1.2</code></td><td>yes</td><td>fails for another reason</td><td class="num">4.97</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>needs info</td><td class="num">0</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">api_names</th><td>ExcelWriter, check_extension, set_option</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example self_contained; reporter says it worked in an earlier release: no (p = 0.455).</p></section><section><h2>The report as written</h2><pre class="orig">### Reproducible Example
+
+```python
+import pandas as pd
+
+pd.ExcelWriter(&quot;f.xlsm&quot;, engine=&quot;xlsxwriter&quot;)
+# ValueError: Invalid extension for engine &#x27;&lt;property object at 0x...&gt;&#x27;: &#x27;xlsm&#x27;
+```
+
+### Issue Description
+
+`ExcelWriter.check_extension` (`pandas/io/excel/_base.py`) is a classmethod, so `cls.engine` in its error message is the unbound property object, not the engine name. The same message appears via `pd.set_option(&quot;io.excel.xlsm.writer&quot;, &quot;xlsxwriter&quot;)` followed by `pd.ExcelWriter(&quot;f.xlsm&quot;)`.
+
+### Expected Behavior
+
+`ValueError: Invalid extension for engine &#x27;xlsxwriter&#x27;: &#x27;xlsm&#x27;`
+
+This should be a good first issue: the subclasses store the name in the class attribute `_engine`, so using `cls._engine` in the f-string fixes it. Add a test that checks the engine name appears in the message.
+
+AI disclosure: investigated and drafted with Claude Code (`claude opus 5.5`).
+</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

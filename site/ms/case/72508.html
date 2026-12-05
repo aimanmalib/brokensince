@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#72508 · BrokenSince</title>
+<meta name="description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BrokenSince">
+<meta property="og:title" content="#72508 · BrokenSince">
+<meta property="og:description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<meta property="og:url" content="https://aimanmalib.github.io/brokensince/ms/case/72508.html">
+<meta property="og:image" content="https://aimanmalib.github.io/brokensince/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/style-d8c250b0.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../ms/index.html">BrokenSince</a>
+<a class="lang" href="../../case/72508.html" hreflang="en">English</a></header>
+<main>
+<p class="back"><a href="../index.html">Semua kes</a></p><h1><span class="num">#72508</span> BUG: DataFrame.to_xml raises TypeError when writing to a text buffer</h1><p><a href="https://github.com/pandas-dev/pandas/issues/72508" rel="noopener">Buka isu di GitHub</a></p><section class="arm-run"><h2>SIE + Claude, laporan terbuka pada keluaran yang dipakai pelapor: dihasilkan semula</h2><p class="proof">Gagal pada 3.1.2 dengan ralat dilaporkan. Gagal pada setiap keluaran yang diuji hingga 2.2.3.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.1.2</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li></ol><p class="note">10865 token input / 1157 output, 3 giliran, 36.9 s.</p><h3>Ujian yang gagal</h3><pre><code>import io
+import pytest
+import pandas as pd
+
+
+@pytest.mark.parametrize(&quot;parser&quot;, [&quot;lxml&quot;, &quot;etree&quot;])
+def test_to_xml_text_buffer(parser):
+    if parser == &quot;lxml&quot;:
+        pytest.importorskip(&quot;lxml&quot;)
+    df = pd.DataFrame({&quot;a&quot;: [1]})
+    buf = io.StringIO()
+    df.to_xml(buf, parser=parser)
+    assert &quot;&lt;a&gt;1&lt;/a&gt;&quot; in buf.getvalue()
+</code></pre><h3>Penjelasan ejen</h3><p>On pandas 3.1.2, df.to_xml(io.StringIO(), parser=&quot;etree&quot;) raises TypeError: string argument expected, got &#x27;bytes&#x27; (xml.py write_output, handles.handle.write(xml_doc)). The lxml variant was skipped in the sandbox because lxml isn&#x27;t installed, so I only confirmed the etree case. The reporter says lxml fails the same way.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the report. I reproduced this on 3.1.2 with parser=&quot;etree&quot;: to_xml(io.StringIO()) raises &quot;TypeError: string argument expected, got &#x27;bytes&#x27;&quot;, because write_output writes encoded bytes to the handle. I couldn&#x27;t test lxml here because it isn&#x27;t installed in my sandbox. A fix would write the decoded str when the target is a text buffer, with a StringIO test for both parsers. Contributions welcome.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.1.2</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">5.93</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>dihasilkan semula</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>ya</td><td>broken_before_range</td><td class="num">9.38</td></tr></tbody></table></div></section><section><h2>Apa yang SIE ekstrak</h2><p class="note">Rekod bertaip daripada SIE Extract; regex menang untuk longgokan versi. Keyakinan 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Medan</th><th scope="col">Nilai</th><th scope="col">Sumber</th><th scope="col">Keyakinan</th></tr></thead><tbody><tr><th scope="row">error_type</th><td>TypeError</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">api_names</th><td>to_csv, to_json, to_xml</td><td></td><td></td></tr></tbody></table></div><h3>Keputusan SIE</h3><p>Jenis bug; contoh self_contained; pelapor kata ia berfungsi pada keluaran lebih awal: tidak (p = 0.422).</p></section><section><h2>Isu lebih awal yang paling hampir (SIE Encode + Score; ejen memutuskan sama ada ia pepijat yang sama)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/62057">#62057</a> DOC: DataFrame.to_feather() does not accept *all* file-like objects <span class="note">cosine 0.742</span></li></ul></section><section><h2>Laporan seperti ditulis</h2><pre class="orig">### Reproducible Example
+
+```python
+import io
+import pandas as pd
+
+df = pd.DataFrame({&quot;a&quot;: [1]})
+df.to_xml(io.StringIO())                  # TypeError: string argument expected, got &#x27;bytes&#x27;
+df.to_xml(io.StringIO(), parser=&quot;etree&quot;)  # same
+```
+
+### Issue Description
+
+`_BaseXMLFormatter.write_output` (`pandas/io/formats/xml.py`) always opens the target with `get_handle(..., &quot;wb&quot;, ...)` and writes the encoded bytes, so a text buffer fails with both parsers. Both the `to_xml` typing (`WriteBuffer[str]`) and the docstring (&quot;file-like object implementing a ``write()`` function&quot;) say a text buffer is accepted. `to_json(io.StringIO())` and `to_csv(io.StringIO())` both work.
+
+### Expected Behavior
+
+`to_xml(io.StringIO())` writes the XML text to the buffer.
+
+This should be a good first issue: when the handle is a text buffer, write the decoded string instead of bytes, and add a test with `io.StringIO` for both parsers.
+
+AI disclosure: investigated and drafted with Claude Code (`claude opus 5.5`).
+</pre></section>
+</main>
+<footer><p>Dijana daripada fail yang dikomit dalam eval/results/. Apache-2.0. Nama pelapor tidak dipaparkan.</p></footer>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#72449 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BrokenSince">
+<meta property="og:title" content="#72449 · BrokenSince">
+<meta property="og:description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<meta property="og:url" content="https://aimanmalib.github.io/brokensince/case/72449.html">
+<meta property="og:image" content="https://aimanmalib.github.io/brokensince/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style-d8c250b0.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">BrokenSince</a>
+<a class="lang" href="../ms/case/72449.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../index.html">All cases</a></p><h1><span class="num">#72449</span> BUG: cut with integer bins drops the minimum value for short datetime ranges</h1><p><a href="https://github.com/pandas-dev/pandas/issues/72449" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude, open report on the release its reporter used: reproduced</h2><p class="proof">Fails on 3.1.2 with the reported error. Fails on every release tested back to 2.2.3.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.1.2</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li></ol><p class="note">12812 input / 1155 output tokens, 3 turns, 34.2 s.</p><h3>The failing test</h3><pre><code>import pandas as pd
+
+
+def test_cut_datetime_short_range_keeps_min():
+    s = pd.Series(pd.date_range(&quot;2026-01-01 10:00&quot;, periods=11, freq=&quot;min&quot;, unit=&quot;s&quot;))
+    result = pd.cut(s, 5)
+    assert result.isna().sum() == 0
+</code></pre><h3>Agent&#x27;s explanation</h3><p>Reproduced on 3.1.2. pd.cut(s, 5) on second-resolution timestamps spanning 600 s returns NaN for the minimum. The 0.1% widening of the first edge (0.6 s) truncates to 0 in integer seconds, so the first edge stays at the min and falls outside the left-open bin. The related issue #71282 is about an incorrect bin assignment and is not clearly the same bug, so I did not mark this as a duplicate.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the clear report. I reproduced this on 3.1.2. With second-resolution datetimes spanning 600 s, the 0.1% widening of the first bin edge (0.6 s) truncates to 0, so the minimum falls outside (10:00, 10:02] and becomes NaN. I&#x27;ve attached a minimal failing test. A fix would need to widen the edge by at least one unit of the resolution, or convert to a finer unit, when the adjustment truncates to zero.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.1.2</code></td><td>yes</td><td>fails (reported error)</td><td class="num">5.2</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_before_range</td><td class="num">8.07</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>3.1.2</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.12.10</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.5.5</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Windows</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">expected</th><td>All 11 rows should be in a bin</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">api_names</th><td>cut, date_range, min</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example self_contained; reporter says it worked in an earlier release: no (p = 0.347).</p></section><section><h2>Closest earlier issues (SIE Encode + Score; the agent decides if one is the same bug)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/71282">#71282</a> BUG: Pandas Cut Assigns Incorrect Bin <span class="note">cosine 0.725</span></li></ul></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import numpy as np
+import pandas as pd
+
+# 11 timestamps, one per minute, stored with second resolution
+s = pd.Series(pd.date_range(&quot;2026-01-01 10:00&quot;, periods=11, freq=&quot;min&quot;, unit=&quot;s&quot;))
+
+result = pd.cut(s, 5)
+print(result.isna().sum())          # 1, expected 0
+print(result.value_counts().sum())  # 10, expected 11
+
+# the first bin edge was not moved below the minimum
+_, edges = pd.cut(s, 5, retbins=True)
+print(edges[0] == s.min())          # True
+
+# same thing for floats with a tiny range relative to their size
+print(pd.cut(np.array([1e14, 1e14 + 1, 1e14 + 2]), 2).isna())  # [ True False False]
+
+# right=False drops the maximum instead
+print(pd.cut(s, 5, right=False).isna().sum())  # 1
+```
+
+### Issue Description
+
+`pd.cut` drops the first row when timestamps are in seconds and the range is short.
+
+11 timestamps go in (10:00 to 10:10), only 10 end up in a bin. 10:00 becomes NaN.
+
+Looks like the 0.1% widening of the first bin is the cause. Range is 600 s, 0.1% is 0.6 s, which is 0 in seconds. So the first edge stays at 10:00 and 10:00 falls outside (10:00, 10:02].
+
+Same thing for any range under 1000 units, and for floats with a tiny range compared to their size. With `right=False` the max gets dropped instead. `include_lowest=True` avoids it.
+
+### Expected Behavior
+
+All 11 rows should be in a bin. The docstring says the range is extended by .1% to include the min and max, so 10:00 shouldn&#x27;t become NaN.
+
+### Installed Versions
+
+```
+INSTALLED VERSIONS
+------------------
+commit                : c00460c6f8607524c07f0b506fb232256e1dded2
+python                : 3.12.10
+python-bits           : 64
+OS                    : Windows
+OS-release            : 11
+Version               : 10.0.26200
+machine               : AMD64
+processor             : AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD
+byteorder             : little
+LC_ALL                : None
+LANG                  : None
+LOCALE                : English_United States.1252
+
+pandas                : 3.1.2
+numpy                 : 2.5.5
+dateutil              : 4.0.0
+pip                   : 25.0.1
+Cython                : None
+sphinx                : None
+IPython               : None
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : None
+bottleneck            : None
+fastparquet           : None
+fsspec                : 2026.9.0
+html5lib              : None
+gcsfs                 : None
+jinja2                : None
+lxml.etree            : None
+matplotlib            : None
+numba                 : None
+numexpr               : None
+odfpy                 : None
+openpyxl              : None
+psycopg2              : None
+pymysql               : None
+pyarrow               : None
+pyiceberg             : None
+pyreadstat            : None
+pytest                : None
+python-calamine       : None
+pytz                  : None
+pyxlsb                : None
+s3fs                  : None
+scipy                 : None
+sqlalchemy            : None
+tables                : None
+tabulate              : None
+xarray                : None
+xlrd                  : None
+xlsxwriter            : None
+zstandard             : None
+qtpy                  : None
+pyqt5                 : None
+```
+Used Claude (claude-opus-5-5) to help with the wording of this issue. Found and checked the bug myself.
+</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

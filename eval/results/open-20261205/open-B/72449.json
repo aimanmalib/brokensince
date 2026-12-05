@@ -1,0 +1,253 @@
+{
+ "issue": 72449,
+ "url": "https://github.com/pandas-dev/pandas/issues/72449",
+ "title": "BUG: cut with integer bins drops the minimum value for short datetime ranges",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/72449-B-b16a58",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.1.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.12.10",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.5.5",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": null,
+   "os": {
+    "value": "Windows",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import numpy as np\nimport pandas as pd\n\n# 11 timestamps, one per minute, stored with second resolution\ns = pd.Series(pd.date_range(\"2026-01-01 10:00\", periods=11, freq=\"min\", unit=\"s\"))\n\nresult = pd.cut(s, 5)\nprint(result.isna().sum())          # 1, expected 0\nprint(result.value_counts().sum())  # 10, expected 11\n\n# the first bin edge was not moved below the minimum\n_, edges = pd.cut(s, 5, retbins=True)\nprint(edges[0] == s.min())          # True\n\n# same thing for floats with a tiny range relative to their size\nprint(pd.cut(np.array([1e14, 1e14 + 1, 1e14 + 2]), 2).isna())  # [ True False False]\n\n# right=False drops the maximum instead\nprint(pd.cut(s, 5, right=False).isna().sum())  # 1"
+   ],
+   "expected": {
+    "value": "All 11 rows should be in a bin",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "cut",
+    "date_range",
+    "min"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1535,
+     "items": 1
+    },
+    "labels": {
+     "chars": 1535,
+     "items": 1
+    }
+   },
+   "chars_total": 1535,
+   "usage": {
+    "input_tokens": 968,
+    "credits_charged": 18
+   },
+   "entities": [
+    {
+     "text": "pd.cut",
+     "label": "pandas function or method",
+     "score": 0.706
+    },
+    {
+     "text": "pd.cut",
+     "label": "pandas function or method",
+     "score": 0.725
+    },
+    {
+     "text": "pd.cut",
+     "label": "pandas function or method",
+     "score": 0.719
+    },
+    {
+     "text": "pd.cut",
+     "label": "pandas function or method",
+     "score": 0.746
+    },
+    {
+     "text": "pd.cut",
+     "label": "pandas function or method",
+     "score": 0.641
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.83,
+     "enhancement": 0.036,
+     "usage_question": 0.045,
+     "docs": 0.052,
+     "performance": 0.037
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.509,
+     "needs_file": 0.222,
+     "needs_network": 0.066,
+     "platform_specific": 0.097,
+     "needs_gui": 0.106
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.347
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 71282,
+    "title": "BUG: Pandas Cut Assigns Incorrect Bin",
+    "state": "open",
+    "cosine": 0.725,
+    "rerank": 1.0
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 71282,
+    "title": "BUG: Pandas Cut Assigns Incorrect Bin",
+    "state": "open",
+    "cosine": 0.725,
+    "rerank": 1.0
+   },
+   {
+    "number": 62725,
+    "title": "BUG: `resample` with `asfreq` ignores `origin` if the dataframe has a fixed frequency",
+    "state": "closed",
+    "cosine": 0.66,
+    "rerank": 0.04
+   },
+   {
+    "number": 61922,
+    "title": "BUG: `date_range` gives different output ends for fixed `end` and varying `start` when `freq=\"B\"`",
+    "state": "closed",
+    "cosine": 0.661,
+    "rerank": 0.014
+   },
+   {
+    "number": 62111,
+    "title": "BUG: to_csv uses inconsistent microsecond format for datetimes with timezones",
+    "state": "closed",
+    "cosine": 0.67,
+    "rerank": 0.011
+   },
+   {
+    "number": 65608,
+    "title": "BUG: Timedeltas less than 1 second truncate to 0",
+    "state": "closed",
+    "cosine": 0.679,
+    "rerank": 0.008
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/reshape/test_cut.py",
+    "name": "test_cut_bins_datetime_intervalindex",
+    "score": 1.0,
+    "source": "def test_cut_bins_datetime_intervalindex():\n    # https://github.com/pandas-dev/pandas/issues/46218\n    bins = interval_range(Timestamp(\"2022-02-25\"), Timestamp(\"2022-02-27\"), freq=\"1D\")\n    # passing Series instead of list is important to trigger bug\n    result = cut(Series([Timestamp(\"2022-02-26\")]), bins=bins)\n    expected = Categorical.from_codes([0], bins, ordered=True)\n    tm.assert_categorical_equal(result.array, expected)"
+   },
+   {
+    "file": "pandas/tests/reshape/test_cut.py",
+    "name": "test_cut_datetime_array_no_attributeerror",
+    "score": 0.998,
+    "source": "def test_cut_datetime_array_no_attributeerror():\n    # GH 55431\n    ser = Series(to_datetime([\"2023-10-06 12:00:00+0000\", \"2023-10-07 12:00:00+0000\"]))\n\n    result = cut(ser.array, bins=2)\n\n    categories = result.categories\n    expected = Categorical.from_codes([0, 1], categories=categories, ordered=True)\n\n    tm.assert_categorical_equal(\n        result, expected, check_dtype=True, check_category_order=True\n    )"
+   },
+   {
+    "file": "pandas/tests/reshape/test_cut.py",
+    "name": "test_datetime_cut_roundtrip",
+    "score": 0.998,
+    "source": "def test_datetime_cut_roundtrip(tz, unit):\n    # see gh-19891\n    ser = Series(date_range(\"20180101\", periods=3, tz=tz, unit=unit))\n    result, result_bins = cut(ser, 2, retbins=True)\n\n    expected = cut(ser, result_bins)\n    tm.assert_series_equal(result, expected)\n\n    if unit == \"s\":\n        # TODO: constructing DatetimeIndex with dtype=\"M8[s]\" without truncating\n        #  the first entry here raises in array_to_datetime. Should truncate\n        #  instead of raising?\n        # See https://github.com/pandas-dev/pandas/pull/56101#discussion_r1405325425\n        # for why we round to 8 seconds instead of 7\n        expected_bins = DatetimeIndex(\n            [\"2017-12-31 23:57:08\", \"2018-01-02 00:00:00\", \"2018-01-03 00:00:00\"],\n            dtype=f\"M8[{unit}]\",\n        )\n    else:\n        expected_bins = DatetimeIndex(\n            [\n                \"2017-12-31 23:57:07.200000\",\n                \"2018-01-02 00:00:00\",\n                \"2018-01-03 00:00:00\",\n            ],\n            dtype=f\"M8[{unit}]\",\n        )\n    expected_bins = expected_bins.tz_localize(tz)\n    tm.assert_index_equal(result_bins, expected_bins)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12812,
+  "tokens_out": 1155,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.1
+ },
+ "checks": {
+  "reported": {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.1.2": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "3.1.2",
+ "verdict": "reproduced",
+ "explanation": "Reproduced on 3.1.2. pd.cut(s, 5) on second-resolution timestamps spanning 600 s returns NaN for the minimum. The 0.1% widening of the first edge (0.6 s) truncates to 0 in integer seconds, so the first edge stays at the min and falls outside the left-open bin. The related issue #71282 is about an incorrect bin assignment and is not clearly the same bug, so I did not mark this as a duplicate.",
+ "reply_draft": "Thanks for the clear report. I reproduced this on 3.1.2. With second-resolution datetimes spanning 600 s, the 0.1% widening of the first bin edge (0.6 s) truncates to 0, so the minimum falls outside (10:00, 10:02] and becomes NaN. I've attached a minimal failing test. A fix would need to widen the edge by at least one unit of the resolution, or convert to a finer unit, when the adjustment truncates to zero.",
+ "test_code": "import pandas as pd\n\n\ndef test_cut_datetime_short_range_keeps_min():\n    s = pd.Series(pd.date_range(\"2026-01-01 10:00\", periods=11, freq=\"min\", unit=\"s\"))\n    result = pd.cut(s, 5)\n    assert result.isna().sum() == 0\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "3d18346cc3f4eefb"
+  }
+ ],
+ "seconds": 34.2,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 2.6,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 79,
+  "usd": 0.00079
+ }
+}

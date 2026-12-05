@@ -1,0 +1,266 @@
+{
+ "issue": 72504,
+ "url": "https://github.com/pandas-dev/pandas/issues/72504",
+ "title": "BUG: where/mask non-inplace still upcast",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/72504-B-1381eb",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "ser = pd.Series([1, 2, 3])\n\nser.where([False, True, True], \"foo\").dtype\n# object\n\nser.mask([True, False, False], 1.5).dtype\n# float64"
+   ],
+   "expected": {
+    "value": "upcasting",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": {
+    "value": "TypeError",
+    "source": "sie",
+    "confidence": 0.909
+   },
+   "error_message": null,
+   "api_names": [
+    "Series",
+    "mask",
+    "where"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 392,
+     "items": 1
+    },
+    "labels": {
+     "chars": 392,
+     "items": 1
+    }
+   },
+   "chars_total": 392,
+   "usage": {
+    "input_tokens": 272,
+    "credits_charged": 6
+   },
+   "entities": [
+    {
+     "text": "pd.Series",
+     "label": "pandas function or method",
+     "score": 0.698
+    },
+    {
+     "text": "TypeError",
+     "label": "exception name",
+     "score": 0.909
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.773,
+     "enhancement": 0.047,
+     "usage_question": 0.106,
+     "docs": 0.061,
+     "performance": 0.013
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.481,
+     "needs_file": 0.278,
+     "needs_network": 0.061,
+     "platform_specific": 0.102,
+     "needs_gui": 0.078
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.349
+   },
+   "usage": {
+    "input_tokens": 247,
+    "credits_charged": 7,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "7.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 64635,
+    "title": "BUG: mask(inplace=True) gives where() results in EA recursive path",
+    "state": "closed",
+    "cosine": 0.704,
+    "rerank": 0.998
+   },
+   {
+    "number": 66105,
+    "title": "BUG: DataFrame.loc partial assignment upcasts dtype of untouched columns",
+    "state": "closed",
+    "cosine": 0.671,
+    "rerank": 0.979
+   },
+   {
+    "number": 63255,
+    "title": "BUG: `pd.Series.where` incorrectly casts `<NA>` to float `NaN`",
+    "state": "closed",
+    "cosine": 0.632,
+    "rerank": 0.979
+   },
+   {
+    "number": 69436,
+    "title": "BUG: Series arithmetic ops with PyArrow dtypes and scalars can upcast",
+    "state": "open",
+    "cosine": 0.702,
+    "rerank": 0.964
+   },
+   {
+    "number": 65685,
+    "title": "BUG: Index.where(..., Index) fails on 3.1.0 but works on 3.0.3",
+    "state": "closed",
+    "cosine": 0.638,
+    "rerank": 0.956
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 64635,
+    "title": "BUG: mask(inplace=True) gives where() results in EA recursive path",
+    "state": "closed",
+    "cosine": 0.704,
+    "rerank": 0.998
+   },
+   {
+    "number": 66105,
+    "title": "BUG: DataFrame.loc partial assignment upcasts dtype of untouched columns",
+    "state": "closed",
+    "cosine": 0.671,
+    "rerank": 0.979
+   },
+   {
+    "number": 63255,
+    "title": "BUG: `pd.Series.where` incorrectly casts `<NA>` to float `NaN`",
+    "state": "closed",
+    "cosine": 0.632,
+    "rerank": 0.979
+   },
+   {
+    "number": 69436,
+    "title": "BUG: Series arithmetic ops with PyArrow dtypes and scalars can upcast",
+    "state": "open",
+    "cosine": 0.702,
+    "rerank": 0.964
+   },
+   {
+    "number": 65685,
+    "title": "BUG: Index.where(..., Index) fails on 3.1.0 but works on 3.0.3",
+    "state": "closed",
+    "cosine": 0.638,
+    "rerank": 0.956
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/frame/indexing/test_where.py",
+    "name": "test_where_datetimelike_noop",
+    "score": 0.994,
+    "source": "def test_where_datetimelike_noop(self, dtype):\n        # GH#45135, analogue to GH#44181 for Period don't raise on no-op\n        # For td64/dt64/dt64tz we already don't raise, but also are\n        #  checking that we don't unnecessarily upcast to object.\n        ser = Series(np.arange(3) * 10**9, dtype=np.int64).astype(dtype)\n        df = ser.to_frame()\n        mask = np.array([False, False, False])\n\n        res = ser.where(~mask, \"foo\")\n        tm.assert_series_equal(res, ser)\n\n        mask2 = mask.reshape(-1, 1)\n        res2 = df.where(~mask2, \"foo\")\n        tm.assert_frame_equal(res2, df)\n\n        res3 = ser.mask(mask, \"foo\")\n        tm.assert_series_equal(res3, ser)\n\n        res4 = df.mask(mask2, \"foo\")\n        tm.assert_frame_equal(res4, df)\n\n        # unlike where, Block.putmask does not downcast\n        with pytest.raises(TypeError, match=\"Invalid value\"):\n            df.mask(~mask2, 4, inplace=True)"
+   },
+   {
+    "file": "pandas/tests/frame/indexing/test_where.py",
+    "name": "test_where_axis_with_upcast",
+    "score": 0.986,
+    "source": "def test_where_axis_with_upcast(self):\n        # Upcast needed\n        df = DataFrame([[1, 2], [3, 4]], dtype=\"int64\")\n        mask = DataFrame([[False, False], [False, False]])\n        ser = Series([0, np.nan])\n\n        expected = DataFrame([[0, 0], [np.nan, np.nan]], dtype=\"float64\")\n        result = df.where(mask, ser, axis=\"index\")\n        tm.assert_frame_equal(result, expected)\n\n        result = df.copy()\n        with pytest.raises(TypeError, match=\"Invalid value\"):\n            result.where(mask, ser, axis=\"index\", inplace=True)\n\n        expected = DataFrame([[0, np.nan], [0, np.nan]])\n        result = df.where(mask, ser, axis=\"columns\")\n        tm.assert_frame_equal(result, expected)\n\n        with pytest.raises(TypeError, match=\"Invalid value\"):\n            df.where(mask, ser, axis=\"columns\", inplace=True)"
+   },
+   {
+    "file": "pandas/tests/frame/indexing/test_mask.py",
+    "name": "test_mask_inplace",
+    "score": 0.973,
+    "source": "def test_mask_inplace(self):\n        # GH#8801\n        df = DataFrame(np.random.default_rng(2).standard_normal((5, 3)))\n        cond = df > 0\n\n        rdf = df.copy()\n\n        result = rdf.where(cond, inplace=True)\n        assert result is rdf\n        tm.assert_frame_equal(rdf, df.where(cond))\n        tm.assert_frame_equal(rdf, df.mask(~cond))\n\n        rdf = df.copy()\n        result = rdf.where(cond, -df, inplace=True)\n        assert result is rdf\n        tm.assert_frame_equal(rdf, df.where(cond, -df))\n        tm.assert_frame_equal(rdf, df.mask(~cond, -df))"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 6,
+  "subtype": "success",
+  "tokens_in": 22377,
+  "tokens_out": 2539,
+  "model": "claude-sonnet-5-5",
+  "seconds": 44.5
+ },
+ "checks": {
+  "reported": {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AssertionError"
+  },
+  "proof": false
+ },
+ "reported_how": "inferred",
+ "reported_version": "3.1.2",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.1.2, Series([1,2,3]).where([False,True,True], \"foo\") returns object dtype and .mask([True,False,False], 1.5) returns float64, instead of raising TypeError as PDEP-6 requires. The test fails with \"DID NOT RAISE TypeError\" (pytest Failed, an AssertionError-type failure). The sandbox labelled it gagal_lain, not gagal_sepadan. That is because the bug is a missing raise, so no TypeError can occur on the buggy release. An equivalent dtype-based assertion also fails (object != int64). The behaviour itself is confirmed. Whether this needs a deprecation first is a maintainer decision.",
+ "reply_draft": "Thanks for the report. I confirmed this on 3.1.2. Series([1, 2, 3]).where([False, True, True], \"foo\") returns object dtype, and .mask([True, False, False], 1.5) returns float64. Under PDEP-6 both should raise TypeError(\"Invalid value ...\"). The attached test uses pytest.raises(TypeError) and currently fails with \"DID NOT RAISE\". Whether to deprecate first or treat this as a bugfix is for the maintainers to decide.",
+ "test_code": "import pandas as pd\nimport pytest\n\n\ndef test_where_no_upcast():\n    ser = pd.Series([1, 2, 3])\n    with pytest.raises(TypeError, match=\"Invalid value\"):\n        ser.where([False, True, True], \"foo\")\n\n\ndef test_mask_no_upcast():\n    ser = pd.Series([1, 2, 3])\n    with pytest.raises(TypeError, match=\"Invalid value\"):\n        ser.mask([True, False, False], 1.5)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.1.2",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "7e6c76ead989502b"
+  },
+  {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AssertionError",
+   "code_sha256": "f83dd182580fa672"
+  },
+  {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AssertionError",
+   "code_sha256": "eabfe27226091c5f"
+  },
+  {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "AssertionError",
+   "code_sha256": "9f61c7b3d21990a9"
+  }
+ ],
+ "seconds": 52.8,
+ "sie_calls": {
+  "calls": 10,
+  "seconds": 5.5,
+  "by_task": {
+   "extract": 2,
+   "decide": 5,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 78,
+  "usd": 0.00078
+ }
+}

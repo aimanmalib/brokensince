@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#72627 · BrokenSince</title>
+<meta name="description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BrokenSince">
+<meta property="og:title" content="#72627 · BrokenSince">
+<meta property="og:description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<meta property="og:url" content="https://aimanmalib.github.io/brokensince/ms/case/72627.html">
+<meta property="og:image" content="https://aimanmalib.github.io/brokensince/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/style-d8c250b0.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../ms/index.html">BrokenSince</a>
+<a class="lang" href="../../case/72627.html" hreflang="en">English</a></header>
+<main>
+<p class="back"><a href="../index.html">Semua kes</a></p><h1><span class="num">#72627</span> BUG: Rolling.var/std with engine=&quot;numba&quot; give wrong results after a level shift (recompute check from #63048 is missing in the numba kernel)</h1><p><a href="https://github.com/pandas-dev/pandas/issues/72627" rel="noopener">Buka isu di GitHub</a></p><section class="arm-run"><h2>SIE + Claude, laporan terbuka pada keluaran yang dipakai pelapor: perlukan maklumat</h2><p class="proof">Tidak dibuktikan oleh harness. Tidak bertarikh.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">12721 token input / 1274 output, 3 giliran, 66.2 s.</p><h3>Ujian yang ejen draf (tidak dijalankan sebagai bukti)</h3><pre><code>import pandas as pd
+import pytest
+
+pytest.importorskip(&quot;numba&quot;)
+
+
+def test_rolling_var_numba_level_shift():
+    x = [3, -1, 3, -1, 3,
+         4294967299, 4294967295, 4294967299, 4294967295, 4294967299,
+         4294967299, 4294967295, 4294967299, 4294967295, 4294967299]
+    r = pd.Series(x, dtype=&quot;float64&quot;).rolling(5)
+    result = r.var(ddof=0, engine=&quot;numba&quot;).iloc[-1]
+    assert result == pytest.approx(3.84, rel=1e-6)
+</code></pre><h3>Penjelasan ejen</h3><p>The report is about engine=&quot;numba&quot;, and numba is not installed in the sandbox. The test was skipped on 3.1.2 (pytest exit 5, &quot;1 skipped&quot;), so I could not confirm the bug. The test above should fail on the reported release if the report is right. It asserts the exact variance of 3.84 for the last window. Earlier issues #63180 (Rolling.sem) and #62421 (Series.var) are not clearly the same bug, so I did not mark this as a duplicate.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the detailed report. The numba kernels (add_var/remove_var/sliding_var) don&#x27;t have the M2 cancellation check that #63048 added to the Cython roll_var, so the behaviour you describe is plausible. Our triage sandbox doesn&#x27;t have numba installed, so we couldn&#x27;t run the example ourselves. Could someone with numba confirm it? Please check that the numba result for the last window is about 0.64 and not 3.84 on 3.1.2. A maintainer may also want to look at porting the recompute check to pandas/core/_numba/kernels/var_.py.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.1.2</code></td><td>ya</td><td>gagal kerana sebab lain</td><td class="num">11.63</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>perlukan maklumat</td><td class="num">0</td></tr></tbody></table></div></section><section><h2>Apa yang SIE ekstrak</h2><p class="note">Rekod bertaip daripada SIE Extract; regex menang untuk longgokan versi. Keyakinan 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Medan</th><th scope="col">Nilai</th><th scope="col">Sumber</th><th scope="col">Keyakinan</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>3.1.2</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.11.17</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.4.6</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Darwin</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">api_names</th><td>PR, std, var</td><td></td><td></td></tr></tbody></table></div><h3>Keputusan SIE</h3><p>Jenis bug; contoh self_contained; pelapor kata ia berfungsi pada keluaran lebih awal: tidak (p = 0.276).</p></section><section><h2>Isu lebih awal yang paling hampir (SIE Encode + Score; ejen memutuskan sama ada ia pepijat yang sama)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/63180">#63180</a> BUG: Wrong Results for `Rolling.sem` <span class="note">cosine 0.657</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/62421">#62421</a> BUG: Incorrect results for pandas.Series.var <span class="note">cosine 0.677</span></li></ul></section><section><h2>Laporan seperti ditulis</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [ ] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import pandas as pd
+
+x = [3, -1, 3, -1, 3,
+     4294967299, 4294967295, 4294967299, 4294967295, 4294967299,
+     4294967299, 4294967295, 4294967299, 4294967295, 4294967299]
+r = pd.Series(x, dtype=&quot;float64&quot;).rolling(5)
+print(r.var(ddof=0, engine=&quot;numba&quot;).iloc[-1])   # 0.6400001525878907
+print(r.var(ddof=0, engine=&quot;cython&quot;).iloc[-1])  # 3.8400001525878906
+print(r.std(ddof=0, engine=&quot;numba&quot;).iloc[-1])   # 0.800000095367426
+print(r.std(ddof=0, engine=&quot;cython&quot;).iloc[-1])  # 1.959591833160133
+# exact variance of the last window [4294967299, 4294967295, 4294967299, 4294967295, 4294967299] is 96/25 = 3.84
+```
+
+### Issue Description
+
+On the same input, Rolling.var and Rolling.std with engine=&quot;numba&quot; return 0.64 and 0.80 for the last window, while the default Cython engine returns the correct 3.84 and 1.96 (an 83% error in the variance). The last window only contains values around 4.29e9 (the scale of epoch seconds); the earlier values are small, so this is a plain level shift.
+
+The Cython roll_var got an M2 cancellation check and recompute in #63048. The numba kernel (pandas/core/_numba/kernels/var_.py: add_var, remove_var, sliding_var) uses the same running mean / M2 updates but has no such check, so the cancellation when the small values leave the window is never corrected. We see the same numba output on Linux x86_64 and on a recent nightly (3.2.0.dev0+801.ga49fc3a), where var_.py is unchanged. I&#x27;m aware of the user-guide note that large values may affect windows that no longer contain them, and of #60053. This case seems different: the two engines disagree on the same data, and the values involved differ by a factor of about 1e9, far from the 1/eps mentioned in the docs.
+
+### Expected Behavior
+
+engine=&quot;numba&quot; should agree with the Cython engine here, i.e. a variance of about 3.84 and a standard deviation of about 1.96. Porting the #63048 recompute check to the numba sliding_var would fix this case. I&#x27;m happy to open a PR for that.
+
+### Installed Versions
+
+```
+INSTALLED VERSIONS
+------------------
+commit                : c00460c6f8607524c07f0b506fb232256e1dded2
+python                : 3.11.17
+python-bits           : 64
+OS                    : Darwin
+OS-release            : 23.6.0
+Version               : Darwin Kernel Version 23.6.0: Wed May 14 13:52:29 PDT 2025; root:xnu-10063.141.1.705.2~2/RELEASE_ARM64_T6030
+machine               : arm64
+processor             : arm
+byteorder             : little
+LC_ALL                : None
+LANG                  : zh_CN.UTF-8
+LOCALE                : zh_CN.UTF-8
+
+pandas                : 3.1.2
+numpy                 : 2.4.6
+dateutil              : 4.0.0
+pip                   : 26.3
+Cython                : None
+sphinx                : None
+IPython               : None
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : None
+bottleneck            : None
+fastparquet           : None
+fsspec                : None
+html5lib              : None
+gcsfs                 : None
+jinja2                : None
+lxml.etree            : None
+matplotlib            : None
+numba                 : 0.68.1
+numexpr               : None
+odfpy                 : None
+openpyxl              : None
+psycopg2              : None
+pymysql               : None
+pyarrow               : None
+pyiceberg             : None
+pyreadstat            : None
+pytest                : None
+python-calamine       : None
+pytz                  : None
+pyxlsb                : None
+s3fs                  : None
+scipy                 : None
+sqlalchemy            : None
+tables                : None
+tabulate              : None
+xarray                : None
+xlrd                  : None
+xlsxwriter            : None
+zstandard             : None
+qtpy                  : None
+pyqt5                 : None
+```</pre></section>
+</main>
+<footer><p>Dijana daripada fail yang dikomit dalam eval/results/. Apache-2.0. Nama pelapor tidak dipaparkan.</p></footer>
+</body>
+</html>

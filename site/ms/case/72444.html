@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#72444 · BrokenSince</title>
+<meta name="description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BrokenSince">
+<meta property="og:title" content="#72444 · BrokenSince">
+<meta property="og:description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<meta property="og:url" content="https://aimanmalib.github.io/brokensince/ms/case/72444.html">
+<meta property="og:image" content="https://aimanmalib.github.io/brokensince/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/style-d8c250b0.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../ms/index.html">BrokenSince</a>
+<a class="lang" href="../../case/72444.html" hreflang="en">English</a></header>
+<main>
+<p class="back"><a href="../index.html">Semua kes</a></p><h1><span class="num">#72444</span> BUG: np.all / np.any fail on bool[pyarrow] arrays</h1><p><a href="https://github.com/pandas-dev/pandas/issues/72444" rel="noopener">Buka isu di GitHub</a></p><section class="arm-run"><h2>SIE + Claude, laporan terbuka pada keluaran yang dipakai pelapor: dihasilkan semula</h2><p class="proof">Gagal pada 3.1.2 dengan ralat dilaporkan. Gagal pada setiap keluaran yang diuji hingga 2.2.3.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.1.2</span><span class="s" aria-label="gagal (ralat dilaporkan)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li></ol><p class="note">13629 token input / 1201 output, 3 giliran, 58.4 s.</p><h3>Ujian yang gagal</h3><pre><code>import numpy as np
+import pandas as pd
+
+
+def test_np_all_any_bool_pyarrow():
+    arr = pd.array([True, False], dtype=&quot;bool[pyarrow]&quot;)
+    assert not np.all(arr)
+    assert np.any(arr)
+</code></pre><h3>Penjelasan ejen</h3><p>On pandas 3.1.2, np.all(arr) on a bool[pyarrow] array raises TypeError (&quot;does not support operation &#x27;all&#x27; with pyarrow version 26.0.1...&quot;). numpy passes out=None, keepdims=False and axis=None to arr.all(). ArrowExtensionArray.all forwards these to _reduce and on to pyarrow, which fails. BaseMaskedArray strips them with nv.validate_all/validate_any. The test fails with the reported TypeError. I did not check #70685, which covers skipna=False with NA and looks like a different problem.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the report. I reproduced this on 3.1.2. np.all(arr) and np.any(arr) on a bool[pyarrow] array raise TypeError because numpy&#x27;s default arguments (out, keepdims, axis) reach pyarrow through ArrowExtensionArray.all/any. A fix would be to validate them with nv.validate_all/validate_any first, as BaseMaskedArray does. A PR would be welcome. The attached test fails now and should pass once this is fixed.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.1.2</code></td><td>ya</td><td>gagal (ralat dilaporkan)</td><td class="num">21.56</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>dihasilkan semula</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>ya</td><td>broken_before_range</td><td class="num">13.31</td></tr></tbody></table></div></section><section><h2>Apa yang SIE ekstrak</h2><p class="note">Rekod bertaip daripada SIE Extract; regex menang untuk longgokan versi. Keyakinan 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Medan</th><th scope="col">Nilai</th><th scope="col">Sumber</th><th scope="col">Keyakinan</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>3.1.2</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.13.15</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.5.5</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">pyarrow_version</th><td>26.0.1</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Linux</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">error_type</th><td>TypeError</td><td>sie</td><td class="num"><span class="conf" style="--c:0.96">0.962</span></td></tr><tr><th scope="row">api_names</th><td>array</td><td></td><td></td></tr></tbody></table></div><h3>Keputusan SIE</h3><p>Jenis bug; contoh self_contained; pelapor kata ia berfungsi pada keluaran lebih awal: tidak (p = 0.341).</p></section><section><h2>Isu lebih awal yang paling hampir (SIE Encode + Score; ejen memutuskan sama ada ia pepijat yang sama)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/70685">#70685</a> BUG: DataFrame.all/any(skipna=False) raises TypeError for bool[pyarrow] column with NA <span class="note">cosine 0.773</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63458">#63458</a> BUG: 3.0rc0: comparing `StringArray`s with `==` yields a `bool[pyarrow]` array with no `.sum()` method <span class="note">cosine 0.731</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/66703">#66703</a> BUG: boolean-mask operations on a null-dtype ArrowDtype column abort the process (SIGABRT) <span class="note">cosine 0.693</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/65710">#65710</a> BUG: `DataFrame.any`/`all(skipna=False)` raises ValueError instead of returning NA <span class="note">cosine 0.728</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/65223">#65223</a> BUG: 1-element pd.NA boolean arrays are all() but not any() <span class="note">cosine 0.71</span></li></ul></section><section><h2>Laporan seperti ditulis</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import numpy as np
+import pandas as pd
+
+arr = pd.array([True, False], dtype=&quot;bool[pyarrow]&quot;)
+arr.all()  # works
+np.all(arr)  # raises TypeError
+```
+
+### Issue Description
+
+`np.all` and `np.any` raise a `TypeError` on `bool[pyarrow]` arrays, and the error message suggests upgrading pyarrow, which doesn&#x27;t help. The `all()` method itself works, and so does `np.all` on the numpy-backed `boolean` dtype.
+
+numpy calls `arr.all(axis=None, out=None, keepdims=False)`. `ArrowExtensionArray.all`/`any` forward these keyword arguments to `_reduce` and on to pyarrow, which fails on `out`. `BaseMaskedArray.all`/`any` strip numpy&#x27;s default arguments with `nv.validate_all`/`nv.validate_any` first.
+
+Since #70740, extension arrays implement `__array_function__`, so libraries that dispatch on it keep the arrow array instead of converting it to numpy. This is how xarray&#x27;s upstream-dev CI runs into this (pydata/xarray#11749).
+
+### Expected Behavior
+
+The same result as for the `boolean` dtype:
+
+```python
+np.all(arr)  # False
+np.any(arr)  # True
+```
+
+### Installed Versions
+
+&lt;details&gt;
+
+
+INSTALLED VERSIONS
+------------------
+commit                : c00460c6f8607524c07f0b506fb232256e1dded2
+python                : 3.13.15
+python-bits           : 64
+OS                    : Linux
+OS-release            : 7.3.5-arch1-1
+Version               : #1 SMP PREEMPT_DYNAMIC Tue, 17 Nov 2026 22:28:33 +0000
+machine               : x86_64
+processor             : 
+byteorder             : little
+LC_ALL                : None
+LANG                  : en_US.UTF-8
+LOCALE                : en_US.UTF-8
+
+pandas                : 3.1.2
+numpy                 : 2.5.5
+dateutil              : 4.0.0
+pip                   : 26.2.1
+Cython                : None
+sphinx                : None
+IPython               : None
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : None
+bottleneck            : None
+fastparquet           : None
+fsspec                : None
+html5lib              : None
+gcsfs                 : None
+jinja2                : None
+lxml.etree            : None
+matplotlib            : None
+numba                 : None
+numexpr               : None
+odfpy                 : None
+openpyxl              : None
+psycopg2              : None
+pymysql               : None
+pyarrow               : 26.0.1
+pyiceberg             : None
+pyreadstat            : None
+pytest                : None
+python-calamine       : None
+pytz                  : None
+pyxlsb                : None
+s3fs                  : None
+scipy                 : None
+sqlalchemy            : None
+tables                : None
+tabulate              : None
+xarray                : None
+xlrd                  : None
+xlsxwriter            : None
+zstandard             : None
+qtpy                  : None
+pyqt5                 : None
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Dijana daripada fail yang dikomit dalam eval/results/. Apache-2.0. Nama pelapor tidak dipaparkan.</p></footer>
+</body>
+</html>

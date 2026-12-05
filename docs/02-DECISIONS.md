@@ -133,3 +133,17 @@ hero case are computed from the result files and the PRD §10 rule (`demo_cases`
 Absolute URLs (`[site] base_url`) appear only in `og:url` / `og:image`; every link inside the site is relative and a test resolves
 each one inside `site/` (it caught the English case pages' language link escaping to `../../ms/`).
 Rollback: `gh api -X DELETE repos/aimanmalib/brokensince/pages`; `git revert` the PJ6 commit restores the previous index.
+
+## D24 — This week's queue: the newest open reports, frozen first, run once, all published (5 Dec 2026)
+The frozen sets show what BrokenSince does on issues whose answer is known; a maintainer meets the opposite: new reports with no
+fix and no answer. `brokensince open build` takes the newest open pandas reports with the label in `[open_queue]` (newest first by
+creation date, every number already in any other `eval/*.json` left out, first `n`), writes `eval/open-<date>.json` and adds its
+sha256 to `eval/FROZEN.json` in a commit before the run; `open run` refuses a changed file. No content filter: reports the sandbox
+cannot run (needs a file, scipy, a platform) stay in the queue with a `sandbox_note`, because skipping them would hide stops a
+maintainer would see. Arm B only (the product path; arm A is a control and has no question to answer here). With no fixing release,
+"reproduced" means the harness re-ran the final test on the reported release and it failed with the reported symptom; a model
+verdict the re-run did not confirm counts as stopped (`harness_check_failed`). "Dated" means an adjacent pair confirmed twice
+(`broken_since`); a bounded range is not a date. Every outcome is published, whatever it is; reply drafts stay in the result files
+and on the site, nothing is posted. The run loop is shared with `brokensince eval` (`evaluate.run_items`): one file per issue,
+resumable, account-limit hits keep nothing (D17).
+Rollback: `git revert` the PJ8 commits; the frozen file and its FROZEN entry are additive and leave the other sets untouched.

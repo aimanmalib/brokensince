@@ -1,0 +1,138 @@
+{
+ "issue": 72466,
+ "url": "https://github.com/pandas-dev/pandas/issues/72466",
+ "title": "PERF: parallel read_csv is ~150x slower than serial when a converter calls np.fromstring",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/72466-B-360369",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.1.2",
+    "source": "regex",
+    "confidence": 0.6
+   },
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import os\nimport sys\nimport tempfile\nimport time\n\nimport numpy as np\nimport pandas as pd\n\n# ~100 MB CSV: 12,000 rows x 6 columns, each cell a quoted list of 50-200 floats\npath = os.path.join(tempfile.gettempdir(), \"gh_converter_repro.csv\")\nif not os.path.exists(path):\n    rng = np.random.default_rng(0)\n    with open(path, \"w\") as f:\n        f.write(\",\".join(f\"c{i}\" for i in range(6)) + \"\\n\")\n        for _ in range(12_000):\n            f.write(\",\".join(\n                '\"[' + \",\".join(f\"{v:.6f}\" for v in rng.random(rng.integers(50, 200)) * 1e4) + ']\"'\n                for _ in range(6)\n            ) + \"\\n\")\n\n\ndef parse_fromstring(s):\n    return np.fromstring(s.strip(\"[]\"), sep=\",\")\n\n\ndef parse_split(s):\n    return np.array(s.strip(\"[]\").split(\",\"), dtype=np.float64)\n\n\nconverter = {\"fromstring\": parse_fromstring, \"split\": parse_split}[sys.argv[1]]\nif sys.argv[2] == \"serial\":\n    pd.set_option(\"mode.max_threads\", 1)\n\nstart = time.perf_counter()\npd.read_csv(path, converters={f\"c{i}\": converter for i in range(6)})\nprint(f\"{sys.argv[1]:<10} {sys.argv[2]:<8} read_csv: {time.perf_counter() - start:7.2f} s\")"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "fromstring",
+    "read_csv",
+    "set_option",
+    "split",
+    "strip"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 2496,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    },
+    "labels": {
+     "chars": 2496,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "INPUT_TOO_LONG: GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    }
+   },
+   "chars_total": 2500,
+   "usage": {
+    "input_tokens": 1792,
+    "credits_charged": 38
+   },
+   "entities": [
+    {
+     "text": "np.fromstring",
+     "label": "pandas function or method",
+     "score": 0.612
+    },
+    {
+     "text": "np.fromstring",
+     "label": "pandas function or method",
+     "score": 0.579
+    },
+    {
+     "text": "np.fromstring",
+     "label": "pandas function or method",
+     "score": 0.556
+    },
+    {
+     "text": "ThreadPoolExecutor",
+     "label": "exception name",
+     "score": 0.591
+    },
+    {
+     "text": "read_csv",
+     "label": "pandas function or method",
+     "score": 0.868
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "performance",
+    "probabilities": {
+     "bug": 0.149,
+     "enhancement": 0.032,
+     "usage_question": 0.049,
+     "docs": 0.053,
+     "performance": 0.717
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.449,
+     "needs_file": 0.335,
+     "needs_network": 0.057,
+     "platform_specific": 0.092,
+     "needs_gui": 0.067
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.397
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": false,
+   "reason": "SIE Decide classifies this as 'performance', not a reproducible bug"
+  }
+ },
+ "agent": null,
+ "checks": {},
+ "verdict": "needs_info",
+ "explanation": "SIE Decide classifies this as 'performance', not a reproducible bug",
+ "stopped_before_frontier": true,
+ "seconds": 5.4,
+ "sie_calls": {
+  "calls": 9,
+  "seconds": 3.5,
+  "by_task": {
+   "extract": 8,
+   "decide": 1
+  },
+  "failed": 0,
+  "credits": 50,
+  "usd": 0.0005
+ }
+}

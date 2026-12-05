@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#72508 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BrokenSince">
+<meta property="og:title" content="#72508 · BrokenSince">
+<meta property="og:description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<meta property="og:url" content="https://aimanmalib.github.io/brokensince/case/72508.html">
+<meta property="og:image" content="https://aimanmalib.github.io/brokensince/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style-d8c250b0.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">BrokenSince</a>
+<a class="lang" href="../ms/case/72508.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../index.html">All cases</a></p><h1><span class="num">#72508</span> BUG: DataFrame.to_xml raises TypeError when writing to a text buffer</h1><p><a href="https://github.com/pandas-dev/pandas/issues/72508" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude, open report on the release its reporter used: reproduced</h2><p class="proof">Fails on 3.1.2 with the reported error. Fails on every release tested back to 2.2.3.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.1.2</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li></ol><p class="note">10865 input / 1157 output tokens, 3 turns, 36.9 s.</p><h3>The failing test</h3><pre><code>import io
+import pytest
+import pandas as pd
+
+
+@pytest.mark.parametrize(&quot;parser&quot;, [&quot;lxml&quot;, &quot;etree&quot;])
+def test_to_xml_text_buffer(parser):
+    if parser == &quot;lxml&quot;:
+        pytest.importorskip(&quot;lxml&quot;)
+    df = pd.DataFrame({&quot;a&quot;: [1]})
+    buf = io.StringIO()
+    df.to_xml(buf, parser=parser)
+    assert &quot;&lt;a&gt;1&lt;/a&gt;&quot; in buf.getvalue()
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 3.1.2, df.to_xml(io.StringIO(), parser=&quot;etree&quot;) raises TypeError: string argument expected, got &#x27;bytes&#x27; (xml.py write_output, handles.handle.write(xml_doc)). The lxml variant was skipped in the sandbox because lxml isn&#x27;t installed, so I only confirmed the etree case. The reporter says lxml fails the same way.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. I reproduced this on 3.1.2 with parser=&quot;etree&quot;: to_xml(io.StringIO()) raises &quot;TypeError: string argument expected, got &#x27;bytes&#x27;&quot;, because write_output writes encoded bytes to the handle. I couldn&#x27;t test lxml here because it isn&#x27;t installed in my sandbox. A fix would write the decoded str when the target is a text buffer, with a StringIO test for both parsers. Contributions welcome.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.1.2</code></td><td>yes</td><td>fails (reported error)</td><td class="num">5.93</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_before_range</td><td class="num">9.38</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">error_type</th><td>TypeError</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">api_names</th><td>to_csv, to_json, to_xml</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example self_contained; reporter says it worked in an earlier release: no (p = 0.422).</p></section><section><h2>Closest earlier issues (SIE Encode + Score; the agent decides if one is the same bug)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/62057">#62057</a> DOC: DataFrame.to_feather() does not accept *all* file-like objects <span class="note">cosine 0.742</span></li></ul></section><section><h2>The report as written</h2><pre class="orig">### Reproducible Example
+
+```python
+import io
+import pandas as pd
+
+df = pd.DataFrame({&quot;a&quot;: [1]})
+df.to_xml(io.StringIO())                  # TypeError: string argument expected, got &#x27;bytes&#x27;
+df.to_xml(io.StringIO(), parser=&quot;etree&quot;)  # same
+```
+
+### Issue Description
+
+`_BaseXMLFormatter.write_output` (`pandas/io/formats/xml.py`) always opens the target with `get_handle(..., &quot;wb&quot;, ...)` and writes the encoded bytes, so a text buffer fails with both parsers. Both the `to_xml` typing (`WriteBuffer[str]`) and the docstring (&quot;file-like object implementing a ``write()`` function&quot;) say a text buffer is accepted. `to_json(io.StringIO())` and `to_csv(io.StringIO())` both work.
+
+### Expected Behavior
+
+`to_xml(io.StringIO())` writes the XML text to the buffer.
+
+This should be a good first issue: when the handle is a text buffer, write the decoded string instead of bytes, and add a test with `io.StringIO` for both parsers.
+
+AI disclosure: investigated and drafted with Claude Code (`claude opus 5.5`).
+</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

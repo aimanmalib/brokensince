@@ -1,0 +1,221 @@
+{
+ "issue": 72489,
+ "url": "https://github.com/pandas-dev/pandas/issues/72489",
+ "title": "BUG: DataFrame.clip raises for a 0-d ndarray bound",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/72489-B-2e0222",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import numpy as np\nimport pandas as pd\n\ndf = pd.DataFrame([[10, 20], [30, 40]])\ndf.clip(np.array(15))\n# ValueError: other must be the same shape as self when an ndarray\n\npd.Series([10, 30]).clip(np.array(15))  # works: [15, 30]"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "clip"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 935,
+     "items": 1
+    },
+    "labels": {
+     "chars": 935,
+     "items": 1
+    }
+   },
+   "chars_total": 935,
+   "usage": {
+    "input_tokens": 632,
+    "credits_charged": 12
+   },
+   "entities": [
+    {
+     "text": "DataFrame.clip",
+     "label": "pandas function or method",
+     "score": 0.564
+    },
+    {
+     "text": "GH-59053",
+     "label": "exception name",
+     "score": 0.548
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.818,
+     "enhancement": 0.139,
+     "usage_question": 0.021,
+     "docs": 0.015,
+     "performance": 0.008
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.54,
+     "needs_file": 0.264,
+     "needs_network": 0.041,
+     "platform_specific": 0.067,
+     "needs_gui": 0.09
+    }
+   },
+   "is_regression": {
+    "answer": true,
+    "p_yes": 0.734
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 70256,
+    "title": "BUG: setitem with a 0-d ndarray key raises in iloc/loc",
+    "state": "closed",
+    "cosine": 0.717,
+    "rerank": 0.983
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 70256,
+    "title": "BUG: setitem with a 0-d ndarray key raises in iloc/loc",
+    "state": "closed",
+    "cosine": 0.717,
+    "rerank": 0.983
+   },
+   {
+    "number": 62926,
+    "title": "BUG: indexing a MultiIndex-ed DataFrame (only) with a scalar on a level and a slice on another doesn't drop a level",
+    "state": "open",
+    "cosine": 0.688,
+    "rerank": 0.12
+   },
+   {
+    "number": 64428,
+    "title": "BUG: `DataFrame.div()` ignores `axis`",
+    "state": "closed",
+    "cosine": 0.695,
+    "rerank": 0.041
+   },
+   {
+    "number": 69443,
+    "title": "BUG: loc assignment of a length-1 NumPy array into a PyArrow column raises TypeError",
+    "state": "open",
+    "cosine": 0.687,
+    "rerank": 0.018
+   },
+   {
+    "number": 66501,
+    "title": "BUG:",
+    "state": "closed",
+    "cosine": 0.691,
+    "rerank": 0.015
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/frame/methods/test_clip.py",
+    "name": "test_clip_with_list_bound",
+    "score": 0.999,
+    "source": "def test_clip_with_list_bound(self):\n        # GH#54817\n        df = DataFrame([1, 5])\n        expected = DataFrame([3, 5])\n        result = df.clip([3])\n        tm.assert_frame_equal(result, expected)\n\n        expected = DataFrame([1, 3])\n        result = df.clip(upper=[3])\n        tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/frame/methods/test_clip.py",
+    "name": "test_clip_int_data_with_float_bound",
+    "score": 0.998,
+    "source": "def test_clip_int_data_with_float_bound(self):\n        # GH51472\n        df = DataFrame({\"a\": [1, 2, 3]})\n        result = df.clip(lower=1.5)\n        expected = DataFrame({\"a\": [1.5, 2.0, 3.0]})\n        tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/frame/methods/test_clip.py",
+    "name": "test_clip_against_list_like",
+    "score": 0.992,
+    "source": "def test_clip_against_list_like(self, inplace, lower, axis, res):\n        # GH#15390\n        arr = np.array([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0], [7.0, 8.0, 9.0]])\n\n        original = DataFrame(\n            arr, columns=[\"one\", \"two\", \"three\"], index=[\"a\", \"b\", \"c\"]\n        )\n\n        result = original.clip(lower=lower, upper=[5, 6, 7], axis=axis, inplace=inplace)\n\n        expected = DataFrame(res, columns=original.columns, index=original.index)\n        if inplace:\n            assert result is original\n        tm.assert_frame_equal(result, expected, check_exact=True)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 5,
+  "subtype": "success",
+  "tokens_in": 23427,
+  "tokens_out": 2071,
+  "model": "claude-sonnet-5-5",
+  "seconds": 36.0
+ },
+ "checks": {
+  "reported": {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "ValueError"
+  },
+  "proof": false
+ },
+ "reported_how": "inferred",
+ "reported_version": "3.1.2",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.1.2, df.clip(np.array(15)) raises \"ValueError: other must be the same shape as self when an ndarray\" (from NDFrame._where, called by _clip_with_one_bound). This is the exact error in the report. pd.Series([10, 30]).clip(np.array(15)) works in the same sandbox, as the report says. Caveat: in three run_test attempts the harness labelled the failure \"gagal_lain\", not \"gagal_sepadan\", even though the exception type and message match the report. I could not work out why, so the test has not been confirmed by the harness's own criterion. I did not test lower=/upper= given as 0-d arrays. The possible duplicate #70256 is about setitem with a 0-d key in iloc/loc, a different code path, so I did not mark this as a duplicate.",
+ "reply_draft": "Thanks for the report. I reproduced this on 3.1.2. df.clip(np.array(15)) raises \"ValueError: other must be the same shape as self when an ndarray\", while Series.clip with the same bound works. The test below asserts that the result equals df.clip(15). Mirroring the Series handling of 0-d array bounds in NDFrame._clip_with_one_bound looks like the right fix. I did not check the lower=/upper= variants. #70256 looks related only in that it also involves a 0-d array, and it covers a different code path.",
+ "test_code": "import numpy as np\nimport pandas as pd\nimport pandas._testing as tm\n\n\ndef test_clip_0d_ndarray_bound():\n    df = pd.DataFrame([[10, 20], [30, 40]])\n    result = df.clip(np.array(15))\n    expected = pd.DataFrame([[15, 20], [30, 40]])\n    tm.assert_frame_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "ValueError",
+   "code_sha256": "801e309b58e15c10"
+  },
+  {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "ValueError",
+   "code_sha256": "3cd8a6c62487b495"
+  },
+  {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "ValueError",
+   "code_sha256": "72993cd28fdac4d5"
+  }
+ ],
+ "seconds": 45.4,
+ "sie_calls": {
+  "calls": 9,
+  "seconds": 4.4,
+  "by_task": {
+   "extract": 2,
+   "decide": 4,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 76,
+  "usd": 0.00076
+ }
+}

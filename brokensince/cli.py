@@ -33,6 +33,9 @@ def main(argv: list[str] | None = None) -> int:
     dv = sub.add_parser("dup-eval", help="duplicate search alone, no Claude (J3): build | run")
     dv.add_argument("action", choices=["build", "run"])
     sub.add_parser("live", help="demo case 3: open issues from eval/live-candidates.json on the latest release")
+    oq = sub.add_parser("open", help="this week's queue: arm B over the newest open bug reports (J7): build | run | summary")
+    oq.add_argument("action", choices=["build", "run", "summary"])
+    oq.add_argument("--max-minutes", type=float, default=85)
     sub.add_parser("redteam", help="blocked-action demo on the labelled synthetic fixture")
     sub.add_parser("mcp", help="serve the tools over stdio MCP (for Claude Code or any MCP client)")
     k = sub.add_parser("sie", help="start/stop the self-hosted SIE container (mode L)")
@@ -72,6 +75,18 @@ def main(argv: list[str] | None = None) -> int:
         from . import calibrate
         out = getattr(calibrate, args.action)()
         print(json.dumps(out, indent=1) if not isinstance(out, list) else "\n".join(json.dumps(r) for r in out))
+        return 0
+    if args.cmd == "open":
+        import json
+
+        from . import config, openqueue
+        if args.action == "build":
+            print(openqueue.build())
+            return 0
+        root = openqueue.run(max_minutes=args.max_minutes) if args.action == "run" else None
+        name = root.name if root else openqueue.latest_name()
+        rows = json.loads((config.ROOT / "eval" / f"{name}.json").read_text())["issues"]
+        print(openqueue.render(openqueue.summarize(config.ROOT / "eval" / "results" / name, rows)))
         return 0
     if args.cmd == "live":
         import json

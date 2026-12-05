@@ -1,0 +1,227 @@
+{
+ "issue": 72508,
+ "url": "https://github.com/pandas-dev/pandas/issues/72508",
+ "title": "BUG: DataFrame.to_xml raises TypeError when writing to a text buffer",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/72508-B-935de3",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import io\nimport pandas as pd\n\ndf = pd.DataFrame({\"a\": [1]})\ndf.to_xml(io.StringIO())                  # TypeError: string argument expected, got 'bytes'\ndf.to_xml(io.StringIO(), parser=\"etree\")  # same"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": {
+    "value": "TypeError",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "error_message": null,
+   "api_names": [
+    "to_csv",
+    "to_json",
+    "to_xml"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1071,
+     "items": 1
+    },
+    "labels": {
+     "chars": 1071,
+     "items": 1
+    }
+   },
+   "chars_total": 1071,
+   "usage": {
+    "input_tokens": 668,
+    "credits_charged": 14
+   },
+   "entities": [
+    {
+     "text": "DataFrame.to_xml",
+     "label": "pandas function or method",
+     "score": 0.591
+    },
+    {
+     "text": "to_json",
+     "label": "pandas function or method",
+     "score": 0.505
+    },
+    {
+     "text": "to_csv",
+     "label": "pandas function or method",
+     "score": 0.592
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.863,
+     "enhancement": 0.052,
+     "usage_question": 0.032,
+     "docs": 0.042,
+     "performance": 0.011
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.505,
+     "needs_file": 0.27,
+     "needs_network": 0.052,
+     "platform_specific": 0.096,
+     "needs_gui": 0.076
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.422
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62057,
+    "title": "DOC: DataFrame.to_feather() does not accept *all* file-like objects",
+    "state": "closed",
+    "cosine": 0.742,
+    "rerank": 0.915
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62057,
+    "title": "DOC: DataFrame.to_feather() does not accept *all* file-like objects",
+    "state": "closed",
+    "cosine": 0.742,
+    "rerank": 0.915
+   },
+   {
+    "number": 68026,
+    "title": "BUG: to_xml() export not valid for bool dtype",
+    "state": "open",
+    "cosine": 0.734,
+    "rerank": 0.304
+   },
+   {
+    "number": 72326,
+    "title": "BUG: DataFrame.diff(axis=1) raises TypeError for nullable boolean and for mixed frames with adjacent bool columns",
+    "state": "open",
+    "cosine": 0.671,
+    "rerank": 0.03
+   },
+   {
+    "number": 71603,
+    "title": "BUG: DataFrame.to_string(max_cols=0) exceeds terminal width with uneven columns",
+    "state": "open",
+    "cosine": 0.703,
+    "rerank": 0.029
+   },
+   {
+    "number": 66499,
+    "title": "BUG: DataFrame.eq() incorrectly rejects scalar strings in type annotations",
+    "state": "closed",
+    "cosine": 0.705,
+    "rerank": 0.013
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/io/xml/test_to_xml.py",
+    "name": "test_ea_dtypes",
+    "score": 0.983,
+    "source": "def test_ea_dtypes(any_numeric_ea_dtype, parser):\n    # GH#43903\n    expected = \"\"\"<?xml version='1.0' encoding='utf-8'?>\n<data>\n  <row>\n    <index>0</index>\n    <a/>\n  </row>\n</data>\"\"\"\n    df = DataFrame({\"a\": [NA]}).astype(any_numeric_ea_dtype)\n    result = df.to_xml(parser=parser)\n    assert equalize_decl(result).strip() == expected"
+   },
+   {
+    "file": "pandas/tests/io/xml/test_to_xml.py",
+    "name": "test_elems_wrong_type",
+    "score": 0.981,
+    "source": "def test_elems_wrong_type(parser, geom_df):\n    with pytest.raises(TypeError, match=(\"is not a valid type for elem_cols\")):\n        geom_df.to_xml(elem_cols='\"shape\", \"degree\", \"sides\"', parser=parser)"
+   },
+   {
+    "file": "pandas/tests/io/xml/test_to_xml.py",
+    "name": "test_stylesheet_buffered_reader",
+    "score": 0.981,
+    "source": "def test_stylesheet_buffered_reader(xsl_row_field_output, mode, geom_df):\n    pytest.importorskip(\"lxml\")\n    with open(\n        xsl_row_field_output, mode, encoding=\"utf-8\" if mode == \"r\" else None\n    ) as f:\n        output = geom_df.to_xml(stylesheet=f)\n\n    assert output == xsl_expected"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 10865,
+  "tokens_out": 1157,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.8
+ },
+ "checks": {
+  "reported": {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.1.2": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "inferred",
+ "reported_version": "3.1.2",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.1.2, df.to_xml(io.StringIO(), parser=\"etree\") raises TypeError: string argument expected, got 'bytes' (xml.py write_output, handles.handle.write(xml_doc)). The lxml variant was skipped in the sandbox because lxml isn't installed, so I only confirmed the etree case. The reporter says lxml fails the same way.",
+ "reply_draft": "Thanks for the report. I reproduced this on 3.1.2 with parser=\"etree\": to_xml(io.StringIO()) raises \"TypeError: string argument expected, got 'bytes'\", because write_output writes encoded bytes to the handle. I couldn't test lxml here because it isn't installed in my sandbox. A fix would write the decoded str when the target is a text buffer, with a StringIO test for both parsers. Contributions welcome.",
+ "test_code": "import io\nimport pytest\nimport pandas as pd\n\n\n@pytest.mark.parametrize(\"parser\", [\"lxml\", \"etree\"])\ndef test_to_xml_text_buffer(parser):\n    if parser == \"lxml\":\n        pytest.importorskip(\"lxml\")\n    df = pd.DataFrame({\"a\": [1]})\n    buf = io.StringIO()\n    df.to_xml(buf, parser=parser)\n    assert \"<a>1</a>\" in buf.getvalue()\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError",
+   "code_sha256": "8e9858dac1194857"
+  }
+ ],
+ "seconds": 36.9,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 3.1,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 72,
+  "usd": 0.00072
+ }
+}

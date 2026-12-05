@@ -1,0 +1,315 @@
+{
+ "issue": 72503,
+ "url": "https://github.com/pandas-dev/pandas/issues/72503",
+ "title": "BUG: `pd.DataFrame.assign` fails on column named `\"self\"`.",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/72503-B-78f5da",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.1.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.15.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.5.5",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "26.0.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import pandas as pd\n\ndf = pd.DataFrame({\"self\": [1, 2, 3]})\ndf.assign(self=[4, 5, 6])"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "DataFrame",
+    "agg",
+    "aggregate",
+    "assign"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 2044,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "ServerError: The model ran, but the response could not be returned because of an internal error. You can retry the request."
+    },
+    "labels": {
+     "chars": 2044,
+     "items": 3,
+     "items_ok": 3,
+     "whole_text_error": "ServerError: The model ran, but the response could not be returned because of an internal error. You can retry the request."
+    }
+   },
+   "chars_total": 2048,
+   "usage": {
+    "input_tokens": 1302,
+    "credits_charged": 26
+   },
+   "entities": [
+    {
+     "text": "pd.DataFrame.assign",
+     "label": "pandas function or method",
+     "score": 0.954
+    },
+    {
+     "text": "self",
+     "label": "exception name",
+     "score": 0.885
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.654
+    },
+    {
+     "text": "self",
+     "label": "exception name",
+     "score": 0.901
+    },
+    {
+     "text": "self",
+     "label": "exception name",
+     "score": 0.915
+    },
+    {
+     "text": "self",
+     "label": "exception name",
+     "score": 0.917
+    },
+    {
+     "text": "self",
+     "label": "exception name",
+     "score": 0.938
+    },
+    {
+     "text": "DataFrame.assign",
+     "label": "pandas function or method",
+     "score": 0.799
+    },
+    {
+     "text": "DataFrame.assign",
+     "label": "pandas function or method",
+     "score": 0.979
+    },
+    {
+     "text": "DataFrameGroupBy.agg",
+     "label": "pandas function or method",
+     "score": 0.987
+    },
+    {
+     "text": "SeriesGroupBy.agg",
+     "label": "pandas function or method",
+     "score": 0.989
+    },
+    {
+     "text": "Resampler.aggregate",
+     "label": "pandas function or method",
+     "score": 0.991
+    },
+    {
+     "text": "Rolling.aggregate",
+     "label": "pandas function or method",
+     "score": 0.98
+    },
+    {
+     "text": "Expanding.aggregate",
+     "label": "pandas function or method",
+     "score": 0.98
+    },
+    {
+     "text": "ExponentialMovingWindow.aggregate",
+     "label": "pandas function or method",
+     "score": 0.973
+    },
+    {
+     "text": "keyword argument collisions",
+     "label": "exception name",
+     "score": 0.673
+    },
+    {
+     "text": "DataFrame.assign",
+     "label": "pandas function or method",
+     "score": 0.748
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.758,
+     "enhancement": 0.023,
+     "usage_question": 0.038,
+     "docs": 0.167,
+     "performance": 0.015
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.474,
+     "needs_file": 0.221,
+     "needs_network": 0.087,
+     "platform_specific": 0.118,
+     "needs_gui": 0.1
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.302
+   },
+   "usage": {
+    "input_tokens": 399,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 66501,
+    "title": "BUG:",
+    "state": "closed",
+    "cosine": 0.775,
+    "rerank": 0.748
+   },
+   {
+    "number": 69412,
+    "title": "BUG: DataFrame.select with duplicate columns",
+    "state": "closed",
+    "cosine": 0.699,
+    "rerank": 0.556
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 66501,
+    "title": "BUG:",
+    "state": "closed",
+    "cosine": 0.775,
+    "rerank": 0.748
+   },
+   {
+    "number": 69412,
+    "title": "BUG: DataFrame.select with duplicate columns",
+    "state": "closed",
+    "cosine": 0.699,
+    "rerank": 0.556
+   },
+   {
+    "number": 62711,
+    "title": "BUG: pandera check fails with pandas `KeyError` on certain columns starting with version 2.3.3",
+    "state": "closed",
+    "cosine": 0.712,
+    "rerank": 0.324
+   },
+   {
+    "number": 61980,
+    "title": "BUG: Boolean Column Indexing Issue in Pandas",
+    "state": "open",
+    "cosine": 0.727,
+    "rerank": 0.277
+   },
+   {
+    "number": 66966,
+    "title": "ENH: Allow assign() lambdas to optionally receive the target column as a second argument",
+    "state": "open",
+    "cosine": 0.713,
+    "rerank": 0.157
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/frame/methods/test_assign.py",
+    "name": "test_assign_multiple",
+    "score": 0.974,
+    "source": "def test_assign_multiple(self):\n        df = DataFrame([[1, 4], [2, 5], [3, 6]], columns=[\"A\", \"B\"])\n        result = df.assign(C=[7, 8, 9], D=df.A, E=lambda x: x.B)\n        expected = DataFrame(\n            [[1, 4, 7, 1, 4], [2, 5, 8, 2, 5], [3, 6, 9, 3, 6]], columns=list(\"ABCDE\")\n        )\n        tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/frame/methods/test_assign.py",
+    "name": "test_assign_order",
+    "score": 0.961,
+    "source": "def test_assign_order(self):\n        # GH 9818\n        df = DataFrame([[1, 2], [3, 4]], columns=[\"A\", \"B\"])\n        result = df.assign(D=df.A + df.B, C=df.A - df.B)\n\n        expected = DataFrame([[1, 2, 3, -1], [3, 4, 7, -1]], columns=list(\"ABDC\"))\n        tm.assert_frame_equal(result, expected)\n        result = df.assign(C=df.A - df.B, D=df.A + df.B)\n\n        expected = DataFrame([[1, 2, -1, 3], [3, 4, -1, 7]], columns=list(\"ABCD\"))\n\n        tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/frame/methods/test_assign.py",
+    "name": "test_assign",
+    "score": 0.953,
+    "source": "def test_assign(self):\n        df = DataFrame({\"A\": [1, 2, 3], \"B\": [4, 5, 6]})\n        original = df.copy()\n        result = df.assign(C=df.B / df.A)\n        expected = df.copy()\n        expected[\"C\"] = [4, 2.5, 2]\n        tm.assert_frame_equal(result, expected)\n\n        # lambda syntax\n        result = df.assign(C=lambda x: x.B / x.A)\n        tm.assert_frame_equal(result, expected)\n\n        # original is unmodified\n        tm.assert_frame_equal(df, original)\n\n        # Non-Series array-like\n        result = df.assign(C=[4, 2.5, 2])\n        tm.assert_frame_equal(result, expected)\n        # original is unmodified\n        tm.assert_frame_equal(df, original)\n\n        result = df.assign(B=df.B / df.A)\n        expected = expected.drop(\"B\", axis=1).rename(columns={\"C\": \"B\"})\n        tm.assert_frame_equal(result, expected)\n\n        # overwrite\n        result = df.assign(A=df.A + df.B)\n        expected = df.copy()\n        expected[\"A\"] = [5, 7, 9]\n        tm.assert_frame_equal(result, expected)\n\n        # lambda\n        result = df.assign(A=lambda x: x.A + x.B)\n        tm.assert_frame_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 4,
+  "subtype": "success",
+  "tokens_in": 17068,
+  "tokens_out": 1544,
+  "model": "claude-sonnet-5-5",
+  "seconds": 26.3
+ },
+ "checks": {},
+ "reported_how": "reported",
+ "reported_version": "3.1.1",
+ "verdict": "needs_info",
+ "explanation": "On pandas 3.1.1 the reporter's snippet raises \"TypeError: DataFrame.assign() got multiple values for argument 'self'\", which matches the described problem (self isn't positional-only, so it collides with a column named \"self\"). However, the sandbox classified both of my runs (the bare call and a version with an assert_frame_equal) as \"gagal_lain\", not \"gagal_sepadan\". That is probably because the report text has no traceback or exception type to match against. I could not get a confirmed matching symptom, so I am not claiming \"reproduced\". The reporter should state the exact exception they see.",
+ "reply_draft": "Thanks for the report. On 3.1.1, df.assign(self=[4, 5, 6]) raises \"TypeError: DataFrame.assign() got multiple values for argument 'self'\", which fits your description. Could you paste the exact exception you see, so we can confirm it matches? Also, since making `self` positional-only is technically backward-incompatible, could the maintainers say whether they want that change for assign and the aggregate APIs?",
+ "test_code": "import pandas as pd\n\n\ndef test_assign_self_column():\n    df = pd.DataFrame({\"self\": [1, 2, 3]})\n    df.assign(self=[4, 5, 6])\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.1.1",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "TypeError",
+   "code_sha256": "2c74dd904822ea54"
+  },
+  {
+   "version": "3.1.1",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "TypeError",
+   "code_sha256": "554720cae9e7e93b"
+  }
+ ],
+ "seconds": 33.6,
+ "sie_calls": {
+  "calls": 14,
+  "seconds": 6.3,
+  "by_task": {
+   "extract": 8,
+   "decide": 3,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 2,
+  "credits": 92,
+  "usd": 0.00092
+ }
+}

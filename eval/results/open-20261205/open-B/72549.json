@@ -1,0 +1,264 @@
+{
+ "issue": 72549,
+ "url": "https://github.com/pandas-dev/pandas/issues/72549",
+ "title": "BUG: read_stata(columns=tuple) raises KeyError",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/72549-B-6f0c02",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import io\nimport pandas as pd\n\nbuf = io.BytesIO()\npd.DataFrame({\"a\": [1], \"b\": [2], \"c\": [3]}).to_stata(buf, write_index=False)\n\nbuf.seek(0)\npd.read_stata(buf, columns=[\"a\", \"b\"])  # works\nbuf.seek(0)\npd.read_stata(buf, columns=(\"a\", \"b\"))\n# KeyError: ('a', 'b')"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": {
+    "value": "KeyError",
+    "source": "sie",
+    "confidence": 0.941
+   },
+   "error_message": {
+    "value": "read_stata(columns=tuple) raises KeyError",
+    "source": "sie",
+    "confidence": 0.941
+   },
+   "api_names": [
+    "__getitem__",
+    "_do_select_columns",
+    "read_stata"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 854,
+     "items": 1
+    },
+    "labels": {
+     "chars": 854,
+     "items": 1
+    }
+   },
+   "chars_total": 854,
+   "usage": {
+    "input_tokens": 630,
+    "credits_charged": 12
+   },
+   "entities": [
+    {
+     "text": "KeyError",
+     "label": "exception name",
+     "score": 0.941
+    },
+    {
+     "text": "KeyError",
+     "label": "exception name",
+     "score": 0.932
+    },
+    {
+     "text": "StataReader._do_select_columns",
+     "label": "pandas function or method",
+     "score": 0.742
+    },
+    {
+     "text": "DataFrame.__getitem__",
+     "label": "pandas function or method",
+     "score": 0.54
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.821,
+     "enhancement": 0.123,
+     "usage_question": 0.032,
+     "docs": 0.017,
+     "performance": 0.007
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.483,
+     "needs_file": 0.378,
+     "needs_network": 0.033,
+     "platform_specific": 0.054,
+     "needs_gui": 0.052
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.361
+   },
+   "usage": {
+    "input_tokens": 404,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 66373,
+    "title": "BUG: `read_excel` (with tupled `header`): incorrect `.columns`",
+    "state": "closed",
+    "cosine": 0.748,
+    "rerank": 0.985
+   },
+   {
+    "number": 70005,
+    "title": "BUG: DataFrame[tuple] returns a DataFrame instead of a Series for a unique full-depth key on a MultiIndex with duplicates",
+    "state": "closed",
+    "cosine": 0.724,
+    "rerank": 0.974
+   },
+   {
+    "number": 61980,
+    "title": "BUG: Boolean Column Indexing Issue in Pandas",
+    "state": "open",
+    "cosine": 0.719,
+    "rerank": 0.966
+   },
+   {
+    "number": 66376,
+    "title": "BUG: `read_{csv,excel}(<...>, header=[0,1], index_col=[0,1])` take different `.columns.names`",
+    "state": "open",
+    "cosine": 0.708,
+    "rerank": 0.781
+   },
+   {
+    "number": 66372,
+    "title": "BUG: `read_excel`: `ValueError: Length of new names must be 1, got 2`",
+    "state": "closed",
+    "cosine": 0.69,
+    "rerank": 0.735
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 66373,
+    "title": "BUG: `read_excel` (with tupled `header`): incorrect `.columns`",
+    "state": "closed",
+    "cosine": 0.748,
+    "rerank": 0.985
+   },
+   {
+    "number": 70005,
+    "title": "BUG: DataFrame[tuple] returns a DataFrame instead of a Series for a unique full-depth key on a MultiIndex with duplicates",
+    "state": "closed",
+    "cosine": 0.724,
+    "rerank": 0.974
+   },
+   {
+    "number": 61980,
+    "title": "BUG: Boolean Column Indexing Issue in Pandas",
+    "state": "open",
+    "cosine": 0.719,
+    "rerank": 0.966
+   },
+   {
+    "number": 66376,
+    "title": "BUG: `read_{csv,excel}(<...>, header=[0,1], index_col=[0,1])` take different `.columns.names`",
+    "state": "open",
+    "cosine": 0.708,
+    "rerank": 0.781
+   },
+   {
+    "number": 66372,
+    "title": "BUG: `read_excel`: `ValueError: Length of new names must be 1, got 2`",
+    "state": "closed",
+    "cosine": 0.69,
+    "rerank": 0.735
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/io/test_stata.py",
+    "name": "test_drop_column",
+    "score": 0.988,
+    "source": "def test_drop_column(self, datapath):\n        expected = self.read_csv(datapath(\"io\", \"data\", \"stata\", \"stata6.csv\"))\n        expected[\"byte_\"] = expected[\"byte_\"].astype(np.int8)\n        expected[\"int_\"] = expected[\"int_\"].astype(np.int16)\n        expected[\"long_\"] = expected[\"long_\"].astype(np.int32)\n        expected[\"float_\"] = expected[\"float_\"].astype(np.float32)\n        expected[\"double_\"] = expected[\"double_\"].astype(np.float64)\n        expected[\"date_td\"] = expected[\"date_td\"].apply(\n            datetime.strptime, args=(\"%Y-%m-%d\",)\n        )\n\n        columns = [\"byte_\", \"int_\", \"long_\"]\n        expected = expected[columns]\n        dropped = read_stata(\n            datapath(\"io\", \"data\", \"stata\", \"stata6_117.dta\"),\n            convert_dates=True,\n            columns=columns,\n        )\n\n        tm.assert_frame_equal(expected, dropped)\n\n        # See PR 10757\n        columns = [\"int_\", \"long_\", \"byte_\"]\n        expected = expected[columns]\n        reordered = read_stata(\n            datapath(\"io\", \"data\", \"stata\", \"stata6_117.dta\"),\n            convert_dates=True,\n            columns=columns,\n        )\n        tm.assert_frame_equal(expected, reordered)\n\n        msg = \"columns contains duplicate entries\"\n        with pytest.raises(ValueError, match=msg):\n            read_stata(\n                datapath(\"io\", \"data\", \"stata\", \"stata6_117.dta\"),\n                convert_dates=True,\n                columns=[\"byte_\", \"byte_\"],\n            )\n\n        msg = \"The following columns were not found in the Stata data set: not_found\"\n        with pytest.raises(ValueError, match=msg):\n            read_stata(\n                datapath(\"io\", \"data\", \"stata\", \"stata6_117.dta\"),\n                convert_dates=True,\n                columns=[\"byte_\", \"int_\", \"long_\", \"not_found\"],\n            )"
+   },
+   {
+    "file": "pandas/tests/io/test_stata.py",
+    "name": "test_read_chunks_columns",
+    "score": 0.977,
+    "source": "def test_read_chunks_columns(self, datapath):\n        fname = datapath(\"io\", \"data\", \"stata\", \"stata3_117.dta\")\n        columns = [\"quarter\", \"cpi\", \"m1\"]\n        chunksize = 2\n\n        parsed = read_stata(fname, columns=columns)\n        with read_stata(fname, iterator=True) as itr:\n            pos = 0\n            for j in range(5):\n                chunk = itr.read(chunksize, columns=columns)\n                if chunk is None:\n                    break\n                from_frame = parsed.iloc[pos : pos + chunksize, :]\n                tm.assert_frame_equal(from_frame, chunk, check_dtype=False)\n                pos += chunksize"
+   },
+   {
+    "file": "pandas/tests/io/test_stata.py",
+    "name": "test_set_index",
+    "score": 0.971,
+    "source": "def test_set_index(self, temp_file):\n        # GH 17328\n        df = DataFrame(\n            1.1 * np.arange(120).reshape((30, 4)),\n            columns=pd.Index(list(\"ABCD\")),\n            index=pd.Index([f\"i-{i}\" for i in range(30)]),\n        )\n        df.index.name = \"index\"\n        path = temp_file\n        df.to_stata(path)\n        reread = read_stata(path, index_col=\"index\")\n        tm.assert_frame_equal(df, reread)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 12797,
+  "tokens_out": 1225,
+  "model": "claude-sonnet-5-5",
+  "seconds": 20.7
+ },
+ "checks": {
+  "reported": {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "KeyError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.1.2": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "inferred",
+ "reported_version": "3.1.2",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.1.2, read_stata(columns=(\"a\",\"b\")) raises KeyError: ('a', 'b'). The cause is StataReader._do_select_columns calling data[columns] with a tuple, which DataFrame.__getitem__ treats as a single label. The test failed with the reported KeyError.",
+ "reply_draft": "Thanks for the report and the clear diagnosis. I reproduced this on 3.1.2. read_stata(columns=(\"a\", \"b\")) raises KeyError because _do_select_columns indexes with the tuple directly. Converting to a list (data[list(columns)]) should fix it. A PR with a test in pandas/tests/io/test_stata.py would be welcome.",
+ "test_code": "import io\nimport pandas as pd\nimport pandas._testing as tm\n\n\ndef test_read_stata_columns_tuple():\n    buf = io.BytesIO()\n    pd.DataFrame({\"a\": [1], \"b\": [2], \"c\": [3]}).to_stata(buf, write_index=False)\n    buf.seek(0)\n    result = pd.read_stata(buf, columns=(\"a\", \"b\"))\n    expected = pd.DataFrame({\"a\": [1], \"b\": [2]})\n    tm.assert_frame_equal(result, expected, check_dtype=False)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "KeyError",
+   "code_sha256": "85c721d588ed7544"
+  }
+ ],
+ "seconds": 49.8,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 3.7,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 83,
+  "usd": 0.00083
+ }
+}

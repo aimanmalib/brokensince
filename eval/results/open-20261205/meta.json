@@ -1,0 +1,19 @@
+{
+ "queue": "open-20261205.json",
+ "sha256": "75d58f9b6c7b931144305d8865e08cdad4b86148d4a39c79dddb3fab6c8332c9",
+ "chunks": [
+  {
+   "ran": 20,
+   "minutes": 13.1,
+   "ended": "2026-12-05 03:39:26 UTC"
+  }
+ ],
+ "sie_mode": "S",
+ "sie_models": {
+  "extract": "fastino/gliner2-large-v1",
+  "decide": "fastino/GLiNER2.5-Decide",
+  "encode": "BAAI/bge-m3",
+  "score": "Qwen/Qwen3-Reranker-4B"
+ },
+ "agent_model": "claude-sonnet-5-5"
+}

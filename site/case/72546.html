@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#72546 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BrokenSince">
+<meta property="og:title" content="#72546 · BrokenSince">
+<meta property="og:description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<meta property="og:url" content="https://aimanmalib.github.io/brokensince/case/72546.html">
+<meta property="og:image" content="https://aimanmalib.github.io/brokensince/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style-d8c250b0.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">BrokenSince</a>
+<a class="lang" href="../ms/case/72546.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../index.html">All cases</a></p><h1><span class="num">#72546</span> BUG: compression=&quot;infer&quot; ignores URLs with a query string</h1><p><a href="https://github.com/pandas-dev/pandas/issues/72546" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude, open report on the release its reporter used: needs info</h2><p class="proof">Not proven by the harness. Not dated.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">0 input / 0 output tokens, 0 turns, 3.5 s.</p><h3>Agent&#x27;s explanation</h3><p>no runnable code block in the report; ask the reporter for a minimal example</p><h3>Every action</h3></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">api_names</th><td>infer_compression, read_csv</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example self_contained; reporter says it worked in an earlier release: no (p = 0.412).</p></section><section><h2>The report as written</h2><pre class="orig">### Reproducible Example
+
+```python
+from pandas.io.common import infer_compression
+
+infer_compression(&quot;https://host/data.csv.gz&quot;, &quot;infer&quot;)          # &#x27;gzip&#x27;
+infer_compression(&quot;https://host/data.csv.gz?sig=abc&quot;, &quot;infer&quot;)  # None
+```
+
+End to end, `pd.read_csv(&quot;https://host/data.csv.gz?sig=abc&quot;)` reads the gzip bytes as text and raises `UnicodeDecodeError` (when the server doesn&#x27;t send `Content-Encoding: gzip`), while the same URL without the query string works.
+
+### Issue Description
+
+`infer_compression` (`pandas/io/common.py`) matches the extension with `.endswith` on the whole string, so any query string defeats it. Presigned S3/GCS/Azure URLs always have one. The workaround is to pass `compression=&quot;gzip&quot;` explicitly.
+
+### Expected Behavior
+
+For URLs, compression is inferred from the URL path, ignoring the query string and fragment.
+
+This should be a good first issue: when `is_url` or `is_fsspec_url` is true, match the extension against `urllib.parse.urlsplit(path).path`, and add a test for `infer_compression`.
+
+AI disclosure: investigated and drafted with Claude Code (`claude opus 5.5`).
+</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

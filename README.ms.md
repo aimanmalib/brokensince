@@ -20,6 +20,13 @@ Carian pendua diukur sendiri (tanpa Claude): bagi 66 laporan pandas yang ditutup
 Encode + SIE Score meletakkan isu yang dinamakan di tempat pertama bagi 28 (carian kata kunci BM25: 12) dan dalam tiga teratas
 bagi 37 (BM25: 23) ([`summary.md`](eval/results/duplicates-20261205/summary.md), Inggeris).
 
+Barisan minggu ini: 20 laporan pepijat pandas terbuka yang terbaharu pada 5 Dis 2026, dibekukan dahulu, dijalankan sekali oleh
+SIE + Claude pada keluaran yang dipakai pelapor. 10 dihasilkan semula (harness menjalankan semula ujian akhir dan melihat ralat
+yang dilaporkan); kesemua 10 juga gagal pada 2.2.3, keluaran tertua yang diuji, jadi tiada yang regresi baharu. 10 lagi dihentikan
+dengan sebab: 3 perlu maklumat lanjut, 2 tidak dapat dihasilkan semula, 2 dihentikan pagar SIE sebelum Claude berjalan, dan 3 yang
+Claude kata «reproduced» tetapi tidak disahkan larian semula harness, jadi tidak dikira. Tiada apa-apa dipos
+([`summary.md`](eval/results/open-20261205/summary.md), Inggeris).
+
 Masa setiap isu (median): pepijat dibaiki 60.4 s tanpa SIE lawan 56.6 s dengan SIE; laporan ditutup 29.9 s lawan 34.8 s. Panggilan
 SIE menambah median 4.55 s bagi setiap pepijat dibaiki dan 3.7 s bagi setiap laporan ditutup; selebihnya masa Claude dan kotak pasir.
 

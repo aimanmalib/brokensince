@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#72517 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BrokenSince">
+<meta property="og:title" content="#72517 · BrokenSince">
+<meta property="og:description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<meta property="og:url" content="https://aimanmalib.github.io/brokensince/case/72517.html">
+<meta property="og:image" content="https://aimanmalib.github.io/brokensince/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style-d8c250b0.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">BrokenSince</a>
+<a class="lang" href="../ms/case/72517.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../index.html">All cases</a></p><h1><span class="num">#72517</span> BUG: merge_ordered with left_by silently drops rows with missing group keys</h1><p><a href="https://github.com/pandas-dev/pandas/issues/72517" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude, open report on the release its reporter used: reproduced</h2><p class="proof">Fails on 3.1.2 with the reported error. Fails on every release tested back to 2.2.3.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.1.2</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li></ol><p class="note">12672 input / 1053 output tokens, 3 turns, 39.2 s.</p><h3>The failing test</h3><pre><code>import pandas as pd
+
+
+def test_merge_ordered_left_by_keeps_missing_group():
+    left = pd.DataFrame({
+        &quot;group&quot;: [&quot;A&quot;, None],
+        &quot;key&quot;: [1, 2],
+        &quot;left_value&quot;: [10, 20],
+    })
+    right = pd.DataFrame({
+        &quot;key&quot;: [1, 2],
+        &quot;right_value&quot;: [100, 200],
+    })
+    result = pd.merge_ordered(left, right, on=&quot;key&quot;, left_by=&quot;group&quot;, how=&quot;left&quot;)
+    assert len(result) == len(left)
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 3.1.2, merge_ordered with left_by and how=&quot;left&quot; drops the row whose group key is missing. The result has 1 row instead of 2. The cause is most likely the groupby call in _groupby_and_merge, which uses the default dropna=True. The test fails with an AssertionError (1 == 2), which matches the report. None of the earlier issues listed is the same bug.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. I reproduced this on pandas 3.1.2. With left_by and how=&quot;left&quot;, merge_ordered drops rows whose group key is missing. The likely cause is that _groupby_and_merge calls groupby with the default dropna=True. Passing dropna=False there would probably fix it, though that needs checking against the existing tests. A PR would be welcome.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.1.2</code></td><td>yes</td><td>fails (reported error)</td><td class="num">5.54</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_before_range</td><td class="num">9.61</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>pandas 2.3.3</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">api_names</th><td>DataFrame, groupby, merge_ordered, show_versions</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example self_contained; reporter says it worked in an earlier release: no (p = 0.419).</p></section><section><h2>Closest earlier issues (SIE Encode + Score; the agent decides if one is the same bug)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/63920">#63920</a> BUG: groupby with observed=False assigns rows with NaN categorical keys to wrong groups <span class="note">cosine 0.703</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/64060">#64060</a> BUG: pandas 3.0.0 and pyarrow 21.0.0, pd.merge left join with 3 keys incorrectly matches a NaN key with a non-NaN value. <span class="note">cosine 0.683</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/63242">#63242</a> BUG: validation merge arguments on/left_on/right_on/left_index/right_index needs improvement <span class="note">cosine 0.689</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/62501">#62501</a> BUG: Inconsistent behavior of Groupby with None values with filter <span class="note">cosine 0.685</span></li></ul></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [ ] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [ ] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import pandas as pd
+
+left = pd.DataFrame({
+    &quot;group&quot;: [&quot;A&quot;, None],
+    &quot;key&quot;: [1, 2],
+    &quot;left_value&quot;: [10, 20],
+})
+
+right = pd.DataFrame({
+    &quot;key&quot;: [1, 2],
+    &quot;right_value&quot;: [100, 200],
+})
+
+result = pd.merge_ordered(
+    left,
+    right,
+    on=&quot;key&quot;,
+    left_by=&quot;group&quot;,
+    how=&quot;left&quot;,
+)
+
+print(result)
+
+assert len(result) == len(left)
+```
+
+### Issue Description
+
+When using `pd.merge_ordered()` with `left_by` and `how=&quot;left&quot;`, rows containing missing values in the grouping column are silently dropped.
+
+**Actual output:**
+
+```
+  group  key  left_value  right_value
+0     A    1          10          100
+```
+
+The second row disappears despite using a left join.
+
+I independently reproduced this behavior on Kaggle with `None`, `np.nan`, and `pd.NA` as missing group keys.
+
+**Versions tested:**
+
+- pandas 2.3.3
+- pandas 3.2.0.dev0+778.g86df64e
+- Development build commit: `86df64e50951eb6b7b5814254c2a0d43c02c929b`
+
+**Possible root cause:**
+
+In `_groupby_and_merge()` in `pandas/core/reshape/merge.py`, the grouping operation uses:
+
+```python
+lby = left.groupby(by, sort=False)
+```
+
+Since `groupby()` defaults to `dropna=True`, rows with missing group keys are excluded before the merge operation.
+
+The `merge_ordered()` documentation does not mention this behavior. This can potentially lead to silent data loss in grouped time-series joins.
+
+**References:**
+
+- https://pandas.pydata.org/docs/dev/reference/api/pandas.merge_ordered.html
+- https://github.com/pandas-dev/pandas/blob/main/pandas/core/reshape/merge.py
+
+I searched existing issues and PRs, including #35269, #38166, #38167 and #57018, but did not find a matching report.
+
+I would be interested in working on a fix and adding regression tests if this behavior is confirmed as unintended.
+
+**AI assistance disclosure:** OpenAI Codex assisted with source-code investigation and duplicate searching, and ChatGPT assisted with organizing this report. I independently executed the reproduction on Kaggle.
+
+### Expected Behavior
+
+With `how=&quot;left&quot;`, I would expect all rows from the left DataFrame to be retained, including rows with missing values in the `left_by` grouping column.
+
+**Expected output:**
+
+```
+  group  key  left_value  right_value
+0     A    1          10          100
+1   NaN    2          20          200
+```
+
+The exact representation of the missing group value may depend on the column dtype.
+
+Missing grouping keys should not silently cause left-side records to disappear. If excluding missing groups is intentional, this behavior should be explicitly documented.
+
+### Installed Versions
+
+import pandas as pd
+
+print(&quot;&lt;details&gt;&quot;)
+print()
+pd.show_versions()
+print()
+print(&quot;&lt;/details&gt;&quot;)</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

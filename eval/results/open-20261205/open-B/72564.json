@@ -1,0 +1,303 @@
+{
+ "issue": 72564,
+ "url": "https://github.com/pandas-dev/pandas/issues/72564",
+ "title": "BUG: Timedelta raises a numpy warning",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/72564-B-c97b0e",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "2.3.3",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.13.16",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.5.5",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "26.0.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "In [1]: import pandas as pd\n\nIn [2]: pd.Timedelta(days=7)\n<ipython-input-2-0b6f84640c15>:1: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.\n  pd.Timedelta(days=7)\nOut[2]: Timedelta('7 days 00:00:00')"
+   ],
+   "expected": {
+    "value": "No warning",
+    "source": "sie",
+    "confidence": 0.5
+   },
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "Timedelta",
+    "timedelta"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 777,
+     "items": 1
+    },
+    "labels": {
+     "chars": 777,
+     "items": 1
+    }
+   },
+   "chars_total": 777,
+   "usage": {
+    "input_tokens": 458,
+    "credits_charged": 10
+   },
+   "entities": [
+    {
+     "text": "Timedelta",
+     "label": "pandas function or method",
+     "score": 0.979
+    },
+    {
+     "text": "Timedelta",
+     "label": "pandas function or method",
+     "score": 0.981
+    },
+    {
+     "text": "timedelta",
+     "label": "pandas function or method",
+     "score": 0.978
+    },
+    {
+     "text": "Timedelta",
+     "label": "pandas function or method",
+     "score": 0.98
+    },
+    {
+     "text": "Timedelta",
+     "label": "pandas function or method",
+     "score": 0.983
+    },
+    {
+     "text": "Timedelta",
+     "label": "pandas function or method",
+     "score": 0.98
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.867,
+     "enhancement": 0.019,
+     "usage_question": 0.048,
+     "docs": 0.035,
+     "performance": 0.031
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.614,
+     "needs_file": 0.151,
+     "needs_network": 0.048,
+     "platform_specific": 0.114,
+     "needs_gui": 0.073
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.359
+   },
+   "usage": {
+    "input_tokens": 339,
+    "credits_charged": 10,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "10.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 66608,
+    "title": "BUG: `pandas.Timestamp.view` gives `DeprecationWarning` under `numpy >= 2.5`",
+    "state": "closed",
+    "cosine": 0.863,
+    "rerank": 1.0
+   },
+   {
+    "number": 64044,
+    "title": "BUG: pd.to_timedelta unit inconsistently handled",
+    "state": "closed",
+    "cosine": 0.695,
+    "rerank": 0.99
+   },
+   {
+    "number": 69920,
+    "title": "API: warn when Timedelta/Datetime gets truncated?",
+    "state": "open",
+    "cosine": 0.747,
+    "rerank": 0.987
+   },
+   {
+    "number": 65150,
+    "title": "BUG: pd.to_timedelta ignores unit value for certain float values",
+    "state": "closed",
+    "cosine": 0.731,
+    "rerank": 0.984
+   },
+   {
+    "number": 64240,
+    "title": "BUG: Inconsistent handling of offsets in `to_timedelta`",
+    "state": "closed",
+    "cosine": 0.698,
+    "rerank": 0.923
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 66608,
+    "title": "BUG: `pandas.Timestamp.view` gives `DeprecationWarning` under `numpy >= 2.5`",
+    "state": "closed",
+    "cosine": 0.863,
+    "rerank": 1.0
+   },
+   {
+    "number": 64044,
+    "title": "BUG: pd.to_timedelta unit inconsistently handled",
+    "state": "closed",
+    "cosine": 0.695,
+    "rerank": 0.99
+   },
+   {
+    "number": 69920,
+    "title": "API: warn when Timedelta/Datetime gets truncated?",
+    "state": "open",
+    "cosine": 0.747,
+    "rerank": 0.987
+   },
+   {
+    "number": 65150,
+    "title": "BUG: pd.to_timedelta ignores unit value for certain float values",
+    "state": "closed",
+    "cosine": 0.731,
+    "rerank": 0.984
+   },
+   {
+    "number": 64240,
+    "title": "BUG: Inconsistent handling of offsets in `to_timedelta`",
+    "state": "closed",
+    "cosine": 0.698,
+    "rerank": 0.923
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/scalar/timedelta/test_timedelta.py",
+    "name": "test_unit_deprecated",
+    "score": 0.994,
+    "source": "def test_unit_deprecated(self, unit, unit_depr):\n        # GH#59051\n        msg = f\"'{unit_depr}' is deprecated and will be removed in a future version.\"\n\n        with tm.assert_produces_warning(Pandas4Warning, match=msg):\n            result = Timedelta(1, unit_depr)\n        assert result == Timedelta(1, unit)"
+   },
+   {
+    "file": "pandas/tests/scalar/timedelta/test_constructors.py",
+    "name": "test_unit_deprecated",
+    "score": 0.991,
+    "source": "def test_unit_deprecated(self, unit, unit_depr):\n        # GH#52536\n        msg = f\"'{unit_depr}' is deprecated and will be removed in a future version.\"\n\n        expected = Timedelta(1, unit=unit)\n        with tm.assert_produces_warning(Pandas4Warning, match=msg):\n            result = Timedelta(1, unit=unit_depr)\n        tm.assert_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/tools/test_to_timedelta.py",
+    "name": "test_to_timedelta_inference_without_warning",
+    "score": 0.991,
+    "source": "def test_to_timedelta_inference_without_warning(self):\n        # GH#41731 inference produces a warning in the Series constructor,\n        #  but _not_ in to_timedelta\n        vals = [\"00:00:01\", pd.NaT]\n        with tm.assert_produces_warning(None):\n            result = to_timedelta(vals)\n\n        expected = TimedeltaIndex([pd.Timedelta(seconds=1), pd.NaT], dtype=\"m8[us]\")\n        tm.assert_index_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 5,
+  "subtype": "success",
+  "tokens_in": 23570,
+  "tokens_out": 1617,
+  "model": "claude-sonnet-5-5",
+  "seconds": 35.5
+ },
+ "checks": {
+  "reported": {
+   "version": "2.3.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "2.3.3": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "2.3.3",
+ "verdict": "reproduced",
+ "explanation": "On pandas 2.3.3 with the sandbox's numpy, pd.Timedelta(days=7) emits a DeprecationWarning about NumPy's 'generic' timedelta unit (raised from Timedelta.__new__). The test asserts no warning and fails with an AssertionError listing that warning. The earlier issue #66608 looks like the same family of NumPy 2.5 generic-unit deprecations, but it is about Timestamp.view, so I did not mark this as a duplicate. I did not test pandas 3.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 2.3.3: pd.Timedelta(days=7) emits NumPy's DeprecationWarning about the 'generic' timedelta unit. A test using tm.assert_produces_warning(None) fails because of that warning. It looks related to #66608, which is the same kind of NumPy 2.5 deprecation. Could you check whether it still happens on pandas 3 / main? That would show whether a backport to 2.x is needed.",
+ "test_code": "import pandas as pd\nimport pandas._testing as tm\n\n\ndef test_timedelta_days_no_warning():\n    with tm.assert_produces_warning(None):\n        result = pd.Timedelta(days=7)\n    assert result == pd.Timedelta(\"7 days\")\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "2.3.3",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "DeprecationWarning",
+   "code_sha256": "f9bfe11e5d37ea96"
+  },
+  {
+   "version": "2.3.3",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "DeprecationWarning",
+   "code_sha256": "582eb6312d2165c4"
+  },
+  {
+   "version": "2.3.3",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "00945aabf2b07315"
+  }
+ ],
+ "seconds": 55.1,
+ "sie_calls": {
+  "calls": 9,
+  "seconds": 4.8,
+  "by_task": {
+   "extract": 2,
+   "decide": 4,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 79,
+  "usd": 0.00079
+ }
+}

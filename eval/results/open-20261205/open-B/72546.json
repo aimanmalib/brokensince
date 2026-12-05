@@ -1,0 +1,135 @@
+{
+ "issue": 72546,
+ "url": "https://github.com/pandas-dev/pandas/issues/72546",
+ "title": "BUG: compression=\"infer\" ignores URLs with a query string",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/72546-B-209c7a",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "infer_compression",
+    "read_csv"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1164,
+     "items": 1
+    },
+    "labels": {
+     "chars": 1164,
+     "items": 1
+    }
+   },
+   "chars_total": 1164,
+   "usage": {
+    "input_tokens": 678,
+    "credits_charged": 14
+   },
+   "entities": [
+    {
+     "text": "infer_compression",
+     "label": "pandas function or method",
+     "score": 0.966
+    },
+    {
+     "text": "infer_compression",
+     "label": "pandas function or method",
+     "score": 0.981
+    },
+    {
+     "text": "infer_compression",
+     "label": "pandas function or method",
+     "score": 0.979
+    },
+    {
+     "text": "pd.read_csv",
+     "label": "pandas function or method",
+     "score": 0.501
+    },
+    {
+     "text": "UnicodeDecodeError",
+     "label": "exception name",
+     "score": 0.932
+    },
+    {
+     "text": "infer_compression",
+     "label": "pandas function or method",
+     "score": 0.979
+    },
+    {
+     "text": "infer_compression",
+     "label": "pandas function or method",
+     "score": 0.978
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.82,
+     "enhancement": 0.082,
+     "usage_question": 0.042,
+     "docs": 0.029,
+     "performance": 0.028
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.497,
+     "needs_file": 0.18,
+     "needs_network": 0.153,
+     "platform_specific": 0.103,
+     "needs_gui": 0.068
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.412
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": false,
+   "reason": "no runnable code block in the report; ask the reporter for a minimal example"
+  }
+ },
+ "agent": null,
+ "checks": {},
+ "verdict": "needs_info",
+ "explanation": "no runnable code block in the report; ask the reporter for a minimal example",
+ "stopped_before_frontier": true,
+ "seconds": 3.5,
+ "sie_calls": {
+  "calls": 3,
+  "seconds": 1.6,
+  "by_task": {
+   "extract": 2,
+   "decide": 1
+  },
+  "failed": 0,
+  "credits": 26,
+  "usd": 0.00026
+ }
+}

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#72466 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BrokenSince">
+<meta property="og:title" content="#72466 · BrokenSince">
+<meta property="og:description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<meta property="og:url" content="https://aimanmalib.github.io/brokensince/case/72466.html">
+<meta property="og:image" content="https://aimanmalib.github.io/brokensince/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style-d8c250b0.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">BrokenSince</a>
+<a class="lang" href="../ms/case/72466.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../index.html">All cases</a></p><h1><span class="num">#72466</span> PERF: parallel read_csv is ~150x slower than serial when a converter calls np.fromstring</h1><p><a href="https://github.com/pandas-dev/pandas/issues/72466" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude, open report on the release its reporter used: needs info</h2><p class="proof">Not proven by the harness. Not dated.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">0 input / 0 output tokens, 0 turns, 5.4 s.</p><h3>Agent&#x27;s explanation</h3><p>SIE Decide classifies this as &#x27;performance&#x27;, not a reproducible bug</p><h3>Every action</h3></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>3.1.2</td><td>regex</td><td class="num"><span class="conf" style="--c:0.60">0.6</span></td></tr><tr><th scope="row">api_names</th><td>fromstring, read_csv, set_option, split, strip</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind performance; example self_contained; reporter says it worked in an earlier release: no (p = 0.397).</p></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [ ] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+import os
+import sys
+import tempfile
+import time
+
+import numpy as np
+import pandas as pd
+
+# ~100 MB CSV: 12,000 rows x 6 columns, each cell a quoted list of 50-200 floats
+path = os.path.join(tempfile.gettempdir(), &quot;gh_converter_repro.csv&quot;)
+if not os.path.exists(path):
+    rng = np.random.default_rng(0)
+    with open(path, &quot;w&quot;) as f:
+        f.write(&quot;,&quot;.join(f&quot;c{i}&quot; for i in range(6)) + &quot;\n&quot;)
+        for _ in range(12_000):
+            f.write(&quot;,&quot;.join(
+                &#x27;&quot;[&#x27; + &quot;,&quot;.join(f&quot;{v:.6f}&quot; for v in rng.random(rng.integers(50, 200)) * 1e4) + &#x27;]&quot;&#x27;
+                for _ in range(6)
+            ) + &quot;\n&quot;)
+
+
+def parse_fromstring(s):
+    return np.fromstring(s.strip(&quot;[]&quot;), sep=&quot;,&quot;)
+
+
+def parse_split(s):
+    return np.array(s.strip(&quot;[]&quot;).split(&quot;,&quot;), dtype=np.float64)
+
+
+converter = {&quot;fromstring&quot;: parse_fromstring, &quot;split&quot;: parse_split}[sys.argv[1]]
+if sys.argv[2] == &quot;serial&quot;:
+    pd.set_option(&quot;mode.max_threads&quot;, 1)
+
+start = time.perf_counter()
+pd.read_csv(path, converters={f&quot;c{i}&quot;: converter for i in range(6)})
+print(f&quot;{sys.argv[1]:&lt;10} {sys.argv[2]:&lt;8} read_csv: {time.perf_counter() - start:7.2f} s&quot;)
+```
+
+### Issue Description
+
+Disclosure: Claude code was used to create this ticket. A human observed the defect manually, and reviewed all code and text for correctness.
+
+Each case in a fresh process:
+
+| converter | `mode.max_threads` | `read_csv` |
+|---|---|---|
+| `np.fromstring(s, sep=&quot;,&quot;)` | 1 (serial) | 0.96 s |
+| `np.fromstring(s, sep=&quot;,&quot;)` | default (parallel, 6 workers) | **145.05 s** |
+| `np.array(s.split(&quot;,&quot;), dtype=float64)` | 1 (serial) | 0.87 s |
+| `np.array(s.split(&quot;,&quot;), dtype=float64)` | default (parallel) | 0.87 s |
+
+The two converters return identical arrays. Only the parallel path with `np.fromstring` is slow.
+
+What I have ruled out:
+
+- **Warnings:** `np.fromstring(..., sep=&quot;,&quot;)` emits none on numpy 2.5.4, and a converter that calls `warnings.warn` on every cell reads in ~0.2 s on both paths.
+- **numpy alone:** 72,000 `np.fromstring` calls on a plain 6-thread `ThreadPoolExecutor` (no pandas) take 8 s against 0.8 s on one thread. That shows some contention inside numpy, but it is about 18x less than what `read_csv` shows.
+
+The slow read can also leave the process slow afterwards. In some runs (every run on my real data, and one of two runs of a script like the one above), a small numpy operation (`a.std(axis=-1)` on a `(512, 25)` array) went from 0.025 ms before the read to 15-60 ms after it. That persists with no extra threads alive and no CPU in use while idle. I have not been able to make this part reproduce reliably.
+
+Context: this came from a real pipeline whose loader parses trace columns with `np.fromstring` converters. A 66 MB file went from ~1 s to 70-210 s after upgrading to pandas 3.1, and the lasting slowdown made later numpy work in the process 25x slower. For us, `pd.set_option(&quot;mode.max_threads&quot;, 1)`, or parsing the cells after `read_csv` instead of in a converter, avoids it.
+
+Related: #64347 (parallel `read_csv`), #68505 / #68609 (converters on the parallel path; the PR to exclude them was declined because most converters are fine, which the `split` converter above supports).
+
+### Expected Behavior
+
+read_csv should be the same speed or faster with 6 workers than it is with 1.
+
+### Installed Versions
+
+&lt;details&gt;
+
+commit                : c00460c6f8607524c07f0b506fb232256e1dded2
+python                : 3.14.10
+python-bits           : 64
+OS                    : Windows
+OS-release            : 11
+Version               : 10.0.26300
+machine               : AMD64
+processor             : AMD64 Family 26 Model 36 Stepping 0, AuthenticAMD
+byteorder             : little
+LC_ALL                : None
+LANG                  : None
+LOCALE                : English_Canada.1252
+pandas                : 3.1.2
+numpy                 : 2.5.4
+dateutil              : 2.9.0.post0
+pip                   : 26.3
+Cython                : None
+sphinx                : None
+IPython               : 9.19.1
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : 4.15.0
+bottleneck            : None
+fastparquet           : None
+fsspec                : 2026.9.0
+html5lib              : None
+gcsfs                 : None
+jinja2                : 3.1.6
+lxml.etree            : None
+matplotlib            : 3.11.2
+numba                 : None
+numexpr               : None
+odfpy                 : None
+openpyxl              : None
+psycopg2              : None
+pymysql               : None
+pyarrow               : 26.0.1
+pyiceberg             : None
+pyreadstat            : None
+pytest                : 9.2.0
+python-calamine       : None
+pytz                  : None
+pyxlsb                : None
+s3fs                  : None
+scipy                 : 1.18.1
+sqlalchemy            : 2.1.9
+tables                : None
+tabulate              : None
+xarray                : None
+xlrd                  : None
+xlsxwriter            : None
+zstandard             : None
+qtpy                  : None
+pyqt5                 : None
+
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

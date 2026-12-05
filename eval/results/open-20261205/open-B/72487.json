@@ -1,0 +1,246 @@
+{
+ "issue": 72487,
+ "url": "https://github.com/pandas-dev/pandas/issues/72487",
+ "title": "BUG: `pd.col` ufunc with keyword arguments raises TypeError",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/72487-B-50403a",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import numpy as np\nimport pandas as pd\n\ndf = pd.DataFrame({\"a\": [1.0, 3.0, 5.0]})\ndf.assign(c=np.add(pd.col(\"a\"), 1, dtype=\"float32\"))\n# TypeError: _parse_kwargs() takes 1 positional argument but 2 were given"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "DataFrame",
+    "add",
+    "assign",
+    "col"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 949,
+     "items": 1
+    },
+    "labels": {
+     "chars": 949,
+     "items": 1
+    }
+   },
+   "chars_total": 949,
+   "usage": {
+    "input_tokens": 648,
+    "credits_charged": 14
+   },
+   "entities": [
+    {
+     "text": "TypeError",
+     "label": "exception name",
+     "score": 0.628
+    },
+    {
+     "text": "pd.DataFrame",
+     "label": "pandas function or method",
+     "score": 0.512
+    },
+    {
+     "text": "np.add",
+     "label": "pandas function or method",
+     "score": 0.52
+    },
+    {
+     "text": "pd.col",
+     "label": "pandas function or method",
+     "score": 0.515
+    },
+    {
+     "text": "np.add",
+     "label": "pandas function or method",
+     "score": 0.53
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.807,
+     "enhancement": 0.069,
+     "usage_question": 0.06,
+     "docs": 0.044,
+     "performance": 0.02
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.49,
+     "needs_file": 0.253,
+     "needs_network": 0.067,
+     "platform_specific": 0.096,
+     "needs_gui": 0.094
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.464
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 63939,
+    "title": "BUG: unary operators not supported with `pd.col`",
+    "state": "closed",
+    "cosine": 0.733,
+    "rerank": 0.993
+   },
+   {
+    "number": 64267,
+    "title": "BUG: Error message when using pd.col() and power operator ** in new expression syntax",
+    "state": "closed",
+    "cosine": 0.686,
+    "rerank": 0.892
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 63939,
+    "title": "BUG: unary operators not supported with `pd.col`",
+    "state": "closed",
+    "cosine": 0.733,
+    "rerank": 0.993
+   },
+   {
+    "number": 64267,
+    "title": "BUG: Error message when using pd.col() and power operator ** in new expression syntax",
+    "state": "closed",
+    "cosine": 0.686,
+    "rerank": 0.892
+   },
+   {
+    "number": 61980,
+    "title": "BUG: Boolean Column Indexing Issue in Pandas",
+    "state": "open",
+    "cosine": 0.692,
+    "rerank": 0.346
+   },
+   {
+    "number": 63993,
+    "title": "BUG: `DataFrame.reindex` with multiple `columns` and a string `fill_value` raises `AssertionError` with `3.0.0`",
+    "state": "closed",
+    "cosine": 0.68,
+    "rerank": 0.231
+   },
+   {
+    "number": 65588,
+    "title": "BUG: `DataFrame.eval` inconsistently handles duplicated columns",
+    "state": "closed",
+    "cosine": 0.695,
+    "rerank": 0.154
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/test_col.py",
+    "name": "test_where",
+    "score": 0.981,
+    "source": "def test_where() -> None:\n    # https://github.com/pandas-dev/pandas/pull/63439\n    df = pd.DataFrame({\"a\": [1, 2, 3], \"b\": [4, 5, 6]})\n    expr = pd.col(\"a\").where(pd.col(\"b\") == 5, 100)\n    expected_str = \"col('a').where(col('b') == 5, 100)\"\n    assert str(expr) == expected_str, str(expr)\n\n    result = df.assign(c=expr)\n    expected = pd.DataFrame({\"a\": [1, 2, 3], \"b\": [4, 5, 6], \"c\": [100, 2, 100]})\n    tm.assert_frame_equal(result, expected)\n\n    expr = pd.col(\"a\").where(pd.col(\"b\") == 5, pd.col(\"a\") + 1)\n    expected_str = \"col('a').where(col('b') == 5, col('a') + 1)\"\n    assert str(expr) == expected_str, str(expr)\n\n    result = df.assign(c=expr)\n    expected = pd.DataFrame({\"a\": [1, 2, 3], \"b\": [4, 5, 6], \"c\": [2, 2, 4]})\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/test_col.py",
+    "name": "test_frame_getitem",
+    "score": 0.971,
+    "source": "def test_frame_getitem() -> None:\n    # https://github.com/pandas-dev/pandas/pull/63439\n    df = pd.DataFrame({\"a\": [1, 2], \"b\": [3, 4]})\n    expr = pd.col(\"a\") == 2\n    result = df[expr]\n    expected = df.iloc[[1]]\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/test_col.py",
+    "name": "test_qcut",
+    "score": 0.966,
+    "source": "def test_qcut() -> None:\n    # https://github.com/pandas-dev/pandas/pull/63439\n    df = pd.DataFrame({\"a\": [1, 2, 3]})\n    expr = pd.qcut(pd.col(\"a\"), 3)\n    expected_str = \"qcut(x=col('a'), q=3, labels=None, retbins=False, precision=3)\"\n    assert str(expr) == expected_str, str(expr)\n\n    result = df.assign(b=expr)\n    expected = pd.DataFrame({\"a\": [1, 2, 3], \"b\": pd.qcut(df[\"a\"], 3)})\n    tm.assert_frame_equal(result, expected)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 5,
+  "subtype": "success",
+  "tokens_in": 25852,
+  "tokens_out": 2240,
+  "model": "claude-sonnet-5-5",
+  "seconds": 36.4
+ },
+ "checks": {
+  "reported": {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "TypeError"
+  },
+  "proof": false
+ },
+ "reported_how": "inferred",
+ "reported_version": "3.1.2",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.1.2 the test fails with the reported TypeError: \"_parse_kwargs() takes 1 positional argument but 2 were given\". The traceback points at pandas/core/col.py:314, `_parse_kwargs(df, *kwargs)`, which matches the typo the reporter describes (`*kwargs` should be `**kwargs`). Caveat: run_test classified every attempt as \"gagal_lain\", not \"gagal_sepadan\". I tried the exact reporter snippet, an assert_frame_equal version, and a where=/out= variant. The exception type and message matched the report each time, so I can't tell why it was classified that way. The bug itself reproduces. The test has not been confirmed as gagal_sepadan by the tool. It should pass once the typo is fixed. I did not check duplicates in depth: #63939 (unary operators) and #64267 (power operator error message) are different problems.",
+ "reply_draft": "Thanks for the report and for identifying the cause. I reproduced this on 3.1.2. `np.add(pd.col(\"a\"), 1, dtype=\"float32\")` raises `TypeError: _parse_kwargs() takes 1 positional argument but 2 were given`, coming from `_parse_kwargs(df, *kwargs)` in `Expression.__array_ufunc__` (pandas/core/col.py). Changing it to `**kwargs` looks like the right fix. A PR with that change and a test using a keyword argument (e.g. `dtype=` and `where=` given as an expression) would be welcome.",
+ "test_code": "import numpy as np\nimport pandas as pd\nimport pandas._testing as tm\n\n\ndef test_ufunc_kwargs():\n    df = pd.DataFrame({\"a\": [1.0, 3.0, 5.0]})\n    result = df.assign(c=np.add(pd.col(\"a\"), 1, dtype=\"float32\"))\n    expected = df.assign(c=np.add(df[\"a\"], 1, dtype=\"float32\"))\n    tm.assert_frame_equal(result, expected)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "TypeError",
+   "code_sha256": "ececb492be6f73b6"
+  },
+  {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "TypeError",
+   "code_sha256": "6ddd67c2a0d90297"
+  },
+  {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "TypeError",
+   "code_sha256": "8f821fec0c28fab1"
+  }
+ ],
+ "seconds": 45.7,
+ "sie_calls": {
+  "calls": 9,
+  "seconds": 4.3,
+  "by_task": {
+   "extract": 2,
+   "decide": 4,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 73,
+  "usd": 0.00073
+ }
+}

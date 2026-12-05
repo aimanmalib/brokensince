@@ -148,3 +148,14 @@ Measured facts only; each line says how it was measured.
   `tests/test_site.py` resolves every relative `href`/`src`/`poster` in all committed pages: red on the old pages (61 broken), green now.
 - `python3 -m brokensince.siteshots`: 0 horizontal overflow on 15 page × viewport checks (index, MS index, case #71567 EN/MS,
   case #65518; Chromium 1440, Chromium 320, WebKit iPhone 13). `og.png` 38.8 KB (limit 300), case screenshot 60.5 KB.
+
+## This week's queue, J7 — 5 Dec 2026, host
+- `brokensince open build` froze `eval/open-20261205.json` (20 newest open pandas Bug reports, none in another eval file; sha256
+  `75d58f9b…` in `eval/FROZEN.json`, commit `2d2b648`, before the run). `brokensince open run`: arm B, mode S, 20 of 20 in one chunk
+  (03:26–03:39 UTC), no account-limit stop, no harness error.
+- Outcome (`eval/results/open-20261205/summary.md`): 10 reproduced on the reported release with the harness re-run; all 10 also
+  fail on 2.2.3 (oldest tested), so 0 dated. Stopped 10: needs_info 3, harness_check_failed 3 (#72504, #72489, #72487: Claude said
+  reproduced, the re-run did not show the reported symptom), cannot_reproduce 2, SIE gate 2 (#72546 no code, #72466 a PERF report).
+  0 duplicates named. SIE cost $0.0146.
+- Site: `open.html` + `ms/open.html` and 20 case pages; index links them. `siteshots`: 0 overflow on 21 checks (open pages added to
+  Chromium 1440/320 and WebKit iPhone 13). The run loop moved to `evaluate.run_items`, shared with `brokensince eval` (D24).

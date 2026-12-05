@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#72564 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BrokenSince">
+<meta property="og:title" content="#72564 · BrokenSince">
+<meta property="og:description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<meta property="og:url" content="https://aimanmalib.github.io/brokensince/case/72564.html">
+<meta property="og:image" content="https://aimanmalib.github.io/brokensince/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style-d8c250b0.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">BrokenSince</a>
+<a class="lang" href="../ms/case/72564.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../index.html">All cases</a></p><h1><span class="num">#72564</span> BUG: Timedelta raises a numpy warning</h1><p><a href="https://github.com/pandas-dev/pandas/issues/72564" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude, open report on the release its reporter used: reproduced</h2><p class="proof">Fails on 2.3.3 with the reported error. Fails on every release tested back to 2.2.3.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">2.3.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">23570 input / 1617 output tokens, 5 turns, 55.1 s.</p><h3>The failing test</h3><pre><code>import pandas as pd
+import pandas._testing as tm
+
+
+def test_timedelta_days_no_warning():
+    with tm.assert_produces_warning(None):
+        result = pd.Timedelta(days=7)
+    assert result == pd.Timedelta(&quot;7 days&quot;)
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 2.3.3 with the sandbox&#x27;s numpy, pd.Timedelta(days=7) emits a DeprecationWarning about NumPy&#x27;s &#x27;generic&#x27; timedelta unit (raised from Timedelta.__new__). The test asserts no warning and fails with an AssertionError listing that warning. The earlier issue #66608 looks like the same family of NumPy 2.5 generic-unit deprecations, but it is about Timestamp.view, so I did not mark this as a duplicate. I did not test pandas 3.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. I reproduced this on pandas 2.3.3: pd.Timedelta(days=7) emits NumPy&#x27;s DeprecationWarning about the &#x27;generic&#x27; timedelta unit. A test using tm.assert_produces_warning(None) fails because of that warning. It looks related to #66608, which is the same kind of NumPy 2.5 deprecation. Could you check whether it still happens on pandas 3 / main? That would show whether a backport to 2.x is needed.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>2.3.3</code></td><td>yes</td><td>fails for another reason</td><td class="num">5.57</td></tr><tr class="ok"><td><code>run_test</code> <code>2.3.3</code></td><td>yes</td><td>fails for another reason</td><td class="num">6.28</td></tr><tr class="ok"><td><code>run_test</code> <code>2.3.3</code></td><td>yes</td><td>fails (reported error)</td><td class="num">6.06</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_before_range</td><td class="num">9.63</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>2.3.3</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.13.16</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.5.5</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">pyarrow_version</th><td>26.0.1</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Linux</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">expected</th><td>No warning</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">api_names</th><td>Timedelta, timedelta</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example self_contained; reporter says it worked in an earlier release: no (p = 0.359).</p></section><section><h2>Closest earlier issues (SIE Encode + Score; the agent decides if one is the same bug)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/66608">#66608</a> BUG: `pandas.Timestamp.view` gives `DeprecationWarning` under `numpy &gt;= 2.5` <span class="note">cosine 0.863</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/64044">#64044</a> BUG: pd.to_timedelta unit inconsistently handled <span class="note">cosine 0.695</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/69920">#69920</a> API: warn when Timedelta/Datetime gets truncated? <span class="note">cosine 0.747</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/65150">#65150</a> BUG: pd.to_timedelta ignores unit value for certain float values <span class="note">cosine 0.731</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/64240">#64240</a> BUG: Inconsistent handling of offsets in `to_timedelta` <span class="note">cosine 0.698</span></li></ul></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
+
+- [x] I have checked that this issue has not already been reported.
+
+- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.
+
+- [ ] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.
+
+
+### Reproducible Example
+
+```python
+In [1]: import pandas as pd
+
+In [2]: pd.Timedelta(days=7)
+&lt;ipython-input-2-0b6f84640c15&gt;:1: DeprecationWarning: The &#x27;generic&#x27; unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timedelta(days=7)
+Out[2]: Timedelta(&#x27;7 days 00:00:00&#x27;)
+```
+
+### Issue Description
+
+With pandas 2.3.3 and numpy 2.5.5 I see a warning then instantiating a Timedelta.
+
+Seems similar to #66608
+
+Note that I checked the `I have confirmed this bug exists on the latest version of pandas` checkbox, but I did check only on the latest 2.x version, not on pandas 3.
+
+### Expected Behavior
+
+No warning
+
+### Installed Versions
+
+&lt;details&gt;
+```
+INSTALLED VERSIONS
+------------------
+commit                : 9c8bc3e55188c8aff37207a74f1dd144980b8874
+python                : 3.13.16
+python-bits           : 64
+OS                    : Linux
+OS-release            : 6.18.58.1-microsoft-standard-WSL2
+Version               : #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026
+machine               : x86_64
+processor             :
+byteorder             : little
+LC_ALL                : None
+LANG                  : en_US.UTF-8
+LOCALE                : en_US.UTF-8
+
+pandas                : 2.3.3
+numpy                 : 2.5.5
+pytz                  : 2026.6
+dateutil              : 4.0.0
+pip                   : None
+Cython                : None
+sphinx                : None
+IPython               : 9.19.1
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : None
+blosc                 : None
+bottleneck            : None
+dataframe-api-compat  : None
+fastparquet           : None
+fsspec                : None
+html5lib              : None
+hypothesis            : None
+gcsfs                 : None
+jinja2                : 3.1.6
+lxml.etree            : None
+matplotlib            : None
+numba                 : None
+numexpr               : None
+odfpy                 : None
+openpyxl              : None
+pandas_gbq            : None
+psycopg2              : None
+pymysql               : None
+pyarrow               : 26.0.1
+pyreadstat            : None
+pytest                : 9.2.0
+python-calamine       : None
+pyxlsb                : None
+s3fs                  : None
+scipy                 : 1.18.1
+sqlalchemy            : None
+tables                : None
+tabulate              : None
+xarray                : None
+xlrd                  : None
+xlsxwriter            : None
+zstandard             : None
+tzdata                : 2026.6
+qtpy                  : None
+pyqt5                 : None
+```
+&lt;/details&gt;
+</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

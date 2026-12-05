@@ -1,0 +1,227 @@
+{
+ "issue": 72547,
+ "url": "https://github.com/pandas-dev/pandas/issues/72547",
+ "title": "BUG: IntervalArray min/max raise IndexError when every value is NA",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/72547-B-2c7310",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import numpy as np\nimport pandas as pd\n\nser = pd.Series(pd.array([np.nan, np.nan], dtype=\"interval[float64, right]\"))\nser.min()\n# IndexError: index 0 is out of bounds for axis 0 with size 0\nser.max()\n# IndexError: index -1 is out of bounds for axis 0 with size 0"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": {
+    "value": "IndexError",
+    "source": "sie",
+    "confidence": 0.982
+   },
+   "error_message": null,
+   "api_names": [
+    "array",
+    "max",
+    "min"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 930,
+     "items": 1
+    },
+    "labels": {
+     "chars": 930,
+     "items": 1
+    }
+   },
+   "chars_total": 930,
+   "usage": {
+    "input_tokens": 556,
+    "credits_charged": 12
+   },
+   "entities": [
+    {
+     "text": "IndexError",
+     "label": "exception name",
+     "score": 0.978
+    },
+    {
+     "text": "IndexError",
+     "label": "exception name",
+     "score": 0.982
+    },
+    {
+     "text": "IndexError",
+     "label": "exception name",
+     "score": 0.982
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.816,
+     "enhancement": 0.127,
+     "usage_question": 0.024,
+     "docs": 0.021,
+     "performance": 0.012
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.554,
+     "needs_file": 0.267,
+     "needs_network": 0.04,
+     "platform_specific": 0.075,
+     "needs_gui": 0.065
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.389
+   },
+   "usage": {
+    "input_tokens": 389,
+    "credits_charged": 11,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "11.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 67754,
+    "title": "BUG: IntervalDtype.__from_arrow__ ignores the struct-level validity bitmap",
+    "state": "open",
+    "cosine": 0.68,
+    "rerank": 0.568
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 67754,
+    "title": "BUG: IntervalDtype.__from_arrow__ ignores the struct-level validity bitmap",
+    "state": "open",
+    "cosine": 0.68,
+    "rerank": 0.568
+   },
+   {
+    "number": 64825,
+    "title": "BUG: concatenating Series with overlapping Interval names fails",
+    "state": "closed",
+    "cosine": 0.687,
+    "rerank": 0.373
+   },
+   {
+    "number": 70685,
+    "title": "BUG: DataFrame.all/any(skipna=False) raises TypeError for bool[pyarrow] column with NA",
+    "state": "open",
+    "cosine": 0.677,
+    "rerank": 0.334
+   },
+   {
+    "number": 68343,
+    "title": "BUG: IntervalIndex set ops and astype/constructor raise TypeError when passed a RangeIndex",
+    "state": "closed",
+    "cosine": 0.692,
+    "rerank": 0.22
+   },
+   {
+    "number": 72070,
+    "title": "BUG: DataFrame.reindex fails on overlapping IntervalIndex despite exact interval matches",
+    "state": "open",
+    "cosine": 0.697,
+    "rerank": 0.082
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/arrays/sparse/test_indexing.py",
+    "name": "test_getslice_tuple",
+    "score": 0.904,
+    "source": "def test_getslice_tuple(self):\n        dense = np.array([np.nan, 0, 3, 4, 0, 5, np.nan, np.nan, 0])\n\n        sparse = SparseArray(dense)\n        res = sparse[(slice(4, None),)]\n        exp = SparseArray(dense[4:])\n        tm.assert_sp_array_equal(res, exp)\n\n        sparse = SparseArray(dense, fill_value=0)\n        res = sparse[(slice(4, None),)]\n        exp = SparseArray(dense[4:], fill_value=0)\n        tm.assert_sp_array_equal(res, exp)\n\n        msg = \"too many indices for array\"\n        with pytest.raises(IndexError, match=msg):\n            sparse[4:, :]\n\n        with pytest.raises(IndexError, match=msg):\n            # check numpy compat\n            dense[4:, :]"
+   },
+   {
+    "file": "pandas/tests/arrays/interval/test_interval.py",
+    "name": "test_min_max_invalid_axis",
+    "score": 0.896,
+    "source": "def test_min_max_invalid_axis(self, left_right_dtypes):\n        left, right = left_right_dtypes\n        arr = IntervalArray.from_arrays(left, right)\n\n        msg = \"`axis` must be fewer than the number of dimensions\"\n        for axis in [-2, 1]:\n            with pytest.raises(ValueError, match=msg):\n                arr.min(axis=axis)\n            with pytest.raises(ValueError, match=msg):\n                arr.max(axis=axis)\n\n        msg = \"'>=' not supported between\"\n        with pytest.raises(TypeError, match=msg):\n            arr.min(axis=\"foo\")\n        with pytest.raises(TypeError, match=msg):\n            arr.max(axis=\"foo\")"
+   },
+   {
+    "file": "pandas/tests/arrays/sparse/test_indexing.py",
+    "name": "test_take_filling_all_nan",
+    "score": 0.773,
+    "source": "def test_take_filling_all_nan(self, kind):\n        sparse = SparseArray([np.nan, np.nan, np.nan, np.nan, np.nan], kind=kind)\n        result = sparse.take(np.array([1, 0, -1]))\n        expected = SparseArray([np.nan, np.nan, np.nan], kind=kind)\n        tm.assert_sp_array_equal(result, expected)\n\n        result = sparse.take(np.array([1, 0, -1]), fill_value=True)\n        expected = SparseArray([np.nan, np.nan, np.nan], kind=kind)\n        tm.assert_sp_array_equal(result, expected)\n\n        msg = \"out of bounds value in 'indices'\"\n        with pytest.raises(IndexError, match=msg):\n            sparse.take(np.array([1, -6]))\n        with pytest.raises(IndexError, match=msg):\n            sparse.take(np.array([1, 5]))\n        with pytest.raises(IndexError, match=msg):\n            sparse.take(np.array([1, 5]), fill_value=True)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11583,
+  "tokens_out": 1139,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.8
+ },
+ "checks": {
+  "reported": {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "IndexError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.1.2": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "inferred",
+ "reported_version": "3.1.2",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.1.2, Series.min() on an all-NA interval array raises IndexError (index 0 is out of bounds for axis 0 with size 0) from IntervalArray.min at interval.py:865 (obj.argsort()[0]). The test asserts NaN is returned and fails with the reported IndexError. The possible duplicate #67754 is about IntervalDtype.__from_arrow__, which is a different bug.",
+ "reply_draft": "Thanks for the report. I reproduced this on pandas 3.1.2. IntervalArray.min() on an all-NA array raises IndexError because argsort()[0] is taken on an empty array after the NAs are dropped. min() and max() should return NaN here, as they already do for an empty array or with skipna=False. Returning self._na_value when nothing is left after dropping NAs looks like the right fix. A PR that also adds a test under pandas/tests/arrays/interval/ would be welcome.",
+ "test_code": "import numpy as np\nimport pandas as pd\n\n\ndef test_interval_min_max_all_na():\n    ser = pd.Series(pd.array([np.nan, np.nan], dtype=\"interval[float64, right]\"))\n    assert pd.isna(ser.min())\n    assert pd.isna(ser.max())\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "IndexError",
+   "code_sha256": "04bc18ab5a52aadf"
+  }
+ ],
+ "seconds": 38.9,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 3.2,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 69,
+  "usd": 0.00069
+ }
+}

@@ -16,6 +16,7 @@ from . import config, metrics, versions
 
 LANGS = ("en", "ms")
 ORDER = {"live": 0, "set": 1, "control": 2, "dev": 3}
+ARM_LABEL = {"live": "arm_live", "open": "arm_open"}   # runs with no fixing release get their own heading
 
 
 def esc(x) -> str:
@@ -309,12 +310,13 @@ def demo_html(results: dict, loc: dict) -> str:
 
 
 def index(m: dict, results: dict, releases: list[str], loc: dict) -> str:
+    from . import openpage   # imports esc/t from this module, so loaded on use
     prefix = ""
     body = (f'<h1>{t(loc, "site_title")}</h1><p class="lede">{t(loc, "tagline")}</p>'
             f'{hero_html(m, results, releases, loc) or headline_html(m, loc)}'
             f'<section><h2>{t(loc, "how_title")}</h2><p>{t(loc, "how_body")}</p></section>'
             f'<section><h2>{t(loc, "metrics_title")}</h2><p class="note">{t(loc, "metrics_note")}</p>{metrics_table(m, loc)}</section>'
-            f'{dup_html(loc)}{demo_html(results, loc)}<section><h2>{t(loc, "cases_title")}</h2>{cases_table(results, releases, loc, prefix)}</section>'
+            f'{dup_html(loc)}{demo_html(results, loc)}{openpage.index_section(loc)}<section><h2>{t(loc, "cases_title")}</h2>{cases_table(results, releases, loc, prefix)}</section>'
             f'{redteam_html(loc)}{frozen_html(loc)}')
     return body
 
@@ -438,7 +440,7 @@ def case(n: int, runs: dict[str, dict], releases: list[str], loc: dict) -> str:
     for key in sorted(runs, key=lambda k: not k.endswith("-B")):
         x = runs[key]
         ag = x.get("agent") or {}
-        parts.append(f'<section class="arm-run"><h2>{t(loc, "arm_live" if key.startswith("live") else "arm_" + key.rsplit("-", 1)[1])}: {verdict(x, loc)}</h2>'
+        parts.append(f'<section class="arm-run"><h2>{t(loc, ARM_LABEL.get(key.rsplit("-", 1)[0], "arm_" + key.rsplit("-", 1)[1]))}: {verdict(x, loc)}</h2>'
                      f'<p class="proof">{proof_text(x, loc)} {since_text(x, loc)}</p>{strip(x, releases, loc)}'
                      f'<p class="note">{t(loc, "cost_line", tin=ag.get("tokens_in", 0), tout=ag.get("tokens_out", 0), turns=ag.get("turns") or 0, secs=x.get("seconds"))}</p>'
                      + (f'<p>{t(loc, "dup_named", n=x["duplicate_of"])}</p>' if x.get("duplicate_of") else "")
@@ -473,6 +475,9 @@ def build(stamp: Path | None = None, out: Path | None = None) -> Path:
     if (video := config.ROOT / cfg["video"]).exists():   # same bytes as the committed video: git stores one blob
         (out / "media").mkdir(exist_ok=True)
         shutil.copy(video, out / "media" / "demo.mp4")
+    from . import openpage
+    open_runs = openpage.load_results()
+    pages = {**results, **{n: {**results.get(n, {}), **runs} for n, runs in open_runs.items()}}
     for lang in LANGS:
         loc = load_locale(lang)
         root = out if lang == "en" else out / lang
@@ -481,7 +486,11 @@ def build(stamp: Path | None = None, out: Path | None = None) -> Path:
             old.unlink()
         (root / "index.html").write_text(page(loc, loc["site_title"], index(m, results, releases, loc), 0 if lang == "en" else 1,
                                               loc["other_href"], "" if lang == "en" else "ms/"))
-        for n, runs in results.items():
+        if open_runs:
+            (root / "open.html").write_text(page(loc, f'{loc["open_title"]} · BrokenSince', openpage.body(loc),
+                                                 0 if lang == "en" else 1, "ms/open.html" if lang == "en" else "../open.html",
+                                                 "open.html" if lang == "en" else "ms/open.html"))
+        for n, runs in pages.items():
             other = f"../ms/case/{n}.html" if lang == "en" else f"../../case/{n}.html"   # stay inside site/
             (root / "case" / f"{n}.html").write_text(
                 page(loc, f"#{n} · BrokenSince", case(n, runs, releases, loc), 1 if lang == "en" else 2, other,

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#72546 · BrokenSince</title>
+<meta name="description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BrokenSince">
+<meta property="og:title" content="#72546 · BrokenSince">
+<meta property="og:description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<meta property="og:url" content="https://aimanmalib.github.io/brokensince/ms/case/72546.html">
+<meta property="og:image" content="https://aimanmalib.github.io/brokensince/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/style-d8c250b0.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../ms/index.html">BrokenSince</a>
+<a class="lang" href="../../case/72546.html" hreflang="en">English</a></header>
+<main>
+<p class="back"><a href="../index.html">Semua kes</a></p><h1><span class="num">#72546</span> BUG: compression=&quot;infer&quot; ignores URLs with a query string</h1><p><a href="https://github.com/pandas-dev/pandas/issues/72546" rel="noopener">Buka isu di GitHub</a></p><section class="arm-run"><h2>SIE + Claude, laporan terbuka pada keluaran yang dipakai pelapor: perlukan maklumat</h2><p class="proof">Tidak dibuktikan oleh harness. Tidak bertarikh.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li></ol><p class="note">0 token input / 0 output, 0 giliran, 3.5 s.</p><h3>Penjelasan ejen</h3><p>no runnable code block in the report; ask the reporter for a minimal example</p><h3>Setiap tindakan</h3></section><section><h2>Apa yang SIE ekstrak</h2><p class="note">Rekod bertaip daripada SIE Extract; regex menang untuk longgokan versi. Keyakinan 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Medan</th><th scope="col">Nilai</th><th scope="col">Sumber</th><th scope="col">Keyakinan</th></tr></thead><tbody><tr><th scope="row">api_names</th><td>infer_compression, read_csv</td><td></td><td></td></tr></tbody></table></div><h3>Keputusan SIE</h3><p>Jenis bug; contoh self_contained; pelapor kata ia berfungsi pada keluaran lebih awal: tidak (p = 0.412).</p></section><section><h2>Laporan seperti ditulis</h2><pre class="orig">### Reproducible Example
+
+```python
+from pandas.io.common import infer_compression
+
+infer_compression(&quot;https://host/data.csv.gz&quot;, &quot;infer&quot;)          # &#x27;gzip&#x27;
+infer_compression(&quot;https://host/data.csv.gz?sig=abc&quot;, &quot;infer&quot;)  # None
+```
+
+End to end, `pd.read_csv(&quot;https://host/data.csv.gz?sig=abc&quot;)` reads the gzip bytes as text and raises `UnicodeDecodeError` (when the server doesn&#x27;t send `Content-Encoding: gzip`), while the same URL without the query string works.
+
+### Issue Description
+
+`infer_compression` (`pandas/io/common.py`) matches the extension with `.endswith` on the whole string, so any query string defeats it. Presigned S3/GCS/Azure URLs always have one. The workaround is to pass `compression=&quot;gzip&quot;` explicitly.
+
+### Expected Behavior
+
+For URLs, compression is inferred from the URL path, ignoring the query string and fragment.
+
+This should be a good first issue: when `is_url` or `is_fsspec_url` is true, match the extension against `urllib.parse.urlsplit(path).path`, and add a test for `infer_compression`.
+
+AI disclosure: investigated and drafted with Claude Code (`claude opus 5.5`).
+</pre></section>
+</main>
+<footer><p>Dijana daripada fail yang dikomit dalam eval/results/. Apache-2.0. Nama pelapor tidak dipaparkan.</p></footer>
+</body>
+</html>

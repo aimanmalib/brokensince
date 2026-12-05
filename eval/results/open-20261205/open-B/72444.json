@@ -1,0 +1,269 @@
+{
+ "issue": 72444,
+ "url": "https://github.com/pandas-dev/pandas/issues/72444",
+ "title": "BUG: np.all / np.any fail on bool[pyarrow] arrays",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/72444-B-88cc16",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": {
+    "value": "3.1.2",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "python_version": {
+    "value": "3.13.15",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "numpy_version": {
+    "value": "2.5.5",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "pyarrow_version": {
+    "value": "26.0.1",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "os": {
+    "value": "Linux",
+    "source": "regex",
+    "confidence": 1.0
+   },
+   "snippets": [
+    "import numpy as np\nimport pandas as pd\n\narr = pd.array([True, False], dtype=\"bool[pyarrow]\")\narr.all()  # works\nnp.all(arr)  # raises TypeError",
+    "np.all(arr)  # False\nnp.any(arr)  # True"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": {
+    "value": "TypeError",
+    "source": "sie",
+    "confidence": 0.962
+   },
+   "error_message": null,
+   "api_names": [
+    "array"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1127,
+     "items": 1
+    },
+    "labels": {
+     "chars": 1127,
+     "items": 1
+    }
+   },
+   "chars_total": 1127,
+   "usage": {
+    "input_tokens": 706,
+    "credits_charged": 14
+   },
+   "entities": [
+    {
+     "text": "TypeError",
+     "label": "exception name",
+     "score": 0.962
+    },
+    {
+     "text": "TypeError",
+     "label": "exception name",
+     "score": 0.917
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.839,
+     "enhancement": 0.05,
+     "usage_question": 0.044,
+     "docs": 0.044,
+     "performance": 0.023
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.545,
+     "needs_file": 0.205,
+     "needs_network": 0.054,
+     "platform_specific": 0.114,
+     "needs_gui": 0.082
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.341
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 70685,
+    "title": "BUG: DataFrame.all/any(skipna=False) raises TypeError for bool[pyarrow] column with NA",
+    "state": "open",
+    "cosine": 0.773,
+    "rerank": 0.998
+   },
+   {
+    "number": 63458,
+    "title": "BUG: 3.0rc0: comparing `StringArray`s with `==` yields a `bool[pyarrow]` array with no `.sum()` method",
+    "state": "closed",
+    "cosine": 0.731,
+    "rerank": 0.995
+   },
+   {
+    "number": 66703,
+    "title": "BUG: boolean-mask operations on a null-dtype ArrowDtype column abort the process (SIGABRT)",
+    "state": "closed",
+    "cosine": 0.693,
+    "rerank": 0.988
+   },
+   {
+    "number": 65710,
+    "title": "BUG: `DataFrame.any`/`all(skipna=False)` raises ValueError instead of returning NA",
+    "state": "closed",
+    "cosine": 0.728,
+    "rerank": 0.971
+   },
+   {
+    "number": 65223,
+    "title": "BUG: 1-element pd.NA boolean arrays are all() but not any()",
+    "state": "closed",
+    "cosine": 0.71,
+    "rerank": 0.953
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 70685,
+    "title": "BUG: DataFrame.all/any(skipna=False) raises TypeError for bool[pyarrow] column with NA",
+    "state": "open",
+    "cosine": 0.773,
+    "rerank": 0.998
+   },
+   {
+    "number": 63458,
+    "title": "BUG: 3.0rc0: comparing `StringArray`s with `==` yields a `bool[pyarrow]` array with no `.sum()` method",
+    "state": "closed",
+    "cosine": 0.731,
+    "rerank": 0.995
+   },
+   {
+    "number": 66703,
+    "title": "BUG: boolean-mask operations on a null-dtype ArrowDtype column abort the process (SIGABRT)",
+    "state": "closed",
+    "cosine": 0.693,
+    "rerank": 0.988
+   },
+   {
+    "number": 65710,
+    "title": "BUG: `DataFrame.any`/`all(skipna=False)` raises ValueError instead of returning NA",
+    "state": "closed",
+    "cosine": 0.728,
+    "rerank": 0.971
+   },
+   {
+    "number": 65223,
+    "title": "BUG: 1-element pd.NA boolean arrays are all() but not any()",
+    "state": "closed",
+    "cosine": 0.71,
+    "rerank": 0.953
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/arrays/masked/test_arrow_compat.py",
+    "name": "test_pyarrow_array_to_numpy_and_mask",
+    "score": 0.83,
+    "source": "def test_pyarrow_array_to_numpy_and_mask(np_dtype_to_arrays):\n    \"\"\"\n    Test conversion from pyarrow array to numpy array.\n\n    Modifies the pyarrow buffer to contain padding and offset, which are\n    considered valid buffers by pyarrow.\n\n    Also tests empty pyarrow arrays with non empty buffers.\n    See https://github.com/pandas-dev/pandas/issues/40896\n    \"\"\"\n    np_dtype, pa_array, np_expected, mask_expected = np_dtype_to_arrays\n    data, mask = pyarrow_array_to_numpy_and_mask(pa_array, np_dtype)\n    tm.assert_numpy_array_equal(data[:3], np_expected)\n    tm.assert_numpy_array_equal(mask, mask_expected)\n\n    mask_buffer = pa_array.buffers()[0]\n    data_buffer = pa_array.buffers()[1]\n    data_buffer_bytes = pa_array.buffers()[1].to_pybytes()\n\n    # Add trailing padding to the buffer.\n    data_buffer_trail = pa.py_buffer(data_buffer_bytes + b\"\\x00\")\n    pa_array_trail = pa.Array.from_buffers(\n        type=pa_array.type,\n        length=len(pa_array),\n        buffers=[mask_buffer, data_buffer_trail],\n        offset=pa_array.offset,\n    )\n    pa_array_trail.validate()\n    data, mask = pyarrow_array_to_numpy_and_mask(pa_array_trail, np_dtype)\n    tm.assert_numpy_array_equal(data[:3], np_expected)\n    tm.assert_numpy_array_equal(mask, mask_expected)\n\n    # Add offset to the buffer.\n    offset = b\"\\x00\" * (pa_array.type.bit_width // 8)\n    data_buffer_offset = pa.py_buffer(offset + data_buffer_bytes)\n    mask_buffer_offset = pa.py_buffer(b\"\\x0e\")\n    pa_array_offset = pa.Array.from_buffers(\n        type=pa_array.type,\n        length=len(pa_array),\n        buffers=[mask_buffer_offset, data_buffer_offset],\n        offset=pa_array.offset + 1,\n    )\n    pa_array_offset.validate()\n    data, mask = pyarrow_array_to_numpy_and_mask(pa_array_offset, np_dtype)\n    tm.assert_numpy_array_equal(data[:3], np_expected)\n    tm.assert_numpy_array_equal(mask, mask_expected)\n\n    # Empty array\n    np_expected_empty = np.array([], dtype=np_dtype)\n    mask_expected_empty = np.array([], dtype=np.bool_)\n\n    pa_array_offset = pa.Array.from_buffers(\n        type=pa_array.type,\n        length=0,\n        buffers=[mask_buffer, data_buffer],\n        offset=pa_array.offset,\n    )\n    pa_array_offset.validate()\n    data, mask = pyarrow_array_to_numpy_and_mask(pa_array_offset, np_dtype)\n    tm.assert_numpy_array_equal(data[:3], np_expected_empty)\n    tm.assert_numpy_array_equal(mask, mask_expected_empty)"
+   },
+   {
+    "file": "pandas/tests/arrays/masked/test_arrow_compat.py",
+    "name": "test_dataframe_from_arrow_types_mapper",
+    "score": 0.69,
+    "source": "def test_dataframe_from_arrow_types_mapper():\n    def types_mapper(arrow_type):\n        if pa.types.is_boolean(arrow_type):\n            return pd.BooleanDtype()\n        elif pa.types.is_integer(arrow_type):\n            return pd.Int64Dtype()\n\n    bools_array = pa.array([True, None, False], type=pa.bool_())\n    ints_array = pa.array([1, None, 2], type=pa.int64())\n    small_ints_array = pa.array([-1, 0, 7], type=pa.int8())\n    record_batch = pa.RecordBatch.from_arrays(\n        [bools_array, ints_array, small_ints_array], [\"bools\", \"ints\", \"small_ints\"]\n    )\n    result = record_batch.to_pandas(types_mapper=types_mapper)\n    bools = pd.Series([True, None, False], dtype=\"boolean\")\n    ints = pd.Series([1, None, 2], dtype=\"Int64\")\n    small_ints = pd.Series([-1, 0, 7], dtype=\"Int64\")\n    expected = pd.DataFrame({\"bools\": bools, \"ints\": ints, \"small_ints\": small_ints})\n    tm.assert_frame_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/arrays/boolean/test_logical.py",
+    "name": "test_non_bool_or_na_other_raises",
+    "score": 0.215,
+    "source": "def test_non_bool_or_na_other_raises(self, other, all_logical_operators):\n        a = pd.array([True, False], dtype=\"boolean\")\n        with pytest.raises(TypeError, match=str(type(other).__name__)):\n            getattr(a, all_logical_operators)(other)"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 13629,
+  "tokens_out": 1201,
+  "model": "claude-sonnet-5-5",
+  "seconds": 34.1
+ },
+ "checks": {
+  "reported": {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.1.2": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "reported",
+ "reported_version": "3.1.2",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.1.2, np.all(arr) on a bool[pyarrow] array raises TypeError (\"does not support operation 'all' with pyarrow version 26.0.1...\"). numpy passes out=None, keepdims=False and axis=None to arr.all(). ArrowExtensionArray.all forwards these to _reduce and on to pyarrow, which fails. BaseMaskedArray strips them with nv.validate_all/validate_any. The test fails with the reported TypeError. I did not check #70685, which covers skipna=False with NA and looks like a different problem.",
+ "reply_draft": "Thanks for the report. I reproduced this on 3.1.2. np.all(arr) and np.any(arr) on a bool[pyarrow] array raise TypeError because numpy's default arguments (out, keepdims, axis) reach pyarrow through ArrowExtensionArray.all/any. A fix would be to validate them with nv.validate_all/validate_any first, as BaseMaskedArray does. A PR would be welcome. The attached test fails now and should pass once this is fixed.",
+ "test_code": "import numpy as np\nimport pandas as pd\n\n\ndef test_np_all_any_bool_pyarrow():\n    arr = pd.array([True, False], dtype=\"bool[pyarrow]\")\n    assert not np.all(arr)\n    assert np.any(arr)\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "TypeError",
+   "code_sha256": "5e8abf2efcb7a1db"
+  }
+ ],
+ "seconds": 58.4,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 3.1,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 74,
+  "usd": 0.00074
+ }
+}

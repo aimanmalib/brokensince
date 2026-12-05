@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#72493 · BrokenSince</title>
+<meta name="description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BrokenSince">
+<meta property="og:title" content="#72493 · BrokenSince">
+<meta property="og:description" content="An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.">
+<meta property="og:url" content="https://aimanmalib.github.io/brokensince/case/72493.html">
+<meta property="og:image" content="https://aimanmalib.github.io/brokensince/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style-d8c250b0.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">BrokenSince</a>
+<a class="lang" href="../ms/case/72493.html" hreflang="ms">Bahasa Melayu</a></header>
+<main>
+<p class="back"><a href="../index.html">All cases</a></p><h1><span class="num">#72493</span> BUG: DataFrame.info omits the &quot;+&quot; memory qualifier for str[python] and Sparse[object] columns</h1><p><a href="https://github.com/pandas-dev/pandas/issues/72493" rel="noopener">Open the issue on GitHub</a></p><section class="arm-run"><h2>SIE + Claude, open report on the release its reporter used: reproduced</h2><p class="proof">Fails on 3.1.2 with the reported error. Fails on every release tested back to 2.2.3.</p><ol class="strip" aria-label="Release strip: one cell per pandas release."><li class="cell fail"><span class="v">2.2.3</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="not run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell fail"><span class="v">3.1.2</span><span class="s" aria-label="fails (reported error)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></li></ol><p class="note">13236 input / 1236 output tokens, 3 turns, 38.5 s.</p><h3>The failing test</h3><pre><code>import io
+import numpy as np
+import pandas as pd
+import pytest
+
+
+@pytest.mark.parametrize(
+    &quot;ser&quot;,
+    [
+        pd.Series(pd.array([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], dtype=pd.StringDtype(&quot;python&quot;))),
+        pd.Series(pd.arrays.SparseArray(np.array([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], dtype=object), fill_value=&quot;a&quot;)),
+    ],
+)
+def test_info_memory_qualifier(ser):
+    buf = io.StringIO()
+    ser.to_frame(&quot;a&quot;).info(buf=buf)
+    line = [ln for ln in buf.getvalue().splitlines() if &quot;memory usage&quot; in ln][0]
+    assert &quot;+&quot; in line
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 3.1.2 the str[python] case prints &#x27;memory usage: 156.0 bytes&#x27; without &#x27;+&#x27;, so the assertion fails as reported. The run stopped after the first failure, so the Sparse[object] case was not run separately. The report shows the same missing &#x27;+&#x27; for it. The cause is the dtype-name check in size_qualifier.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. I reproduced this on 3.1.2: DataFrame.info() prints &quot;156.0 bytes&quot; with no &quot;+&quot; for a str[python] column. The report shows the same for Sparse[object]. size_qualifier only checks for the &quot;object&quot; dtype name. A data-based check, similar to Index._is_memory_usage_qualified, would fix it. A PR would be welcome.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.1.2</code></td><td>yes</td><td>fails (reported error)</td><td class="num">5.0</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_before_range</td><td class="num">9.02</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>claude opus 5.5</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">expected</th><td>156.0+ bytes</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">api_names</th><td>_is_memory_usage_qualified, array, info, to_frame</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example self_contained; reporter says it worked in an earlier release: no (p = 0.392).</p></section><section><h2>Closest earlier issues (SIE Encode + Score; the agent decides if one is the same bug)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/63581">#63581</a> BUG: iloc[0] raises ValueError with SparseArray column and numpy array column <span class="note">cosine 0.73</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/65805">#65805</a> BUG:  DataFrame.add(fill_value=...) promotes nullable integer dtypes to Float64, inconsistent with Series <span class="note">cosine 0.696</span></li></ul></section><section><h2>The report as written</h2><pre class="orig">### Reproducible Example
+
+```python
+import io
+import numpy as np
+import pandas as pd
+
+for ser in [
+    pd.Series(np.array([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], dtype=object)),
+    pd.Series(pd.array([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], dtype=pd.StringDtype(&quot;python&quot;))),
+    pd.Series(pd.arrays.SparseArray(np.array([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], dtype=object), fill_value=&quot;a&quot;)),
+]:
+    buf = io.StringIO()
+    ser.to_frame(&quot;a&quot;).info(buf=buf)
+    print(ser.dtype, [ln for ln in buf.getvalue().splitlines() if &quot;memory usage&quot; in ln])
+
+# object                [&#x27;memory usage: 156.0+ bytes&#x27;]
+# string                [&#x27;memory usage: 156.0 bytes&#x27;]
+# Sparse[object, &#x27;a&#x27;]   [&#x27;memory usage: 156.0 bytes&#x27;]
+```
+
+### Issue Description
+
+`info()` adds a `+` to the memory figure when it is a lower bound (deep usage exceeds shallow usage). The check in `_BaseInfo.size_qualifier` (`pandas/io/formats/info.py`) only looks for the literal dtype name `&quot;object&quot;` in the dtype counts, so `str[python]` and `Sparse[object]` columns, which also hold Python objects, print an unqualified figure that reads as exact.
+
+### Expected Behavior
+
+The second and third cases print `156.0+ bytes`. The default pyarrow-backed `str` dtype is fine as-is (its deep and shallow usage are equal).
+
+Possible fix: decide based on the data rather than the dtype name, e.g. an `_is_memory_usage_qualified`-style check on the column&#x27;s dtype/array, mirroring the existing `Index._is_memory_usage_qualified` (which already handles a `str[python]` index correctly).
+
+This should be a good first issue.
+
+AI disclosure: investigated and drafted with Claude Code (`claude opus 5.5`).
+</pre></section>
+</main>
+<footer><p>Generated from committed files in eval/results/. Apache-2.0. Reporter names are not shown.</p></footer>
+</body>
+</html>

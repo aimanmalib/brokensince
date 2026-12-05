@@ -24,7 +24,7 @@ from . import config, report
 
 SITE = config.ROOT / "site"
 POSTER_AT = "00:00:04"   # a frame from the opening scene (title over the real terminal)
-CHECK_PAGES = ["index.html", "ms/index.html", "case/{n}.html", "ms/case/{n}.html", "case/65518.html"]
+CHECK_PAGES = ["index.html", "ms/index.html", "case/{n}.html", "ms/case/{n}.html", "case/65518.html", "open.html", "ms/open.html"]
 VIEWPORTS = {"chromium-1440": ("chromium", {"viewport": {"width": 1440, "height": 900}}),
              "chromium-320": ("chromium", {"viewport": {"width": 320, "height": 640}})}
 
@@ -104,7 +104,7 @@ def main() -> int:
                     pg.goto(base + path, wait_until="networkidle")
                     pg.evaluate("window.scrollTo(0, 2000)")
                     rep["pages"][f"{name} {path}"] = overflow(pg)
-                    if (bukti := os.environ.get("AUTOPILOT_BUKTI_DIR")) and name != "chromium-320" and path.endswith("index.html"):
+                    if (bukti := os.environ.get("AUTOPILOT_BUKTI_DIR")) and name != "chromium-320" and path.endswith(("index.html", "open.html")):
                         w = pg.viewport_size["width"]   # the hero and the sections under it, not the whole cases table
                         pg.screenshot(path=f"{bukti}/site-{name}-{path.replace('/', '-')}.png", full_page=True,
                                       clip={"x": 0, "y": 0, "width": w, "height": 2400})

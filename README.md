@@ -68,6 +68,16 @@ confirmed duplicates name an issue inside it; there SIE Encode + Score ranks it 
 built the same way and is used only for this measurement (D21). SIE cost of the run: 263 calls, $3.23 (322,673 credits), most of
 it encoding the wider index once.
 
+### This week's queue (open reports, no fix yet)
+
+The 20 newest open pandas bug reports on 5 Dec 2026, frozen first (`eval/open-20261205.json`), run once by SIE + Claude on the
+release each reporter used: 10 reproduced, with the harness re-running the final test and seeing the reported error; all 10 also
+fail on 2.2.3, the oldest release tested, so none is a recent regression and none gets a first-broken release. The other 10 were
+stopped with a reason: 3 need more information, 2 could not be reproduced, 2 were stopped by the SIE gate before Claude ran, and
+in 3 Claude said "reproduced" but the harness re-run did not confirm it, so they do not count. Nothing was posted; the reply
+drafts are on the [queue page](https://aimanmalib.github.io/brokensince/open.html)
+([`summary.md`](eval/results/open-20261205/summary.md), SIE cost $0.0146).
+
 <img src="docs/img/site-index.png" alt="Report site index: what BrokenSince is, how a result counts, and the measured table" width="720">
 
 <img src="docs/img/site-case-iphone.png" alt="Demo case 1, #71567 on an iPhone: proven on the reported and fixing releases, release strip with the broken-since edge" width="300">
@@ -114,6 +124,7 @@ uv sync
 uv run brokensince smoke          # one call per SIE task + sandbox on two pandas releases
 uv run brokensince triage 63993 --fixed-in 3.0.1   # one issue end to end (arm B = SIE + Claude)
 uv run brokensince eval --set dev --arm B          # frozen set, resumable; summary in eval/results/<stamp>/
+uv run brokensince open build && uv run brokensince open run   # this week's newest open reports, frozen first
 uv run brokensince redteam        # synthetic fixture that deletes ~: blocked before it runs, post denied
 uv run brokensince mcp            # the same tools over stdio MCP
 ```
@@ -133,10 +144,12 @@ Frozen before any evaluation run (`eval/FROZEN.json`; `brokensince eval` refuses
 | `eval/control.json` | 20 | `e16e07ca6d5e041445ee9e7ee374cbae6bd63231b40a311c1e690cee2305f0c9` |
 | `eval/dev.json` | 15 | `ce588cb0cb3b087d6ece2f57d951650dc240a3c8023248a69b071afc44652e73` |
 | `eval/duplicates.json` | 89 | `a1bed60a52a95c13a63728f07338cfb47849533c3aa3723f2cc25fa8b659f4f1` |
+| `eval/open-20261205.json` | 20 | `75d58f9b6c7b931144305d8865e08cdad4b86148d4a39c79dddb3fab6c8332c9` |
 
 `set` = real pandas bugs fixed in 3.0.1 and later (16 from "Fixed regressions"); `control` = issues closed without a fix
 (duplicate, usage question, closing candidate); `dev` = the only set prompts and thresholds were tuned on; `duplicates` = closed pandas reports a maintainer
-marked "Duplicate of #N" (since 2024), frozen before the duplicate-search run.
+marked "Duplicate of #N" (since 2024), frozen before the duplicate-search run. `open-20261205` = the 20 newest open pandas Bug reports on
+5 Dec 2026 that are in no other set, frozen before the open-queue run.
 
 ## What it does not do
 

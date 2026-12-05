@@ -48,10 +48,12 @@ def fetch_many(numbers: list[int], workers: int = 6) -> dict[int, dict | Excepti
         return dict(pool.map(one, numbers))
 
 
-def search(query: str, limit: int = 100) -> list[dict]:
-    """GitHub issue search (GET). Returns the raw items, at most `limit`."""
-    proc = subprocess.run(["gh", "api", "-X", "GET", "search/issues", "-f", f"q={query}", "-f", f"per_page={min(limit, 100)}"],
-                          capture_output=True, text=True, timeout=60)
+def search(query: str, limit: int = 100, sort: str | None = None) -> list[dict]:
+    """GitHub issue search (GET). Returns the raw items, at most `limit`. sort="created" = newest first."""
+    args = ["gh", "api", "-X", "GET", "search/issues", "-f", f"q={query}", "-f", f"per_page={min(limit, 100)}"]
+    if sort:
+        args += ["-f", f"sort={sort}", "-f", "order=desc"]
+    proc = subprocess.run(args, capture_output=True, text=True, timeout=60)
     if proc.returncode != 0:
         raise FetchError(f"search failed: {proc.stderr.strip()[:300]}")
     return json.loads(proc.stdout).get("items", [])[:limit]

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#72487 · BrokenSince</title>
+<meta name="description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BrokenSince">
+<meta property="og:title" content="#72487 · BrokenSince">
+<meta property="og:description" content="Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.">
+<meta property="og:url" content="https://aimanmalib.github.io/brokensince/ms/case/72487.html">
+<meta property="og:image" content="https://aimanmalib.github.io/brokensince/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/style-d8c250b0.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../ms/index.html">BrokenSince</a>
+<a class="lang" href="../../case/72487.html" hreflang="en">English</a></header>
+<main>
+<p class="back"><a href="../index.html">Semua kes</a></p><h1><span class="num">#72487</span> BUG: `pd.col` ufunc with keyword arguments raises TypeError</h1><p><a href="https://github.com/pandas-dev/pandas/issues/72487" rel="noopener">Buka isu di GitHub</a></p><section class="arm-run"><h2>SIE + Claude, laporan terbuka pada keluaran yang dipakai pelapor: dihasilkan semula</h2><p class="proof">Tidak dibuktikan oleh harness. Tidak bertarikh.</p><ol class="strip" aria-label="Jalur keluaran: satu sel setiap keluaran pandas."><li class="cell none"><span class="v">2.2.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">2.3.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.2</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.3</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.5</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.0.6</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.0</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell none"><span class="v">3.1.1</span><span class="s" aria-label="tidak dijalankan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg></span></li><li class="cell other"><span class="v">3.1.2</span><span class="s" aria-label="gagal kerana sebab lain"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v6M8 12.2v.3"/></svg></span></li></ol><p class="note">25852 token input / 2240 output, 5 giliran, 45.7 s.</p><h3>Ujian yang gagal</h3><pre><code>import numpy as np
+import pandas as pd
+import pandas._testing as tm
+
+
+def test_ufunc_kwargs():
+    df = pd.DataFrame({&quot;a&quot;: [1.0, 3.0, 5.0]})
+    result = df.assign(c=np.add(pd.col(&quot;a&quot;), 1, dtype=&quot;float32&quot;))
+    expected = df.assign(c=np.add(df[&quot;a&quot;], 1, dtype=&quot;float32&quot;))
+    tm.assert_frame_equal(result, expected)
+</code></pre><h3>Penjelasan ejen</h3><p>On pandas 3.1.2 the test fails with the reported TypeError: &quot;_parse_kwargs() takes 1 positional argument but 2 were given&quot;. The traceback points at pandas/core/col.py:314, `_parse_kwargs(df, *kwargs)`, which matches the typo the reporter describes (`*kwargs` should be `**kwargs`). Caveat: run_test classified every attempt as &quot;gagal_lain&quot;, not &quot;gagal_sepadan&quot;. I tried the exact reporter snippet, an assert_frame_equal version, and a where=/out= variant. The exception type and message matched the report each time, so I can&#x27;t tell why it was classified that way. The bug itself reproduces. The test has not been confirmed as gagal_sepadan by the tool. It should pass once the typo is fixed. I did not check duplicates in depth: #63939 (unary operators) and #64267 (power operator error message) are different problems.</p><h3>Draf balasan (tidak dihantar)</h3><blockquote>Thanks for the report and for identifying the cause. I reproduced this on 3.1.2. `np.add(pd.col(&quot;a&quot;), 1, dtype=&quot;float32&quot;)` raises `TypeError: _parse_kwargs() takes 1 positional argument but 2 were given`, coming from `_parse_kwargs(df, *kwargs)` in `Expression.__array_ufunc__` (pandas/core/col.py). Changing it to `**kwargs` looks like the right fix. A PR with that change and a test using a keyword argument (e.g. `dtype=` and `where=` given as an expression) would be welcome.</blockquote><h3>Setiap tindakan</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Alat</th><th scope="col">Dibenarkan</th><th scope="col">Hasil</th><th scope="col">Saat</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.1.2</code></td><td>ya</td><td>gagal kerana sebab lain</td><td class="num">4.85</td></tr><tr class="ok"><td><code>run_test</code> <code>3.1.2</code></td><td>ya</td><td>gagal kerana sebab lain</td><td class="num">5.09</td></tr><tr class="ok"><td><code>run_test</code> <code>3.1.2</code></td><td>ya</td><td>gagal kerana sebab lain</td><td class="num">5.09</td></tr><tr class="ok"><td><code>write_report</code></td><td>ya</td><td>dihasilkan semula</td><td class="num">0</td></tr></tbody></table></div></section><section><h2>Apa yang SIE ekstrak</h2><p class="note">Rekod bertaip daripada SIE Extract; regex menang untuk longgokan versi. Keyakinan 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Medan</th><th scope="col">Nilai</th><th scope="col">Sumber</th><th scope="col">Keyakinan</th></tr></thead><tbody><tr><th scope="row">api_names</th><td>DataFrame, add, assign, col</td><td></td><td></td></tr></tbody></table></div><h3>Keputusan SIE</h3><p>Jenis bug; contoh self_contained; pelapor kata ia berfungsi pada keluaran lebih awal: tidak (p = 0.464).</p></section><section><h2>Isu lebih awal yang paling hampir (SIE Encode + Score; ejen memutuskan sama ada ia pepijat yang sama)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/63939">#63939</a> BUG: unary operators not supported with `pd.col` <span class="note">cosine 0.733</span></li><li><a href="https://github.com/pandas-dev/pandas/issues/64267">#64267</a> BUG: Error message when using pd.col() and power operator ** in new expression syntax <span class="note">cosine 0.686</span></li></ul></section><section><h2>Laporan seperti ditulis</h2><pre class="orig">### Reproducible Example
+
+```python
+import numpy as np
+import pandas as pd
+
+df = pd.DataFrame({&quot;a&quot;: [1.0, 3.0, 5.0]})
+df.assign(c=np.add(pd.col(&quot;a&quot;), 1, dtype=&quot;float32&quot;))
+# TypeError: _parse_kwargs() takes 1 positional argument but 2 were given
+```
+
+### Issue Description
+
+Any ufunc applied to a `pd.col` expression with a keyword argument (`dtype=`, `where=`, ...) raises. Calls with positional arguments only work.
+
+The cause is a typo in `Expression.__array_ufunc__` in `pandas/core/col.py`: `_parse_kwargs(df, *kwargs)` should be `_parse_kwargs(df, **kwargs)`.
+
+### Expected Behavior
+
+The expression evaluates, same as `np.add(df[&quot;a&quot;], 1, dtype=&quot;float32&quot;)`.
+
+This should be a good first issue: a one-character fix, plus a test using a keyword argument (e.g. `dtype=`, and `where=` given as an expression).
+
+AI disclosure: investigated and drafted with Claude Code (`claude opus 5.5`).
+</pre></section>
+</main>
+<footer><p>Dijana daripada fail yang dikomit dalam eval/results/. Apache-2.0. Nama pelapor tidak dipaparkan.</p></footer>
+</body>
+</html>

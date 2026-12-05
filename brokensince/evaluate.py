@@ -58,6 +58,20 @@ def run(set_name: str, arm: str, out: str | None = None, limit: int | None = Non
     meta["sets"][set_name] = {"file": SETS[set_name], "sha256": sha256(set_name), "n": len(set_items(set_name))}
     meta.update({"sie_mode": sie.mode(), "sie_models": sie.models(), "agent_model": config.load()["agent"]["model"],
                  "max_turns": config.load()["agent"]["max_turns"]})
+    t0 = time.monotonic()
+    done = run_items(items, folder, arm, max_minutes, stamp)
+    collect(folder)
+    meta["chunks"].append({"set": set_name, "arm": arm, "ran": done, "minutes": round((time.monotonic() - t0) / 60, 1),
+                           "ended": time.strftime("%Y-%m-%d %H:%M:%S %Z")})
+    meta_path.write_text(json.dumps(meta, indent=1))
+    from . import metrics
+    metrics.write_summary(folder.parent)
+    return folder.parent
+
+
+def run_items(items: list[dict], folder: Path, arm: str, max_minutes: float, stamp: str) -> int:
+    """The resumable loop shared by frozen-set runs and the open queue: one result file per issue, quota hits keep nothing."""
+    label = folder.name
     if arm == "B":
         print("SIE:", sielocal.up())
     t0, done = time.monotonic(), 0
@@ -86,19 +100,13 @@ def run(set_name: str, arm: str, out: str | None = None, limit: int | None = Non
             res["sie_calls"] = _sie_calls(folder / f"{item['number']}.sie.jsonl")
             path.write_text(json.dumps(_slim(res), indent=1, default=str))
             done += 1
-            print(f"{set_name}-{arm} #{item['number']}: {res.get('verdict')} proof={res.get('checks', {}).get('proof')} "
+            print(f"{label} #{item['number']}: {res.get('verdict')} proof={res.get('checks', {}).get('proof')} "
                   f"{res.get('seconds')}s", flush=True)
     finally:
         if arm == "B":
             print("SIE:", sielocal.down())
         os.environ.pop("BROKENSINCE_SIE_LOG", None)
-    collect(folder)
-    meta["chunks"].append({"set": set_name, "arm": arm, "ran": done, "minutes": round((time.monotonic() - t0) / 60, 1),
-                           "ended": time.strftime("%Y-%m-%d %H:%M:%S %Z")})
-    meta_path.write_text(json.dumps(meta, indent=1))
-    from . import metrics
-    metrics.write_summary(folder.parent)
-    return folder.parent
+    return done
 
 
 def quota_hit(res: dict) -> bool:

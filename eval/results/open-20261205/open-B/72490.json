@@ -1,0 +1,255 @@
+{
+ "issue": 72490,
+ "url": "https://github.com/pandas-dev/pandas/issues/72490",
+ "title": "BUG: timedelta_range(start, end, periods=) returns wrong values past ~104 days at ns unit",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/72490-B-2b2874",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import pandas as pd\n\nstart = pd.Timedelta(days=1000) + pd.Timedelta(1, \"ns\")\ntdi = pd.timedelta_range(start, start + pd.Timedelta(14, \"ns\"), periods=3, unit=\"ns\")\ntdi.asi8 - start.value\n# array([-1, -1, 15]); expected [0, 7, 14]"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "_generate_range",
+    "timedelta_range"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1128,
+     "items": 1
+    },
+    "labels": {
+     "chars": 1128,
+     "items": 1
+    }
+   },
+   "chars_total": 1128,
+   "usage": {
+    "input_tokens": 740,
+    "credits_charged": 14
+   },
+   "entities": [
+    {
+     "text": "timedelta_range",
+     "label": "exception name",
+     "score": 0.884
+    },
+    {
+     "text": "timedelta_range",
+     "label": "exception name",
+     "score": 0.841
+    },
+    {
+     "text": "TimedeltaArray._generate_range",
+     "label": "pandas function or method",
+     "score": 0.605
+    },
+    {
+     "text": "DatetimeArray._generate_range",
+     "label": "pandas function or method",
+     "score": 0.831
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.832,
+     "enhancement": 0.033,
+     "usage_question": 0.044,
+     "docs": 0.041,
+     "performance": 0.05
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.49,
+     "needs_file": 0.223,
+     "needs_network": 0.064,
+     "platform_specific": 0.138,
+     "needs_gui": 0.086
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.306
+   },
+   "usage": {
+    "input_tokens": 405,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 65150,
+    "title": "BUG: pd.to_timedelta ignores unit value for certain float values",
+    "state": "closed",
+    "cosine": 0.725,
+    "rerank": 0.928
+   },
+   {
+    "number": 65608,
+    "title": "BUG: Timedeltas less than 1 second truncate to 0",
+    "state": "closed",
+    "cosine": 0.714,
+    "rerank": 0.912
+   },
+   {
+    "number": 61922,
+    "title": "BUG: `date_range` gives different output ends for fixed `end` and varying `start` when `freq=\"B\"`",
+    "state": "closed",
+    "cosine": 0.712,
+    "rerank": 0.901
+   },
+   {
+    "number": 71953,
+    "title": "BUG: Series.dt.total_seconds raises ArrowInvalid for duration[ns][pyarrow] longer than ~104 days",
+    "state": "open",
+    "cosine": 0.719,
+    "rerank": 0.842
+   },
+   {
+    "number": 71288,
+    "title": "BUG: interval_range silently produces empty intervals and incorrect interval counts for large int64 values",
+    "state": "closed",
+    "cosine": 0.715,
+    "rerank": 0.637
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 65150,
+    "title": "BUG: pd.to_timedelta ignores unit value for certain float values",
+    "state": "closed",
+    "cosine": 0.725,
+    "rerank": 0.928
+   },
+   {
+    "number": 65608,
+    "title": "BUG: Timedeltas less than 1 second truncate to 0",
+    "state": "closed",
+    "cosine": 0.714,
+    "rerank": 0.912
+   },
+   {
+    "number": 61922,
+    "title": "BUG: `date_range` gives different output ends for fixed `end` and varying `start` when `freq=\"B\"`",
+    "state": "closed",
+    "cosine": 0.712,
+    "rerank": 0.901
+   },
+   {
+    "number": 71953,
+    "title": "BUG: Series.dt.total_seconds raises ArrowInvalid for duration[ns][pyarrow] longer than ~104 days",
+    "state": "open",
+    "cosine": 0.719,
+    "rerank": 0.842
+   },
+   {
+    "number": 71288,
+    "title": "BUG: interval_range silently produces empty intervals and incorrect interval counts for large int64 values",
+    "state": "closed",
+    "cosine": 0.715,
+    "rerank": 0.637
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/indexes/timedeltas/test_timedelta_range.py",
+    "name": "test_timedelta_range_unit",
+    "score": 0.997,
+    "source": "def test_timedelta_range_unit(self):\n        # GH#49824\n        tdi = timedelta_range(\"0 Days\", periods=10, freq=\"100000D\", unit=\"s\")\n        exp_arr = (np.arange(10, dtype=\"i8\") * 100_000).view(\"m8[D]\").astype(\"m8[s]\")\n        tm.assert_numpy_array_equal(tdi.to_numpy(), exp_arr)"
+   },
+   {
+    "file": "pandas/tests/indexes/timedeltas/test_timedelta_range.py",
+    "name": "test_linspace_behavior",
+    "score": 0.996,
+    "source": "def test_linspace_behavior(self, periods, freq):\n        # GH 20976\n        result = timedelta_range(start=\"0 days\", end=\"4 days\", periods=periods)\n        expected = timedelta_range(start=\"0 days\", end=\"4 days\", freq=freq)\n        tm.assert_index_equal(result, expected)"
+   },
+   {
+    "file": "pandas/tests/indexes/timedeltas/test_timedelta_range.py",
+    "name": "test_timedelta_range_unit_inference_mismatched_unit",
+    "score": 0.984,
+    "source": "def test_timedelta_range_unit_inference_mismatched_unit(self, unit):\n        start = Timedelta(0).as_unit(unit)\n        end = Timedelta(days=1).as_unit(\"s\")\n\n        tdi = timedelta_range(start, end, freq=\"D\")\n        assert tdi.unit == unit\n\n        tdi = timedelta_range(start, end.as_unit(\"ns\"), freq=\"D\")\n        assert tdi.unit == \"ns\""
+   }
+  ]
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 11489,
+  "tokens_out": 1200,
+  "model": "claude-sonnet-5-5",
+  "seconds": 16.6
+ },
+ "checks": {
+  "reported": {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.1.2": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "inferred",
+ "reported_version": "3.1.2",
+ "verdict": "reproduced",
+ "explanation": "Reproduced on pandas 3.1.2. timedelta_range with start, end and periods (no freq) gives offsets [-1, -1, 15] instead of [0, 7, 14]. This matches the report: np.linspace runs in float64 and loses precision past 2**53 ticks.",
+ "reply_draft": "Thanks for the clear report. I reproduced this on 3.1.2. With start = 1000 days + 1ns, periods=3 and unit=\"ns\", the offsets from start come out as [-1, -1, 15] instead of [0, 7, 14]. The float64 np.linspace in TimedeltaArray._generate_range looks like the cause. Using the integer approach from DatetimeArray._generate_range, np.linspace(0, end - start, periods, dtype=\"int64\") + start, should fix it. A PR with a test for exact endpoints is welcome.",
+ "test_code": "import numpy as np\nimport pandas as pd\n\n\ndef test_timedelta_range_periods_exact_endpoints_ns():\n    start = pd.Timedelta(days=1000) + pd.Timedelta(1, \"ns\")\n    end = start + pd.Timedelta(14, \"ns\")\n    tdi = pd.timedelta_range(start, end, periods=3, unit=\"ns\")\n    result = tdi.asi8 - start.value\n    np.testing.assert_array_equal(result, np.array([0, 7, 14], dtype=\"int64\"))\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "AssertionError",
+   "code_sha256": "a82c565f855ea329"
+  }
+ ],
+ "seconds": 37.9,
+ "sie_calls": {
+  "calls": 7,
+  "seconds": 2.8,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 59,
+  "usd": 0.00059
+ }
+}

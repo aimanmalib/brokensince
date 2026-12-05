@@ -1,0 +1,236 @@
+{
+ "issue": 72488,
+ "url": "https://github.com/pandas-dev/pandas/issues/72488",
+ "title": "BUG: ExcelWriter invalid-extension error shows `<property object>` instead of the engine name",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/72488-B-ffc143",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import pandas as pd\n\npd.ExcelWriter(\"f.xlsm\", engine=\"xlsxwriter\")\n# ValueError: Invalid extension for engine '<property object at 0x...>': 'xlsm'"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": null,
+   "error_message": null,
+   "api_names": [
+    "ExcelWriter",
+    "check_extension",
+    "set_option"
+   ]
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 974,
+     "items": 1
+    },
+    "labels": {
+     "chars": 974,
+     "items": 1
+    }
+   },
+   "chars_total": 974,
+   "usage": {
+    "input_tokens": 578,
+    "credits_charged": 12
+   },
+   "entities": [
+    {
+     "text": "ExcelWriter",
+     "label": "exception name",
+     "score": 0.524
+    },
+    {
+     "text": "pd.ExcelWriter",
+     "label": "pandas function or method",
+     "score": 0.627
+    },
+    {
+     "text": "ExcelWriter.check_extension",
+     "label": "pandas function or method",
+     "score": 0.569
+    },
+    {
+     "text": "pd.set_option",
+     "label": "pandas function or method",
+     "score": 0.61
+    },
+    {
+     "text": "pd.ExcelWriter",
+     "label": "pandas function or method",
+     "score": 0.768
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.845,
+     "enhancement": 0.087,
+     "usage_question": 0.037,
+     "docs": 0.021,
+     "performance": 0.01
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.535,
+     "needs_file": 0.225,
+     "needs_network": 0.051,
+     "platform_specific": 0.104,
+     "needs_gui": 0.085
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.455
+   },
+   "usage": {
+    "input_tokens": 400,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [],
+  "duplicates_considered": [
+   {
+    "number": 66372,
+    "title": "BUG: `read_excel`: `ValueError: Length of new names must be 1, got 2`",
+    "state": "closed",
+    "cosine": 0.644,
+    "rerank": 0.197
+   },
+   {
+    "number": 61788,
+    "title": "BUG: read_excel() converts the string \"None\" in an Excel file to \"NaN\"",
+    "state": "closed",
+    "cosine": 0.605,
+    "rerank": 0.181
+   },
+   {
+    "number": 63681,
+    "title": "BUG: ExcelWriter can't use ISFORMULA in conditional formatting",
+    "state": "closed",
+    "cosine": 0.65,
+    "rerank": 0.108
+   },
+   {
+    "number": 61914,
+    "title": "BUG: Convertors not running when reading a dataframe from excel using calamine engine",
+    "state": "closed",
+    "cosine": 0.635,
+    "rerank": 0.095
+   },
+   {
+    "number": 66639,
+    "title": "BUG: read_csv(sep=None) raises TypeError instead of falling back to the python engine",
+    "state": "closed",
+    "cosine": 0.607,
+    "rerank": 0.065
+   }
+  ],
+  "similar_tests": [
+   {
+    "file": "pandas/tests/io/excel/test_writers.py",
+    "name": "test_ExcelWriter_dispatch_raises",
+    "score": 0.987,
+    "source": "def test_ExcelWriter_dispatch_raises(self):\n        with pytest.raises(ValueError, match=\"No engine\"):\n            ExcelWriter(\"nothing\")"
+   },
+   {
+    "file": "pandas/tests/io/excel/test_writers.py",
+    "name": "test_ExcelWriter_dispatch",
+    "score": 0.986,
+    "source": "def test_ExcelWriter_dispatch(self, klass, ext, tmp_excel):\n        with ExcelWriter(tmp_excel) as writer:\n            if ext == \".xlsx\" and bool(\n                import_optional_dependency(\"xlsxwriter\", errors=\"ignore\")\n            ):\n                # xlsxwriter has preference over openpyxl if both installed\n                assert isinstance(writer, _XlsxWriter)\n            else:\n                assert isinstance(writer, klass)"
+   },
+   {
+    "file": "pandas/tests/io/excel/test_xlsxwriter.py",
+    "name": "test_engine_kwargs",
+    "score": 0.968,
+    "source": "def test_engine_kwargs(tmp_excel, nan_inf_to_errors):\n    # GH 42286\n    engine_kwargs = {\"options\": {\"nan_inf_to_errors\": nan_inf_to_errors}}\n    with ExcelWriter(\n        tmp_excel, engine=\"xlsxwriter\", engine_kwargs=engine_kwargs\n    ) as writer:\n        assert writer.book.nan_inf_to_errors == nan_inf_to_errors"
+   }
+  ]
+ },
+ "agent": {
+  "turns": 7,
+  "subtype": "success",
+  "tokens_in": 33359,
+  "tokens_out": 3282,
+  "model": "claude-sonnet-5-5",
+  "seconds": 54.8
+ },
+ "checks": {},
+ "reported_how": "inferred",
+ "reported_version": "3.1.2",
+ "verdict": "needs_info",
+ "explanation": "The reporter's example (pd.ExcelWriter(\"f.xlsm\", engine=\"xlsxwriter\")) needs xlsxwriter, which the sandbox doesn't have. It fails with ModuleNotFoundError before reaching check_extension, because XlsxWriter.__init__ imports xlsxwriter first. openpyxl is also missing. I called the classmethod directly with XlsxWriter.check_extension(\".xlsm\") on pandas 3.1.2. It raised \"Invalid extension for engine '<property object at 0x...>': 'xlsm'\", which matches the report and the cause described there (cls.engine is a property on a classmethod, at _base.py:1445). The harness classified every test I ran as gagal_lain, including this one, so I could not get a validated gagal_sepadan result. I am not claiming a verified reproduction through the public API. The bug looks real from the direct call.",
+ "reply_draft": "Thanks for the report. With pandas 3.1.2 and no xlsxwriter installed, calling XlsxWriter.check_extension(\".xlsm\") directly gives \"Invalid extension for engine '<property object at 0x...>': 'xlsm'\". That matches your description of cls.engine being the property rather than the engine name. I couldn't run the full pd.ExcelWriter(\"f.xlsm\", engine=\"xlsxwriter\") example in my sandbox because xlsxwriter isn't installed there. A maintainer with xlsxwriter available should confirm it end to end. Your suggested fix (cls._engine) looks reasonable, and a test asserting the engine name appears in the message would be welcome.",
+ "test_code": "import pytest\nfrom pandas.io.excel._xlsxwriter import XlsxWriter\n\n\ndef test_check_extension_message_has_engine_name():\n    with pytest.raises(ValueError, match=\"Invalid extension\") as excinfo:\n        XlsxWriter.check_extension(\".xlsm\")\n    msg = str(excinfo.value)\n    if \"'xlsxwriter'\" not in msg:\n        raise ValueError(f\"engine name missing from message: {msg}\")\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.1.2",
+   "status": "lulus",
+   "symptom": "lulus",
+   "exc_type": null,
+   "code_sha256": "15627554343de6b4"
+  },
+  {
+   "version": "3.1.2",
+   "status": "lain",
+   "symptom": "lain",
+   "exc_type": "ModuleNotFoundError",
+   "code_sha256": "ecf5f10d53803006"
+  },
+  {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "ValueError",
+   "code_sha256": "2b6cbf46a4fbb0e0"
+  },
+  {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_lain",
+   "exc_type": "ValueError",
+   "code_sha256": "3b476cbab835dbef"
+  },
+  {
+   "version": "3.1.2",
+   "status": "lain",
+   "symptom": "lain",
+   "exc_type": "ModuleNotFoundError",
+   "code_sha256": "6e36ccff27693843"
+  }
+ ],
+ "seconds": 61.2,
+ "sie_calls": {
+  "calls": 11,
+  "seconds": 6.0,
+  "by_task": {
+   "extract": 2,
+   "decide": 6,
+   "encode": 1,
+   "score": 2
+  },
+  "failed": 0,
+  "credits": 95,
+  "usd": 0.00095
+ }
+}

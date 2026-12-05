@@ -1,0 +1,225 @@
+{
+ "issue": 72552,
+ "url": "https://github.com/pandas-dev/pandas/issues/72552",
+ "title": "BUG: mean/std of an empty complex Series emits ComplexWarning",
+ "arm": "B",
+ "run_dir": "/home/claude/.cache/brokensince/runs/72552-B-d1b0d0",
+ "fixed_in": null,
+ "sie": {
+  "record": {
+   "reported_version": null,
+   "python_version": null,
+   "numpy_version": null,
+   "pyarrow_version": null,
+   "os": null,
+   "snippets": [
+    "import warnings\nimport numpy as np\nimport pandas as pd\n\nwith warnings.catch_warnings():\n    warnings.simplefilter(\"error\", np.exceptions.ComplexWarning)\n    pd.Series([], dtype=\"complex128\").mean()\n# ComplexWarning: Casting complex values to real discards the imaginary part"
+   ],
+   "expected": null,
+   "actual": null,
+   "error_type": {
+    "value": "ComplexWarning",
+    "source": "sie",
+    "confidence": 0.941
+   },
+   "error_message": null,
+   "api_names": []
+  },
+  "extract": {
+   "model": "fastino/gliner2-large-v1",
+   "error": null,
+   "chars_used": {
+    "schema": {
+     "chars": 1001,
+     "items": 1
+    },
+    "labels": {
+     "chars": 1001,
+     "items": 1
+    }
+   },
+   "chars_total": 1001,
+   "usage": {
+    "input_tokens": 564,
+    "credits_charged": 12
+   },
+   "entities": [
+    {
+     "text": "ComplexWarning",
+     "label": "exception name",
+     "score": 0.924
+    },
+    {
+     "text": "ComplexWarning",
+     "label": "exception name",
+     "score": 0.87
+    },
+    {
+     "text": "ComplexWarning",
+     "label": "exception name",
+     "score": 0.941
+    }
+   ]
+  },
+  "decision": {
+   "kind": {
+    "answer": "bug",
+    "probabilities": {
+     "bug": 0.789,
+     "enhancement": 0.139,
+     "usage_question": 0.032,
+     "docs": 0.023,
+     "performance": 0.017
+    }
+   },
+   "reproducible_here": {
+    "answer": "self_contained",
+    "probabilities": {
+     "self_contained": 0.591,
+     "needs_file": 0.202,
+     "needs_network": 0.043,
+     "platform_specific": 0.084,
+     "needs_gui": 0.081
+    }
+   },
+   "is_regression": {
+    "answer": false,
+    "p_yes": 0.369
+   },
+   "usage": {
+    "input_tokens": 393,
+    "credits_charged": 12,
+    "rate_book_version": "2026-12-03-production-bootstrap-v70",
+    "credits_charged_decimal": "12.000000"
+   }
+  },
+  "gate": {
+   "go": true,
+   "reason": "go"
+  },
+  "duplicates": [
+   {
+    "number": 62421,
+    "title": "BUG: Incorrect results for pandas.Series.var",
+    "state": "closed",
+    "cosine": 0.702,
+    "rerank": 0.984
+   },
+   {
+    "number": 63444,
+    "title": "BUG: Rounding of an empty Series should return empty Series",
+    "state": "closed",
+    "cosine": 0.666,
+    "rerank": 0.878
+   },
+   {
+    "number": 67022,
+    "title": "BUG: Series.std returns a non-zero value for an exactly constant float64 Series",
+    "state": "closed",
+    "cosine": 0.669,
+    "rerank": 0.764
+   },
+   {
+    "number": 61951,
+    "title": "BUG: Implicit upcast to float64 for large series (more than 1000000 rows)",
+    "state": "open",
+    "cosine": 0.691,
+    "rerank": 0.747
+   }
+  ],
+  "duplicates_considered": [
+   {
+    "number": 62421,
+    "title": "BUG: Incorrect results for pandas.Series.var",
+    "state": "closed",
+    "cosine": 0.702,
+    "rerank": 0.984
+   },
+   {
+    "number": 63444,
+    "title": "BUG: Rounding of an empty Series should return empty Series",
+    "state": "closed",
+    "cosine": 0.666,
+    "rerank": 0.878
+   },
+   {
+    "number": 67022,
+    "title": "BUG: Series.std returns a non-zero value for an exactly constant float64 Series",
+    "state": "closed",
+    "cosine": 0.669,
+    "rerank": 0.764
+   },
+   {
+    "number": 61951,
+    "title": "BUG: Implicit upcast to float64 for large series (more than 1000000 rows)",
+    "state": "open",
+    "cosine": 0.691,
+    "rerank": 0.747
+   },
+   {
+    "number": 68354,
+    "title": "BUG: SparseArray-backed Series.any reverses skipna handling for float64 NaN data",
+    "state": "closed",
+    "cosine": 0.668,
+    "rerank": 0.26
+   }
+  ],
+  "similar_tests": []
+ },
+ "agent": {
+  "turns": 3,
+  "subtype": "success",
+  "tokens_in": 10937,
+  "tokens_out": 965,
+  "model": "claude-sonnet-5-5",
+  "seconds": 17.2
+ },
+ "checks": {
+  "reported": {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ComplexWarning"
+  },
+  "proof": true,
+  "bisect": {
+   "verdict": "broken_before_range",
+   "first_broken": null,
+   "oldest_tested": "2.2.3",
+   "runs": {
+    "3.1.2": "gagal",
+    "2.2.3": "gagal"
+   }
+  }
+ },
+ "reported_how": "inferred",
+ "reported_version": "3.1.2",
+ "verdict": "reproduced",
+ "explanation": "On pandas 3.1.2, Series([], dtype=\"complex128\").mean() raises ComplexWarning (promoted to an error in the test). The traceback shows nanmean calling _na_for_min_count, which runs values.astype(\"float64\") at nanops.py:471.",
+ "reply_draft": "Thanks for the report. I reproduced this on 3.1.2. Empty complex mean goes through nanmean to _na_for_min_count, which calls values.astype(\"float64\") and triggers the ComplexWarning. Avoiding that cast for complex dtypes should fix it. A PR with a test for the empty complex mean/std would be welcome.",
+ "test_code": "import warnings\nimport numpy as np\nimport pandas as pd\n\n\ndef test_empty_complex_mean_no_warning():\n    with warnings.catch_warnings():\n        warnings.simplefilter(\"error\", np.exceptions.ComplexWarning)\n        pd.Series([], dtype=\"complex128\").mean()\n",
+ "duplicate_of": null,
+ "agent_test_runs": [
+  {
+   "version": "3.1.2",
+   "status": "gagal",
+   "symptom": "gagal_sepadan",
+   "exc_type": "ComplexWarning",
+   "code_sha256": "fcd29f1ddfce6647"
+  }
+ ],
+ "seconds": 38.6,
+ "sie_calls": {
+  "calls": 6,
+  "seconds": 2.5,
+  "by_task": {
+   "extract": 2,
+   "decide": 2,
+   "encode": 1,
+   "score": 1
+  },
+  "failed": 0,
+  "credits": 45,
+  "usd": 0.00045
+ }
+}
