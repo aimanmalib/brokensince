@@ -147,3 +147,10 @@ verdict the re-run did not confirm counts as stopped (`harness_check_failed`). "
 and on the site, nothing is posted. The run loop is shared with `brokensince eval` (`evaluate.run_items`): one file per issue,
 resumable, account-limit hits keep nothing (D17).
 Rollback: `git revert` the PJ8 commits; the frozen file and its FROZEN entry are additive and leave the other sets untouched.
+
+## D25 — Deck pictures are cut from committed UI, sized for the deck's picture column (5 Dec 2026)
+The shared deck template gives a picture a column just under half the slide, so a wide picture prints tiny. Deck pictures are
+therefore made tall: the flow is drawn vertically, the release strip is captured from the built site at a phone-like width so it
+wraps, and the duplicate case stacks the two captures already used in the video. `brokensince/deckshots.py` makes all three; the flow
+text lives in `docs/img/flow.json` and its colours are read from the site's light tokens, so a token or wording change is one rebuild.
+No picture is drawn by hand or generated. Rollback: `git revert` the PJ7 commit; the 8-slide deck returns with its JANA.json.

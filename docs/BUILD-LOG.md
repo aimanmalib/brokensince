@@ -159,3 +159,14 @@ Measured facts only; each line says how it was measured.
   0 duplicates named. SIE cost $0.0146.
 - Site: `open.html` + `ms/open.html` and 20 case pages; index links them. `siteshots`: 0 overflow on 21 checks (open pages added to
   Chromium 1440/320 and WebKit iPhone 13). The run loop moved to `evaluate.run_items`, shared with `brokensince eval` (D24).
+
+## Deck v2, J10 — 5 Dec 2026, host
+- `deck/kandungan.json` 8 → 11 slides: "How it works" (flow: report → SIE Extract → SIE Decide → SIE Encode + Score → agent test
+  → sandbox on real releases → first broken release), release strip of #71567 on "Checks its own work", "SIE found the earlier report"
+  (#65518: SIE Encode + Score put #63879 first, cosine 0.936; the maintainer's "Duplicate of #63879" beside it), "This week's queue"
+  (20/20, 10 reproduced, 10 stopped by reason, 0 dated). The three-cases slide no longer leans on #65778's typed record; the
+  duplicate case takes its place. Cover and "Try it" carry the Pages URL and the repo URL as links.
+- Pictures from `python3 -m brokensince.deckshots` (D25): `docs/img/flow.svg` from `docs/img/flow.json` + the light colours of the site;
+  `release-71567.png` (the release strip) cut from `site/index.html` at 520 px so the cells wrap, `dup-65518.png` = the two committed video captures stacked.
+- `pakej dek` → `docs/deck.pdf` 11 slides; `dek/semak.py`: 27 numbers on slides, 0 missing from the listed sources; the two links
+  404 while the repo is private (expected). `tests/test_deck.py` ties slide numbers to the result files and the PDF to `JANA.json`.

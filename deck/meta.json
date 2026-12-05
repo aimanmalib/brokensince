@@ -1,7 +1,14 @@
 [
  {
-  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nBrokenSince\n\nReads a pandas bug report, writes a failing test, and names the first release that broke. Proven, not claimed.\n\nhttps://github.com/aimanmalib/brokensince\n\nAiman Malib (Malaysia). Solo.",
+  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nBrokenSince\n\nReads a pandas bug report, writes a failing test, and names the first release that broke. Proven, not claimed.\n\nhttps://aimanmalib.github.io/brokensince/\n\nhttps://github.com/aimanmalib/brokensince\n\nAiman Malib (Malaysia). Solo.",
   "links": [
+   {
+    "href": "https://aimanmalib.github.io/brokensince/",
+    "x": 128,
+    "y": 851.21875,
+    "w": 501.734375,
+    "h": 30
+   },
    {
     "href": "https://github.com/aimanmalib/brokensince",
     "x": 128,
@@ -16,11 +23,15 @@
   "links": []
  },
  {
+  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nAgentic workflow\nHow it works\nSIE reads and sorts every report before Claude spends a token.\nClaude writes one failing test; SIE checks the code first.\nThe harness, not the model, decides what counts as proof.\nOne report, start to finish.",
+  "links": []
+ },
+ {
   "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nUse SIE meaningfully\nSIE does the volume work\nExtract: typed bug record with confidence per field.\nDecide: bug or not, reproducible here, regression; a no-go stops before Claude.\nEncode + Score: earlier duplicates and the closest existing pandas test.\nDecide: second opinion on the reporter's code before it runs.",
   "links": []
  },
  {
-  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nVerify\nChecks its own work\nThe harness re-runs the test: fail on the reported release, pass on the fixing release.\nFirst broken release = adjacent pair, run twice.\nSets frozen by sha256 before any run.\nDemo case 1, #71567: broken since 3.1.0",
+  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nVerify\nChecks its own work\nThe harness re-runs the test: fail on the reported release, pass on the fixing release.\nFirst broken release = adjacent pair, run twice.\nSets frozen by sha256 before any run.\n#71567 on the report site: 3.0.6 passes, 3.1.0 fails with the reported error, 3.1.1 passes.",
   "links": []
  },
  {
@@ -28,7 +39,15 @@
   "links": []
  },
  {
-  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nThree real cases end to end\nThree cases, picked by rule\n#71567 regression: broken since 3.1.0, 3.0.6 passes, confirmed twice.\n#65778 messiest report: 6,637 characters in, typed record out.\n#72413 open this week: reproduced on 3.1.1, reply drafted, not posted.\nBlocked: a fixture that deletes your home folder never runs.",
+  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nUse SIE meaningfully\nSIE found the earlier report\n#65518, a pandas report closed without a fix.\nSIE Encode + Score ranked #63879 first (cosine 0.936).\nA pandas maintainer closed it as a duplicate of the same issue.\nTop: what the agent saw from SIE. Bottom: the maintainer's comment on pandas #65518 (public GitHub page).",
+  "links": []
+ },
+ {
+  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nThree real cases end to end\nThree cases, picked by rule\n#71567 regression: broken since 3.1.0, 3.0.6 passes, confirmed twice.\n#65518 duplicate: SIE named #63879 first, the issue the maintainer named.\n#72413 open bug: reproduced on 3.1.1, reply drafted, not posted.\nBlocked: a fixture that deletes your home folder never runs.",
+  "links": []
+ },
+ {
+  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nReal work, live\nThis week's queue\n20/20\nnewest open pandas bug reports run, frozen before the run\n10\nreproduced on the reported release, harness re-ran the test\n10\nstopped with a reason: needs info 3, harness check failed 3, cannot reproduce 2, SIE gate 2\n\n0 dated: all 10 also fail on 2.2.3, the oldest release tested. Nothing posted to GitHub. Source: eval/results/open-20261205/summary.md",
   "links": []
  },
  {
@@ -36,12 +55,19 @@
   "links": []
  },
  {
-  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nFunctional\nTry it\nCode, results and report site: https://github.com/aimanmalib/brokensince\nuv run brokensince triage <issue>\nuv run brokensince mcp (same tools for Claude Code)\nApache-2.0.",
+  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nFunctional\nTry it\nReport site with every case: https://aimanmalib.github.io/brokensince/\nCode and result files: https://github.com/aimanmalib/brokensince\nuv run brokensince triage <issue>\nuv run brokensince mcp (same tools for Claude Code)\nApache-2.0.",
   "links": [
    {
-    "href": "https://github.com/aimanmalib/brokensince",
-    "x": 674.46875,
+    "href": "https://aimanmalib.github.io/brokensince/",
+    "x": 653.96875,
     "y": 232.078125,
+    "w": 710.78125,
+    "h": 42
+   },
+   {
+    "href": "https://github.com/aimanmalib/brokensince",
+    "x": 539.390625,
+    "y": 299.96875,
     "w": 742.34375,
     "h": 42
    }

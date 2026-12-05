@@ -7,7 +7,9 @@
   "eval/pandas-bugs-2026.json",
   "eval/results/eval-20261205/summary.md",
   "eval/results/duplicates-20261205/summary.md",
-  "eval/FROZEN.json"
+  "eval/FROZEN.json",
+  "eval/results/open-20261205/summary.md",
+  "eval/results/eval-20261205/control-B/65518.json"
  ],
  "tema": [
   "brokensince/templates/style.css"
@@ -18,6 +20,7 @@
    "tajuk": "BrokenSince",
    "lead": "Reads a pandas bug report, writes a failing test, and names the first release that broke. Proven, not claimed.",
    "kaki": [
+    "https://aimanmalib.github.io/brokensince/",
     "https://github.com/aimanmalib/brokensince",
     "Aiman Malib (Malaysia). Solo."
    ]
@@ -31,6 +34,18 @@
     "Each one: read the issue, rebuild the reporter's setup, try the snippet, look for duplicates, ask for what is missing.",
     "BrokenSince does that end to end on the real pandas repo and its real releases."
    ]
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "How it works",
+   "kriteria": "Agentic workflow",
+   "gambar": "../docs/img/flow.svg",
+   "poin": [
+    "SIE reads and sorts every report before Claude spends a token.",
+    "Claude writes one failing test; SIE checks the code first.",
+    "The harness, not the model, decides what counts as proof."
+   ],
+   "kapsyen": "One report, start to finish."
   },
   {
    "jenis": "biasa",
@@ -52,8 +67,8 @@
     "First broken release = adjacent pair, run twice.",
     "Sets frozen by sha256 before any run."
    ],
-   "gambar": "../docs/img/site-case-iphone.png",
-   "kapsyen": "Demo case 1, #71567: broken since 3.1.0"
+   "gambar": "../docs/img/release-71567.png",
+   "kapsyen": "#71567 on the report site: 3.0.6 passes, 3.1.0 fails with the reported error, 3.1.1 passes."
   },
   {
    "jenis": "angka",
@@ -78,13 +93,47 @@
   },
   {
    "jenis": "biasa",
+   "tajuk": "SIE found the earlier report",
+   "kriteria": "Use SIE meaningfully",
+   "poin": [
+    "#65518, a pandas report closed without a fix.",
+    "SIE Encode + Score ranked #63879 first (cosine 0.936).",
+    "A pandas maintainer closed it as a duplicate of the same issue."
+   ],
+   "gambar": "../docs/img/dup-65518.png",
+   "kapsyen": "Top: what the agent saw from SIE. Bottom: the maintainer's comment on pandas #65518 (public GitHub page)."
+  },
+  {
+   "jenis": "biasa",
    "tajuk": "Three cases, picked by rule",
    "kriteria": "Three real cases end to end",
    "poin": [
     "#71567 regression: broken since 3.1.0, 3.0.6 passes, confirmed twice.",
-    "#65778 messiest report: 6,637 characters in, typed record out.",
-    "#72413 open this week: reproduced on 3.1.1, reply drafted, not posted.",
+    "#65518 duplicate: SIE named #63879 first, the issue the maintainer named.",
+    "#72413 open bug: reproduced on 3.1.1, reply drafted, not posted.",
     "Blocked: a fixture that deletes your home folder never runs."
+   ]
+  },
+  {
+   "jenis": "angka",
+   "tajuk": "This week's queue",
+   "kriteria": "Real work, live",
+   "angka": [
+    {
+     "nilai": "20/20",
+     "label": "newest open pandas bug reports run, frozen before the run"
+    },
+    {
+     "nilai": "10",
+     "label": "reproduced on the reported release, harness re-ran the test"
+    },
+    {
+     "nilai": "10",
+     "label": "stopped with a reason: needs info 3, harness check failed 3, cannot reproduce 2, SIE gate 2"
+    }
+   ],
+   "kaki": [
+    "0 dated: all 10 also fail on 2.2.3, the oldest release tested. Nothing posted to GitHub. Source: eval/results/open-20261205/summary.md"
    ]
   },
   {
@@ -102,7 +151,8 @@
    "tajuk": "Try it",
    "kriteria": "Functional",
    "poin": [
-    "Code, results and report site: https://github.com/aimanmalib/brokensince",
+    "Report site with every case: https://aimanmalib.github.io/brokensince/",
+    "Code and result files: https://github.com/aimanmalib/brokensince",
     "uv run brokensince triage <issue>",
     "uv run brokensince mcp (same tools for Claude Code)",
     "Apache-2.0."

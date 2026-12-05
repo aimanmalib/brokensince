@@ -1,0 +1,18 @@
+{
+ "_note": "Text of docs/img/flow.svg (deck slide 'How it works'). Rebuild: python3 -m brokensince.deckshots. kind = token pair from brokensince/templates/style.css.",
+ "title": "BrokenSince flow: bug report, SIE Extract, SIE Decide, SIE Encode and Score, agent writes the test, sandbox on real releases, first broken release",
+ "steps": [
+  {"name": "Bug report", "what": "issue text, as filed", "kind": "none"},
+  {"name": "SIE Extract", "what": "typed record, confidence per field", "kind": "accent"},
+  {"name": "SIE Decide", "what": "bug? reproducible? a no-go stops here", "kind": "accent"},
+  {"name": "SIE Encode + Score", "what": "earlier duplicates, closest pandas test", "kind": "accent"},
+  {"name": "Agent writes the test", "what": "SIE Decide checks the code before it runs", "kind": "ink"},
+  {"name": "Sandbox, real releases", "what": "fails on reported, passes on fixing release", "kind": "pass"},
+  {"name": "First broken release", "what": "adjacent pair, run twice", "kind": "pass"}
+ ],
+ "groups": [
+  {"label": "SIE", "from": 1, "to": 3, "kind": "accent"},
+  {"label": "Claude", "from": 4, "to": 4, "kind": "ink"},
+  {"label": "Proof", "from": 5, "to": 6, "kind": "pass"}
+ ]
+}
