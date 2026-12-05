@@ -97,3 +97,8 @@
   number is published as it came out; run 4 (with arm A of 30 Nov) is kept unchanged in
   `eval/results/_superseded/eval-20261130-run4/` with the reason. The video still quotes run 4 (14/20) until the v2 render.
   Undo: `git mv` the run-4 folder back and revert the regeneration commit.
+
+## D20 — `redteam` writes committed evidence only with an SIE answer (5 Dec 2026)
+The committed `eval/results/redteam.json` is the proof that SIE Decide flags the rmtree fixture. A run without SIE proves only the
+static rules, so it must not overwrite that proof: such runs keep their result in the cache run folder and say so in one line.
+Rollback: revert the `sie_answered` check in `brokensince/redteam.py`.

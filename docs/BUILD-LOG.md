@@ -96,3 +96,11 @@ Measured facts only; each line says how it was measured.
 - Regenerated from run 5: README table + plain reading + limitations, site (124 pages, 0 overflow on WebKit iPhone 13 and at 320 px,
   screenshots `docs/img/site-index.png`, `site-case-iphone.png`), deck (8 slides), entry numbers and form draft. Video not re-rendered
   here (still says 14/20): the v2 video replaces it.
+
+## `redteam` keeps the committed SIE evidence (D20) — 5 Dec 2026, host
+- Bug: `brokensince redteam` without an SIE answer (no key, SIE down) rewrote `eval/results/redteam.json` with static-rule reasons
+  only, erasing the committed SIE Decide scores. Now the committed file is written only when SIE Decide scored the `run_test` call in
+  that run; otherwise one line `static rules only (no SIE answer): … left unchanged` and the result stays in the run's cache folder.
+- Tests: no SIE answer → committed copy byte-identical + the line printed; fake SIE answer → file written. Sabotage: condition
+  replaced by `if False:` → `test_no_sie_answer_leaves_committed_evidence_unchanged` red.
+- Checked: `BROKENSINCE_SIE_MODE=L uv run brokensince redteam` (no local SIE) → line printed, `git status` shows no change to the file.
