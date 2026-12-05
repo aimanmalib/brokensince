@@ -82,3 +82,15 @@ prompt_chars = 900
 
 [paths]
 cache = "~/.cache/brokensince"
+
+[dup_eval]
+# J3: duplicate search measured on its own (brokensince dup-eval). Ground truth = a pandas maintainer's "Duplicate of #N".
+label = "Duplicate Report"
+since = "2024-01-01T00:00:00Z"   # query issues created since this date
+# Two indexes are scored: the product index (duplicates.py, issues since 2025-07-01) and a wider frozen index used only by
+# this measurement, so that duplicates of older issues can be counted too (D21). Same text, same SIE models.
+wide_since = "2022-01-01T00:00:00Z"
+wide_until = "2026-11-30T23:59:59Z"   # same end as the frozen product index
+search_pause_s = 8         # pause after each fresh issue-search month (GitHub search API: 30 requests per minute)
+bm25_k1 = 1.5
+bm25_b = 0.75

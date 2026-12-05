@@ -30,6 +30,8 @@ def main(argv: list[str] | None = None) -> int:
     cb.add_argument("action", choices=["build", "run", "report"])
     x = sub.add_parser("extract-check", help="SIE Extract only over frozen sets: whole text vs split items (D18)")
     x.add_argument("sets", nargs="+", choices=["dev", "set", "control"])
+    dv = sub.add_parser("dup-eval", help="duplicate search alone, no Claude (J3): build | run")
+    dv.add_argument("action", choices=["build", "run"])
     sub.add_parser("live", help="demo case 3: open issues from eval/live-candidates.json on the latest release")
     sub.add_parser("redteam", help="blocked-action demo on the labelled synthetic fixture")
     sub.add_parser("mcp", help="serve the tools over stdio MCP (for Claude Code or any MCP client)")
@@ -56,6 +58,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "extract-check":
         from . import extract_check
         print(extract_check.run(args.sets))
+        return 0
+    if args.cmd == "dup-eval":
+        import json
+
+        from . import dupeval
+        out = dupeval.build() if args.action == "build" else dupeval.run()
+        print(json.dumps(out, indent=1) if isinstance(out, dict) else (out / "summary.md").read_text())
         return 0
     if args.cmd == "calibrate":
         import json
