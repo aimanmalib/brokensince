@@ -3,22 +3,23 @@
 **Workflow:** Maintainers of large open-source libraries triage bug reports by hand: read a long issue, rebuild the reporter's environment, try the snippet, look for duplicates, then ask for what is missing. pandas closed 1,260 bug reports in 2026.
 **Input:** A GitHub issue as people actually write it: prose, partial code, tracebacks and `pd.show_versions()` dumps.
 **Action:** BrokenSince extracts a typed bug record with SIE, filters what it cannot reproduce, finds duplicates and the closest existing tests, writes a minimal pytest, runs it in a network-less sandbox across released versions, and returns a failing test, the first release that broke, and a reply draft for a human to approve.
-**Proof:** The test must fail on the reported release with the reported error and pass on the release that fixed it. On 40 real, fixed pandas bugs: 27 proven with SIE, 28 without. On 20 reports closed without a fix: 12 answered correctly with SIE, 9 without.
-
-Problem statement: Do real engineering work end to end using SIE, and prove it worked
+**Proof:** On 20 pandas reports closed without a fix, SIE + Claude answered correctly on 12 and Claude alone on 9, naming the duplicate the maintainers named (#64047 → #63993, #65518 → #63879). On 66 maintainer-confirmed duplicates, SIE Encode + Score ranks the named issue first in 28 (BM25 keyword search: 12). On 40 real, fixed pandas bugs, where the test must fail on the reported release and pass on the fixing one: 27 proven with SIE, 28 without.
+Superlinked has permission to republish this project as an example.
 
 <img src="docs/img/logo.svg" alt="BrokenSince: two passing releases, the break, two failing releases" width="180">
 
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3b3fb6)](LICENSE) · Built by Aiman Malib (Malaysia) for
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3b3fb6)](LICENSE) [![ci](https://github.com/aimanmalib/brokensince/actions/workflows/ci.yml/badge.svg)](https://github.com/aimanmalib/brokensince/actions/workflows/ci.yml) · Built by Aiman Malib (Malaysia) for
 [Infer-a-thon with Superlinked (Geek Room)](https://luma.com/f7ef30j2), Track 2: Agentic Engineering · [Ringkasan Bahasa Melayu](README.ms.md)
 
-<a href="https://github.com/aimanmalib/brokensince/releases/download/demo-20261201/demo.mp4"><b>▶︎ Demo video, 153 s</b></a> · <a href="docs/deck.pdf">Deck (PDF)</a> · Report site: <code>site/index.html</code>
+Problem statement: Do real engineering work end to end using SIE, and prove it worked
+
+<a href="https://github.com/aimanmalib/brokensince/releases/download/demo-20261201/demo.mp4"><b>▶︎ Demo video, 153 s</b></a> · <a href="docs/deck.pdf">Deck (PDF)</a> · <a href="https://aimanmalib.github.io/brokensince/">Report site</a>
 
 ## Judges in 2 minutes
 
 1. Watch the [153 s video](https://github.com/aimanmalib/brokensince/releases/download/demo-20261201/demo.mp4): three real cases, one blocked action, the measured numbers.
 2. Read the [results table](#results): both arms, both sets, plain reading underneath.
-3. Open one case: [#71567](site/case/71567.html) shows the release strip, the failing test, the reply draft and every action.
+3. Open one case: [#71567](https://aimanmalib.github.io/brokensince/case/71567.html) shows the release strip, the failing test, the reply draft and every action.
 4. Check the method: frozen sets (sha256 below), harness proof rule, earlier invalid runs kept in `eval/results/_superseded/`.
 
 ## Results
@@ -37,6 +38,11 @@ Frozen sets, one SIE mode (Serverless), same model, turn limit, sandbox and rele
 | Earlier duplicate named by issue number | 0 | 3 |
 | Stopped by SIE before any Claude call (all right) | 0 | 2 |
 | SIE cost for all 60 issues | $0 | $0.047 (574 calls) |
+| Median seconds per issue: fixed bugs / closed reports | 60.4 / 29.9 | 56.6 / 34.8 |
+
+Time per issue is mostly Claude and the sandbox. SIE calls add a median of 4.55 s per fixed bug and 3.7 s per closed report in
+arm B (`sie_calls.seconds` in each `set-B/<issue>.json` and `control-B/<issue>.json`); on fixed bugs that reached Claude, Claude's own
+step was shorter in arm B (median 19.4 s vs 22.3 s, `agent.seconds`), so arm B finished faster there and slower on closed reports.
 
 What this says, plainly: on reports that are real bugs, both arms prove about the same number (27 vs 28). On reports that
 should be turned away, SIE + Claude is right more often (12 vs 9): it names the earlier duplicate (#64047 → #63993,
@@ -131,6 +137,13 @@ Frozen before any evaluation run (`eval/FROZEN.json`; `brokensince eval` refuses
 `set` = real pandas bugs fixed in 3.0.1 and later (16 from "Fixed regressions"); `control` = issues closed without a fix
 (duplicate, usage question, closing candidate); `dev` = the only set prompts and thresholds were tuned on; `duplicates` = closed pandas reports a maintainer
 marked "Duplicate of #N" (since 2024), frozen before the duplicate-search run.
+
+## What it does not do
+
+- It triages; it does not fix. The output is a failing test, the first broken release and a reply draft, not a patch.
+- pandas only. Other libraries would need their own release list, whatsnew parser and sandbox image.
+- It posts nothing to GitHub. `post_comment` is a dry run; a human reads the draft and decides.
+- It does not run code that the AST rules or SIE Decide flag; such reports stop before the sandbox.
 
 ## Limitations
 

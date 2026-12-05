@@ -1,5 +1,8 @@
 # BrokenSince: ringkasan Bahasa Melayu
 
+> **English summary:** Malay summary of BrokenSince, a triage agent for pandas bug reports that uses SIE before Claude and proves
+> each result with a test that fails on the reported release and passes on the fixing one. Full English README: [README.md](README.md).
+
 BrokenSince ialah ejen triage untuk laporan pepijat pandas. Ia membaca isu GitHub seperti yang orang tulis, memakai model kecil SIE
 untuk mengekstrak rekod bertaip, menapis laporan yang tidak boleh dihasilkan semula, mencari pendua dan ujian sedia ada yang paling
 hampir, dan menyemak kod pelapor sebelum dijalankan. Claude kemudian menulis satu ujian pytest kecil, dan ejen menjalankannya dalam
@@ -17,5 +20,13 @@ Carian pendua diukur sendiri (tanpa Claude): bagi 66 laporan pandas yang ditutup
 Encode + SIE Score meletakkan isu yang dinamakan di tempat pertama bagi 28 (carian kata kunci BM25: 12) dan dalam tiga teratas
 bagi 37 (BM25: 23) ([`summary.md`](eval/results/duplicates-20261205/summary.md), Inggeris).
 
-Tiada apa-apa dihantar ke GitHub: draf balasan menunggu kelulusan manusia. Angka penuh dan cara menjalankan: [README.md](README.md).
-Laman laporan ada dalam dua bahasa (`site/` dan `site/ms/`).
+Masa setiap isu (median): pepijat dibaiki 60.4 s tanpa SIE lawan 56.6 s dengan SIE; laporan ditutup 29.9 s lawan 34.8 s. Panggilan
+SIE menambah median 4.55 s bagi setiap pepijat dibaiki dan 3.7 s bagi setiap laporan ditutup; selebihnya masa Claude dan kotak pasir.
+
+Apa yang ia tidak buat: ia mentriage, bukan membaiki (hasilnya ujian yang gagal, keluaran pertama yang rosak dan draf balasan, bukan
+tampalan); pandas sahaja; tiada apa-apa dihantar ke GitHub (draf balasan menunggu kelulusan manusia); kod yang ditanda peraturan AST
+atau SIE Decide tidak dijalankan.
+
+Ujian dijalankan dalam CI (`.github/workflows/ci.yml`, luar talian: tiada kunci SIE, tiada Claude, tiada docker). Angka penuh dan
+cara menjalankan: [README.md](README.md). Laman laporan dalam dua bahasa: <https://aimanmalib.github.io/brokensince/> dan
+<https://aimanmalib.github.io/brokensince/ms/>.

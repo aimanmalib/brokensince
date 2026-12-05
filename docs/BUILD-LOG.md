@@ -115,3 +115,13 @@ Measured facts only; each line says how it was measured.
   28, 37. Product n = 11 — first: 3, 5, 5; top three: 7, 9, 8. 263 SIE calls, 0 failed, 322,673 credits ($3.23), most of it
   encoding the wide index once. No Claude call. GitHub REST quota used ~1,300 of 5,000; every response cached.
 - Site: section "Duplicate search on its own" (EN + MS), WebKit iPhone 13 and 320 px: scrollWidth = clientWidth on both pages.
+
+## README head + CI, J6 — 5 Dec 2026, host
+- Proof line now opens with the control set (12 vs 9, the two maintainer-named duplicates), then duplicate search (28 vs 12 of 66),
+  then the 40 fixed bugs (27 vs 28). Permission line directly under the four lines.
+- Results table gains "Median seconds per issue" from run 5 `summary.md` (60.4 / 29.9 arm A, 56.6 / 34.8 arm B). The reason
+  sentence is computed from the per-issue files: median `sie_calls.seconds` 4.55 (fixed) and 3.7 (closed) in arm B; median
+  `agent.seconds` on issues that reached Claude 22.3 (A) vs 19.4 (B).
+- `.github/workflows/ci.yml`: `uv sync --frozen` + `uv run --frozen pytest -q`, no secrets. The suite is offline (no SIE, no Claude,
+  no docker); checked from a clean `git archive HEAD`: 67 passed. Not run on Actions yet: the repo is private until the public gate.
+- Case and site links point at the Pages URL (`https://aimanmalib.github.io/brokensince/`), which goes live after the repo is public.
