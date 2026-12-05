@@ -145,7 +145,7 @@ def page(loc: dict, title: str, body: str, depth: int, other_href: str, path: st
 <link rel="stylesheet" href="{up}assets/{css_name()}">
 </head>
 <body>
-<header class="top"><a class="brand" href="{up}{'' if loc['lang'] == 'en' else 'ms/'}">BrokenSince</a>
+<header class="top"><a class="brand" href="{up}{'' if loc['lang'] == 'en' else 'ms/'}index.html">BrokenSince</a>
 <a class="lang" href="{other_href}" hreflang="{'ms' if loc['lang'] == 'en' else 'en'}">{t(loc, 'other_lang')}</a></header>
 <main>
 {body}
@@ -432,7 +432,7 @@ def original(n: int) -> str:
 
 def case(n: int, runs: dict[str, dict], releases: list[str], loc: dict) -> str:
     r = primary(runs)
-    parts = [f'<p class="back"><a href="../">{t(loc, "case_back")}</a></p>',
+    parts = [f'<p class="back"><a href="../index.html">{t(loc, "case_back")}</a></p>',
              f'<h1><span class="num">#{n}</span> {esc(r.get("title"))}</h1>',
              f'<p><a href="{esc(r.get("url"))}" rel="noopener">{t(loc, "case_github")}</a></p>']
     for key in sorted(runs, key=lambda k: not k.endswith("-B")):

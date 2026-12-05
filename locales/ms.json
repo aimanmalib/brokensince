@@ -1,7 +1,7 @@
 {
  "lang": "ms",
  "other_lang": "English",
- "other_href": "../",
+ "other_href": "../index.html",
  "site_title": "BrokenSince: laporan pepijat pandas, dihasilkan semula dan bertarikh",
  "tagline": "Ejen yang membaca laporan pepijat pandas, menulis ujian yang gagal, menjalankannya dalam kotak pasir tanpa rangkaian pada setiap keluaran, dan menamakan keluaran pertama yang rosak. SIE mengekstrak, menapis dan mencari; Claude menulis ujian.",
  "headline_pending": "Penilaian sedang berjalan: {ran} daripada {n} isu dalam set beku sudah dijalankan. Angka di bawah separa dan akan berubah.",

@@ -103,3 +103,11 @@ def test_hero_falls_back_to_headline_when_runs_are_incomplete():
     part = {"control-A": {"ran": 3, "n": 20}, "control-B": {"ran": 3, "n": 20}}
     assert report.hero_html(part, {}, [], loc) == ""
     assert metrics.headline(part) is None
+
+
+def test_links_name_a_file_not_a_folder():
+    """Pages serves folders, but a bare "../" also resolves to site/ itself from case pages; naming index.html keeps every link
+    a file inside site/ (and works when the pages are opened from disk)."""
+    bare = [f"{p.relative_to(SITE)} -> {r}" for p in PAGES for r in parse(p).refs
+            if not urlsplit(r).scheme and not r.startswith("#") and (r.endswith("/") or r in ("", ".", ".."))]
+    assert bare == []

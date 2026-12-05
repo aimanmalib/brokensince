@@ -1,7 +1,7 @@
 {
  "lang": "en",
  "other_lang": "Bahasa Melayu",
- "other_href": "ms/",
+ "other_href": "ms/index.html",
  "site_title": "BrokenSince: pandas bug reports, reproduced and dated",
  "tagline": "An agent that reads a pandas bug report, writes a failing test, runs it in a network-less sandbox on every release, and names the first release that broke. SIE does the extraction, filtering and retrieval; Claude writes the test.",
  "headline_pending": "Evaluation in progress: {ran} of {n} issues in the frozen set have run. Numbers below are partial and will change.",
