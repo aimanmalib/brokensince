@@ -85,6 +85,31 @@ blockquote { overflow-wrap: anywhere; margin: 0; padding: .9rem 1.1rem; backgrou
 .cell.edge::before { content: ""; position: absolute; left: -5px; top: -6px; bottom: -6px; width: 2px; border-radius: 1px;
   background: var(--ink); }
 .proof { font-weight: 500; }
+/* hero: measured numbers beside the demo, then the rule-picked regression drawn as a large strip, then its case page */
+.hero { margin: 1.75rem 0 1rem; }
+.hero-top { display: grid; gap: 1.5rem; align-items: start; }
+@media (min-width: 60rem) { .hero-top { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem; } }
+.proofs { list-style: none; margin: 0; padding: 0; }
+.proofs li { padding: .85rem 0; border-top: 1px solid var(--rule); max-width: 44ch; line-height: 1.5; }
+.proofs li:first-child { border-top: 0; padding-top: 0; }
+.fig { display: block; font-size: clamp(1.45rem, 1.2rem + 1vw, 1.9rem); line-height: 1.15; letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums; margin-bottom: .15rem; }
+figure { margin: 0; min-width: 0; }
+figcaption { color: var(--muted); font-size: .9rem; margin-top: .5rem; max-width: 70ch; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--ink);
+  border-radius: 8px; border: 1px solid var(--rule); }
+.lead-case { margin-top: 2.25rem; padding: 1.1rem 1.25rem 1rem; background: var(--paper); border: 1px solid var(--rule);
+  border-radius: 10px; }
+.lead-case figcaption { margin: 0; color: var(--ink); font-size: 1rem; }
+.lead-case figcaption a { font-weight: 600; overflow-wrap: anywhere; }
+.lead-case .proof { display: block; color: var(--muted); margin-top: .2rem; }
+.lead-case .strip { grid-template-columns: repeat(auto-fill, minmax(3.9rem, 1fr)); margin-bottom: 0; }
+.lead-case .cell { font-size: .84rem; padding: .6rem .2rem .5rem; }
+.shot { margin-top: 1.5rem; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); background: var(--paper); }
+.shot a:focus-visible { outline-offset: 4px; display: block; }
+
 .arm-run + .arm-run { border-top: 1px solid var(--rule); margin-top: 2.5rem; }
-@media (max-width: 480px) { th, td { padding: .5rem .55rem; } .strip { grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr)); } }
+@media (max-width: 480px) { th, td { padding: .5rem .55rem; } .strip, .lead-case .strip { grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr)); }
+  .lead-case { padding: .9rem .8rem .8rem; } }
 @media print { body { background: #fff; } .lang { display: none; } }

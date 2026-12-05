@@ -116,7 +116,23 @@ def css_name() -> str:
     """Content-hashed stylesheet name: browsers never keep a stale copy, and the copy in site/ is a recognised build output."""
     return f"style-{hashlib.sha256(CSS_SRC.read_bytes()).hexdigest()[:8]}.css"
 
-def page(loc: dict, title: str, body: str, depth: int, other_href: str) -> str:
+def site_cfg() -> dict:
+    return config.load()["site"]
+
+
+def head_meta(loc: dict, title: str, depth: int, path: str) -> str:
+    """Favicon and link-preview tags. og:url / og:image are absolute (previews need it); everything else stays relative."""
+    up, cfg = "../" * depth, site_cfg()
+    base = cfg["base_url"]
+    return (f'<link rel="icon" href="{up}favicon.ico" sizes="any">\n<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">\n'
+            f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="BrokenSince">\n'
+            f'<meta property="og:title" content="{esc(title)}">\n<meta property="og:description" content="{t(loc, "tagline")}">\n'
+            f'<meta property="og:url" content="{esc(base + path)}">\n<meta property="og:image" content="{esc(base + cfg["og_image"])}">\n'
+            f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            f'<meta name="twitter:card" content="summary_large_image">')
+
+
+def page(loc: dict, title: str, body: str, depth: int, other_href: str, path: str = "") -> str:
     up = "../" * depth
     return f"""<!doctype html>
 <html lang="{loc['lang']}">
@@ -125,6 +141,7 @@ def page(loc: dict, title: str, body: str, depth: int, other_href: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{t(loc, 'tagline')}">
+{head_meta(loc, title, depth, path)}
 <link rel="stylesheet" href="{up}assets/{css_name()}">
 </head>
 <body>
@@ -293,12 +310,64 @@ def demo_html(results: dict, loc: dict) -> str:
 
 def index(m: dict, results: dict, releases: list[str], loc: dict) -> str:
     prefix = ""
-    body = (f'<h1>{t(loc, "site_title")}</h1><p class="lede">{t(loc, "tagline")}</p>{headline_html(m, loc)}'
+    body = (f'<h1>{t(loc, "site_title")}</h1><p class="lede">{t(loc, "tagline")}</p>'
+            f'{hero_html(m, results, releases, loc) or headline_html(m, loc)}'
             f'<section><h2>{t(loc, "how_title")}</h2><p>{t(loc, "how_body")}</p></section>'
             f'<section><h2>{t(loc, "metrics_title")}</h2><p class="note">{t(loc, "metrics_note")}</p>{metrics_table(m, loc)}</section>'
             f'{dup_html(loc)}{demo_html(results, loc)}<section><h2>{t(loc, "cases_title")}</h2>{cases_table(results, releases, loc, prefix)}</section>'
             f'{redteam_html(loc)}{frozen_html(loc)}')
     return body
+
+
+# ---------- hero (index top): measured numbers, the rule-picked regression, the demo video, the case page ----------
+
+def hero_figures(m: dict, loc: dict) -> list[tuple[str, str]]:
+    """(figure, sentence) pairs, only from complete runs in the committed result files; a missing source drops its line."""
+    out = []
+    ca, cb = m.get("control-A"), m.get("control-B")
+    if ca and cb and ca["ran"] == ca["n"] and cb["ran"] == cb["n"]:
+        out.append((t(loc, "fig_vs", x=cb["M4"]["correct"], y=ca["M4"]["correct"]), t(loc, "hero_control", n=cb["n"])))
+    runs = sorted((config.ROOT / "eval" / "results").glob("duplicates-*/results.json"))
+    if runs and (wide := json.loads(runs[-1].read_text())["indexes"].get("wide")):
+        out.append((t(loc, "fig_vs", x=wide["arms"]["sie-score"]["hits@1"], y=wide["arms"]["bm25"]["hits@1"]),
+                    t(loc, "hero_dups", n=wide["n"])))
+    a, b = m.get("set-A"), m.get("set-B")
+    if a and b and a["ran"] == a["n"] and b["ran"] == b["n"]:
+        out.append((t(loc, "fig_vs", x=b["M1"]["proven"], y=a["M1"]["proven"]), t(loc, "hero_bugs", n=b["n"])))
+    return out
+
+
+def video_html(n: int, loc: dict, up: str = "") -> str:
+    cfg = site_cfg()
+    src = config.ROOT / cfg["video"]
+    if not src.exists():
+        return ""
+    meta = config.ROOT / cfg["video_meta"]
+    secs = round(json.loads(meta.read_text())["ukur"]["tempoh_video"]) if meta.exists() else None
+    mb = round(src.stat().st_size / 1e6, 1)
+    cap = f'<figcaption>{t(loc, "video_caption", secs=secs, n=n)}</figcaption>' if secs else ""
+    return (f'<figure class="film"><video controls playsinline preload="none" poster="{up}media/poster.jpg" width="1920" '
+            f'height="1080"><source src="{up}media/demo.mp4" type="video/mp4"><a href="{up}media/demo.mp4">'
+            f'{t(loc, "video_fallback", mb=mb)}</a></video>{cap}</figure>')
+
+
+def hero_html(m: dict, results: dict, releases: list[str], loc: dict) -> str:
+    figs = hero_figures(m, loc)
+    items = {i["number"]: i for i in json.loads((config.ROOT / "eval" / "set.json").read_text())}
+    n = demo_cases(results, items).get("regression")
+    if not figs or n is None:
+        return ""
+    r = results[n]["set-B"]
+    lis = "".join(f'<li><b class="fig">{f}</b> {s}</li>' for f, s in figs)
+    shot = site_cfg()["case_shot"].format(n=n)
+    up = "" if loc["lang"] == "en" else "../"
+    return (f'<section class="hero"><div class="hero-top"><ul class="proofs" aria-label="{t(loc, "proofs_label")}">{lis}</ul>'
+            f'{video_html(n, loc, up)}</div>'
+            f'<figure class="lead-case"><figcaption><a href="case/{n}.html">{t(loc, "hero_case", n=n, title=r.get("title", ""))}</a>'
+            f'<span class="proof">{proof_text(r, loc)} {since_text(r, loc)}</span></figcaption>{strip(r, releases, loc)}</figure>'
+            f'<figure class="shot"><a href="case/{n}.html"><img src="{up}{shot}" alt="{t(loc, "hero_shot_alt", n=n)}" '
+            f'width="{site_cfg()["shot_width"]}" height="{site_cfg()["shot_height"]}" decoding="async"></a>'
+            f'<figcaption>{t(loc, "hero_shot_caption", n=n)}</figcaption></figure></section>')
 
 
 # ---------- case page ----------
@@ -399,6 +468,11 @@ def build(stamp: Path | None = None, out: Path | None = None) -> Path:
     for old in (out / "assets").glob("style*.css"):
         old.unlink()
     shutil.copy(CSS_SRC, out / "assets" / css_name())
+    cfg = site_cfg()
+    shutil.copy(config.ROOT / cfg["favicon_svg"], out / "favicon.svg")
+    if (video := config.ROOT / cfg["video"]).exists():   # same bytes as the committed video: git stores one blob
+        (out / "media").mkdir(exist_ok=True)
+        shutil.copy(video, out / "media" / "demo.mp4")
     for lang in LANGS:
         loc = load_locale(lang)
         root = out if lang == "en" else out / lang
@@ -406,10 +480,11 @@ def build(stamp: Path | None = None, out: Path | None = None) -> Path:
         for old in (root / "case").glob("*.html"):   # pages from an earlier stamp must not outlive their results
             old.unlink()
         (root / "index.html").write_text(page(loc, loc["site_title"], index(m, results, releases, loc), 0 if lang == "en" else 1,
-                                              loc["other_href"]))
+                                              loc["other_href"], "" if lang == "en" else "ms/"))
         for n, runs in results.items():
-            other = f"../../ms/case/{n}.html" if lang == "en" else f"../../case/{n}.html"
+            other = f"../ms/case/{n}.html" if lang == "en" else f"../../case/{n}.html"   # stay inside site/
             (root / "case" / f"{n}.html").write_text(
-                page(loc, f"#{n} · BrokenSince", case(n, runs, releases, loc), 1 if lang == "en" else 2, other))
+                page(loc, f"#{n} · BrokenSince", case(n, runs, releases, loc), 1 if lang == "en" else 2, other,
+                     f"{'' if lang == 'en' else 'ms/'}case/{n}.html"))
     (out / ".nojekyll").touch()
     return out

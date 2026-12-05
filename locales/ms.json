@@ -97,5 +97,15 @@
  "dup_arm_sie_encode": "SIE Encode",
  "dup_arm_sie_score": "SIE Encode + SIE Score (yang ejen lihat)",
  "dup_note": "Setiap sel: isu yang dinamakan berada di tempat pertama · dalam tiga teratas. Indeks luas dibina dengan cara sama tetapi hanya untuk ukuran ini, supaya pendua isu lama turut dikira. Sumber: {path}.",
- "set_duplicates": "Pendua disahkan penyelenggara"
+ "set_duplicates": "Pendua disahkan penyelenggara",
+ "fig_vs": "{x} lawan {y}",
+ "hero_control": "daripada {n} laporan pandas yang ditutup tanpa pembaikan dijawab dengan betul, SIE + Claude lawan Claude sahaja.",
+ "hero_dups": "daripada {n} pendua yang disahkan penyelenggara meletakkan isu yang dinamakan di tempat pertama, SIE Encode + Score lawan carian kata kunci (BM25).",
+ "hero_bugs": "daripada {n} pepijat pandas sebenar yang sudah dibaiki dibuktikan oleh harness, SIE + Claude lawan Claude sahaja: ujian gagal pada keluaran yang dilaporkan dan lulus pada keluaran pembaikan.",
+ "hero_case": "Dipilih ikut peraturan: #{n}, {title}",
+ "hero_shot_alt": "Tangkapan skrin halaman kes isu pandas #{n}: keputusan, jalur keluaran dan ujian yang gagal.",
+ "hero_shot_caption": "Halaman kes penuh #{n}: ujian yang gagal, draf balasan dan setiap tindakan ejen.",
+ "video_caption": "Video demo, {secs} s, dibina sekitar larian sebenar yang dirakam pada #{n}.",
+ "video_fallback": "Pelayar ini tidak dapat memainkan video di sini. Muat turun MP4 ({mb} MB).",
+ "proofs_label": "Keputusan yang diukur"
 }

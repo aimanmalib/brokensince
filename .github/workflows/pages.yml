@@ -1,0 +1,36 @@
+name: pages
+
+# Publishes the committed static report site (site/) to GitHub Pages. Nothing is built here: `brokensince report` and
+# `python3 -m brokensince.siteshots` run on the maintainer's machine and their output is committed, so what reviewers see in
+# git is exactly what is served. Pages is switched on once, with build_type=workflow (see docs/02-DECISIONS.md D23).
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

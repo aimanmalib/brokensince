@@ -137,3 +137,14 @@ Measured facts only; each line says how it was measured.
   12,625,152 bytes: ffprobe 1920×1080, 99.0 s video / 98.986 s audio; −16.5 LUFS, peak −3.5 dBTP. `silencedetect=-40dB:d=1.5`:
   2 pauses, 7.96 s = 8.0 % (v1: 15 pauses, 46 %): the 4.45 s opening card and the 3.5 s closing card. 20 sample frames checked.
 - Release asset `demo-20261201/demo.mp4` replaced (download sha256 matches); `demo.srt` 42 captions.
+
+## Hosted site, J5 — 5 Dec 2026, host
+- `pages.yml` publishes committed `site/` (Pages not switched on yet: repo private until the public gate). Every page now has
+  `favicon.ico` + `favicon.svg`, `og:title` / `og:description` / `og:url` / absolute `og:image`, `twitter:card`.
+- Index hero, all from result files: 12 vs 9 control (run 5), 28 vs 12 of 66 duplicates ranked first (J3 wide index), 27 vs 28 of
+  40 fixed bugs proven; the demo video (site copy, sha256 equal to `video/demo.mp4`); the rule-picked regression #71567 as a large
+  release strip (broken since 3.1.0, 3.0.6 passes); a screenshot of its case page linking to it.
+- Bug fixed: English case pages linked the language switch to `../../ms/case/N.html`, outside `site/` (404 once hosted). New
+  `tests/test_site.py` resolves every relative `href`/`src`/`poster` in all committed pages: red on the old pages (61 broken), green now.
+- `python3 -m brokensince.siteshots`: 0 horizontal overflow on 15 page × viewport checks (index, MS index, case #71567 EN/MS,
+  case #65518; Chromium 1440, Chromium 320, WebKit iPhone 13). `og.png` 38.8 KB (limit 300), case screenshot 60.5 KB.

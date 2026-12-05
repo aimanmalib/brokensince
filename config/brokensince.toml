@@ -94,3 +94,16 @@ wide_until = "2026-11-30T23:59:59Z"   # same end as the frozen product index
 search_pause_s = 8         # pause after each fresh issue-search month (GitHub search API: 30 requests per minute)
 bm25_k1 = 1.5
 bm25_b = 0.75
+
+[site]
+# Static report site (brokensince report → site/, published by .github/workflows/pages.yml). Absolute URLs are needed only for
+# link previews (og:url, og:image); every link inside the site stays relative.
+base_url = "https://aimanmalib.github.io/brokensince/"
+og_image = "og.png"                 # made by `python3 -m brokensince.siteshots` from the rendered index page
+og_image_max_kb = 300               # link previews (WhatsApp, Facebook) drop cards above ~300 KB
+favicon_svg = "docs/img/logo.svg"
+video = "video/demo.mp4"            # copied into site/media/ so Pages serves it as video/mp4 with range requests
+video_meta = "video/JANA.json"      # duration shown next to the player
+case_shot = "img/case-{n}.png"      # screenshot of the hero case page, under the hero
+shot_width = 1280                   # aspect of the case-page screenshot (content column, device scale 1.5)
+shot_height = 900

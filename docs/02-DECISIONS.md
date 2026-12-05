@@ -121,3 +121,15 @@ film replays them sped up, each line keeping its real elapsed time. Captures are
 "What SIE extracted" is dropped: the #71567 record in run 5 is regex-sourced. The duplicate scene pairs the SIE candidate list on
 the case page with the pandas maintainer's own "Duplicate of #63879" comment (public issue page, captured as is).
 Rollback: `git revert` the PJ5 commits; v1 stays in the history and in release `demo-20261201` until replaced.
+
+## D23 — The report site is hosted as committed, video served from the site itself (5 Dec 2026)
+GitHub Pages publishes `site/` exactly as it is in git (`.github/workflows/pages.yml`, `upload-pages-artifact` + `deploy-pages`;
+nothing is built on Actions), so the pages a reviewer reads in the repo are the pages served. Images the site needs come from its
+own rendered pages (`python3 -m brokensince.siteshots`: case screenshot, `og.png`, `favicon.ico`, video poster) and the same run
+checks horizontal overflow (Chromium 1440 and 320 px, WebKit iPhone 13). The demo video is copied to `site/media/demo.mp4` rather
+than linked to the release asset: release downloads are served as `application/octet-stream` attachments, which Safari will not
+play inline; Pages serves `video/mp4` with range requests, and git stores the identical bytes as one blob. The hero numbers and the
+hero case are computed from the result files and the PRD §10 rule (`demo_cases`), never typed; tests compare them.
+Absolute URLs (`[site] base_url`) appear only in `og:url` / `og:image`; every link inside the site is relative and a test resolves
+each one inside `site/` (it caught the English case pages' language link escaping to `../../ms/`).
+Rollback: `gh api -X DELETE repos/aimanmalib/brokensince/pages`; `git revert` the PJ6 commit restores the previous index.

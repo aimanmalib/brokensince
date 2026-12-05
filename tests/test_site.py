@@ -1,0 +1,105 @@
+"""PJ6: the committed site/ is self-contained and ready to host (Pages publishes site/ as it is in git)."""
+import hashlib
+import json
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from brokensince import config, metrics, report
+
+SITE = config.ROOT / "site"
+PAGES = sorted(SITE.rglob("*.html"))
+
+
+class Refs(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.refs, self.meta = [], {}
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        for k in ("href", "src", "poster"):
+            if a.get(k):
+                self.refs.append(a[k])
+        if tag == "meta" and (a.get("property") or a.get("name")):
+            self.meta[a.get("property") or a.get("name")] = a.get("content")
+
+
+def parse(page: Path) -> Refs:
+    r = Refs()
+    r.feed(page.read_text())
+    return r
+
+
+def test_every_relative_link_resolves_inside_site():
+    assert len(PAGES) > 2
+    broken = []
+    for page in PAGES:
+        for ref in parse(page).refs:
+            u = urlsplit(ref)
+            if u.scheme or ref.startswith("#"):
+                continue
+            target = (page.parent / u.path).resolve()
+            if target.is_dir():
+                target = target / "index.html"
+            if not target.is_relative_to(SITE.resolve()) or not target.exists():
+                broken.append(f"{page.relative_to(SITE)} -> {ref}")
+    assert broken == []
+
+
+def test_every_page_has_favicon_and_link_preview_tags():
+    cfg = report.site_cfg()
+    for page in PAGES:
+        r, rel = parse(page), page.relative_to(SITE).as_posix()
+        assert r.meta["og:image"] == cfg["base_url"] + cfg["og_image"], rel
+        assert r.meta["twitter:card"] == "summary_large_image" and r.meta["og:title"], rel
+        assert r.meta["og:url"] == cfg["base_url"] + re.sub(r"(^|/)index\.html$", r"\1", rel), rel
+        assert any(x.endswith("favicon.ico") for x in r.refs) and any(x.endswith("favicon.svg") for x in r.refs), rel
+
+
+def test_preview_image_and_icons_exist_and_fit():
+    cfg = report.site_cfg()
+    og = SITE / cfg["og_image"]
+    assert og.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n" and og.stat().st_size <= cfg["og_image_max_kb"] * 1024
+    assert (SITE / "favicon.ico").stat().st_size > 0
+    assert (SITE / "favicon.svg").read_bytes() == (config.ROOT / cfg["favicon_svg"]).read_bytes()
+
+
+def test_site_video_is_the_committed_video():
+    cfg = report.site_cfg()
+    src = config.ROOT / cfg["video"]
+    if not src.exists():   # a clone without the video: the page must not point at a missing file (link test covers it)
+        return
+    sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()  # noqa: E731
+    assert sha(SITE / "media" / "demo.mp4") == sha(src)
+    assert (SITE / "media" / "poster.jpg").exists()
+
+
+def test_hero_numbers_come_from_the_result_files():
+    """The three hero figures equal the committed summary and duplicate results; both languages show the same numbers."""
+    stamp = report.latest_stamp()
+    m = json.loads((stamp / "summary.json").read_text())
+    dup = json.loads(sorted((config.ROOT / "eval" / "results").glob("duplicates-*/results.json"))[-1].read_text())
+    wide = dup["indexes"]["wide"]["arms"]
+    want = [(m["control-B"]["M4"]["correct"], m["control-A"]["M4"]["correct"]),
+            (wide["sie-score"]["hits@1"], wide["bm25"]["hits@1"]),
+            (m["set-B"]["M1"]["proven"], m["set-A"]["M1"]["proven"])]
+    for page in (SITE / "index.html", SITE / "ms" / "index.html"):
+        figs = re.findall(r'<b class="fig">(\d+) \w+ (\d+)</b>', page.read_text())
+        assert [tuple(map(int, f)) for f in figs] == want, page
+
+
+def test_hero_case_is_the_rule_pick_with_strip_and_screenshot():
+    html = (SITE / "index.html").read_text()
+    n = re.search(r'class="lead-case"><figcaption><a href="case/(\d+)\.html"', html).group(1)
+    hero = html.split('class="lead-case"')[1].split("</section>")[0]
+    assert 'class="strip"' in hero and "fail edge" in hero
+    assert report.site_cfg()["case_shot"].format(n=n) in hero
+
+
+def test_hero_falls_back_to_headline_when_runs_are_incomplete():
+    loc = report.load_locale("en")
+    part = {"control-A": {"ran": 3, "n": 20}, "control-B": {"ran": 3, "n": 20}}
+    assert report.hero_html(part, {}, [], loc) == ""
+    assert metrics.headline(part) is None

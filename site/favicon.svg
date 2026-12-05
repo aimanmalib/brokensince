@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 32" width="120" height="32" role="img" aria-label="BrokenSince">
+  <title>BrokenSince</title>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.4">
+    <rect x="1" y="4" width="24" height="24" rx="5" fill="#e3f3ec" stroke="none"/>
+    <path d="M7 16.5l4 4 8-9" stroke="#17724f"/>
+    <rect x="31" y="4" width="24" height="24" rx="5" fill="#e3f3ec" stroke="none"/>
+    <path d="M37 16.5l4 4 8-9" stroke="#17724f"/>
+    <path d="M60.5 1v30" stroke="#141922" stroke-width="2.6"/>
+    <rect x="66" y="4" width="24" height="24" rx="5" fill="#fbe7ec" stroke="#b3203f" stroke-width="1.6"/>
+    <path d="M72.5 10.5l11 11M83.5 10.5l-11 11" stroke="#b3203f"/>
+    <rect x="96" y="4" width="24" height="24" rx="5" fill="#fbe7ec" stroke="none"/>
+    <path d="M102.5 10.5l11 11M113.5 10.5l-11 11" stroke="#b3203f"/>
+  </g>
+</svg>

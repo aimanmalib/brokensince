@@ -97,5 +97,15 @@
  "dup_arm_sie_encode": "SIE Encode",
  "dup_arm_sie_score": "SIE Encode + SIE Score (what the agent sees)",
  "dup_note": "Each cell: named issue ranked first · in the first three. The wide index is built the same way but is used only for this measurement, so older duplicates count too. Source: {path}.",
- "set_duplicates": "Maintainer-confirmed duplicates"
+ "set_duplicates": "Maintainer-confirmed duplicates",
+ "fig_vs": "{x} vs {y}",
+ "hero_control": "of {n} pandas reports closed without a fix answered correctly, SIE + Claude against Claude alone.",
+ "hero_dups": "of {n} maintainer-confirmed duplicates with the named issue ranked first, SIE Encode + Score against keyword search (BM25).",
+ "hero_bugs": "of {n} real, fixed pandas bugs proven by the harness, SIE + Claude against Claude alone: the test fails on the reported release and passes on the fixing one.",
+ "hero_case": "Picked by rule: #{n}, {title}",
+ "hero_shot_alt": "Screenshot of the case page for pandas issue #{n}: verdict, release strip and the failing test.",
+ "hero_shot_caption": "The full case page for #{n}: the failing test, the reply draft and every action the agent took.",
+ "video_caption": "Demo video, {secs} s, built around a recorded real run on #{n}.",
+ "video_fallback": "This browser cannot play the video here. Download the MP4 ({mb} MB).",
+ "proofs_label": "Measured results"
 }
