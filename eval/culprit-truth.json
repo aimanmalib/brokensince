@@ -1,0 +1,6 @@
+{
+ "64655": {"pr": 62658, "culprit": false, "reason": "the fixing PR links #62658 as the discussion of an example it does not fix, not as the change that broke it"},
+ "66639": {"pr": 58668, "culprit": true, "reason": "the fixing PR says GH-58668 deleted the sep=None branch in _clean_options, so sep=None reached the C parser"},
+ "67375": {"pr": 58250, "culprit": true, "reason": "the fixing PR says the three wrong names in the warning are all from #58250, shipped in 3.0.0"},
+ "71743": {"pr": 61773, "culprit": true, "reason": "the fixing PR says the NaT-zeroing step added in #61773 wrote into the caller's data"}
+}

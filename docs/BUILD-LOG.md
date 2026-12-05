@@ -170,3 +170,15 @@ Measured facts only; each line says how it was measured.
   `release-71567.png` (the release strip) cut from `site/index.html` at 520 px so the cells wrap, `dup-65518.png` = the two committed video captures stacked.
 - `pakej dek` → `docs/deck.pdf` 11 slides; `dek/semak.py`: 27 numbers on slides, 0 missing from the listed sources; the two links
   404 while the repo is private (expected). `tests/test_deck.py` ties slide numbers to the result files and the PDF to `JANA.json`.
+
+## Culprit candidates, J11 — 5 Dec 2026, host (recorded here only: n = 3 < 8)
+- `brokensince culprit` (new, `brokensince/culprit.py`, D26): for each regression in run 5 that was proven and dated to an adjacent
+  release pair, the commits between the two tags (blobless bare clone of pandas under the cache) are ranked against the issue title +
+  the failing test, by BM25 and by SIE Score (Qwen3-Reranker-4B over every candidate, batches of 100). No Claude.
+- 14 proven regressions with an adjacent pair (13 at 2.3.3 → 3.0.0, 3037 commits; #71567 at 3.0.6 → 3.1.0, 2189). A merged fixing PR
+  names an in-range PR in 4; one of these is a "see #62658 for the discussion" link (rejected in `eval/culprit-truth.json`), so ground
+  truth exists for **3**: #66639 → #58668, #67375 → #58250, #71743 → #61773.
+- Rank of the culprit commit (`eval/results/culprit-20261205/summary.md`): BM25 466 / 1141 / 33; SIE Score 18 / 36 / 2, out of 3037.
+  SIE put each culprit in the top 1.2 %, but three cases are too few to claim anything, so per PJ12 nothing goes to the README or site.
+- Cost: 93 SIE Score calls, 0 failed, 8209 credits (≈ $0.08). A first run with a looser rule (any in-range PR named = culprit) counted
+  4 and was overwritten; the verdict file was written after it, from the fixing PRs' text only (noted in `eval/FROZEN.json`).

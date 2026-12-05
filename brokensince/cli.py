@@ -32,6 +32,7 @@ def main(argv: list[str] | None = None) -> int:
     x.add_argument("sets", nargs="+", choices=["dev", "set", "control"])
     dv = sub.add_parser("dup-eval", help="duplicate search alone, no Claude (J3): build | run")
     dv.add_argument("action", choices=["build", "run"])
+    sub.add_parser("culprit", help="rank commits between the dated release pair for each proven regression (J11)")
     sub.add_parser("live", help="demo case 3: open issues from eval/live-candidates.json on the latest release")
     oq = sub.add_parser("open", help="this week's queue: arm B over the newest open bug reports (J7): build | run | summary")
     oq.add_argument("action", choices=["build", "run", "summary"])
@@ -68,6 +69,10 @@ def main(argv: list[str] | None = None) -> int:
         from . import dupeval
         out = dupeval.build() if args.action == "build" else dupeval.run()
         print(json.dumps(out, indent=1) if isinstance(out, dict) else (out / "summary.md").read_text())
+        return 0
+    if args.cmd == "culprit":
+        from . import culprit
+        print((culprit.run() / "summary.md").read_text())
         return 0
     if args.cmd == "calibrate":
         import json

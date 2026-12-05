@@ -26,5 +26,11 @@
   "sha256": "75d58f9b6c7b931144305d8865e08cdad4b86148d4a39c79dddb3fab6c8332c9",
   "n": 20,
   "frozen_at": "2026-12-05 03:26 UTC, before the open-queue run"
+ },
+ "culprit-truth": {
+  "file": "culprit-truth.json",
+  "sha256": "575db42b81ab029f41b73d8bc10fae84cbeb154aad2847509528f73395534ddb",
+  "n": 4,
+  "frozen_at": "2026-12-05 06:11 UTC, verdicts from the fixing PRs' text only; written after a first run of brokensince culprit, which used a looser rule (any in-range PR named counted) and is not kept"
  }
 }

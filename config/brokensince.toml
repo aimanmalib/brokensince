@@ -101,6 +101,19 @@ search_pause_s = 8         # pause after each fresh issue-search month (GitHub s
 bm25_k1 = 1.5
 bm25_b = 0.75
 
+[culprit]
+# J11: rank the commits between the dated release pair against the failing test (brokensince culprit). Ground truth =
+# a merged fixing PR names an earlier PR whose squash commit lies between the two tags. Measurement only.
+min_cases_to_publish = 8     # below this, the result goes to the build log, not the README or site
+truth_file = "culprit-truth.json"   # frozen verdicts on named PRs, under eval/
+history_dir = "pandas-history.git"   # blobless bare clone under the cache (commit messages + file paths only)
+query_chars = 2000           # issue title + failing test sent as the query
+doc_body_chars = 400         # commit body characters in each candidate's text
+doc_max_files = 20           # changed file paths in each candidate's text
+score_batch = 100            # candidate commits per SIE Score call
+bm25_k1 = 1.5
+bm25_b = 0.75
+
 [site]
 # Static report site (brokensince report → site/, published by .github/workflows/pages.yml). Absolute URLs are needed only for
 # link previews (og:url, og:image); every link inside the site stays relative.

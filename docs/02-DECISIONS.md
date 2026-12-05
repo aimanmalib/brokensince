@@ -154,3 +154,11 @@ therefore made tall: the flow is drawn vertically, the release strip is captured
 wraps, and the duplicate case stacks the two captures already used in the video. `brokensince/deckshots.py` makes all three; the flow
 text lives in `docs/img/flow.json` and its colours are read from the site's light tokens, so a token or wording change is one rebuild.
 No picture is drawn by hand or generated. Rollback: `git revert` the PJ7 commit; the 8-slide deck returns with its JANA.json.
+
+## D26 — Culprit ranking is measured but not published below 8 cases (5 Dec 2026)
+Ground truth for "which commit broke it" must come from pandas, not from us: a merged PR that fixes the issue names an earlier PR,
+and that PR's squash commit lies between the last good and first broken tags. Naming alone is not enough (a fixing PR may link a
+discussion), so each named PR gets one frozen verdict in `eval/culprit-truth.json` with the reason, read from the fixing PR's own
+sentence, which `results.json` quotes. Run 5 gives 3 such cases, under the threshold of 8 set in config (`[culprit]
+min_cases_to_publish`), so the result stays in the build log and the product claims nothing about culprits. Candidates come from a
+blobless clone (messages and paths, no file contents) to keep disk use small. Rollback: `git revert` the commit; nothing else reads it.

@@ -1,0 +1,370 @@
+{
+ "source_run": "eval-20261205",
+ "sie_mode": "S",
+ "model": "Qwen/Qwen3-Reranker-4B",
+ "regressions": 14,
+ "n_truth": 3,
+ "min_cases_to_publish": 8,
+ "publish": false,
+ "issues": [
+  {
+   "number": 64044,
+   "title": "BUG: pd.to_timedelta unit inconsistently handled",
+   "arm": "B",
+   "last_good": "2.3.3",
+   "first_broken": "3.0.0",
+   "candidates": 3037,
+   "truth": {
+    "status": "none",
+    "pr": null,
+    "named_prs": [],
+    "in_range": [],
+    "evidence": [],
+    "fixing_prs": [
+     64068
+    ],
+    "issue_comment_prs": []
+   }
+  },
+  {
+   "number": 64240,
+   "title": "BUG: Inconsistent handling of offsets in `to_timedelta`",
+   "arm": "A",
+   "last_good": "2.3.3",
+   "first_broken": "3.0.0",
+   "candidates": 3037,
+   "truth": {
+    "status": "none",
+    "pr": null,
+    "named_prs": [],
+    "in_range": [],
+    "evidence": [],
+    "fixing_prs": [
+     64306,
+     66245
+    ],
+    "issue_comment_prs": []
+   }
+  },
+  {
+   "number": 64322,
+   "title": "BUG: Regression with interpolate: \"ValueError: window shape cannot be larger than input array shape\"",
+   "arm": "B",
+   "last_good": "2.3.3",
+   "first_broken": "3.0.0",
+   "candidates": 3037,
+   "truth": {
+    "status": "none",
+    "pr": null,
+    "named_prs": [],
+    "in_range": [],
+    "evidence": [],
+    "fixing_prs": [
+     64332
+    ],
+    "issue_comment_prs": []
+   }
+  },
+  {
+   "number": 64383,
+   "title": "BUG: DataFrame.sort_index does fails with `AssertionError`",
+   "arm": "B",
+   "last_good": "2.3.3",
+   "first_broken": "3.0.0",
+   "candidates": 3037,
+   "truth": {
+    "status": "none",
+    "pr": null,
+    "named_prs": [],
+    "in_range": [],
+    "evidence": [],
+    "fixing_prs": [
+     64386
+    ],
+    "issue_comment_prs": []
+   }
+  },
+  {
+   "number": 64655,
+   "title": "BUG: C engine of `read_csv` converts `1 ,` to an integer",
+   "arm": "B",
+   "last_good": "2.3.3",
+   "first_broken": "3.0.0",
+   "candidates": 3037,
+   "truth": {
+    "status": "rejected",
+    "pr": 62658,
+    "named_prs": [
+     62658
+    ],
+    "in_range": [
+     62658
+    ],
+    "evidence": [
+     "This PR makes C engine to treat \"1 ,\" as a string. The \"1,,0\" example is not fixed, see #62658 for the discussion about it."
+    ],
+    "reason": "the fixing PR links #62658 as the discussion of an example it does not fix, not as the change that broke it",
+    "fixing_prs": [
+     64631
+    ],
+    "issue_comment_prs": []
+   }
+  },
+  {
+   "number": 64834,
+   "title": "BUG: bdate_range returns one less days when end and periods are given",
+   "arm": "B",
+   "last_good": "2.3.3",
+   "first_broken": "3.0.0",
+   "candidates": 3037,
+   "truth": {
+    "status": "none",
+    "pr": null,
+    "named_prs": [
+     35342,
+     44025,
+     64648,
+     64790,
+     65356
+    ],
+    "in_range": [],
+    "evidence": [],
+    "fixing_prs": [
+     64880,
+     66246,
+     66254
+    ],
+    "issue_comment_prs": []
+   }
+  },
+  {
+   "number": 65112,
+   "title": "BUG: Regression when using `.str[...]` accessor on `ArrowExtensionArray`",
+   "arm": "B",
+   "last_good": "2.3.3",
+   "first_broken": "3.0.0",
+   "candidates": 3037,
+   "truth": {
+    "status": "none",
+    "pr": null,
+    "named_prs": [],
+    "in_range": [],
+    "evidence": [],
+    "fixing_prs": [
+     65113
+    ],
+    "issue_comment_prs": []
+   }
+  },
+  {
+   "number": 65150,
+   "title": "BUG: pd.to_timedelta ignores unit value for certain float values",
+   "arm": "B",
+   "last_good": "2.3.3",
+   "first_broken": "3.0.0",
+   "candidates": 3037,
+   "truth": {
+    "status": "none",
+    "pr": null,
+    "named_prs": [],
+    "in_range": [],
+    "evidence": [],
+    "fixing_prs": [
+     65170
+    ],
+    "issue_comment_prs": []
+   }
+  },
+  {
+   "number": 65837,
+   "title": "PERF: Big slowdown of searchsorted on pd.Series",
+   "arm": "A",
+   "last_good": "2.3.3",
+   "first_broken": "3.0.0",
+   "candidates": 3037,
+   "truth": {
+    "status": "none",
+    "pr": null,
+    "named_prs": [],
+    "in_range": [],
+    "evidence": [],
+    "fixing_prs": [
+     65840
+    ],
+    "issue_comment_prs": []
+   }
+  },
+  {
+   "number": 66639,
+   "title": "BUG: read_csv(sep=None) raises TypeError instead of falling back to the python engine",
+   "arm": "B",
+   "last_good": "2.3.3",
+   "first_broken": "3.0.0",
+   "candidates": 3037,
+   "truth": {
+    "status": "named",
+    "pr": 58668,
+    "named_prs": [
+     10693,
+     17027,
+     17972,
+     21766,
+     24728,
+     27637,
+     32072,
+     34188,
+     34836,
+     38863,
+     39630,
+     39683,
+     42943,
+     50893,
+     55542,
+     58538,
+     58553,
+     58668,
+     58857,
+     59026,
+     60671,
+     61386,
+     61667,
+     62802,
+     66349,
+     66371,
+     66634,
+     66641,
+     66644,
+     66723
+    ],
+    "in_range": [
+     58668
+    ],
+    "evidence": [
+     "`sep=None` asks pandas to sniff the separator with `csv.Sniffer`, which only the python engine implements. GH-58668 (`CLN: Remove deprecated read_csv(delim_whitespace=)`) deleted the whole"
+    ],
+    "reason": "the fixing PR says GH-58668 deleted the sep=None branch in _clean_options, so sep=None reached the C parser",
+    "fixing_prs": [
+     66655,
+     66790
+    ],
+    "issue_comment_prs": []
+   },
+   "culprit_sha": "0fc033618c7fc6c10594e95e8f2de6be82d04159",
+   "rank": {
+    "bm25": 466,
+    "sie-score": 18
+   }
+  },
+  {
+   "number": 66893,
+   "title": "BUG: `groupby(...).indices` / `get_group()` return the wrong group with `sort=False` + Categorical key + multiple keys",
+   "arm": "B",
+   "last_good": "2.3.3",
+   "first_broken": "3.0.0",
+   "candidates": 3037,
+   "truth": {
+    "status": "none",
+    "pr": null,
+    "named_prs": [],
+    "in_range": [],
+    "evidence": [],
+    "fixing_prs": [
+     68090
+    ],
+    "issue_comment_prs": []
+   }
+  },
+  {
+   "number": 67375,
+   "title": "BUG: read_csv with usecols raises IndexError in low-memory mixed-dtype warning path",
+   "arm": "B",
+   "last_good": "2.3.3",
+   "first_broken": "3.0.0",
+   "candidates": 3037,
+   "truth": {
+    "status": "named",
+    "pr": 58250,
+    "named_prs": [
+     58174,
+     58250
+    ],
+    "in_range": [
+     58250
+    ],
+    "evidence": [
+     "ways \u2014 all from #58250, all shipped in 3.0.0, none present in 2.x:",
+     "existing `Columns (15,19)` positions and annotate them with names; #58250 numbered them"
+    ],
+    "reason": "the fixing PR says the three wrong names in the warning are all from #58250, shipped in 3.0.0",
+    "fixing_prs": [
+     67725
+    ],
+    "issue_comment_prs": [
+     58250
+    ]
+   },
+   "culprit_sha": "e13d8080d39096f354916fd7ad58b887a2ab2519",
+   "rank": {
+    "bm25": 1141,
+    "sie-score": 36
+   }
+  },
+  {
+   "number": 71567,
+   "title": "BUG: pd.Series.map on dtype: datetime64[us] makes underlying data values array read-only - .transform does not",
+   "arm": "B",
+   "last_good": "3.0.6",
+   "first_broken": "3.1.0",
+   "candidates": 2189,
+   "truth": {
+    "status": "none",
+    "pr": null,
+    "named_prs": [],
+    "in_range": [],
+    "evidence": [],
+    "fixing_prs": [],
+    "issue_comment_prs": []
+   }
+  },
+  {
+   "number": 71743,
+   "title": "BUG: astype to a pyarrow timestamp type overwrites NaT in the original data",
+   "arm": "B",
+   "last_good": "2.3.3",
+   "first_broken": "3.0.0",
+   "candidates": 3037,
+   "truth": {
+    "status": "named",
+    "pr": 61773,
+    "named_prs": [
+     61773
+    ],
+    "in_range": [
+     61773
+    ],
+    "evidence": [
+     "> `_box_pa_array` set the NaT positions to 0 in an int64 view of the input before calling `pa.array` (#61773). Because `astype` to a pyarrow timestamp type is zero-copy, this wrote into the caller's data. The fix copies the values only when there are NaT, so the conversion stays zero-copy otherwise and `test_astype_arrow_timestamp` still passes. The new `test_astype_arrow_timestamp_with_nat` check"
+    ],
+    "reason": "the fixing PR says the NaT-zeroing step added in #61773 wrote into the caller's data",
+    "fixing_prs": [
+     71744
+    ],
+    "issue_comment_prs": []
+   },
+   "culprit_sha": "b5e441eb728d46d040cc268e083b79098c20c25f",
+   "rank": {
+    "bm25": 33,
+    "sie-score": 2
+   }
+  }
+ ],
+ "sie_calls": {
+  "count": 93,
+  "failed": 0,
+  "usage": {
+   "input_tokens": 2576895,
+   "credits_charged": 8209
+  }
+ },
+ "config_sha256": "0cc6abc151a22c5a"
+}
