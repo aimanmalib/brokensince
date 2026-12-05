@@ -45,6 +45,23 @@ calibrated on a separate set of 73 issues (60 fixed bugs, 13 closed without a fi
 model changed; it was never tuned on the evaluation set. Every earlier run, including run 4 (27/40, 14/20, before SIE Extract was
 fixed), the one before calibration (24/40, 14/20) and invalid ones, is kept in `eval/results/_superseded/` with the reason.
 
+### Duplicate search on its own (no Claude call)
+
+On 66 pandas reports that a maintainer closed with "Duplicate of #N", SIE Encode + SIE Score ranks the issue the maintainer
+named first in 28 (keyword search BM25: 12) and in the top three in 37 (BM25: 23)
+([`summary.md`](eval/results/duplicates-20261205/summary.md), set frozen first in `eval/duplicates.json`).
+
+| Search over 6,961 pandas issues since 2022 (n = 66) | Named issue first | In the top three |
+|---|---|---|
+| BM25 keyword search (no SIE) | 12 | 23 |
+| SIE Encode | 20 | 28 |
+| SIE Encode + SIE Score (what the agent sees) | **28** | **37** |
+
+Only issues opened before the report are candidates. The product's own index starts in July 2025, so only 11 of the 89
+confirmed duplicates name an issue inside it; there SIE Encode + Score ranks it first in 5 of 11 (BM25: 3). The wider index is
+built the same way and is used only for this measurement (D21). SIE cost of the run: 263 calls, $3.23 (322,673 credits), most of
+it encoding the wider index once.
+
 <img src="docs/img/site-index.png" alt="Report site index: what BrokenSince is, how a result counts, and the measured table" width="720">
 
 <img src="docs/img/site-case-iphone.png" alt="Demo case 1, #71567 on an iPhone: proven on the reported and fixing releases, release strip with the broken-since edge" width="300">
@@ -109,9 +126,11 @@ Frozen before any evaluation run (`eval/FROZEN.json`; `brokensince eval` refuses
 | `eval/set.json` | 40 | `2c7208f9b2c9d0ea57c5a07f3834fc6b6f3e4cb4bd7d6113de500c1507ab40d2` |
 | `eval/control.json` | 20 | `e16e07ca6d5e041445ee9e7ee374cbae6bd63231b40a311c1e690cee2305f0c9` |
 | `eval/dev.json` | 15 | `ce588cb0cb3b087d6ece2f57d951650dc240a3c8023248a69b071afc44652e73` |
+| `eval/duplicates.json` | 89 | `a1bed60a52a95c13a63728f07338cfb47849533c3aa3723f2cc25fa8b659f4f1` |
 
 `set` = real pandas bugs fixed in 3.0.1 and later (16 from "Fixed regressions"); `control` = issues closed without a fix
-(duplicate, usage question, closing candidate); `dev` = the only set prompts and thresholds were tuned on.
+(duplicate, usage question, closing candidate); `dev` = the only set prompts and thresholds were tuned on; `duplicates` = closed pandas reports a maintainer
+marked "Duplicate of #N" (since 2024), frozen before the duplicate-search run.
 
 ## Limitations
 

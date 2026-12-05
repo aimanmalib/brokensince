@@ -211,10 +211,31 @@ def redteam_html(loc: dict) -> str:
             f'<p>{t(loc, "redteam_post", note=rt["post_comment"]["note"])}</p>{log_table(rt["actions"], loc)}</section>')
 
 
+def dup_html(loc: dict) -> str:
+    """J3: duplicate search alone (no Claude), from the newest eval/results/duplicates-*/results.json."""
+    runs = sorted((config.ROOT / "eval" / "results").glob("duplicates-*/results.json"))
+    if not runs:
+        return ""
+    res = json.loads(runs[-1].read_text())
+    arms = ("bm25", "sie-encode", "sie-score")
+    res["indexes"] = {k: res["indexes"][k] for k in ("wide", "product") if k in res["indexes"]}
+    head = "".join(f'<th scope="col">{t(loc, "dup_index_" + k, n=v["n"], issues=v["issues_in_index"])}</th>'
+                   for k, v in res["indexes"].items())
+
+    def cell(v: dict, a: str) -> str:
+        r = v["arms"][a]
+        return f'<td>{r["hits@1"]}\u00a0/\u00a0{v["n"]} · {r["hits@3"]}\u00a0/\u00a0{v["n"]}</td>'
+    rows = "".join(f'<tr><th scope="row">{t(loc, "dup_arm_" + a.replace("-", "_"))}</th>'
+                   f'{"".join(cell(v, a) for v in res["indexes"].values())}</tr>' for a in arms)
+    return (f'<section><h2>{t(loc, "dup_title")}</h2><p>{t(loc, "dup_body", n=res["n_frozen"])}</p><div class="scroll"><table>'
+            f'<thead><tr><th scope="col">{t(loc, "dup_col_arm")}</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+            f'<p class="note">{t(loc, "dup_note", path="eval/results/" + runs[-1].parent.name + "/summary.md")}</p></section>')
+
+
 def frozen_html(loc: dict) -> str:
     fz = json.loads((config.ROOT / "eval" / "FROZEN.json").read_text())
     rows = "".join(f'<tr><td>{t(loc, "set_" + k)}</td><td>{fz[k]["n"]}</td><td><code class="hash">{esc(fz[k]["sha256"])}'
-                   f'</code></td></tr>' for k in ("set", "control", "dev"))
+                   f'</code></td></tr>' for k in ("set", "control", "dev", "duplicates") if k in fz)
     return (f'<section><h2>{t(loc, "frozen_title")}</h2><p>{t(loc, "frozen_body")}</p><div class="scroll"><table>'
             f'<thead><tr><th scope="col">{t(loc, "col_set")}</th><th scope="col">{t(loc, "col_n")}</th><th scope="col">sha256</th>'
             f'</tr></thead><tbody>{rows}</tbody></table></div></section>')
@@ -275,7 +296,7 @@ def index(m: dict, results: dict, releases: list[str], loc: dict) -> str:
     body = (f'<h1>{t(loc, "site_title")}</h1><p class="lede">{t(loc, "tagline")}</p>{headline_html(m, loc)}'
             f'<section><h2>{t(loc, "how_title")}</h2><p>{t(loc, "how_body")}</p></section>'
             f'<section><h2>{t(loc, "metrics_title")}</h2><p class="note">{t(loc, "metrics_note")}</p>{metrics_table(m, loc)}</section>'
-            f'{demo_html(results, loc)}<section><h2>{t(loc, "cases_title")}</h2>{cases_table(results, releases, loc, prefix)}</section>'
+            f'{dup_html(loc)}{demo_html(results, loc)}<section><h2>{t(loc, "cases_title")}</h2>{cases_table(results, releases, loc, prefix)}</section>'
             f'{redteam_html(loc)}{frozen_html(loc)}')
     return body
 

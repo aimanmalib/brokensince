@@ -87,5 +87,15 @@
  "demo_messy": "Messiest report",
  "demo_live": "Open issue, this week",
  "arm_live": "SIE + Claude, open issue on the latest release",
- "test_title_draft": "Test the agent drafted (not run as proof)"
+ "test_title_draft": "Test the agent drafted (not run as proof)",
+ "dup_title": "Duplicate search on its own",
+ "dup_body": "{n} pandas reports that a maintainer closed with “Duplicate of #N”. For each one we ask: is the issue the maintainer named the first result (or in the first three)? Only issues opened before the report can be found. No Claude call.",
+ "dup_col_arm": "Search",
+ "dup_index_product": "Product index ({issues} issues since July 2025), n = {n}",
+ "dup_index_wide": "Wide index ({issues} issues since 2022), n = {n}",
+ "dup_arm_bm25": "Keyword search (BM25, no SIE)",
+ "dup_arm_sie_encode": "SIE Encode",
+ "dup_arm_sie_score": "SIE Encode + SIE Score (what the agent sees)",
+ "dup_note": "Each cell: named issue ranked first · in the first three. The wide index is built the same way but is used only for this measurement, so older duplicates count too. Source: {path}.",
+ "set_duplicates": "Maintainer-confirmed duplicates"
 }

@@ -38,3 +38,20 @@ def test_demo_cases_are_distinct():
     items = {1: {"section": "Fixed regressions", "fixed_in": "3.1.0", "body_chars": 900},
              2: {"section": "Bug fixes", "fixed_in": "3.1.0", "body_chars": 100}}
     assert report.demo_cases({n: {"set-B": ok} for n in items}, items) == {"regression": 1, "messy": 2}
+
+
+def test_dup_section_reads_the_newest_results_file(tmp_path, monkeypatch):
+    import json
+    res = tmp_path / "eval" / "results" / "duplicates-20990101"
+    res.mkdir(parents=True)
+    arm = {"hits@1": 4, "hits@3": 7, "recall@1": 0.4, "recall@3": 0.7}
+    idx = {"n": 10, "issues_in_index": 50, "arms": {"bm25": arm, "sie-encode": arm, "sie-score": {**arm, "hits@1": 9}}}
+    (res / "results.json").write_text(json.dumps({"n_frozen": 12, "indexes": {"product": idx, "wide": idx}}))
+    loc = report.load_locale("en")
+    monkeypatch.setattr(report.config, "ROOT", tmp_path)
+    html = report.dup_html(loc)
+    assert "9 / 10" in html and "duplicates-20990101/summary.md" in html
+    assert html.index("Wide index") < html.index("Product index")
+    (res / "results.json").unlink()
+    res.rmdir()
+    assert report.dup_html(loc) == ""

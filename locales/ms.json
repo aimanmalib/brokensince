@@ -87,5 +87,15 @@
  "demo_messy": "Laporan paling bersepah",
  "demo_live": "Isu terbuka, minggu ini",
  "arm_live": "SIE + Claude, isu terbuka pada keluaran terkini",
- "test_title_draft": "Ujian yang ejen draf (tidak dijalankan sebagai bukti)"
+ "test_title_draft": "Ujian yang ejen draf (tidak dijalankan sebagai bukti)",
+ "dup_title": "Carian pendua sahaja",
+ "dup_body": "{n} laporan pandas yang ditutup penyelenggara dengan «Duplicate of #N». Bagi setiap satu: adakah isu yang dinamakan penyelenggara keluar pertama (atau dalam tiga teratas)? Hanya isu yang dibuka sebelum laporan itu boleh ditemui. Tiada panggilan Claude.",
+ "dup_col_arm": "Carian",
+ "dup_index_product": "Indeks produk ({issues} isu sejak Julai 2025), n = {n}",
+ "dup_index_wide": "Indeks luas ({issues} isu sejak 2022), n = {n}",
+ "dup_arm_bm25": "Carian kata kunci (BM25, tanpa SIE)",
+ "dup_arm_sie_encode": "SIE Encode",
+ "dup_arm_sie_score": "SIE Encode + SIE Score (yang ejen lihat)",
+ "dup_note": "Setiap sel: isu yang dinamakan berada di tempat pertama · dalam tiga teratas. Indeks luas dibina dengan cara sama tetapi hanya untuk ukuran ini, supaya pendua isu lama turut dikira. Sumber: {path}.",
+ "set_duplicates": "Pendua disahkan penyelenggara"
 }

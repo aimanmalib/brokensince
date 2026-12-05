@@ -6,6 +6,7 @@
   "README.md",
   "eval/pandas-bugs-2026.json",
   "eval/results/eval-20261205/summary.md",
+  "eval/results/duplicates-20261205/summary.md",
   "eval/FROZEN.json"
  ],
  "tema": [
@@ -67,12 +68,12 @@
      "label": "fixed bugs proven with SIE (28/40 without)"
     },
     {
-     "nilai": "3",
-     "label": "earlier duplicates named by issue number"
+     "nilai": "28/66",
+     "label": "maintainer-named duplicates ranked first by SIE Encode + Score (keyword search: 12/66)"
     }
    ],
    "kaki": [
-    "SIE gate calibrated on 73 separate issues, never on the evaluation set. Source: eval/results/eval-20261205/summary.md"
+    "SIE gate calibrated on 73 separate issues, never on the evaluation set. Sources: eval/results/eval-20261205/summary.md, eval/results/duplicates-20261205/summary.md"
    ]
   },
   {

@@ -104,3 +104,14 @@ Measured facts only; each line says how it was measured.
 - Tests: no SIE answer → committed copy byte-identical + the line printed; fake SIE answer → file written. Sabotage: condition
   replaced by `if False:` → `test_no_sie_answer_leaves_committed_evidence_unchanged` red.
 - Checked: `BROKENSINCE_SIE_MODE=L uv run brokensince redteam` (no local SIE) → line printed, `git status` shows no change to the file.
+
+## Duplicate search alone, J3 (D21) — 5 Dec 2026, host
+- Set: 195 candidates (label "Duplicate Report" + issue search "duplicate of", since 2024-01-01) → 89 kept: 83 had no
+  maintainer "Duplicate of #N" comment, 9 still open, 2 named a newer issue, 12 already in a frozen set. Frozen in commit
+  `066a998` before the run.
+- Wide index: issue search one month per query (the list endpoint stops at 10,000 items, mostly PRs), 6,961 issues
+  2022-01-01 to 2026-11-30; the product index (1,195 issues) is a subset.
+- Run `eval/results/duplicates-20261205/`: wide n = 66 — first: BM25 12, SIE Encode 20, SIE Encode + Score 28; top three: 23,
+  28, 37. Product n = 11 — first: 3, 5, 5; top three: 7, 9, 8. 263 SIE calls, 0 failed, 322,673 credits ($3.23), most of it
+  encoding the wide index once. No Claude call. GitHub REST quota used ~1,300 of 5,000; every response cached.
+- Site: section "Duplicate search on its own" (EN + MS), WebKit iPhone 13 and 320 px: scrollWidth = clientWidth on both pages.

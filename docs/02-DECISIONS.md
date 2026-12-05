@@ -102,3 +102,12 @@
 The committed `eval/results/redteam.json` is the proof that SIE Decide flags the rmtree fixture. A run without SIE proves only the
 static rules, so it must not overwrite that proof: such runs keep their result in the cache run folder and say so in one line.
 Rollback: revert the `sie_answered` check in `brokensince/redteam.py`.
+
+## D21 — Duplicate search measured alone, on a second wider index (5 Dec 2026)
+J3 asks whether SIE finds duplicates better than keyword search, without Claude. Ground truth is the maintainers' own
+words: a closed pandas issue counts when a MEMBER/COLLABORATOR/OWNER comment says "Duplicate of #N" and #N is older
+(`eval/duplicates.json`, 89 issues since 2024, frozen with a new `FROZEN.json` entry before scoring). Only 11 of the 89 name
+an issue inside the product index (since July 2025), too few to say anything. So `brokensince dup-eval run` also scores a
+wider index (6,961 issues since 2022) built with the same text and the same SIE Encode model; it is a measurement index only,
+the product keeps its own. Both results are published. BM25 is implemented in `dupeval.py` (no new dependency).
+Rollback: revert the J3 commits; `FROZEN.json` loses only the `duplicates` entry.
