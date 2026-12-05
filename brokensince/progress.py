@@ -70,7 +70,7 @@ class Progress:
             self.say("post", f"not posted ({reason})")
 
     def check(self, label: str, version: str, status: str, exc: str | None) -> None:
-        self.say(f"harness {label}", f"pandas {version}: {STATUS.get(status, status)}" + (f" {exc}" if exc else ""))
+        self.say("harness", f"{label} pandas {version}: {STATUS.get(status, status)}" + (f" {exc}" if exc else ""))
 
     def bisect(self, out: dict) -> None:
         if out.get("blocked"):

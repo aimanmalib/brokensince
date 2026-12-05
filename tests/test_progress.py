@@ -39,7 +39,7 @@ def test_checks_and_bisect_strip_sorted_by_release():
            "runs": {"3.1.0": "gagal", "2.2.3": "lulus", "3.0.10": "lulus", "3.0.6": "lulus"}}
     lines = _lines(lambda p: (p.check("reported", "3.1.0", "gagal", "ValueError"), p.check("fixed", "3.1.1", "lulus", None),
                               p.bisect(out)))
-    assert lines[0].endswith("pandas 3.1.0: FAIL ValueError") and lines[1].endswith("pandas 3.1.1: PASS")
+    assert lines[0].endswith("harness        reported pandas 3.1.0: FAIL ValueError") and lines[1].endswith("fixed pandas 3.1.1: PASS")
     assert "2.2.3 PASS · 3.0.6 PASS · 3.0.10 PASS · 3.1.0 FAIL → broken since 3.1.0 (last good 3.0.6)" in lines[2]
 
 
