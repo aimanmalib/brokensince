@@ -1,0 +1,257 @@
+{
+ "cmd": "brokensince triage 71567 --fixed-in 3.1.1",
+ "commit": "6853dd5",
+ "rc": 0,
+ "seconds": 92.9,
+ "recorded_utc": "2026-12-05T01:13:06Z",
+ "lines": [
+  {
+   "t": 3.86,
+   "text": "[   0.0s] issue          #71567 BUG: pd.Series.map on dtype: datetime64[us] makes underlying da… (8,425 chars)"
+  },
+  {
+   "t": 8.86,
+   "text": "[   5.0s] SIE Extract    3.1.0 (regex) · ValueError (regex) · Series, date_range, map"
+  },
+  {
+   "t": 8.86,
+   "text": "[   5.0s] SIE Decide     bug 0.87 · self_contained 0.42 → go"
+  },
+  {
+   "t": 9.81,
+   "text": "[   5.9s] SIE dups       4 earlier report(s) ≥ 0.50; closest #62307 (0.75), handed to Claude to judge"
+  },
+  {
+   "t": 11.11,
+   "text": "[   7.2s] SIE tests      closest pandas test test_map_box_timestamps (0.99)"
+  },
+  {
+   "t": 22.09,
+   "text": "[  18.2s] Claude test    pandas 3.1.0: FAIL, the error the report shows"
+  },
+  {
+   "t": 26.01,
+   "text": "[  22.1s] Claude         verdict reproduced"
+  },
+  {
+   "t": 36.07,
+   "text": "[  32.2s] harness        reported pandas 3.1.0: FAIL ValueError"
+  },
+  {
+   "t": 40.62,
+   "text": "[  36.7s] harness        fixed pandas 3.1.1: PASS"
+  },
+  {
+   "t": 91.58,
+   "text": "[  87.7s] bisect         2.2.3 PASS · 3.0.0 PASS · 3.0.3 PASS · 3.0.5 PASS · 3.0.6 PASS · 3.1.0 FAIL → broken since 3.1.0 (last good 3.0.6)"
+  },
+  {
+   "t": 91.58,
+   "text": "[  87.7s] done           reproduced, proof True"
+  },
+  {
+   "t": 91.58,
+   "text": "{"
+  },
+  {
+   "t": 91.58,
+   "text": " \"issue\": 71567,"
+  },
+  {
+   "t": 91.58,
+   "text": " \"arm\": \"B\","
+  },
+  {
+   "t": 91.58,
+   "text": " \"verdict\": \"reproduced\","
+  },
+  {
+   "t": 91.58,
+   "text": " \"reported_version\": \"3.1.0\","
+  },
+  {
+   "t": 91.58,
+   "text": " \"fixed_in\": \"3.1.1\","
+  },
+  {
+   "t": 91.58,
+   "text": " \"checks\": {"
+  },
+  {
+   "t": 91.58,
+   "text": "  \"reported\": {"
+  },
+  {
+   "t": 91.58,
+   "text": "   \"version\": \"3.1.0\","
+  },
+  {
+   "t": 91.58,
+   "text": "   \"status\": \"gagal\","
+  },
+  {
+   "t": 91.58,
+   "text": "   \"symptom\": \"gagal_sepadan\","
+  },
+  {
+   "t": 91.58,
+   "text": "   \"exc_type\": \"ValueError\""
+  },
+  {
+   "t": 91.58,
+   "text": "  },"
+  },
+  {
+   "t": 91.58,
+   "text": "  \"fixed\": {"
+  },
+  {
+   "t": 91.58,
+   "text": "   \"version\": \"3.1.1\","
+  },
+  {
+   "t": 91.58,
+   "text": "   \"status\": \"lulus\","
+  },
+  {
+   "t": 91.58,
+   "text": "   \"exc_type\": null"
+  },
+  {
+   "t": 91.58,
+   "text": "  },"
+  },
+  {
+   "t": 91.58,
+   "text": "  \"proof\": true,"
+  },
+  {
+   "t": 91.58,
+   "text": "  \"bisect\": {"
+  },
+  {
+   "t": 91.58,
+   "text": "   \"verdict\": \"broken_since\","
+  },
+  {
+   "t": 91.58,
+   "text": "   \"first_broken\": \"3.1.0\","
+  },
+  {
+   "t": 91.58,
+   "text": "   \"last_good\": \"3.0.6\","
+  },
+  {
+   "t": 91.58,
+   "text": "   \"confirm\": ["
+  },
+  {
+   "t": 91.58,
+   "text": "    ["
+  },
+  {
+   "t": 91.58,
+   "text": "     \"lulus\","
+  },
+  {
+   "t": 91.58,
+   "text": "     \"gagal\""
+  },
+  {
+   "t": 91.58,
+   "text": "    ],"
+  },
+  {
+   "t": 91.58,
+   "text": "    ["
+  },
+  {
+   "t": 91.58,
+   "text": "     \"lulus\","
+  },
+  {
+   "t": 91.58,
+   "text": "     \"gagal\""
+  },
+  {
+   "t": 91.58,
+   "text": "    ]"
+  },
+  {
+   "t": 91.58,
+   "text": "   ],"
+  },
+  {
+   "t": 91.58,
+   "text": "   \"runs\": {"
+  },
+  {
+   "t": 91.58,
+   "text": "    \"3.1.0\": \"gagal\","
+  },
+  {
+   "t": 91.58,
+   "text": "    \"2.2.3\": \"lulus\","
+  },
+  {
+   "t": 91.58,
+   "text": "    \"3.0.0\": \"lulus\","
+  },
+  {
+   "t": 91.58,
+   "text": "    \"3.0.3\": \"lulus\","
+  },
+  {
+   "t": 91.58,
+   "text": "    \"3.0.5\": \"lulus\","
+  },
+  {
+   "t": 91.58,
+   "text": "    \"3.0.6\": \"lulus\""
+  },
+  {
+   "t": 91.58,
+   "text": "   }"
+  },
+  {
+   "t": 91.58,
+   "text": "  }"
+  },
+  {
+   "t": 91.58,
+   "text": " },"
+  },
+  {
+   "t": 91.58,
+   "text": " \"seconds\": 87.7,"
+  },
+  {
+   "t": 91.58,
+   "text": " \"tokens\": {"
+  },
+  {
+   "t": 91.58,
+   "text": "  \"tokens_in\": 13841,"
+  },
+  {
+   "t": 91.58,
+   "text": "  \"tokens_out\": 1015,"
+  },
+  {
+   "t": 91.58,
+   "text": "  \"turns\": 3"
+  },
+  {
+   "t": 91.58,
+   "text": " }"
+  },
+  {
+   "t": 91.58,
+   "text": "}"
+  },
+  {
+   "t": 91.58,
+   "text": "run dir: ~/.cache/brokensince/runs/71567-B-d247d0"
+  }
+ ]
+}

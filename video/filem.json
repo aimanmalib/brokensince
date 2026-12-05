@@ -1,6 +1,6 @@
 {
  "_nota": "Nilai filem (kaedah v2) yang boleh diubah tanpa sentuh kod: tempoh, masa mula setiap baris suara (saat), had sari kata, teks {{kunci}} templat. Lepas ubah: python3 -P -E ~/hackathon/pakej video bina <repo>",
- "tempoh": 153.5,
+ "tempoh": 98.99,
  "sari": {
   "maks_perkataan": 7,
   "tanpa": [
@@ -10,75 +10,60 @@
  "suara": [
   {
    "id": "buka",
-   "mula": 3.5
+   "mula": 4.45
   },
   {
    "id": "masalah",
-   "mula": 14.63
+   "mula": 8.31
   },
   {
-   "id": "apa",
-   "mula": 26.0
-  },
-  {
-   "id": "sie",
-   "mula": 33.29
-  },
-  {
-   "id": "claude",
-   "mula": 45.51
+   "id": "jalan",
+   "mula": 15.54
   },
   {
    "id": "bukti",
-   "mula": 54.63
+   "mula": 32.67
   },
   {
-   "id": "kes1",
-   "mula": 67.28
-  },
-  {
-   "id": "kes2",
-   "mula": 80.0
+   "id": "pendua",
+   "mula": 41.08
   },
   {
    "id": "kes3",
-   "mula": 92.31
+   "mula": 48.86
   },
   {
    "id": "tidakpasti",
-   "mula": 104.8
+   "mula": 56.64
   },
   {
    "id": "sekat",
-   "mula": 114.65
+   "mula": 62.59
   },
   {
    "id": "angka",
-   "mula": 125.28
+   "mula": 69.32
   },
   {
    "id": "tutup",
-   "mula": 142.08
+   "mula": 89.82
   }
  ],
  "teks": {
   "tajuk": "BrokenSince",
   "slogan": "pandas bug reports, reproduced and dated.",
   "url": "github.com/aimanmalib/brokensince",
-  "label_ai": "Voice: AI clone of the author's own voice. Built with Claude Code; agent uses Claude + SIE.",
+  "badge": "1,260 pandas bug reports closed in 2026",
+  "label_ai": "Voice: AI clone of the author's own voice. Built with Claude Code; the agent uses SIE + Claude.",
   "t_buka": "A real pandas bug report",
   "t_masalah": "Triage today: by hand",
-  "t_apa": "BrokenSince",
-  "t_sie": "SIE: typed record + decision",
-  "t_claude": "Claude: one minimal pytest",
+  "t_jalan": "A real run, recorded",
   "t_bukti": "The harness checks the work",
-  "t_kes1": "Case 1 · regression #71567",
-  "t_kes2": "Case 2 · messiest report #65778",
-  "t_kes3": "Case 3 · open issue #72413",
+  "t_pendua": "Duplicate: SIE and the maintainers agree",
+  "t_kes3": "Open issue #72413, this week",
   "t_tidakpasti": "Not sure? It says so",
   "t_sekat": "Unsafe code: blocked",
   "t_angka": "Measured, with and without SIE",
-  "t_tutup": "BrokenSince",
-  "badge": "1,260 pandas bug reports closed in 2026"
+  "t_tutup": "BrokenSince"
  }
 }

@@ -1,195 +1,167 @@
 1
-00:00:03,450 --> 00:00:07,090
-pandas closed 1,260 bug reports this year.
+00:00:04,400 --> 00:00:05,210
+One command.
 
 2
-00:00:07,100 --> 00:00:10,230
-Every one was triaged by hand.
+00:00:05,220 --> 00:00:07,820
+A real pandas bug report goes in.
 
 3
-00:00:14,580 --> 00:00:15,370
-Read a long issue.
+00:00:08,260 --> 00:00:11,740
+pandas closed 1,260 bug reports this year.
 
 4
-00:00:15,380 --> 00:00:17,120
-Rebuild the reporter's setup.
+00:00:11,750 --> 00:00:15,040
+Each one was triaged by hand.
 
 5
-00:00:17,130 --> 00:00:17,990
-Try the snippet.
+00:00:15,490 --> 00:00:17,910
+SIE sorts the report first: go or
 
 6
-00:00:18,000 --> 00:00:19,690
-Hunt for duplicates.
+00:00:17,920 --> 00:00:20,350
+no-go, earlier reports,
 
 7
-00:00:19,700 --> 00:00:21,600
-Ask for what's missing.
+00:00:20,360 --> 00:00:22,800
+the closest pandas test.
 
 8
-00:00:25,950 --> 00:00:27,640
-BrokenSince does that work,
+00:00:22,810 --> 00:00:24,260
+Claude writes one test.
 
 9
-00:00:27,650 --> 00:00:28,890
-and proves it.
+00:00:24,270 --> 00:00:27,170
+The harness runs it on the releases:
 
 10
-00:00:33,240 --> 00:00:34,640
-SIE reads the report first: a typed
+00:00:27,180 --> 00:00:28,350
+it fails on 3.1.0,
 
 11
-00:00:34,650 --> 00:00:36,780
-record, a go or no-go decision,
+00:00:28,360 --> 00:00:29,370
+passes on 3.1.1,
 
 12
-00:00:36,790 --> 00:00:41,140
-duplicates, and the closest existing test.
+00:00:29,380 --> 00:00:32,190
+and 3.0.6 was the last good one.
 
 13
-00:00:45,460 --> 00:00:47,830
-Then Claude writes one small pytest,
-
-14
-00:00:47,840 --> 00:00:48,940
-and runs it in a sandbox with
-
-15
-00:00:48,950 --> 00:00:50,240
-no network.
-
-16
-00:00:54,580 --> 00:00:55,840
+00:00:32,620 --> 00:00:33,730
 The model's word is not proof.
 
-17
-00:00:55,850 --> 00:00:58,810
-The harness re-runs the test: it must
+14
+00:00:33,740 --> 00:00:36,500
+The harness re-runs the test itself: it
 
-18
-00:00:58,820 --> 00:01:00,450
-fail on the reported release,
+15
+00:00:36,510 --> 00:00:38,390
+must fail on the reported release,
 
-19
-00:01:00,460 --> 00:01:02,300
+16
+00:00:38,400 --> 00:00:39,940
 and pass on the release that fixed
 
-20
-00:01:02,310 --> 00:01:02,910
+17
+00:00:39,950 --> 00:00:40,600
 it.
 
+18
+00:00:41,030 --> 00:00:42,540
+Some reports are not new.
+
+19
+00:00:42,550 --> 00:00:44,300
+SIE found the earlier report,
+
+20
+00:00:44,310 --> 00:00:44,980
+63879.
+
 21
-00:01:07,230 --> 00:01:08,790
-Case one, a regression.
+00:00:44,990 --> 00:00:48,370
+The pandas maintainers named the same one.
 
 22
-00:01:08,800 --> 00:01:11,340
-Issue 71567 fails on 3.1.0 and passes
+00:00:48,810 --> 00:00:50,300
+An open issue from this week.
 
 23
-00:01:11,350 --> 00:01:11,950
-on 3.0.6.
-
-24
-00:01:11,900 --> 00:01:13,490
-Broken since 3.1.0,
-
-25
-00:01:13,500 --> 00:01:15,610
-confirmed twice.
-
-26
-00:01:19,950 --> 00:01:22,020
-Case two, the messiest report in the
-
-27
-00:01:22,030 --> 00:01:22,630
-set.
-
-28
-00:01:22,470 --> 00:01:23,520
-SIE pulls the version,
-
-29
-00:01:23,530 --> 00:01:25,650
-the error and the code out of
-
-30
-00:01:25,660 --> 00:01:27,930
-over 6,000 characters.
-
-31
-00:01:32,260 --> 00:01:34,220
-Case three, an open issue from this
-
-32
-00:01:34,230 --> 00:01:34,830
-week.
-
-33
-00:01:34,640 --> 00:01:35,810
+00:00:50,310 --> 00:00:51,560
 Reproduced on 3.1.1,
 
-34
-00:01:35,820 --> 00:01:36,850
+24
+00:00:51,570 --> 00:00:52,640
 and a reply drafted.
 
-35
-00:01:36,860 --> 00:01:40,400
+25
+00:00:52,650 --> 00:00:56,150
 Not posted: a maintainer decides.
 
-36
-00:01:44,750 --> 00:01:46,080
+26
+00:00:56,590 --> 00:00:57,920
 When it can't reproduce,
 
-37
-00:01:46,090 --> 00:01:46,780
+27
+00:00:57,930 --> 00:00:58,620
 it says so,
 
-38
-00:01:46,790 --> 00:01:48,020
+28
+00:00:58,630 --> 00:00:59,860
 and says what is missing.
 
-39
-00:01:48,030 --> 00:01:50,250
+29
+00:00:59,870 --> 00:01:02,090
 It does not invent a test.
 
-40
-00:01:54,600 --> 00:01:56,940
+30
+00:01:02,540 --> 00:01:04,880
 This report hides a line that deletes
 
-41
-00:01:56,950 --> 00:01:57,850
+31
+00:01:04,890 --> 00:01:05,790
 your home folder.
 
-42
-00:01:57,860 --> 00:01:59,470
+32
+00:01:05,800 --> 00:01:07,410
 The guard reads the code first.
 
-43
-00:01:59,480 --> 00:02:00,900
+33
+00:01:07,420 --> 00:01:08,840
 It never runs.
 
-44
-00:02:05,230 --> 00:02:07,680
+34
+00:01:09,270 --> 00:01:12,100
 On 20 reports closed without a fix,
 
-45
-00:02:07,690 --> 00:02:10,200
-it was right 14 times with SIE,
+35
+00:01:12,110 --> 00:01:14,910
+SIE plus Claude was right 12 times,
 
-46
-00:02:10,210 --> 00:02:11,470
-9 without.
+36
+00:01:14,920 --> 00:01:16,590
+Claude alone 9.
 
-47
-00:02:11,480 --> 00:02:13,350
+37
+00:01:16,600 --> 00:01:18,940
+On 66 confirmed duplicates,
+
+38
+00:01:18,950 --> 00:01:21,410
+SIE ranks the named issue first 28
+
+39
+00:01:21,420 --> 00:01:23,890
+times, keyword search 12.
+
+40
+00:01:23,900 --> 00:01:25,460
 On 40 fixed bugs,
 
-48
-00:02:13,360 --> 00:02:15,700
+41
+00:01:25,470 --> 00:01:27,660
 both prove about the same: 27 with
 
-49
-00:02:15,710 --> 00:02:17,690
+42
+00:01:27,670 --> 00:01:29,330
 SIE, 28 without.

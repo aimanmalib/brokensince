@@ -1,0 +1,59 @@
+{
+ "_nota": "Every narration/caption sentence in video/skrip.json that names SIE, matched to a field of a committed result file (path:dotted.field). 'sama' = the exact value the sentence states. tests/test_video_claims.py enforces both.",
+ "klaim": [
+  {
+   "ayat": "SIE sorts the report first: go or no-go, earlier reports, the closest pandas test.",
+   "bukti": [
+    "eval/results/eval-20261205/set-B/71567.json:sie.gate.go",
+    "eval/results/eval-20261205/set-B/71567.json:sie.duplicates_considered.0.number",
+    "eval/results/eval-20261205/set-B/71567.json:sie.similar_tests.0.name",
+    "eval/results/eval-20261205/set-B/71567.json:sie_calls.by_task.decide"
+   ]
+  },
+  {
+   "ayat": "SIE found the earlier report, 63879.",
+   "bukti": [
+    "eval/results/eval-20261205/control-B/65518.json:sie.duplicates.0.number"
+   ],
+   "sama": {
+    "eval/results/eval-20261205/control-B/65518.json:sie.duplicates.0.number": 63879
+   }
+  },
+  {
+   "ayat": "On 20 reports closed without a fix, SIE plus Claude was right 12 times, Claude alone 9.",
+   "bukti": [
+    "eval/results/eval-20261205/summary.json:control-B.M4.correct",
+    "eval/results/eval-20261205/summary.json:control-A.M4.correct"
+   ],
+   "sama": {
+    "eval/results/eval-20261205/summary.json:control-B.M4.correct": 12,
+    "eval/results/eval-20261205/summary.json:control-A.M4.correct": 9,
+    "eval/results/eval-20261205/summary.json:control-B.n": 20
+   }
+  },
+  {
+   "ayat": "On 66 confirmed duplicates, SIE ranks the named issue first 28 times, keyword search 12.",
+   "bukti": [
+    "eval/results/duplicates-20261205/results.json:indexes.wide.arms.sie-score.hits@1",
+    "eval/results/duplicates-20261205/results.json:indexes.wide.arms.bm25.hits@1"
+   ],
+   "sama": {
+    "eval/results/duplicates-20261205/results.json:indexes.wide.n": 66,
+    "eval/results/duplicates-20261205/results.json:indexes.wide.arms.sie-score.hits@1": 28,
+    "eval/results/duplicates-20261205/results.json:indexes.wide.arms.bm25.hits@1": 12
+   }
+  },
+  {
+   "ayat": "On 40 fixed bugs, both prove about the same: 27 with SIE, 28 without.",
+   "bukti": [
+    "eval/results/eval-20261205/summary.json:set-B.M1.proven",
+    "eval/results/eval-20261205/summary.json:set-A.M1.proven"
+   ],
+   "sama": {
+    "eval/results/eval-20261205/summary.json:set-B.M1.proven": 27,
+    "eval/results/eval-20261205/summary.json:set-A.M1.proven": 28,
+    "eval/results/eval-20261205/summary.json:set-B.n": 40
+   }
+  }
+ ]
+}

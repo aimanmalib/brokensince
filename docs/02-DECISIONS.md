@@ -111,3 +111,13 @@ an issue inside the product index (since July 2025), too few to say anything. So
 wider index (6,961 issues since 2022) built with the same text and the same SIE Encode model; it is a measurement index only,
 the product keeps its own. Both results are published. BM25 is implemented in `dupeval.py` (no new dependency).
 Rollback: revert the J3 commits; `FROZEN.json` loses only the `duplicates` entry.
+
+## D22 — Video v2 shows a recorded real run, not a mock-up (5 Dec 2026)
+The v1 video was screenshots with long pauses (46 % of it silent) and captures too small to read at 720p. v2 opens on a real
+`brokensince triage 71567 --fixed-in 3.1.1` run: the CLI now prints one line per real step to stderr (`brokensince/progress.py`,
+silent in eval runs), `video/rakam.py` records those lines with the second each appeared (`video/assets/rakaman.json`), and the
+film replays them sped up, each line keeping its real elapsed time. Captures are taken 720 CSS px wide at device scale 2 and shown
+1:1. Every narrated sentence naming SIE is tied to a result field in `video/sie-claims.json` (`tests/test_video_claims.py`).
+"What SIE extracted" is dropped: the #71567 record in run 5 is regex-sourced. The duplicate scene pairs the SIE candidate list on
+the case page with the pandas maintainer's own "Duplicate of #63879" comment (public issue page, captured as is).
+Rollback: `git revert` the PJ5 commits; v1 stays in the history and in release `demo-20261201` until replaced.

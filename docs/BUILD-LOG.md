@@ -125,3 +125,15 @@ Measured facts only; each line says how it was measured.
 - `.github/workflows/ci.yml`: `uv sync --frozen` + `uv run --frozen pytest -q`, no secrets. The suite is offline (no SIE, no Claude,
   no docker); checked from a clean `git archive HEAD`: 67 passed. Not run on Actions yet: the repo is private until the public gate.
 - Case and site links point at the Pages URL (`https://aimanmalib.github.io/brokensince/`), which goes live after the repo is public.
+
+## Video v2, J4 + JB1 — 5 Dec 2026, host (render off host)
+- `brokensince triage` prints one progress line per real step (stderr). Recorded run (`video/rakam.py`, rc 0, 92.9 s wall):
+  SIE Decide go at 5.0 s, Claude's test fails on 3.1.0 at 18.2 s, harness FAIL 3.1.0 / PASS 3.1.1, bisect "broken since 3.1.0
+  (last good 3.0.6)" at 87.7 s. The film replays it 6× faster; each line keeps its real stamp.
+- Captures 720 CSS px at device scale 2, shown 1:1 (body text ~2× web size). Duplicate scene: case page #65518 (SIE candidate
+  #63879 first, cosine 0.936) + the maintainer's public comment "Duplicate of #63879". "What SIE extracted" dropped (the
+  #71567 record is regex-sourced in run 5). Every SIE sentence matched in `video/sie-claims.json` (5 claims, test enforced).
+- Rendered off host (Depot, hyperframes 0.9.52). `video/demo.mp4` sha256 `ea7b9746f59ce3b91a882bf94f4204988d1c744d2787a755ffdfad8aec019c53`,
+  12,625,152 bytes: ffprobe 1920×1080, 99.0 s video / 98.986 s audio; −16.5 LUFS, peak −3.5 dBTP. `silencedetect=-40dB:d=1.5`:
+  2 pauses, 7.96 s = 8.0 % (v1: 15 pauses, 46 %): the 4.45 s opening card and the 3.5 s closing card. 20 sample frames checked.
+- Release asset `demo-20261201/demo.mp4` replaced (download sha256 matches); `demo.srt` 42 captions.

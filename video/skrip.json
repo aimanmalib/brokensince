@@ -1,47 +1,33 @@
 {
- "_nota": "Angka daripada eval/results/eval-20261130/summary.md (larian 4, dikomit 7c32842) dan eval/pandas-bugs-2026.json. Kes = report.demo_cases + live.run_demo.",
+ "_nota": "v2 (PJ5). Numbers from eval/results/eval-20261205/summary.md (run 5), eval/results/duplicates-20261205/summary.md (J3) and eval/pandas-bugs-2026.json; the run lines from video/assets/rakaman.json (a real recorded run). SIE sentences are matched to result fields in video/sie-claims.json.",
  "baris": [
   {
    "id": "buka",
-   "sari": "pandas closed 1,260 bug reports this year. Every one was triaged by hand.",
-   "baca": "pandas closed twelve hundred and sixty bug reports this year. Every one was triaged by hand."
+   "sari": "One command. A real pandas bug report goes in."
   },
   {
    "id": "masalah",
-   "sari": "Read a long issue. Rebuild the reporter's setup. Try the snippet. Hunt for duplicates. Ask for what's missing."
+   "sari": "pandas closed 1,260 bug reports this year. Each one was triaged by hand.",
+   "baca": "pandas closed twelve hundred and sixty bug reports this year. Each one was triaged by hand."
   },
   {
-   "id": "apa",
-   "sari": "BrokenSince does that work, and proves it.",
-   "baca": "Broken Since does that work, and proves it."
-  },
-  {
-   "id": "sie",
-   "sari": "SIE reads the report first: a typed record, a go or no-go decision, duplicates, and the closest existing test.",
-   "baca": "S I E reads the report first: a typed record, a go or no-go decision, duplicates, and the closest existing test."
-  },
-  {
-   "id": "claude",
-   "sari": "Then Claude writes one small pytest, and runs it in a sandbox with no network."
+   "id": "jalan",
+   "sari": "SIE sorts the report first: go or no-go, earlier reports, the closest pandas test. Claude writes one test. The harness runs it on the releases: it fails on 3.1.0, passes on 3.1.1, and 3.0.6 was the last good one.",
+   "baca": "S I E sorts the report first: go or no-go, earlier reports, the closest pandas test. Claude writes one test. The harness runs it on the releases: it fails on three point one point oh, passes on three point one point one, and three point oh point six was the last good one."
   },
   {
    "id": "bukti",
-   "sari": "The model's word is not proof. The harness re-runs the test: it must fail on the reported release, and pass on the release that fixed it."
+   "sari": "The model's word is not proof. The harness re-runs the test itself: it must fail on the reported release, and pass on the release that fixed it."
   },
   {
-   "id": "kes1",
-   "sari": "Case one, a regression. Issue 71567 fails on 3.1.0 and passes on 3.0.6. Broken since 3.1.0, confirmed twice.",
-   "baca": "Case one, a regression. It fails on three point one point oh, and passes on three point oh point six. Broken since three point one, confirmed twice."
-  },
-  {
-   "id": "kes2",
-   "sari": "Case two, the messiest report in the set. SIE pulls the version, the error and the code out of over 6,000 characters.",
-   "baca": "Case two, the messiest report in the set. S I E pulls the version, the error and the code out of over six thousand characters."
+   "id": "pendua",
+   "sari": "Some reports are not new. SIE found the earlier report, 63879. The pandas maintainers named the same one.",
+   "baca": "Some reports are not new. S I E found the earlier report, six three eight seven nine. The pandas maintainers named the same one."
   },
   {
    "id": "kes3",
-   "sari": "Case three, an open issue from this week. Reproduced on 3.1.1, and a reply drafted. Not posted: a maintainer decides.",
-   "baca": "Case three, an open issue from this week. Reproduced on three point one point one, and a reply drafted. Not posted: a maintainer decides."
+   "sari": "An open issue from this week. Reproduced on 3.1.1, and a reply drafted. Not posted: a maintainer decides.",
+   "baca": "An open issue from this week. Reproduced on three point one point one, and a reply drafted. Not posted: a maintainer decides."
   },
   {
    "id": "tidakpasti",
@@ -53,8 +39,8 @@
   },
   {
    "id": "angka",
-   "sari": "On 20 reports closed without a fix, it was right 14 times with SIE, 9 without. On 40 fixed bugs, both prove about the same: 27 with SIE, 28 without.",
-   "baca": "On twenty reports closed without a fix, it was right fourteen times with S I E, nine without. On forty fixed bugs, both prove about the same: twenty seven with S I E, twenty eight without."
+   "sari": "On 20 reports closed without a fix, SIE plus Claude was right 12 times, Claude alone 9. On 66 confirmed duplicates, SIE ranks the named issue first 28 times, keyword search 12. On 40 fixed bugs, both prove about the same: 27 with SIE, 28 without.",
+   "baca": "On twenty reports closed without a fix, S I E plus Claude was right twelve times, Claude alone nine. On sixty six confirmed duplicates, S I E ranks the named issue first twenty eight times, keyword search twelve. On forty fixed bugs, both prove about the same: twenty seven with S I E, twenty eight without."
   },
   {
    "id": "tutup",

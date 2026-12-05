@@ -13,11 +13,11 @@ Superlinked has permission to republish this project as an example.
 
 Problem statement: Do real engineering work end to end using SIE, and prove it worked
 
-<a href="https://github.com/aimanmalib/brokensince/releases/download/demo-20261201/demo.mp4"><b>▶︎ Demo video, 153 s</b></a> · <a href="docs/deck.pdf">Deck (PDF)</a> · <a href="https://aimanmalib.github.io/brokensince/">Report site</a>
+<a href="https://github.com/aimanmalib/brokensince/releases/download/demo-20261201/demo.mp4"><b>▶︎ Demo video, 99 s</b></a> · <a href="docs/deck.pdf">Deck (PDF)</a> · <a href="https://aimanmalib.github.io/brokensince/">Report site</a>
 
 ## Judges in 2 minutes
 
-1. Watch the [153 s video](https://github.com/aimanmalib/brokensince/releases/download/demo-20261201/demo.mp4): three real cases, one blocked action, the measured numbers.
+1. Watch the [99 s video](https://github.com/aimanmalib/brokensince/releases/download/demo-20261201/demo.mp4): a real run recorded end to end, a duplicate SIE and the pandas maintainers agree on, one blocked action, the measured numbers.
 2. Read the [results table](#results): both arms, both sets, plain reading underneath.
 3. Open one case: [#71567](https://aimanmalib.github.io/brokensince/case/71567.html) shows the release strip, the failing test, the reply draft and every action.
 4. Check the method: frozen sets (sha256 below), harness proof rule, earlier invalid runs kept in `eval/results/_superseded/`.

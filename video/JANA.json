@@ -1,16 +1,16 @@
 {
  "enjin": "pakej-juri",
  "versi": "e30d642d4b43",
- "masa": "2026-12-02T16:08:44Z",
+ "masa": "2026-12-05T01:28:30Z",
  "mp4": "video/demo.mp4",
- "sha256_mp4": "95a620301058699be59a5f0ca064c5a5c8e1fa23125c0f521e3bb8ebf4ea4b21",
- "bait_mp4": 16527609,
+ "sha256_mp4": "ea7b9746f59ce3b91a882bf94f4204988d1c744d2787a755ffdfad8aec019c53",
+ "bait_mp4": 12625152,
  "ukur": {
   "fail": "video/demo.mp4",
-  "tempoh_video": 153.5,
-  "tempoh_audio": 153.493,
+  "tempoh_video": 99.0,
+  "tempoh_audio": 98.986,
   "lufs": -16.5,
-  "puncak_dbtp": -3.1,
+  "puncak_dbtp": -3.5,
   "lebar": 1920,
   "tinggi": 1080,
   "semak": {
@@ -21,8 +21,8 @@
   "lulus": true
  },
  "sebelum": {
-  "lufs": -14.9,
-  "puncak_dbtp": -1.6
+  "lufs": -14.1,
+  "puncak_dbtp": -1.0
  },
  "suara": {
   "penjana": "vp",
@@ -32,39 +32,27 @@
   "baris": [
    {
     "id": "buka",
-    "sha256": "73e8f9470e215412b0370542350192368d9cbaee4116195262453922b170151f"
+    "sha256": "a8dd13b3fcff964528f08c001deb908a021ef576dcc34b38b3587870af499e85"
    },
    {
     "id": "masalah",
-    "sha256": "999c523b36cd57aaf1e008260a3c88480307ccac763b702cba51b76fd9537769"
+    "sha256": "2971fd1d995884f24438db204c81dde372869741de5baeee7a8a6cd6a9e9be51"
    },
    {
-    "id": "apa",
-    "sha256": "db43b1fcff6a454282d52b1add0130424388a6e97e13a9d4e5e66075eeae73d8"
-   },
-   {
-    "id": "sie",
-    "sha256": "2c19fe75177adbb0146c06cc8974a0f40fab6c627b8b12e754196361b9664c28"
-   },
-   {
-    "id": "claude",
-    "sha256": "3443f15ed557363644dadb35238220f5426137e4a0d6d4532dbddbaf9da88763"
+    "id": "jalan",
+    "sha256": "156410be611b587debab715a8ff1921eb2a789acaebf460fd202c92ab4fd36d3"
    },
    {
     "id": "bukti",
-    "sha256": "46da9efcaf310122848cdc2d51b410d74a7ffab980a128a45b533e75c900bb2c"
+    "sha256": "2dfef622e95f327a3d1232ed7194150b531c81bc5f65c239828414ad2561424a"
    },
    {
-    "id": "kes1",
-    "sha256": "d84532ac327f84a3df4ea575756e6b741a48e8678c8821ade4c2d59de87ef516"
-   },
-   {
-    "id": "kes2",
-    "sha256": "a8ddf14cfa7bf640e52d22f5245524a4a4be2fe5be894b20bd495a0fbb5aca8f"
+    "id": "pendua",
+    "sha256": "d6a4e06eea8a9e794021343f1fc6b10d9e3bc5243cfabfd17dc9126b6f3e3df2"
    },
    {
     "id": "kes3",
-    "sha256": "5848a775301e3c0cffdb36e7992dcd17e915cf864aa9b55fed9733b1006aca56"
+    "sha256": "6c86cb965684b601292d85d5d5adb6f8ba35233567ada92dff04cd032a8bbfc6"
    },
    {
     "id": "tidakpasti",
@@ -76,7 +64,7 @@
    },
    {
     "id": "angka",
-    "sha256": "606d723d698fe9d88ae27808a99748aa9d4a25e5a7d118be06899e74881fd6d7"
+    "sha256": "bb1335a183267ff4c638941b218897ce0c91bbc98fc5819a0b0e63bc03741949"
    },
    {
     "id": "tutup",
@@ -87,7 +75,7 @@
  "hyperframes": "0.9.52",
  "filem": {
   "fail": "video/filem.json",
-  "sha256": "b2ae009691a72fe82c75dc1a7ec5531a24434e436841ad93b18a9391dff3dd11"
+  "sha256": "a6382d3e2524f87359b300bcf540c9092a58c516337abe4a6e68f4c4b275cfe3"
  },
  "tema": {
   "fail": [
