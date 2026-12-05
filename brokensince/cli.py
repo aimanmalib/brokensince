@@ -105,9 +105,10 @@ def main(argv: list[str] | None = None) -> int:
         import json
         import re
 
-        from . import pipeline
+        from . import pipeline, progress
         num = int(re.findall(r"(\d+)$", args.issue.rstrip("/"))[0])
-        res = pipeline.triage_issue(num, args.arm, fixed_in=args.fixed_in, bisect_on=not args.no_bisect)
+        res = pipeline.triage_issue(num, args.arm, fixed_in=args.fixed_in, bisect_on=not args.no_bisect,
+                                    say=progress.stderr())
         brief = {k: res.get(k) for k in ("issue", "arm", "verdict", "reported_version", "fixed_in", "checks", "seconds")}
         brief["tokens"] = {k: (res.get("agent") or {}).get(k) for k in ("tokens_in", "tokens_out", "turns")}
         print(json.dumps(brief, indent=1, default=str))

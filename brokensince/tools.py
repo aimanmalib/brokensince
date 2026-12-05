@@ -25,6 +25,7 @@ class RunContext:
     pyarrow: bool = False
     final: dict | None = None
     test_runs: list = field(default_factory=list)
+    say: object = None            # progress.Progress (live lines for `brokensince triage`); None in eval runs
 
     @property
     def log_path(self) -> Path:
@@ -37,6 +38,8 @@ def log(ctx: RunContext, tool: str, args: dict, allowed: bool, reason: str, seco
              "seconds": round(seconds, 2), **(extra or {})}
     with ctx.log_path.open("a") as fh:
         fh.write(json.dumps(entry) + "\n")
+    if ctx.say is not None:
+        ctx.say.tool(tool, args, allowed, reason)
 
 
 def symptom(ctx: RunContext, result: dict) -> str:

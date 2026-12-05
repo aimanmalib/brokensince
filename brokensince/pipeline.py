@@ -14,7 +14,7 @@ import time
 import uuid
 from pathlib import Path
 
-from . import agent, config, sie, dataset, duplicates, issues, record, sandbox, test_index, tools, triage, versions
+from . import agent, config, progress, sie, dataset, duplicates, issues, record, sandbox, test_index, tools, triage, versions
 
 
 def _prompt_a(pub: dict, reported: str, pyarrow: bool) -> str:
@@ -58,9 +58,12 @@ def resolve(pub: dict, rec: record.BugRecord) -> tuple[str | None, str]:
 
 
 def triage_issue(number: int, arm: str = "B", fixed_in: str | None = None, reported: str | None = None,
-                 pyarrow: bool | None = None, out_root: Path | None = None, bisect_on: bool = True) -> dict:
+                 pyarrow: bool | None = None, out_root: Path | None = None, bisect_on: bool = True,
+                 say: progress.Progress | None = None) -> dict:
     t0 = time.monotonic()
+    say = say or progress.Progress()
     pub = issues.public_view(issues.fetch(number))
+    say.issue(number, pub["title"], pub["body"])
     truth = record.regex_record(pub["body"])
     run_dir = (out_root or config.cache_dir("runs")) / f"{number}-{arm}-{uuid.uuid4().hex[:6]}"
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -73,6 +76,8 @@ def triage_issue(number: int, arm: str = "B", fixed_in: str | None = None, repor
         rec, meta = triage.sie_record(pub["title"], pub["body"])
         decision = triage.decide(pub["title"], pub["body"])
         go, why = triage.gate(decision, rec)
+        say.record(rec.to_dict())
+        say.decision(decision, go, why)
         result["sie"] = {"record": rec.to_dict(), "extract": meta, "decision": decision, "gate": {"go": go, "reason": why}}
         if go:
             try:
@@ -80,15 +85,18 @@ def triage_issue(number: int, arm: str = "B", fixed_in: str | None = None, repor
                 opt = sie.options()
                 result["sie"]["duplicates"] = [d for d in dups if d[opt["duplicate_field"]] >= opt["duplicate_min"]]
                 result["sie"]["duplicates_considered"] = dups
+                say.duplicates(result["sie"]["duplicates"], opt["duplicate_field"], opt["duplicate_min"])
             except Exception as exc:
                 result["sie"]["duplicates_error"] = f"{type(exc).__name__}: {exc}"[:200]
             try:
                 q = f"{pub['title']}\n{rec.value('error_type') or ''} {rec.value('error_message') or ''}"
                 result["sie"]["similar_tests"] = test_index.similar_tests(q, rec.api_names)
+                say.tests(result["sie"]["similar_tests"])
             except Exception as exc:  # templates are a help, not a requirement
                 result["sie"]["similar_tests_error"] = f"{type(exc).__name__}: {exc}"[:200]
         if not go:
             result.update({"verdict": "needs_info", "explanation": why, "stopped_before_frontier": True})
+            say.done(f"needs_info ({why})")
             return _finish(result, run_dir, t0)
     if reported is None:
         reported, how = resolve(pub, rec)
@@ -98,7 +106,7 @@ def triage_issue(number: int, arm: str = "B", fixed_in: str | None = None, repor
         return _finish(result, run_dir, t0)
     result["reported_version"] = reported
     expected = truth.value("error_type") or (rec.value("error_type") if arm == "B" else None)
-    ctx = tools.RunContext(number, arm, run_dir, reported, expected, pyarrow)
+    ctx = tools.RunContext(number, arm, run_dir, reported, expected, pyarrow, say=say)
     prompt = _prompt_b(pub, rec, result["sie"]["decision"], reported, pyarrow,
                                 result["sie"].get("similar_tests"), result["sie"].get("duplicates")) if arm == "B" else _prompt_a(pub, reported, pyarrow)
     result["agent"] = agent.run(ctx, prompt)
@@ -109,6 +117,7 @@ def triage_issue(number: int, arm: str = "B", fixed_in: str | None = None, repor
                    "agent_test_runs": ctx.test_runs})
     if final["verdict"] == "reproduced" and final.get("test_code"):
         _verify(ctx, final["test_code"], fixed_in, result, bisect_on)
+    say.done(final["verdict"] + ("" if not result["checks"] else f", proof {result['checks'].get('proof')}"))
     return _finish(result, run_dir, t0)
 
 
@@ -120,14 +129,17 @@ def _verify(ctx: tools.RunContext, code: str, fixed_in: str | None, result: dict
     on_rep = sandbox.run_test(code, ctx.reported_version, extras, ctx.run_dir)
     result["checks"]["reported"] = {"version": ctx.reported_version, "status": on_rep["status"],
                                     "symptom": tools.symptom(ctx, on_rep), "exc_type": on_rep.get("exc_type")}
+    ctx.say.check("reported", ctx.reported_version, on_rep["status"], on_rep.get("exc_type"))
     if fixed_in:
         on_fix = sandbox.run_test(code, fixed_in, extras, ctx.run_dir)
         result["checks"]["fixed"] = {"version": fixed_in, "status": on_fix["status"], "exc_type": on_fix.get("exc_type")}
+        ctx.say.check("fixed", fixed_in, on_fix["status"], on_fix.get("exc_type"))
     rep_ok = result["checks"]["reported"]["symptom"] == "gagal_sepadan"
     fix_ok = (not fixed_in) or result["checks"]["fixed"]["status"] == "lulus"
     result["checks"]["proof"] = bool(rep_ok and fix_ok)
     if bisect_on and rep_ok:
         result["checks"]["bisect"] = tools.bisect_releases(ctx, code)
+        ctx.say.bisect(result["checks"]["bisect"])
 
 
 def _finish(result: dict, run_dir: Path, t0: float) -> dict:
