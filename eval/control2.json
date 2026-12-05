@@ -1,0 +1,618 @@
+[
+ {
+  "number": 60640,
+  "url": "https://github.com/pandas-dev/pandas/issues/60640",
+  "title": "BUG: memory leak when slice series var assigning to itself",
+  "created_at": "2025-01-02T03:45:10Z",
+  "labels": [
+   "Bug",
+   "Performance",
+   "Copy / view semantics",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 2843,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 60714,
+  "url": "https://github.com/pandas-dev/pandas/issues/60714",
+  "title": "BUG: why arrow only work on mac arm\uff1f",
+  "created_at": "2025-01-13T02:58:45Z",
+  "labels": [
+   "Bug",
+   "Closing Candidate",
+   "ARM",
+   "OS X",
+   "Arrow"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 1626,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 60800,
+  "url": "https://github.com/pandas-dev/pandas/issues/60800",
+  "title": "BUG: Cannot connect to odoo",
+  "created_at": "2025-01-27T14:26:06Z",
+  "labels": [
+   "Bug",
+   "Needs Info",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 1090,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 60838,
+  "url": "https://github.com/pandas-dev/pandas/issues/60838",
+  "title": "BUG: Unknown Error - Getting from Databricks SQL Python - From PyArrow module (pyarrow.lib.ArrowException)",
+  "created_at": "2025-02-03T12:22:09Z",
+  "labels": [
+   "Bug",
+   "IO SQL",
+   "Needs Info",
+   "Arrow"
+  ],
+  "control_label": "Needs Info",
+  "has_code": true,
+  "body_chars": 5842,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 60919,
+  "url": "https://github.com/pandas-dev/pandas/issues/60919",
+  "title": "ENH: Make merge_asof preserve the index",
+  "created_at": "2025-02-12T13:48:41Z",
+  "labels": [
+   "Enhancement",
+   "Reshaping",
+   "Needs Discussion",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 3342,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 60927,
+  "url": "https://github.com/pandas-dev/pandas/issues/60927",
+  "title": "BUG: Unable to round-trip nested arrow extension types with `pa.Table.to_pandas`",
+  "created_at": "2025-02-13T21:24:29Z",
+  "labels": [
+   "Bug",
+   "Closing Candidate",
+   "Arrow"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 5977,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61071,
+  "url": "https://github.com/pandas-dev/pandas/issues/61071",
+  "title": "BUG: Potentially incorrect result of `df.rolling(window=...).mean()`",
+  "created_at": "2025-03-06T20:12:51Z",
+  "labels": [
+   "Bug",
+   "Window",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 4617,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61110,
+  "url": "https://github.com/pandas-dev/pandas/issues/61110",
+  "title": "ENH: Automate reading of data in chunks",
+  "created_at": "2025-03-12T06:58:57Z",
+  "labels": [
+   "Enhancement",
+   "Needs Info",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 1064,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61180,
+  "url": "https://github.com/pandas-dev/pandas/issues/61180",
+  "title": "BUG: Performance issue with fillna() after merging DataFrames",
+  "created_at": "2025-03-26T11:02:00Z",
+  "labels": [
+   "Missing-data",
+   "Performance",
+   "Needs Info"
+  ],
+  "control_label": "Needs Info",
+  "has_code": true,
+  "body_chars": 3364,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61187,
+  "url": "https://github.com/pandas-dev/pandas/issues/61187",
+  "title": "BUG: DataFrame.min raises TypeError when column contains mixed types (e.g., np.nan and datetime)",
+  "created_at": "2025-03-27T03:16:47Z",
+  "labels": [
+   "Bug",
+   "Missing-data",
+   "Needs Info",
+   "Reduction Operations"
+  ],
+  "control_label": "Needs Info",
+  "has_code": true,
+  "body_chars": 5812,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61309,
+  "url": "https://github.com/pandas-dev/pandas/issues/61309",
+  "title": "BUG: to_latex, when escaped=True, doesn't escape columns name",
+  "created_at": "2025-04-19T09:43:14Z",
+  "labels": [
+   "Bug",
+   "Duplicate Report",
+   "Styler"
+  ],
+  "control_label": "Duplicate Report",
+  "has_code": true,
+  "body_chars": 2334,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61310,
+  "url": "https://github.com/pandas-dev/pandas/issues/61310",
+  "title": "BUG: no last function in window rolling",
+  "created_at": "2025-04-19T10:00:37Z",
+  "labels": [
+   "Bug",
+   "Needs Info",
+   "Window",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 2755,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61316,
+  "url": "https://github.com/pandas-dev/pandas/issues/61316",
+  "title": "BUG: `.to_parquet` fails with `schema` for `string[pyarrow]` but not `string[python]`",
+  "created_at": "2025-04-20T04:47:56Z",
+  "labels": [
+   "Bug",
+   "Closing Candidate",
+   "Upstream issue",
+   "Arrow"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 3070,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61319,
+  "url": "https://github.com/pandas-dev/pandas/issues/61319",
+  "title": "ENH: grep-like select columns of a DataFrame by a part of their names",
+  "created_at": "2025-04-20T14:10:10Z",
+  "labels": [
+   "Enhancement",
+   "Indexing",
+   "Needs Info"
+  ],
+  "control_label": "Needs Info",
+  "has_code": true,
+  "body_chars": 6367,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61322,
+  "url": "https://github.com/pandas-dev/pandas/issues/61322",
+  "title": "BUG: memory issues with `string[pyarrow]` after sorted `pd.merge`",
+  "created_at": "2025-04-20T18:16:32Z",
+  "labels": [
+   "Bug",
+   "Closing Candidate",
+   "Upstream issue",
+   "Arrow"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 4519,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61346,
+  "url": "https://github.com/pandas-dev/pandas/issues/61346",
+  "title": "BUG: assignment via loc silently fails with differing dtypes",
+  "created_at": "2025-04-23T18:48:39Z",
+  "labels": [
+   "Bug",
+   "Dtype Conversions",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 2941,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61365,
+  "url": "https://github.com/pandas-dev/pandas/issues/61365",
+  "title": "BUG: Constructing series with Timedelta object results in datetime series",
+  "created_at": "2025-04-27T16:06:33Z",
+  "labels": [
+   "Bug",
+   "Timedelta",
+   "Constructors",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 2702,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61420,
+  "url": "https://github.com/pandas-dev/pandas/issues/61420",
+  "title": "ENH: Add smart_groupby() method for automatic grouping by categorical columns and aggregating numerics",
+  "created_at": "2025-05-09T13:27:40Z",
+  "labels": [
+   "Enhancement",
+   "Groupby",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 1459,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61464,
+  "url": "https://github.com/pandas-dev/pandas/issues/61464",
+  "title": "BUG: Decimal and float-to-int conversion issues with pyarrow \u226518.0.0 in parquet and Arrow dtype tests",
+  "created_at": "2025-05-19T23:07:27Z",
+  "labels": [
+   "Bug",
+   "Closing Candidate",
+   "Arrow"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 2232,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61469,
+  "url": "https://github.com/pandas-dev/pandas/issues/61469",
+  "title": "BUG: pandas.pivot_table margins, dropna and observed parameters not producing expected result",
+  "created_at": "2025-05-21T08:58:05Z",
+  "labels": [
+   "Bug",
+   "Reshaping",
+   "Duplicate Report"
+  ],
+  "control_label": "Duplicate Report",
+  "has_code": true,
+  "body_chars": 5814,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61479,
+  "url": "https://github.com/pandas-dev/pandas/issues/61479",
+  "title": "BUG: read_hdf() doesn't handle datetime64[ms] properly",
+  "created_at": "2025-05-22T12:34:28Z",
+  "labels": [
+   "Bug",
+   "IO HDF5",
+   "Needs Info",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 3640,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61510,
+  "url": "https://github.com/pandas-dev/pandas/issues/61510",
+  "title": "BUG: VSCode go to definition doesn't work with pandas.api.extensions.register_dataframe_accessor",
+  "created_at": "2025-05-28T15:04:19Z",
+  "labels": [
+   "Bug",
+   "Closing Candidate",
+   "Accessors"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 3762,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61537,
+  "url": "https://github.com/pandas-dev/pandas/issues/61537",
+  "title": "BUG: use of iloc with heterogeneous DataFrame sometimes performs undocumented conversions",
+  "created_at": "2025-06-02T18:59:10Z",
+  "labels": [
+   "Bug",
+   "Indexing",
+   "Dtype Conversions",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 4923,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61598,
+  "url": "https://github.com/pandas-dev/pandas/issues/61598",
+  "title": "BUG: Dangerous inconsistency: `~` operator changes behavior based on context outside a target.",
+  "created_at": "2025-06-07T13:43:53Z",
+  "labels": [
+   "Usage Question"
+  ],
+  "control_label": "Usage Question",
+  "has_code": true,
+  "body_chars": 3001,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61643,
+  "url": "https://github.com/pandas-dev/pandas/issues/61643",
+  "title": "BUG: replace value failed",
+  "created_at": "2025-06-13T03:08:09Z",
+  "labels": [
+   "Bug",
+   "Needs Info",
+   "replace"
+  ],
+  "control_label": "Needs Info",
+  "has_code": true,
+  "body_chars": 3731,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61663,
+  "url": "https://github.com/pandas-dev/pandas/issues/61663",
+  "title": "BUG: Incorrect guess_datetime_format response",
+  "created_at": "2025-06-15T20:46:06Z",
+  "labels": [
+   "Bug",
+   "Datetime",
+   "Duplicate Report",
+   "Needs Triage"
+  ],
+  "control_label": "Duplicate Report",
+  "has_code": true,
+  "body_chars": 3051,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61788,
+  "url": "https://github.com/pandas-dev/pandas/issues/61788",
+  "title": "BUG: read_excel() converts the string \"None\" in an Excel file to \"NaN\"",
+  "created_at": "2025-07-05T22:56:52Z",
+  "labels": [
+   "Bug",
+   "IO Excel",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 3797,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61873,
+  "url": "https://github.com/pandas-dev/pandas/issues/61873",
+  "title": "BUG:float_precision type hints differ in release version from github and docs pandas==2.3.1",
+  "created_at": "2025-07-16T13:01:08Z",
+  "labels": [
+   "Bug",
+   "IO CSV",
+   "Typing",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 3705,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 61938,
+  "url": "https://github.com/pandas-dev/pandas/issues/61938",
+  "title": "BUG: `metadata` on `np.ndarray` of `np.dtype(\"O\")` dtype lost when roundtripped through `pandas.Series`",
+  "created_at": "2025-07-24T20:57:13Z",
+  "labels": [
+   "Usage Question",
+   "Strings"
+  ],
+  "control_label": "Usage Question",
+  "has_code": true,
+  "body_chars": 3419,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 62018,
+  "url": "https://github.com/pandas-dev/pandas/issues/62018",
+  "title": "BUG: pd.api.types.is_signed_integer_dtype(np.floating) throws TypeError",
+  "created_at": "2025-08-01T12:11:10Z",
+  "labels": [
+   "Bug",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 1471,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 62057,
+  "url": "https://github.com/pandas-dev/pandas/issues/62057",
+  "title": "DOC: DataFrame.to_feather() does not accept *all* file-like objects",
+  "created_at": "2025-08-06T12:44:29Z",
+  "labels": [
+   "Docs",
+   "IO Parquet",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 2962,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 62213,
+  "url": "https://github.com/pandas-dev/pandas/issues/62213",
+  "title": "BUG: Using unstacking with `sort=False` after grouping with `sort=False` incorrectly shuffles data",
+  "created_at": "2025-08-29T07:58:26Z",
+  "labels": [
+   "Bug",
+   "Reshaping",
+   "Needs Info"
+  ],
+  "control_label": "Needs Info",
+  "has_code": true,
+  "body_chars": 3786,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 62377,
+  "url": "https://github.com/pandas-dev/pandas/issues/62377",
+  "title": "ENH: add value_counts_with_normalization",
+  "created_at": "2025-09-18T20:45:00Z",
+  "labels": [
+   "Enhancement",
+   "API Design",
+   "Algos",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 1245,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 62414,
+  "url": "https://github.com/pandas-dev/pandas/issues/62414",
+  "title": "ENH: Disable sorting groups by default in `groupby`",
+  "created_at": "2025-09-22T18:28:50Z",
+  "labels": [
+   "Enhancement",
+   "Groupby",
+   "Closing Candidate",
+   "Change Default Keyword/Option Request",
+   "Hindsight"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 822,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 62468,
+  "url": "https://github.com/pandas-dev/pandas/issues/62468",
+  "title": "BUG: indexing large df silently fails non-deterministically",
+  "created_at": "2025-09-26T20:24:01Z",
+  "labels": [
+   "Bug",
+   "Indexing",
+   "Windows",
+   "Needs Info",
+   "Closing Candidate",
+   "Upstream issue"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 3964,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 62517,
+  "url": "https://github.com/pandas-dev/pandas/issues/62517",
+  "title": "BUG: `DataFrame.add(Series, axis=0)` mis-broadcasts with numpy 2.3 on wide DataFrames",
+  "created_at": "2025-09-30T16:41:16Z",
+  "labels": [
+   "Bug",
+   "Numeric Operations",
+   "Needs Info"
+  ],
+  "control_label": "Needs Info",
+  "has_code": true,
+  "body_chars": 3517,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 62524,
+  "url": "https://github.com/pandas-dev/pandas/issues/62524",
+  "title": "BUG: Inconsistent runtime typing for Index[num] * list[timestamp]",
+  "created_at": "2025-09-30T20:52:40Z",
+  "labels": [
+   "Bug",
+   "Numeric Operations",
+   "Index",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 2885,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 62660,
+  "url": "https://github.com/pandas-dev/pandas/issues/62660",
+  "title": "BUG: pd.read_csv() does not work on MacOS with file, but with StringIO",
+  "created_at": "2025-10-11T19:13:05Z",
+  "labels": [
+   "Bug",
+   "IO CSV",
+   "Needs Info"
+  ],
+  "control_label": "Needs Info",
+  "has_code": true,
+  "body_chars": 9453,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 63156,
+  "url": "https://github.com/pandas-dev/pandas/issues/63156",
+  "title": "BUG: groupby median() doesn't exclude NaT for datetime64 columns",
+  "created_at": "2025-11-19T18:51:21Z",
+  "labels": [
+   "Bug",
+   "Duplicate Report"
+  ],
+  "control_label": "Duplicate Report",
+  "has_code": true,
+  "body_chars": 3683,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ },
+ {
+  "number": 63255,
+  "url": "https://github.com/pandas-dev/pandas/issues/63255",
+  "title": "BUG: `pd.Series.where` incorrectly casts `<NA>` to float `NaN`",
+  "created_at": "2025-12-03T16:46:30Z",
+  "labels": [
+   "Bug",
+   "Strings",
+   "Closing Candidate"
+  ],
+  "control_label": "Closing Candidate",
+  "has_code": true,
+  "body_chars": 5072,
+  "expected": "not_reproducible_or_not_a_bug_or_duplicate"
+ }
+]

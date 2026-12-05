@@ -32,5 +32,12 @@
   "sha256": "575db42b81ab029f41b73d8bc10fae84cbeb154aad2847509528f73395534ddb",
   "n": 4,
   "frozen_at": "2026-12-05 06:11 UTC, verdicts from the fixing PRs' text only; written after a first run of brokensince culprit, which used a looser rule (any in-range PR named counted) and is not kept"
+ },
+ "control2": {
+  "file": "control2.json",
+  "sha256": "21e234f23e430aac9c6448e0cdaf5931741735b41234febb06fc4a7ab8ec3c71",
+  "n": 40,
+  "frozen_at": "2026-12-05 10:32 UTC, before any control2 run",
+  "rule": "control.json rule (closed, code block, labels Usage Question, Closing Candidate, Needs Info, Duplicate Report, created >= 2025-01-01), not in any other eval file; pool 76, seed 20261205"
  }
 }

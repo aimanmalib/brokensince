@@ -7,7 +7,7 @@ import statistics
 from pathlib import Path
 
 NOT_REPRO = {"cannot_reproduce", "needs_info", "not_a_bug", "duplicate"}
-SET_FILES = {"dev": "dev.json", "set": "set.json", "control": "control.json"}
+SET_FILES = {"dev": "dev.json", "set": "set.json", "control": "control.json", "control2": "control2.json"}
 
 
 def _pct(a: int, b: int) -> float | None:
@@ -83,7 +83,7 @@ def load(stamp_dir: Path) -> dict:
         items_list = json.loads((eval_dir / SET_FILES[set_name]).read_text())
         items = {i["number"]: i for i in items_list}
         results = [json.loads(p.read_text()) for p in sorted(folder.glob("*.json"))]
-        fn = control_metrics if set_name == "control" else fixed_metrics
+        fn = control_metrics if set_name.startswith("control") else fixed_metrics
         out[folder.name] = fn(results, items, len(items_list))
     return out
 

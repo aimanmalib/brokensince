@@ -16,7 +16,7 @@ from pathlib import Path
 from . import config, pipeline, sielocal, sie
 
 USD_PER_CREDIT = 1e-5  # SIE Serverless: client.estimate(...)["usd_per_credit"] = 1/100000, measured 30 Nov 2026
-SETS = {"dev": "dev.json", "set": "set.json", "control": "control.json"}
+SETS = {"dev": "dev.json", "set": "set.json", "control": "control.json", "control2": "control2.json"}
 
 
 def eval_dir() -> Path:

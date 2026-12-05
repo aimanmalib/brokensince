@@ -126,3 +126,13 @@ video_meta = "video/JANA.json"      # duration shown next to the player
 case_shot = "img/case-{n}.png"      # screenshot of the hero case page, under the hero
 shot_width = 1280                   # aspect of the case-page screenshot (content column, device scale 1.5)
 shot_height = 900
+
+[control2]
+# JB9: a second, larger control set drawn with the same rule as eval/control.json (closed without a fix, code block, one of the
+# control labels, created on or after the date below), none of it in any other eval file. Frozen before either arm runs.
+file = "control2.json"
+n = 40
+seed = 20261205              # a new seed: the first control set used 20261130
+created_since = "2025-01-01" # control.json used 2026-01-01; measured 5 Dec: no unused 2026 issue with code is left
+search_pages = 5             # GitHub search pages of 100 per label (control.json read only the first page)
+first_stamp = "eval-20261205"   # run whose control-A/control-B pair with the new set for the n = 60 paired test

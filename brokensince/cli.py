@@ -16,7 +16,7 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("--fixed-in", default=None, help="known fixing release, to prove pass-after-fix")
     t.add_argument("--no-bisect", action="store_true")
     e = sub.add_parser("eval", help="run arm A or B over a frozen set (resumable)")
-    e.add_argument("--set", dest="set_name", choices=["dev", "set", "control"], required=True)
+    e.add_argument("--set", dest="set_name", choices=["dev", "set", "control", "control2"], required=True)
     e.add_argument("--arm", choices=["A", "B"], required=True)
     e.add_argument("--out", default=None, help="results stamp folder to create or resume")
     e.add_argument("--limit", type=int, default=None)
@@ -32,6 +32,9 @@ def main(argv: list[str] | None = None) -> int:
     x.add_argument("sets", nargs="+", choices=["dev", "set", "control"])
     dv = sub.add_parser("dup-eval", help="duplicate search alone, no Claude (J3): build | run")
     dv.add_argument("action", choices=["build", "run"])
+    c2 = sub.add_parser("control2", help="second control set, n = 40 (JB9): build (freeze) | paired (McNemar with the first)")
+    c2.add_argument("action", choices=["build", "paired"])
+    c2.add_argument("--stamp", default=None, help="results folder of the control2 run (paired)")
     sub.add_parser("culprit", help="rank commits between the dated release pair for each proven regression (J11)")
     sub.add_parser("live", help="demo case 3: open issues from eval/live-candidates.json on the latest release")
     oq = sub.add_parser("open", help="this week's queue: arm B over the newest open bug reports (J7): build | run | summary")
@@ -69,6 +72,14 @@ def main(argv: list[str] | None = None) -> int:
         from . import dupeval
         out = dupeval.build() if args.action == "build" else dupeval.run()
         print(json.dumps(out, indent=1) if isinstance(out, dict) else (out / "summary.md").read_text())
+        return 0
+    if args.cmd == "control2":
+        import json
+        from . import control2
+        if args.action == "build":
+            print(json.dumps(control2.build(), indent=1))
+        else:
+            print(control2.write_paired(args.stamp)["text"])
         return 0
     if args.cmd == "culprit":
         from . import culprit
