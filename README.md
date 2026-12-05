@@ -118,6 +118,10 @@ Frozen before any evaluation run (`eval/FROZEN.json`; `brokensince eval` refuses
 - The SIE gate still stopped 1 of 40 fixed bugs (#65837, classified as "performance"). On the calibration set the same rule
   stopped 0 of 60 fixed bugs and 2 of 13 closed reports.
 
+- On 9 of the 20 control reports both arms answered "reproduced". Read against the maintainers' closing comments, 6 are
+  duplicates of an earlier report (arm B named the earlier issue in 3), 1 is a real 2.x bug closed because 2.x gets no more
+  releases, and 2 are expected behaviour, where both arms were simply wrong
+  ([`control-both-reproduced.md`](eval/results/eval-20261205/control-both-reproduced.md)).
 - pandas only, Linux x86-64 wheels, Python 3.12, releases 2.2.3 and later. Bugs on 32-bit, Windows or macOS are out of reach.
 - A proven test asserts the behaviour the agent believes is right; when the fix chose a different behaviour, the test still fails
   on the fixing release and the case counts as not proven.
