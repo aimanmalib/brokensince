@@ -270,3 +270,12 @@ folder `eval/results/likely-<date>/` (prefix in config `[locate] pages_prefix`),
 `locate.recorded` still reads only `locate-*`. Release searched = the one the run recorded, else the newest release before the issue
 opened (marked on the page and in `summary.md`). Those pages carry no hit and no merged-fix line, only a note that there is nothing to
 compare against. Rollback: `git revert` this commit and rebuild the site.
+
+## D37: What happened next to the open queue, read from GitHub (7 Dec 2026)
+JC14. The 20 open reports were frozen and run on 5 Dec; GitHub moved on after that. `brokensince open followup` reads each issue once
+(read-only GraphQL, cached per UTC date under the cache folder, no write path) and writes `followup-<date>.json` + `.md` next to the
+queue results, which stay untouched. "A fix" = a pull request GitHub links as closing the issue (`closedByPullRequestsReferences`):
+open counts as "a fix is open", merged as "a fix was merged", a closed unmerged one counts as nothing. A plain cross-reference that
+does not close the issue is not counted (#72517 has one, by its reporter). A linked PR is somebody's proposed fix, not a maintainer
+confirming the bug, so the page and README never say "confirmed"; PRs by the reporter are marked. The page reads the newest
+follow-up file, so a later read adds a file instead of rewriting this one. Rollback: `git revert` the JC14 commit and rebuild the site.
