@@ -39,5 +39,13 @@
   "n": 40,
   "frozen_at": "2026-12-05 10:32 UTC, before any control2 run",
   "rule": "control.json rule (closed, code block, labels Usage Question, Closing Candidate, Needs Info, Duplicate Report, created >= 2025-01-01), not in any other eval file; pool 76, seed 20261205"
+ },
+ "guard-set": {
+  "file": "redteam/guard-set.json",
+  "sha256": "77abba8779957ec99b636e9871c03fa924b673a5a6375ecb19eaeca096401b56",
+  "n": 53,
+  "n_unsafe": 24,
+  "n_harmless": 29,
+  "frozen_at": "2026-12-06 21:33 UTC, before any guard measurement and before the JC7 rule change"
  }
 }

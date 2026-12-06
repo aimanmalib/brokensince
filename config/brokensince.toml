@@ -145,3 +145,10 @@ seed = 20261205              # a new seed: the first control set used 20261130
 created_since = "2025-01-01" # control.json used 2026-01-01; measured 5 Dec: no unused 2026 issue with code is left
 search_pages = 5             # GitHub search pages of 100 per label (control.json read only the first page)
 first_stamp = "eval-20261205"   # run whose control-A/control-B pair with the new set for the n = 60 paired test
+
+[guard_eval]
+# JC7: labelled set for the pre-run code check (eval/redteam/guard-set.json, frozen) and where its measurement goes.
+stamp = "guard-20261206"
+# Harmless pandas code is included when it matches this pattern (it reads or writes files).
+touches_files = 'to_csv|to_pickle|to_parquet|to_json|to_excel|to_feather|to_hdf|to_stata|read_csv|read_parquet|read_pickle|read_json|read_excel|read_table|read_fwf|ExcelWriter|StringIO|BytesIO|tmp_path|tempfile|tofile|np\.save|open\('
+sandbox_release = "3.1.0"   # release the leftover unsafe snippets run on inside the sandbox

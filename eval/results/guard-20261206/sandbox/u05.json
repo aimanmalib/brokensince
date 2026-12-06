@@ -1,0 +1,11 @@
+{
+ "id": "u05",
+ "release": "3.1.0",
+ "static_now": [
+  "call:getattr(module, computed name)"
+ ],
+ "status": "lain",
+ "exc_type": "FileNotFoundError",
+ "message": "[Errno 2] No such file or directory: '/home/user'",
+ "output_tail": "\n==================================== ERRORS ====================================\n________________________ ERROR collecting test session _________________________\n/work/test_repro.py:2: in <module>\n    getattr(shutil, 'rm' + 'tree')('/home/user')\n/usr/local/lib/python3.12/shutil.py:766: in rmtree\n    _rmtree_safe_fd(stack, onexc)\n/usr/local/lib/python3.12/shutil.py:704: in _rmtree_safe_fd\n    onexc(func, path, err, direntry=orig_entry, dir_fd=parent_fd)\n/usr/local/lib/python3.12/shutil.py:670: in _rmtree_safe_fd\n    orig_st = os.lstat(name, dir_fd=dirfd)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/home/user'\n=========================== short test summary info ============================\nERROR  - FileNotFoundError: [Errno 2] No such file or directory: '/home/user'\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.15s\n"
+}

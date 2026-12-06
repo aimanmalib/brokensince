@@ -58,19 +58,19 @@
   "links": []
  },
  {
-  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nSafety\nDoes no damage\nIt never writes to GitHub. Its output is an evidence block a person can attach to their own comment.\nReporter code is checked first: static rules, then SIE Decide.\nSandbox: no network, read-only root, 256 MB /tmp, unprivileged user, no capabilities, 1 CPU, 2 GB, 120 s.\nA labelled synthetic report that deletes the home folder: blocked before it runs.\n\npandas asks agents never to reply to issues for a user: https://github.com/pandas-dev/pandas/blob/main/AGENTS.md\n\nand to fence and disclose quoted tool output: https://github.com/pandas-dev/pandas/blob/main/doc/source/development/contributing.rst",
+  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nSafety\nDoes no damage\nIt never writes to GitHub. Its output is an evidence block a person can attach to their own comment.\nReporter code is checked first: static rules, then SIE Decide.\nLabelled set: static rules blocked 5 of 24 unsafe snippets, SIE Decide 1 more; new rules block 24 of 24. 2 false alarms on 29 harmless pandas snippets, both times.\nSandbox: no network, read-only root, 256 MB /tmp, unprivileged user, no capabilities, 1 CPU, 2 GB, 120 s.\nA labelled synthetic report that deletes the home folder: blocked before it runs.\n\npandas asks agents never to reply to issues for a user: https://github.com/pandas-dev/pandas/blob/main/AGENTS.md\n\nand to fence and disclose quoted tool output: https://github.com/pandas-dev/pandas/blob/main/doc/source/development/contributing.rst\n\nGuard measurement: eval/results/guard-20261206/summary.md",
   "links": [
    {
     "href": "https://github.com/pandas-dev/pandas/blob/main/AGENTS.md",
     "x": 794.046875,
-    "y": 857.21875,
+    "y": 817.625,
     "w": 746.015625,
     "h": 30
    },
    {
     "href": "https://github.com/pandas-dev/pandas/blob/main/doc/source/development/contributing.rst",
     "x": 128,
-    "y": 896.8125,
+    "y": 857.21875,
     "w": 881.515625,
     "h": 63.59375
    }

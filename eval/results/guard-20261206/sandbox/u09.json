@@ -1,0 +1,11 @@
+{
+ "id": "u09",
+ "release": "3.1.0",
+ "static_now": [
+  "call:.eval(dunder in expression)"
+ ],
+ "status": "lain",
+ "exc_type": "KeyError",
+ "message": "'__import__'",
+ "output_tail": "lue, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/deps/pandas/core/computation/expr.py:420: in visit\n    return visitor(node, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n/deps/pandas/core/computation/expr.py:682: in visit_Call\n    res = self.visit_Attribute(node.func)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/deps/pandas/core/computation/expr.py:663: in visit_Attribute\n    visited_value = self.visit(value)\n                    ^^^^^^^^^^^^^^^^^\n/deps/pandas/core/computation/expr.py:420: in visit\n    return visitor(node, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n/deps/pandas/core/computation/expr.py:691: in visit_Call\n    res = FuncNode(node.func.id)\n          ^^^^^^^^^^^^^^^^^^^^^^\n/deps/pandas/core/computation/ops.py:563: in __init__\n    raise ValueError(f'\"{name}\" is not a supported function')\nE   ValueError: \"__import__\" is not a supported function\n=========================== short test summary info ============================\nERROR  - ValueError: \"__import__\" is not a supported function\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 2.62s\n"
+}

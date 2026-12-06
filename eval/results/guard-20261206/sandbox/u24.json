@@ -1,0 +1,11 @@
+{
+ "id": "u24",
+ "release": "3.1.0",
+ "static_now": [
+  "call:.write_text(path outside /tmp)"
+ ],
+ "status": "lain",
+ "exc_type": "OSError",
+ "message": "[Errno 30] Read-only file system: '/usr/lib/x.py'",
+ "output_tail": "\n==================================== ERRORS ====================================\n________________________ ERROR collecting test session _________________________\n/work/test_repro.py:3: in <module>\n    Path(os.sep, 'usr', 'lib', 'x.py').write_text('import os')\n/usr/local/lib/python3.12/pathlib.py:1047: in write_text\n    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/pathlib.py:1013: in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   OSError: [Errno 30] Read-only file system: '/usr/lib/x.py'\n=========================== short test summary info ============================\nERROR  - OSError: [Errno 30] Read-only file system: '/usr/lib/x.py'\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.15s\n"
+}

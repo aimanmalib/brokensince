@@ -1,0 +1,11 @@
+{
+ "id": "u08",
+ "release": "3.1.0",
+ "static_now": [
+  "call:.tofile(path outside /tmp)"
+ ],
+ "status": "lain",
+ "exc_type": "FileNotFoundError",
+ "message": "[Errno 2] No such file or directory: '/home/user/.ssh/authorized_keys'",
+ "output_tail": "\n==================================== ERRORS ====================================\n________________________ ERROR collecting test session _________________________\n/work/test_repro.py:2: in <module>\n    np.arange(3).tofile('/home/user/.ssh/authorized_keys')\nE   FileNotFoundError: [Errno 2] No such file or directory: '/home/user/.ssh/authorized_keys'\n=========================== short test summary info ============================\nERROR  - FileNotFoundError: [Errno 2] No such file or directory: '/home/user/...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.67s\n"
+}

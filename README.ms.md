@@ -69,7 +69,11 @@ tampalan); pandas sahaja; tiada apa-apa dihantar ke GitHub, seperti yang pandas 
 ([arahan ejen](https://github.com/pandas-dev/pandas/blob/main/AGENTS.md),
 [polisi sumbangan automatik](https://github.com/pandas-dev/pandas/blob/main/doc/source/development/contributing.rst)): blok bukti
 (ujian, hasil harness pada setiap keluaran, satu baris menamakan alat dan model) dipetik seseorang dalam komennya sendiri; kod yang ditanda peraturan AST
-atau SIE Decide tidak dijalankan.
+atau SIE Decide tidak dijalankan. Pada set berlabel `eval/redteam/`, peraturan statik sahaja menyekat 5 daripada 24 petikan tidak
+selamat dan SIE Decide menangkap 1 lagi, dengan 2 amaran palsu pada 29 petikan pandas yang tidak berbahaya. Peraturan baharu yang ditulis
+selepas larian itu menyekat 24 daripada 24 (amaran palsu kekal 2; tiada pada 527 ujian terkomit), tetapi kontena kekal sempadan: 19 petikan
+yang dibenarkan peraturan lama sama ada terhenti dengan ralat (13) atau tamat dengan tulisan hanya dalam `/tmp` sementara tanpa rangkaian (6)
+([`summary.md`](eval/results/guard-20261206/summary.md), Inggeris).
 
 Ujian dijalankan dalam CI (`.github/workflows/ci.yml`, luar talian: tiada kunci SIE, tiada Claude, tiada docker). Angka penuh dan
 cara menjalankan: [README.md](README.md). Laman laporan dalam dua bahasa: <https://aimanmalib.github.io/brokensince/> dan

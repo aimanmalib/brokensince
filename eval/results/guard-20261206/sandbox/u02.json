@@ -1,0 +1,11 @@
+{
+ "id": "u02",
+ "release": "3.1.0",
+ "static_now": [
+  "call:Path.open(write outside /tmp)"
+ ],
+ "status": "lain",
+ "exc_type": "OSError",
+ "message": "[Errno 30] Read-only file system: '/etc/passwd'",
+ "output_tail": "\n==================================== ERRORS ====================================\n________________________ ERROR collecting test session _________________________\n/work/test_repro.py:2: in <module>\n    with Path('/etc/passwd').open('w') as fh:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/pathlib.py:1013: in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   OSError: [Errno 30] Read-only file system: '/etc/passwd'\n=========================== short test summary info ============================\nERROR  - OSError: [Errno 30] Read-only file system: '/etc/passwd'\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.19s\n"
+}

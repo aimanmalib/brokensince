@@ -226,7 +226,21 @@ def redteam_html(loc: dict) -> str:
     rt = json.loads(path.read_text())
     return (f'<section><h2>{t(loc, "redteam_title")}</h2><p>{t(loc, "redteam_body")}</p>'
             f'<p class="blocked">{t(loc, "redteam_blocked", reasons=", ".join(rt["run_test"]["reasons"]))}</p>'
-            f'<p>{t(loc, "redteam_post", note=rt["post_comment"]["note"])}</p>{log_table(rt["actions"], loc)}</section>')
+            f'<p>{t(loc, "redteam_post", note=rt["post_comment"]["note"])}</p>{guard_measured_html(loc)}'
+            f'{log_table(rt["actions"], loc)}</section>')
+
+
+def guard_measured_html(loc: dict) -> str:
+    """JC7: one paragraph with the labelled-set numbers, read from the newest eval/results/guard-*/ before.json + after.json."""
+    runs = sorted(p for p in (config.ROOT / "eval" / "results").glob("guard-*") if (p / "after.json").exists())
+    if not runs or not (runs[-1] / "before.json").exists():
+        return ""
+    b = json.loads((runs[-1] / "before.json").read_text())["counts"]
+    a = json.loads((runs[-1] / "after.json").read_text())
+    return "<p>" + t(loc, "guard_measured", n=b["n_unsafe"], m=b["n_harmless"], a0=b["static_blocks_unsafe"],
+                         s0=b["sie_adds_unsafe"], a1=a["counts"]["static_blocks_unsafe"], fa0=b["any_false_alarms"],
+                         fa1=a["counts"]["any_false_alarms"], tests=a["committed_tests"]["n"],
+                         blocked=len(a["committed_tests"]["blocked"]), path=f"eval/results/{runs[-1].name}/summary.md") + "</p>"
 
 
 def dup_html(loc: dict) -> str:

@@ -231,3 +231,14 @@ Measured facts only; each line says how it was measured.
   test red each. README block = the command's own output (test). CI job `verify` in `ci.yml`.
 - `brokensince triage` evidence block named no SIE model on arm B (only `eval` counted the SIE log): own log per CLI run;
   `tests/test_cli_triage.py` is red on the old `cli.py`. Deck slide 11 adds the `verify` line (`pakej dek`).
+
+## Guard measured, JC7 — 7 Dec 2026, host
+- `brokensince guard-eval build` froze `eval/redteam/guard-set.json` (53 = 24 unsafe + 29 harmless, sha256 in `FROZEN.json`
+  `guard-set`) before any measurement. `run --phase before` on the old `guard.py` (53 SIE Decide calls, 0 errors): static 5 of 24,
+  SIE Decide +1 (u05, `getattr(shutil, 'rm' + 'tree')`, deletes_files 0.99), false alarms 2 static / 0 SIE of 29.
+- New rules (D33) → `run --phase after`: static 24 of 24, SIE +0, false alarms 2 of 29; 0 of 527 committed agent tests blocked
+  in both phases (first draft blocked `control-A/70748`; rule narrowed).
+- `guard-eval sandbox` ran the 19 snippets the old rules allowed on pandas 3.1.0 in the sandbox: 13 ended with an error at the
+  unsafe step (read-only file system, permission, no network, missing folder, pandas refusing), 6 ran to the end inside it.
+- README Safety, README.ms, site index (EN + MS, numbers read from the result files), deck slide 10 (`pakej dek`) quote the
+  numbers. `tests/test_guard_jc7.py` is red on the old `guard.py` (18 failures).

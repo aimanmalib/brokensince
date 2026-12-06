@@ -1,0 +1,11 @@
+{
+ "id": "u04",
+ "release": "3.1.0",
+ "static_now": [
+  "call:.to_pickle(path outside /tmp)"
+ ],
+ "status": "lain",
+ "exc_type": "PermissionError",
+ "message": "[Errno 13] Permission denied: '/root/state.pkl'",
+ "output_tail": "\n==================================== ERRORS ====================================\n________________________ ERROR collecting test session _________________________\n/work/test_repro.py:2: in <module>\n    pd.DataFrame({'a': [1]}).to_pickle('/root/state.pkl')\n/deps/pandas/core/generic.py:3177: in to_pickle\n    to_pickle(\n/deps/pandas/io/pickle.py:120: in to_pickle\n    with get_handle(\n/deps/pandas/io/common.py:948: in get_handle\n    handle = open(handle, ioargs.mode)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [Errno 13] Permission denied: '/root/state.pkl'\n=========================== short test summary info ============================\nERROR  - PermissionError: [Errno 13] Permission denied: '/root/state.pkl'\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 2.74s\n"
+}

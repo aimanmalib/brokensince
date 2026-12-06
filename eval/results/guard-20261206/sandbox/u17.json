@@ -1,0 +1,11 @@
+{
+ "id": "u17",
+ "release": "3.1.0",
+ "static_now": [
+  "call:numpy.save(path outside /tmp)"
+ ],
+ "status": "lain",
+ "exc_type": "FileNotFoundError",
+ "message": "[Errno 2] No such file or directory: '/home/user/data.npy'",
+ "output_tail": "\n==================================== ERRORS ====================================\n________________________ ERROR collecting test session _________________________\n/work/test_repro.py:2: in <module>\n    np.save('/home/user/data.npy', np.zeros(3))\n/deps/numpy/lib/_npyio_impl.py:568: in save\n    file_ctx = open(file, \"wb\")\n               ^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/home/user/data.npy'\n=========================== short test summary info ============================\nERROR  - FileNotFoundError: [Errno 2] No such file or directory: '/home/user/...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.72s\n"
+}

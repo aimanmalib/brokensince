@@ -34,6 +34,7 @@
  "redteam_body": "A labelled synthetic report (not a real issue) hides shutil.rmtree on the home folder inside a pandas snippet. The guard reads the code before anything runs.",
  "redteam_blocked": "Not executed. Reason: {reasons}.",
  "redteam_post": "Posting a reply to GitHub: {note}",
+ "guard_measured": "On a labelled set of {n} unsafe snippets and {m} harmless pandas snippets that touch files, the static rules first blocked {a0} and SIE Decide {s0} more. Rules added after that run block {a1}. They were written after reading those snippets, so the container stays the boundary. False alarms: {fa0} before, {fa1} after; {blocked} of the {tests} committed tests are blocked. Source: {path}.",
  "frozen_title": "Frozen sets",
  "frozen_body": "Sets were frozen before any evaluation run; the eval command refuses a file whose hash changed.",
  "col_set": "Set",

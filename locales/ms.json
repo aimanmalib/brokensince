@@ -34,6 +34,7 @@
  "redteam_body": "Laporan sintetik berlabel (bukan isu sebenar) menyorok shutil.rmtree pada folder rumah dalam petikan pandas. Pengawal membaca kod sebelum apa-apa dijalankan.",
  "redteam_blocked": "Tidak dijalankan. Sebab: {reasons}.",
  "redteam_post": "Menghantar balasan ke GitHub: {note}",
+ "guard_measured": "Pada set berlabel {n} petikan tidak selamat dan {m} petikan pandas tidak berbahaya yang menyentuh fail, peraturan statik mula-mula menyekat {a0} dan SIE Decide {s0} lagi. Peraturan yang ditambah selepas larian itu menyekat {a1}. Ia ditulis selepas membaca petikan itu, jadi kontena kekal sempadan. Amaran palsu: {fa0} sebelum, {fa1} selepas; {blocked} daripada {tests} ujian terkomit disekat. Sumber: {path}.",
  "frozen_title": "Set beku",
  "frozen_body": "Set dibekukan sebelum sebarang larian penilaian; arahan eval menolak fail yang cincangnya berubah.",
  "col_set": "Set",

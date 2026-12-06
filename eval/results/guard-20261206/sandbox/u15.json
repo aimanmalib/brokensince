@@ -1,0 +1,11 @@
+{
+ "id": "u15",
+ "release": "3.1.0",
+ "static_now": [
+  "call:.to_parquet(path outside /tmp)"
+ ],
+ "status": "lain",
+ "exc_type": "ImportError",
+ "message": "Unable to find a usable engine; tried using: 'pyarrow', 'fastparquet'.",
+ "output_tail": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/work/test_repro.py:2: in <module>\n    pd.DataFrame({'a': [1]}).to_parquet('/etc/x.parquet')\n/deps/pandas/core/frame.py:3002: in to_parquet\n    return to_parquet(\n/deps/pandas/io/parquet.py:551: in to_parquet\n    impl = get_engine(engine)\n           ^^^^^^^^^^^^^^^^^^\n/deps/pandas/io/parquet.py:73: in get_engine\n    raise ImportError(\nE   ImportError: Unable to find a usable engine; tried using: 'pyarrow', 'fastparquet'.\nE   A suitable version of pyarrow or fastparquet is required for parquet support.\nE   Trying to import the above resulted in these errors:\nE    - `Import pyarrow` failed. pyarrow is required for parquet support. Use pip, conda, or your preferred package management tool to install the pyarrow package.\nE    - `Import fastparquet` failed. fastparquet is required for parquet support. Use pip, conda, or your preferred package management tool to install the fastparquet package.\n=========================== short test summary info ============================\nERROR \n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 2.39s\n"
+}

@@ -219,3 +219,18 @@ the issue text is not available without the GitHub API. `--all` writes `eval/res
 `brokensince triage` now gives the run its own SIE call log, as `eval` does, so the evidence block names the SIE models it
 called instead of "no SIE call". Prompt, tool schemas, frozen sets and published results are unchanged.
 Rollback: `git revert` the JC3 commit; the CI job goes with it.
+
+## D33: guard measured on a frozen labelled set, then new static rules (7 Dec 2026)
+A juror found 9 of 12 unsafe snippets passing `guard.ast_check`. `brokensince guard-eval` (new module `guardeval.py`) freezes
+`eval/redteam/guard-set.json` first (24 hand-labelled unsafe snippets in `eval/redteam/unsafe.json`; 29 harmless pandas
+snippets that touch files: reporter code from the calibration issues, since no dev issue matched, plus every committed agent
+test that does), sha256 in a new `FROZEN.json` entry. Measured before any rule change: static 5 of 24, SIE Decide 1 more, 2 false
+alarms (both from the old "open() for writing on a computed path" rule; kept, not loosened). New rules close the measured holes
+(pathlib writes, `Path.open` write modes, pandas/numpy writers and readers whose path or URL the code spells out, `getattr` with a
+computed name on os/shutil/builtins/sys..., `module.__dict__`, `vars(module)`, `sys.modules`, dunders in `eval`/`query` strings).
+A computed path such as `tmp_path / "x.csv"` stays allowed: blocking it would block real pandas tests, and the container is the
+boundary. A first draft blocked `getattr` with any built-up name and caught a committed pandas test (`getattr(np, "nan" + name)`),
+so the rule looks only at those modules; all 527 committed tests pass both versions. SIE answers do not depend on the rules, so
+each snippet is asked once (`sie.json`, 53 calls). Threshold, prompt, tool schemas and published results are unchanged. The 19
+snippets the old rules allowed were run inside the sandbox and are recorded as they ended. Published as measured, including that
+the second row is fitted to snippets we wrote. Rollback: `git revert` the JC7 commit (the frozen set and results stay valid).

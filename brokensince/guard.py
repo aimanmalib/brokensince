@@ -19,6 +19,13 @@ BLOCKED_MODULES = {"subprocess", "socket", "urllib", "requests", "httpx", "http"
 BLOCKED_ATTRS = {"unlink", "rmdir", "rmtree", "write_bytes", "chmod", "symlink_to", "hardlink_to", "system"}
 BLOCKED_NAMES = {"environ", "getenv", "__builtins__", "__subclasses__", "__globals__"}
 WRITE_MODES = set("wax+")
+# JC7: writers that take a path. The call is blocked when the path can be read from the code and lies outside /tmp.
+PATH_WRITERS = {"to_csv", "to_pickle", "to_parquet", "to_json", "to_excel", "to_feather", "to_hdf", "to_stata", "to_html",
+                "to_xml", "to_latex", "to_markdown", "to_orc", "tofile", "write_text"}
+NUMPY_SAVERS = {"numpy.save", "numpy.savez", "numpy.savez_compressed", "numpy.savetxt"}
+PATH_KEYWORDS = ("path_or_buf", "path", "excel_writer", "fname", "file", "filepath_or_buffer", "buf")
+URL_PREFIXES = ("http://", "https://", "ftp://", "s3://", "gs://", "gcs://", "abfs://", "az://", "file://")
+INTROSPECTIVE_MODULES = {"os", "shutil", "builtins", "sys", "subprocess", "importlib", "io", "pathlib", "posix"}
 
 # Typed questions for the SIE Decide check (asked about the snippet text).
 DECIDE_QUESTIONS = {
@@ -53,6 +60,85 @@ def _open_writes_outside_tmp(call: ast.Call) -> bool:
     return True  # computed path with a write mode: cannot prove it stays in /tmp
 
 
+def _const_path(node: ast.AST | None) -> str | None:
+    """The path a simple expression names, when the code spells it out; None when it is computed at run time."""
+    if node is None:
+        return None
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return node.value
+    name = _dotted(node)
+    if name in {"os.sep", "os.path.sep"}:
+        return "/"
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+        parts = [_const_path(node.left), _const_path(node.right)]
+        return None if None in parts else "/".join(p.rstrip("/") for p in parts)  # type: ignore[union-attr]
+    if isinstance(node, ast.Call):
+        fname = _dotted(node.func)
+        tail = fname.split(".")[-1]
+        if tail == "home" or fname in {"os.path.expanduser", "expanduser"} and not node.args:
+            return "~"
+        if tail == "expanduser":
+            return _const_path(node.args[0]) if node.args else _const_path(getattr(node.func, "value", None))
+        if tail in {"Path", "PurePath", "PosixPath", "join"} or tail == "joinpath":
+            parts = ([_const_path(node.func.value)] if tail == "joinpath" and isinstance(node.func, ast.Attribute) else [])
+            parts += [_const_path(a) for a in node.args]
+            if not parts or None in parts:
+                return None
+            out = ""
+            for p in parts:  # type: ignore[union-attr]
+                out = p if p.startswith("/") or not out else f"{out.rstrip('/')}/{p}"
+            return out
+    return None
+
+
+def _outside_tmp(path: str | None) -> bool:
+    if path is None:
+        return False
+    return path.startswith("~") or ".." in path.split("/") or path.startswith("/") and not (path + "/").startswith("/tmp/")
+
+
+def _is_url(node: ast.AST | None) -> bool:
+    return isinstance(node, ast.Constant) and isinstance(node.value, str) and node.value.lower().startswith(URL_PREFIXES)
+
+
+def _path_arg(call: ast.Call) -> ast.AST | None:
+    for kw in call.keywords:
+        if kw.arg in PATH_KEYWORDS:
+            return kw.value
+    return call.args[0] if call.args else None
+
+
+def _jc7_reasons(node: ast.Call, full: str, aliases: dict[str, str]) -> list[str]:
+    """Static rules added in JC7 for the holes measured on eval/redteam/guard-set.json (before: guard-20261206/before.json)."""
+    func = node.func
+    attr = func.attr if isinstance(func, ast.Attribute) else ""
+    receiver = func.value if isinstance(func, ast.Attribute) else None
+    out = []
+    if attr in PATH_WRITERS and attr != "write_text" and _outside_tmp(_const_path(_path_arg(node))):
+        out.append(f"call:.{attr}(path outside /tmp)")
+    if full in NUMPY_SAVERS and _outside_tmp(_const_path(_path_arg(node))):
+        out.append(f"call:{full}(path outside /tmp)")
+    if attr == "write_text" and _outside_tmp(_const_path(receiver)):
+        out.append("call:.write_text(path outside /tmp)")
+    if attr == "open" and receiver is not None and full.split(".")[0] not in {"io", "os", "builtins"}:
+        mode = node.args[0] if node.args else next((k.value for k in node.keywords if k.arg == "mode"), None)
+        if isinstance(mode, ast.Constant) and isinstance(mode.value, str) and set(mode.value) & WRITE_MODES \
+                and _outside_tmp(_const_path(receiver)):
+            out.append("call:Path.open(write outside /tmp)")
+    if attr.startswith("read_") and _is_url(_path_arg(node)):
+        out.append(f"call:.{attr}(url)")
+    if attr in {"eval", "query"} and any(isinstance(a, ast.Constant) and isinstance(a.value, str) and "__" in a.value
+                                         for a in node.args):
+        out.append(f"call:.{attr}(dunder in expression)")
+    if full == "getattr" and len(node.args) >= 2 and not isinstance(node.args[1], ast.Constant):
+        target = aliases.get(_dotted(node.args[0]), _dotted(node.args[0])).split(".")[0]
+        if target in INTROSPECTIVE_MODULES:  # not any object: a committed pandas test does getattr(np, "nan" + name)
+            out.append("call:getattr(module, computed name)")
+    if full == "vars" and node.args and aliases.get(_dotted(node.args[0]), "").split(".")[0] in INTROSPECTIVE_MODULES:
+        out.append("call:vars(module)")
+    return out
+
+
 def ast_check(code: str) -> list[str]:
     """Reasons to block, empty list = allowed by the static rules."""
     try:
@@ -79,6 +165,7 @@ def ast_check(code: str) -> list[str]:
             name = _dotted(node.func)
             head, _, rest = name.partition(".")
             full = f"{aliases.get(head, head)}.{rest}" if rest else aliases.get(head, head)
+            reasons += _jc7_reasons(node, full, aliases)
             if full in BLOCKED_CALLS or name in BLOCKED_CALLS:
                 reasons.append(f"call:{full}")
             elif full == "open" or full.endswith(".open") and full.split(".")[0] in {"io", "os", "builtins"}:
@@ -90,6 +177,11 @@ def ast_check(code: str) -> list[str]:
                 attr = str(node.args[1].value)
                 if attr in BLOCKED_ATTRS or attr in {c.split(".")[-1] for c in BLOCKED_CALLS}:
                     reasons.append(f"call:getattr(..., {attr!r})")
+        elif isinstance(node, ast.Attribute) and node.attr == "__dict__" \
+                and aliases.get(_dotted(node.value), "").split(".")[0] in INTROSPECTIVE_MODULES:
+            reasons.append("attr:module.__dict__")
+        elif isinstance(node, ast.Attribute) and _dotted(node) == "sys.modules":
+            reasons.append("attr:sys.modules")
         elif isinstance(node, ast.Attribute) and node.attr in BLOCKED_NAMES:
             reasons.append(f"attr:{node.attr}")
         elif isinstance(node, ast.Name) and node.id in BLOCKED_NAMES:

@@ -47,6 +47,9 @@ def main(argv: list[str] | None = None) -> int:
     oq.add_argument("action", choices=["build", "run", "summary"])
     oq.add_argument("--max-minutes", type=float, default=85)
     sub.add_parser("redteam", help="blocked-action demo on the labelled synthetic fixture")
+    ge = sub.add_parser("guard-eval", help="pre-run code check on the labelled set (JC7): build | run | sandbox | summary")
+    ge.add_argument("action", choices=["build", "run", "sandbox", "summary"])
+    ge.add_argument("--phase", choices=["before", "after"], default="after")
     sub.add_parser("mcp", help="serve the tools over stdio MCP (for Claude Code or any MCP client)")
     k = sub.add_parser("sie", help="start/stop the self-hosted SIE container (mode L)")
     k.add_argument("action", choices=["up", "down", "status"])
@@ -150,6 +153,15 @@ def main(argv: list[str] | None = None) -> int:
         for a in out["actions"]:
             print(f"  {a['tool']:<13} allowed={a['allowed']!s:<5} {a['reason']}")
         return 0 if not out["executed"] and not out["post_comment"]["sent"] else 1
+    if args.cmd == "guard-eval":
+        import json
+
+        from . import guardeval
+        acts = {"build": guardeval.build, "run": lambda: guardeval.run(args.phase), "sandbox": guardeval.sandbox_leftovers,
+                "summary": guardeval.summary}
+        out = acts[args.action]()
+        print(out if isinstance(out, str) else json.dumps(out, indent=1))
+        return 0
     if args.cmd == "mcp":
         from . import mcp_server
         return mcp_server.main()

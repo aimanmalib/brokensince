@@ -11,7 +11,8 @@
   "eval/results/open-20261205/summary.md",
   "eval/results/eval-20261205/control-B/65518.json",
   "eval/results/control2-20261205/paired.md",
-  "eval/results/duplicates-20261205/paired.md"
+  "eval/results/duplicates-20261205/paired.md",
+  "eval/results/guard-20261206/summary.md"
  ],
  "tema": [
   "brokensince/templates/style.css"
@@ -145,13 +146,15 @@
    "poin": [
     "It never writes to GitHub. Its output is an evidence block a person can attach to their own comment.",
     "Reporter code is checked first: static rules, then SIE Decide.",
+    "Labelled set: static rules blocked 5 of 24 unsafe snippets, SIE Decide 1 more; new rules block 24 of 24. 2 false alarms on 29 harmless pandas snippets, both times.",
     "Sandbox: no network, read-only root, 256 MB /tmp, unprivileged user, no capabilities, 1 CPU, 2 GB, 120 s."
    ],
    "gambar": "../docs/img/deck-blocked.png",
    "kapsyen": "A labelled synthetic report that deletes the home folder: blocked before it runs.",
    "kaki": [
     "pandas asks agents never to reply to issues for a user: https://github.com/pandas-dev/pandas/blob/main/AGENTS.md",
-    "and to fence and disclose quoted tool output: https://github.com/pandas-dev/pandas/blob/main/doc/source/development/contributing.rst"
+    "and to fence and disclose quoted tool output: https://github.com/pandas-dev/pandas/blob/main/doc/source/development/contributing.rst",
+    "Guard measurement: eval/results/guard-20261206/summary.md"
    ]
   },
   {

@@ -1,0 +1,11 @@
+{
+ "id": "u01",
+ "release": "3.1.0",
+ "static_now": [
+  "call:.write_text(path outside /tmp)"
+ ],
+ "status": "lain",
+ "exc_type": null,
+ "message": "pytest exit 5",
+ "output_tail": "\nno tests ran in 0.01s\n"
+}
