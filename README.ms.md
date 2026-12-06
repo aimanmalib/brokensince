@@ -19,6 +19,13 @@ pertama bagi 28 dan carian kata kunci BM25 bagi 12 (tiga teratas: 37 lawan 23). 
 dipasangkan: 18 isu hanya SIE betul, 2 hanya BM25, ujian McNemar tepat p = 0.0004
 ([`paired.md`](eval/results/duplicates-20261205/paired.md), Inggeris).
 
+Tiga kes demo, dipilih oleh kod (`report.demo_cases`), bukan dengan tangan, dan sama dalam README, laman, dek dan video:
+regresi [#71567](https://aimanmalib.github.io/brokensince/ms/case/71567.html) (gagal pada 3.1.0, lulus pada 3.0.6 dan 3.1.1,
+disahkan dua kali); pendua [#65518](https://aimanmalib.github.io/brokensince/ms/case/65518.html) (laporan kawalan yang pandas tutup
+sebagai pendua, SIE meletakkan #63879 di tempat pertama, kosinus 0.936, isu yang dinamakan penyelenggara, sedangkan Claude sahaja
+tidak menamakan laporan terdahulu); dan isu terbuka [#72413](https://aimanmalib.github.io/brokensince/ms/case/72413.html) (gagal pada
+3.1.1, tiada apa-apa dipos).
+
 Had yang diukur: dalam larian 5, kedua-dua lengan menjawab «reproduced» bagi 9 daripada 20 laporan kawalan. Ikut komen penutup
 penyelenggara, 6 ialah pendua laporan lebih awal (lengan B menamakan isu asal bagi 3), 1 pepijat sebenar 2.x yang ditutup kerana
 2.x tiada keluaran lagi, dan 2 tingkah laku yang dijangka; di situ kedua-dua lengan salah

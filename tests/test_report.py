@@ -40,6 +40,38 @@ def test_demo_cases_are_distinct():
     assert report.demo_cases({n: {"set-B": ok} for n in items}, items) == {"regression": 1, "messy": 2}
 
 
+def _dup_run(named, top, cos, a_named=None):
+    b = {"duplicate_of": named, "sie": {"duplicates": [{"number": top, "cosine": cos}]}}
+    return {"control-B": b, "control-A": {"duplicate_of": a_named}}
+
+
+def test_duplicate_case_by_rule():
+    control = {n: {"control_label": "Duplicate Report"} for n in (10, 11, 12, 13, 14)} | {15: {"control_label": "Usage Question"}}
+    results = {10: _dup_run(1, 1, 0.86),            # qualifies
+               11: _dup_run(2, 2, 0.94),            # qualifies, highest cosine -> picked
+               12: _dup_run(3, 9, 0.99),            # SIE ranked another issue first
+               13: _dup_run(4, 4, 0.97, a_named=4), # Claude alone named it too
+               14: _dup_run(None, 5, 0.98),         # arm B named none
+               15: _dup_run(6, 6, 0.99)}            # not labelled a duplicate by pandas
+    assert report.duplicate_case(results, control) == 11
+    assert report.demo_cases(results, {}, control) == {"duplicate": 11}
+    assert report.duplicate_case({}, control) is None
+
+
+def test_demo_cases_on_published_run_pick_the_readme_trio():
+    import json
+    from brokensince import config
+    stamp = config.ROOT / "eval" / "results" / "eval-20261205"
+    results = report.load_results(stamp)
+    items = {i["number"]: i for i in json.loads((config.ROOT / "eval" / "set.json").read_text())}
+    control = {i["number"]: i for i in json.loads((config.ROOT / "eval" / "control.json").read_text())}
+    picks = report.demo_cases(results, items, control)
+    readme = (config.ROOT / "README.md").read_text()
+    section = readme[readme.index("## Three demo cases"):readme.index("## How a result counts")]
+    for n in (picks["regression"], picks["duplicate"], picks["messy"], report.live_pick()[0]):
+        assert f"issues/{n})" in section and f"case/{n}.html" in section
+
+
 def test_dup_section_reads_the_newest_results_file(tmp_path, monkeypatch):
     import json
     res = tmp_path / "eval" / "results" / "duplicates-20990101"

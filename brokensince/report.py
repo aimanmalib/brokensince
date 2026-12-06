@@ -259,9 +259,27 @@ def frozen_html(loc: dict) -> str:
             f'</tr></thead><tbody>{rows}</tbody></table></div></section>')
 
 
-def demo_cases(results: dict, items: dict[int, dict]) -> dict[str, int]:
+DEMO_ORDER = ("regression", "duplicate", "live", "messy")   # README / deck / video order; "messy" is the fourth, extra example
+
+
+def duplicate_case(results: dict, control: dict[int, dict]) -> int | None:
+    """JC6, by rule: of the control reports pandas labelled "Duplicate Report", those where arm B named the earlier issue, SIE
+    Encode + Score ranked that issue first, and arm A (Claude alone) named none; pick the highest SIE cosine (ties: lowest number)."""
+    picks = []
+    for n, item in control.items():
+        runs = results.get(n, {})
+        b, a = runs.get("control-B") or {}, runs.get("control-A") or {}
+        top = ((b.get("sie") or {}).get("duplicates") or [{}])[0]
+        if (item.get("control_label") == "Duplicate Report" and b.get("duplicate_of") and not a.get("duplicate_of")
+                and top.get("number") == b["duplicate_of"]):
+            picks.append((-top.get("cosine", 0), n))
+    return min(picks)[1] if picks else None
+
+
+def demo_cases(results: dict, items: dict[int, dict], control: dict[int, dict] | None = None) -> dict[str, int]:
     """PRD §10, by rule not by hand. Case 1: smallest-numbered "Fixed regressions" issue of the newest fixing release that arm B
-    proved with an adjacent pair. Case 2: the longest report arm B proved. Only eval-set arm B results qualify."""
+    proved with an adjacent pair. Case 2: `duplicate_case` over the control set. Extra: the longest report arm B proved. Only
+    eval-set arm B results qualify for case 1 and the extra; the open issue (case 3) is added by `demo_html` from the live run."""
     from packaging.version import Version
     proved = {n: runs["set-B"] for n, runs in results.items()
               if "set-B" in runs and (runs["set-B"].get("checks") or {}).get("proof")}
@@ -271,7 +289,10 @@ def demo_cases(results: dict, items: dict[int, dict]) -> dict[str, int]:
     if regs:
         newest = max(Version(items[n]["fixed_in"]) for n in regs)
         out["regression"] = min(n for n in regs if Version(items[n]["fixed_in"]) == newest)
-    rest = [n for n in proved if n != out.get("regression")]  # three distinct cases (D14)
+    dup = duplicate_case(results, control or {})
+    if dup is not None:
+        out["duplicate"] = dup
+    rest = [n for n in proved if n != out.get("regression")]  # distinct cases (D14)
     if rest:
         out["messy"] = max(rest, key=lambda n: (items.get(n, {}).get("body_chars", 0), -n))
     return out
@@ -295,17 +316,32 @@ def load_live(results: dict) -> None:
     results.setdefault(n, {})["live-B"] = r
 
 
+def how_facts(r: dict) -> dict[str, str]:
+    """The numbers behind a demo case's "how it was checked" line, read from its result file (JC6)."""
+    c = r.get("checks") or {}
+    rep, fix, bis = c.get("reported") or {}, c.get("fixed") or {}, c.get("bisect") or {}
+    top = ((r.get("sie") or {}).get("duplicates") or [{}])[0]
+    return {"reported": rep.get("version", ""), "exc": rep.get("exc_type") or "", "fixed": fix.get("version", ""),
+            "last_good": bis.get("last_good") or "", "first_broken": bis.get("first_broken") or "",
+            "dup": str(r.get("duplicate_of") or ""), "cos": f'{top.get("cosine", 0):.3f}'}
+
+
 def demo_html(results: dict, loc: dict) -> str:
     items = {i["number"]: i for i in json.loads((config.ROOT / "eval" / "set.json").read_text())}
-    picks = demo_cases(results, items)
+    control = {i["number"]: i for i in json.loads((config.ROOT / "eval" / "control.json").read_text())}
+    picks = demo_cases(results, items, control)
+    items |= {n: control[n] for n in control if n not in items}
     n, _ = live_pick()
     if n is not None and n in results:
         items[n] = {"title": results[n]["live-B"].get("title", "")}
         picks["live"] = n
     if not picks:
         return ""
-    lis = "".join(f'<li>{t(loc, "demo_" + k)}: <a href="case/{n}.html">#{n}</a> {esc(items[n]["title"])}</li>'
-                  for k, n in picks.items())
+    keys = {"regression": "set-B", "duplicate": "control-B", "live": "live-B", "messy": "set-B"}
+    lis = "".join(f'<li><strong>{t(loc, "demo_" + k)}</strong>: <a href="case/{picks[k]}.html">#{picks[k]}</a> '
+                  f'{esc(items[picks[k]]["title"])}<br><span class="note">'
+                  f'{t(loc, "demo_how_" + k, **how_facts(results[picks[k]][keys[k]]))}</span></li>'
+                  for k in DEMO_ORDER if k in picks)
     return f'<section><h2>{t(loc, "demo_title")}</h2><p class="note">{t(loc, "demo_rule")}</p><ul>{lis}</ul></section>'
 
 

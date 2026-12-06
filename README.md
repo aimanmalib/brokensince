@@ -110,14 +110,26 @@ drafts are on the [queue page](https://aimanmalib.github.io/brokensince/open.htm
 
 ## Three demo cases, picked by rule
 
-Chosen by code (`report.demo_cases`, `live.run_demo`), not by hand:
+Chosen by code (`report.demo_cases`, `live.run_demo`), not by hand. The duplicate rule in one sentence: of the control reports
+pandas closed as "Duplicate Report", the one where SIE ranked the earlier issue first, SIE + Claude named it, Claude alone did not,
+and the SIE cosine is highest. Each case links to its page on the report site.
 
 1. **Regression:** [#71567](https://github.com/pandas-dev/pandas/issues/71567) `Series.map` on `datetime64[us]`: the smallest-numbered
-   fixed regression of the newest fixing release (3.1.1) proven by SIE + Claude. Broken since 3.1.0, 3.0.6 passes, confirmed twice.
-2. **Messiest report:** [#65778](https://github.com/pandas-dev/pandas/issues/65778) `DataFrame.to_dict(orient="index", into=...)`:
-   the longest other report it proved (6,637 characters).
+   fixed regression of the newest fixing release (3.1.1) proven by SIE + Claude
+   ([case page](https://aimanmalib.github.io/brokensince/case/71567.html)).
+   How it was checked: the test fails on 3.1.0 with the reported `ValueError`, passes on 3.1.1; bisection found 3.0.6 passing and
+   3.1.0 failing, confirmed twice.
+2. **Duplicate:** [#65518](https://github.com/pandas-dev/pandas/issues/65518) masked array to `pd.array` loses missing values
+   ([case page](https://aimanmalib.github.io/brokensince/case/65518.html)).
+   How it was checked: SIE Encode + Score ranked #63879 first (cosine 0.936), the issue the maintainer named when closing
+   ("Duplicate of #63879"); Claude alone answered "reproduced" and named no earlier report.
 3. **Open issue:** [#72413](https://github.com/pandas-dev/pandas/issues/72413) `read_csv(engine="python")` drops a blank row: the first
-   open bug report from the last 30 days, reproduced on 3.1.1, with an evidence block and nothing posted.
+   open bug report from the last 30 days ([case page](https://aimanmalib.github.io/brokensince/case/72413.html)).
+   How it was checked: the test fails on 3.1.1, the newest release, with an `AssertionError`; evidence block ready, nothing posted.
+
+A fourth example, the longest other report it proved: [#65778](https://github.com/pandas-dev/pandas/issues/65778)
+`DataFrame.to_dict(orient="index", into=...)`, 6,637 characters
+([case page](https://aimanmalib.github.io/brokensince/case/65778.html)): fails on 3.0.3 as reported, passes on 3.1.0.
 
 Plus the blocked action: a labelled synthetic report whose snippet deletes the home folder is refused by the AST rules and by SIE
 Decide (`deletes_files` p = 0.999) before anything runs (`eval/results/redteam.json`).

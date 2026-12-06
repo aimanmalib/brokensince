@@ -181,3 +181,11 @@ the agent model and the SIE models the run actually called (read from the result
 the harness outcome on each release it ran in a code fence. The block is English on both locales because it is meant for a pandas
 issue. The agent prompt, tool schemas and result files are unchanged: `reply_draft` stays in the result files and is no longer
 shown. Rollback: `git revert` the JC2 commit and rebuild the site.
+
+## D29 — The duplicate demo case is picked by rule, and the same three cases appear everywhere (7 Dec 2026)
+README listed #71567, #65778, #72413 while the deck and video showed #71567, #65518, #72413. `report.duplicate_case` now picks the
+duplicate case by rule: of the control reports pandas labelled "Duplicate Report", those where arm B named the earlier issue, SIE
+Encode + Score ranked that issue first and arm A named none; highest SIE cosine wins (ties: lowest number). On run 5 that is #65518
+(→ #63879, cosine 0.936), so the deck and video stay as they are. #65778 (longest proved report) becomes a fourth example. Each case's
+"how it was checked" line on the site is filled from its result file (`report.how_facts`); a test fails if README stops naming the
+cases the rule picks. Rollback: `git revert` the JC6 commit and rebuild the site.
