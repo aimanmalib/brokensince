@@ -59,7 +59,7 @@
  "case_back": "Semua kes",
  "case_github": "Buka isu di GitHub",
  "record_title": "Apa yang SIE ekstrak",
- "record_note": "Rekod bertaip daripada SIE Extract; regex menang untuk longgokan versi. Keyakinan 0–1.",
+ "record_note": "Rekod bertaip: regex membaca longgokan versi dan traceback, SIE Extract mengisi apa yang regex tidak dapat urai. Lajur sumber menyatakan yang mana. Keyakinan 0–1.",
  "col_field": "Medan",
  "col_value": "Nilai",
  "col_source": "Sumber",

@@ -10,6 +10,7 @@ import time
 from typing import TextIO
 
 STATUS = {"gagal": "FAIL", "lulus": "PASS"}
+RECORD_SHOWN = ("reported_version", "error_type")  # the regex line keeps to what a reader checks first
 SYMPTOM = {"gagal_sepadan": "FAIL, the error the report shows", "gagal_lain": "FAIL, a different error", "lulus": "PASS"}
 
 
@@ -35,11 +36,20 @@ class Progress:
     def issue(self, number: int, title: str, body: str) -> None:
         self.say("issue", f"#{number} {_short(title)} ({len(body):,} chars)")
 
-    def record(self, rec: dict) -> None:
-        parts = [p for p in (_field(rec, "reported_version"), _field(rec, "error_type")) if p]
-        if rec.get("api_names"):
-            parts.append(", ".join(rec["api_names"][:3]))
-        self.say("SIE Extract", " · ".join(parts) or "no fields")
+    def record(self, rec: dict, regex_apis: list[str] | None = None) -> None:
+        """Two lines, so the SIE label only sits on what SIE found: the regex record (show_versions, traceback, `pd.x(` calls)
+        and the fields and API names SIE Extract added or overrode (source 'sie')."""
+        fields = {k: f for k, f in rec.items() if isinstance(f, dict) and f.get("value")}
+        apis = rec.get("api_names") or []
+        plain = set(apis if regex_apis is None else regex_apis)  # unknown origin: never credited to SIE
+        regex = [str(fields[k]["value"]) for k in RECORD_SHOWN if k in fields and fields[k].get("source") == "regex"]
+        if named := [a for a in apis if a in plain]:
+            regex.append(", ".join(named[:3]))
+        sie = [f"{k}: {_short(f['value'], 40)}" for k, f in fields.items() if f.get("source") == "sie"]
+        if extra := [a for a in apis if a not in plain]:
+            sie.append("API " + ", ".join(extra[:3]))
+        self.say("Record (regex)", " · ".join(regex) or "no fields")
+        self.say("SIE Extract", " · ".join(sie) or "nothing beyond the regex record")
 
     def decision(self, decision: dict, go: bool, reason: str) -> None:
         kind, rep = decision.get("kind") or {}, decision.get("reproducible_here") or {}

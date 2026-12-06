@@ -143,7 +143,7 @@ reason (ImportError, an API that did not exist yet) counts as "other", never as 
 
 ## Where SIE does the work (arm B)
 
-- **Extract** → typed `BugRecord`: versions, snippets, expected/actual, error type and message, API names, each with source and confidence.
+- **Extract** → typed `BugRecord`: versions, snippets, expected/actual, error type and message, API names, each with source and confidence. Regex reads the `show_versions` dump and the traceback; SIE Extract fills what regex cannot parse (expected and actual behaviour, error messages and versions written in prose). In run 5, arm B, 203 filled fields came from regex and 47 from SIE, and 32 of 60 issues had at least one SIE field ([counts](eval/results/eval-20261205/summary.md#record-fields-by-source-arm-b)).
 - **Decide** → kind, reproducible here (self-contained / needs file / network / platform / GUI), regression; a no-go stops the issue before any Claude call.
 - **Encode + Score** → earlier duplicates among 1,195 pandas issues, and the closest existing pandas test as a style template.
 - **Decide** → second opinion on the reporter's code before it runs (deletes files? opens network? reads secrets? starts a process?).

@@ -189,3 +189,12 @@ Encode + Score ranked that issue first and arm A named none; highest SIE cosine 
 (→ #63879, cosine 0.936), so the deck and video stay as they are. #65778 (longest proved report) becomes a fourth example. Each case's
 "how it was checked" line on the site is filled from its result file (`report.how_facts`); a test fails if README stops naming the
 cases the rule picks. Rollback: `git revert` the JC6 commit and rebuild the site.
+
+## D30 — The SIE Extract label sits only on fields SIE produced (7 Dec 2026)
+Run 5's demo run printed "SIE Extract 3.1.0 (regex) · ValueError (regex)": every field on that line came from regex. Across arm B
+(set-B + control-B) 203 filled record fields came from regex and 47 from SIE; 32 of 60 issues had at least one SIE field. The
+progress trace now prints two lines, "Record (regex)" (version and error type from show_versions / traceback, API names the `pd.x(`
+regex found) and "SIE Extract" (fields whose source is `sie`, API names only SIE named, or "nothing beyond the regex record"). API names
+of unknown origin are never credited to SIE. `brokensince summary` counts fields by source per arm (`metrics.record_sources`), and
+README, README.ms and AI_USAGE quote those counts; a test fails if they drift. Result files and the extraction code are unchanged;
+summary.md/summary.json of run 5 only gained the new section. Rollback: `git revert` the JC8 commits and rerun `brokensince summary`.

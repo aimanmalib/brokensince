@@ -75,6 +75,22 @@ def _cost(results: list[dict]) -> dict:
             "harness_errors": sum(1 for r in results if r.get("verdict") == "harness_error")}
 
 
+def record_sources(results: list[dict]) -> dict | None:
+    """Where each filled BugRecord field came from (arm B only): regex (show_versions, traceback) or SIE Extract (D30)."""
+    recs = [(r.get("sie") or {}).get("record") for r in results]
+    recs = [rec for rec in recs if rec]
+    if not recs:
+        return None
+    count: dict[str, int] = {}
+    with_sie = 0
+    for rec in recs:
+        srcs = [f["source"] for f in rec.values() if isinstance(f, dict) and f.get("value") is not None and f.get("source")]
+        for src in srcs:
+            count[src] = count.get(src, 0) + 1
+        with_sie += "sie" in srcs
+    return {"issues": len(recs), "fields": dict(sorted(count.items())), "issues_with_sie_field": with_sie}
+
+
 def load(stamp_dir: Path) -> dict:
     eval_dir = stamp_dir.parent.parent
     out = {}
@@ -85,6 +101,8 @@ def load(stamp_dir: Path) -> dict:
         results = [json.loads(p.read_text()) for p in sorted(folder.glob("*.json"))]
         fn = control_metrics if set_name.startswith("control") else fixed_metrics
         out[folder.name] = fn(results, items, len(items_list))
+        if src := record_sources(results):
+            out[folder.name]["record_sources"] = src
     return out
 
 
@@ -142,9 +160,38 @@ def render(m: dict, meta: dict) -> str:
                           [f"{m[k]['M6']['stopped_before_frontier']} ({m[k]['M6']['correct_stops']})" for k in ctl]))
         lines.append(_row("M3 frontier tokens total", [m[k]["M3"]["tokens_total"] for k in ctl]))
         lines.append(_row("M7 median s / issue", [m[k]["M7"]["median_seconds"] for k in ctl]))
+    lines += _sources_md(m)
     lines += ["", "## Runs", ""] + [f"- {c['set']}-{c['arm']}: {c['ran']} issues in {c['minutes']} min, ended {c['ended']}"
                                      for c in meta.get("chunks", [])]
     return "\n".join(lines) + "\n"
+
+
+def sources_total(m: dict) -> dict | None:
+    """Record sources summed over every arm that has them (README «Where SIE does the work» reads this, D30)."""
+    arms = [v["record_sources"] for v in m.values() if v.get("record_sources")]
+    if not arms:
+        return None
+    fields: dict[str, int] = {}
+    for a in arms:
+        for src, n in a["fields"].items():
+            fields[src] = fields.get(src, 0) + n
+    return {"issues": sum(a["issues"] for a in arms), "fields": dict(sorted(fields.items())),
+            "issues_with_sie_field": sum(a["issues_with_sie_field"] for a in arms)}
+
+
+def _sources_md(m: dict) -> list[str]:
+    tot = sources_total(m)
+    if not tot:
+        return []
+    keys = [k for k in m if m[k].get("record_sources")]
+    srcs = sorted(tot["fields"])
+    lines = ["", "## Record fields by source (arm B)", "",
+             "Regex reads the show_versions dump and the traceback; SIE Extract fills what regex cannot parse.", "",
+             _row("Arm", [f"fields from {s}" for s in srcs] + ["issues with a SIE field"]), "|" + "---|" * (len(srcs) + 2)]
+    for k in keys + ["total"]:
+        rs = tot if k == "total" else m[k]["record_sources"]
+        lines.append(_row(k, [rs["fields"].get(s, 0) for s in srcs] + [f"{rs['issues_with_sie_field']}/{rs['issues']}"]))
+    return lines
 
 
 def write_summary(stamp_dir: Path) -> dict:

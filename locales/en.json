@@ -59,7 +59,7 @@
  "case_back": "All cases",
  "case_github": "Open the issue on GitHub",
  "record_title": "What SIE extracted",
- "record_note": "Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.",
+ "record_note": "Typed record: regex reads the version dump and the traceback, SIE Extract fills what regex cannot parse. The source column says which. Confidence 0–1.",
  "col_field": "Field",
  "col_value": "Value",
  "col_source": "Source",

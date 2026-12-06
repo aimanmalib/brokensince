@@ -125,6 +125,14 @@
    "sie_seconds": 84.3,
    "sie_usd": 0.015,
    "harness_errors": 0
+  },
+  "record_sources": {
+   "issues": 20,
+   "fields": {
+    "regex": 43,
+    "sie": 14
+   },
+   "issues_with_sie_field": 10
   }
  },
  "set-A": {
@@ -256,6 +264,14 @@
    "sie_seconds": 277.9,
    "sie_usd": 0.032,
    "harness_errors": 0
+  },
+  "record_sources": {
+   "issues": 40,
+   "fields": {
+    "regex": 160,
+    "sie": 33
+   },
+   "issues_with_sie_field": 22
   }
  }
 }

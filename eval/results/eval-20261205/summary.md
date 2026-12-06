@@ -34,6 +34,16 @@ SIE mode **S**, models {'extract': 'fastino/gliner2-large-v1', 'decide': 'fastin
 | M3 frontier tokens total | 289649 | 281413 |
 | M7 median s / issue | 29.9 | 34.8 |
 
+## Record fields by source (arm B)
+
+Regex reads the show_versions dump and the traceback; SIE Extract fills what regex cannot parse.
+
+| Arm | fields from regex | fields from sie | issues with a SIE field |
+|---|---|---|---|
+| control-B | 43 | 14 | 10/20 |
+| set-B | 160 | 33 | 22/40 |
+| total | 203 | 47 | 32/60 |
+
 ## Runs
 
 - set-B: 40 issues in 40.5 min, ended 2026-12-04 22:25:59 UTC

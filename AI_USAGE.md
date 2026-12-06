@@ -5,7 +5,7 @@
 | Model | Where | What it does |
 |---|---|---|
 | Claude Sonnet 5.5 (`claude-sonnet-5-5`, Claude Agent SDK) | `brokensince/agent.py` | Writes one minimal pytest per issue, runs it through the sandbox tool, writes the verdict and an explanation. Its `reply_draft` field stays in the result file; the site and CLI show an evidence block instead (the test, the harness result on each release, one line naming the tool and models). Max 12 turns. |
-| SIE `fastino/gliner2-large-v1` (Extract) | `brokensince/triage.py` | Typed bug record (versions, error type and message, expected/actual) and API-name entities. |
+| SIE `fastino/gliner2-large-v1` (Extract) | `brokensince/triage.py` | Fills the bug-record fields regex cannot parse (expected/actual, error messages, versions written in prose) and adds API-name entities. Regex reads the `show_versions` dump and the traceback first; each field keeps its source. Run 5, arm B: 203 fields from regex, 47 from SIE, 32 of 60 issues with a SIE field (`eval/results/eval-20261205/summary.md`). |
 | SIE `fastino/GLiNER2.5-Decide` (Decide) | `brokensince/triage.py`, `brokensince/guard.py` | Kind / reproducible here / regression before any Claude call; second opinion on the reporter's code before it runs. |
 | SIE `BAAI/bge-m3` (Encode) + `Qwen/Qwen3-Reranker-4B` (Score) | `brokensince/duplicates.py`, `brokensince/test_index.py` | Earlier duplicates among 1,195 pandas issues; closest existing pandas test. |
 

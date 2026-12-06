@@ -17,11 +17,23 @@ def test_silent_without_stream(capsys):
     assert capsys.readouterr() == ("", "")
 
 
-def test_record_shows_value_and_source():
-    rec = {"reported_version": {"value": "3.1.0", "source": "regex"}, "error_type": {"value": "ValueError", "source": "sie"},
-           "api_names": ["Series", "map", "date_range", "iloc"]}
-    (line,) = _lines(lambda p: p.record(rec))
-    assert "SIE Extract" in line and "3.1.0 (regex)" in line and "ValueError (sie)" in line and "iloc" not in line
+def test_record_splits_regex_from_sie():
+    rec = {"reported_version": {"value": "3.1.0", "source": "regex"}, "error_type": {"value": "ValueError", "source": "regex"},
+           "expected": {"value": "the datetime values unchanged", "source": "sie"}, "api_names": ["Series", "date_range", "map"]}
+    regex_line, sie_line = _lines(lambda p: p.record(rec, ["date_range", "map"]))
+    assert "Record (regex)" in regex_line and "3.1.0 · ValueError · date_range, map" in regex_line and "SIE" not in regex_line
+    assert "SIE Extract" in sie_line and "expected: the datetime values unchanged" in sie_line and "API Series" in sie_line
+    assert "regex" not in sie_line and "3.1.0" not in sie_line
+
+
+def test_sie_label_never_on_regex_fields():
+    """Run 5 demo #71567 printed 'SIE Extract 3.1.0 (regex) · ValueError (regex)': every field there came from regex."""
+    rec = {"reported_version": {"value": "3.1.0", "source": "regex"}, "error_type": {"value": "ValueError", "source": "regex"},
+           "api_names": ["map"]}
+    _, sie_line = _lines(lambda p: p.record(rec, ["map"]))
+    assert sie_line.endswith("SIE Extract    nothing beyond the regex record")
+    _, unknown = _lines(lambda p: p.record(rec))  # API names of unknown origin are not credited to SIE
+    assert "API" not in unknown
 
 
 def test_decision_and_duplicates():

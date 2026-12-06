@@ -10,6 +10,11 @@ untuk mengekstrak rekod bertaip, menapis laporan yang tidak boleh dihasilkan sem
 hampir, dan menyemak kod pelapor sebelum dijalankan. Claude kemudian menulis satu ujian pytest kecil, dan ejen menjalankannya dalam
 kotak pasir tanpa rangkaian pada setiap keluaran pandas.
 
+Rekod itu dibina dua lapis: regex membaca longgokan `show_versions` dan traceback, SIE Extract mengisi apa yang regex tidak dapat urai
+(tingkah laku dijangka dan sebenar, mesej ralat, versi yang ditulis dalam ayat). Dalam larian 5, lengan B, 203 medan datang daripada
+regex dan 47 daripada SIE; 32 daripada 60 isu ada sekurang-kurangnya satu medan SIE
+([`summary.md`](eval/results/eval-20261205/summary.md#record-fields-by-source-arm-b), Inggeris).
+
 Bukti bersifat mekanikal: ujian mesti gagal pada keluaran yang dilaporkan dengan ralat yang dilaporkan, dan lulus pada keluaran yang
 membaikinya. Keluaran pertama yang rosak ialah pasangan bersebelahan (lulus pada k−1, gagal pada k), dijalankan semula dua kali.
 

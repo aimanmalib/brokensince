@@ -76,7 +76,7 @@ def triage_issue(number: int, arm: str = "B", fixed_in: str | None = None, repor
         rec, meta = triage.sie_record(pub["title"], pub["body"])
         decision = triage.decide(pub["title"], pub["body"])
         go, why = triage.gate(decision, rec)
-        say.record(rec.to_dict())
+        say.record(rec.to_dict(), truth.api_names)
         say.decision(decision, go, why)
         result["sie"] = {"record": rec.to_dict(), "extract": meta, "decision": decision, "gate": {"go": go, "reason": why}}
         if go:
