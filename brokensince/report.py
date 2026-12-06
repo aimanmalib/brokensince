@@ -361,7 +361,8 @@ def video_html(n: int, loc: dict, up: str = "") -> str:
     meta = config.ROOT / cfg["video_meta"]
     secs = round(json.loads(meta.read_text())["ukur"]["tempoh_video"]) if meta.exists() else None
     mb = round(src.stat().st_size / 1e6, 1)
-    cap = f'<figcaption>{t(loc, "video_caption", secs=secs, n=n)}</figcaption>' if secs else ""
+    yt = f' <a href="{cfg["youtube"]}">{t(loc, "video_youtube")}</a>' if cfg.get("youtube") else ""
+    cap = f'<figcaption>{t(loc, "video_caption", secs=secs, n=n)}{yt}</figcaption>' if secs else ""
     return (f'<figure class="film"><video controls playsinline preload="none" poster="{up}media/poster.jpg" width="1920" '
             f'height="1080"><source src="{up}media/demo.mp4" type="video/mp4"><a href="{up}media/demo.mp4">'
             f'{t(loc, "video_fallback", mb=mb)}</a></video>{cap}</figure>')

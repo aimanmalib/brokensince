@@ -21,6 +21,7 @@
    "tajuk": "BrokenSince",
    "lead": "Reads a pandas bug report, writes a failing test, and names the first release that broke. Proven, not claimed.",
    "kaki": [
+    "Demo video (99 s): https://youtu.be/tMZHvcRiqLI",
     "https://aimanmalib.github.io/brokensince/",
     "https://github.com/aimanmalib/brokensince",
     "Aiman Malib (Malaysia). Solo."

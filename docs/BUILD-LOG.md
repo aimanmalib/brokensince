@@ -192,3 +192,10 @@ Measured facts only; each line says how it was measured.
   $0.0222. Frontier tokens 409,498 (B) vs 505,824 (A).
 - Pooled with run 5's control set, paired by issue (`brokensince control2 paired`): 38 vs 32 of 60; only B right 9, only A right 3;
   exact McNemar p = 0.146 (first set alone 0.453, second alone 0.375). Published in README, README.ms, site hero and deck slide 6.
+
+## 6 Dec 2026: demo video on YouTube (PJ9)
+- The author uploaded the 99 s v2 video as an unlisted YouTube video (`https://youtu.be/tMZHvcRiqLI`; the page reports
+  `lengthSeconds` 99, the same as `video/JANA.json`). README header and "Judges in 2 minutes" now link it (the release-asset MP4 stays
+  as a copy), README.ms links it, deck slide 1 footer carries it (deck rebuilt, 11 slides), and the site keeps its self-hosted player
+  with the caption linking the YouTube copy (`[site] youtube` in `config/brokensince.toml`; empty = no link).
+- WebKit, iPhone 13 and 320 px, both languages: `scrollWidth == clientWidth` on the home page after the caption change.

@@ -108,6 +108,7 @@
  "hero_shot_caption": "The full case page for #{n}: the failing test, the reply draft and every action the agent took.",
  "video_caption": "Demo video, {secs} s, built around a recorded real run on #{n}.",
  "video_fallback": "This browser cannot play the video here. Download the MP4 ({mb} MB).",
+ "video_youtube": "Also on YouTube.",
  "proofs_label": "Measured results",
  "arm_open": "SIE + Claude, open report on the release its reporter used",
  "open_title": "This week's queue",

@@ -3,6 +3,8 @@
 > **English summary:** Malay summary of BrokenSince, a triage agent for pandas bug reports that uses SIE before Claude and proves
 > each result with a test that fails on the reported release and passes on the fixing one. Full English README: [README.md](README.md).
 
+▶︎ [Video demo, 99 s](https://youtu.be/tMZHvcRiqLI) (Inggeris)
+
 BrokenSince ialah ejen triage untuk laporan pepijat pandas. Ia membaca isu GitHub seperti yang orang tulis, memakai model kecil SIE
 untuk mengekstrak rekod bertaip, menapis laporan yang tidak boleh dihasilkan semula, mencari pendua dan ujian sedia ada yang paling
 hampir, dan menyemak kod pelapor sebelum dijalankan. Claude kemudian menulis satu ujian pytest kecil, dan ejen menjalankannya dalam

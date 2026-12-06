@@ -1,7 +1,14 @@
 [
  {
-  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nBrokenSince\n\nReads a pandas bug report, writes a failing test, and names the first release that broke. Proven, not claimed.\n\nhttps://aimanmalib.github.io/brokensince/\n\nhttps://github.com/aimanmalib/brokensince\n\nAiman Malib (Malaysia). Solo.",
+  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nBrokenSince\n\nReads a pandas bug report, writes a failing test, and names the first release that broke. Proven, not claimed.\n\nDemo video (99 s): https://youtu.be/tMZHvcRiqLI\n\nhttps://aimanmalib.github.io/brokensince/\n\nhttps://github.com/aimanmalib/brokensince\n\nAiman Malib (Malaysia). Solo.",
   "links": [
+   {
+    "href": "https://youtu.be/tMZHvcRiqLI",
+    "x": 365.234375,
+    "y": 811.625,
+    "w": 351.5,
+    "h": 30
+   },
    {
     "href": "https://aimanmalib.github.io/brokensince/",
     "x": 128,

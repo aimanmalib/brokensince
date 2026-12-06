@@ -127,3 +127,25 @@ def test_pooled_hero_needs_every_issue_of_both_sets(tmp_path, monkeypatch):
     p["sets"][1]["n"], p["n"] = 40, 60
     (res / "paired.json").write_text(json.dumps(p))
     assert report.pooled_control()["n"] == 60
+
+
+def test_video_caption_links_youtube_only_when_configured(monkeypatch):
+    """PJ9: the self-hosted player stays; the caption adds the YouTube copy when [site] youtube is set, and nothing when not."""
+    cfg = dict(report.site_cfg())
+    loc = report.load_locale("en")
+    if not (config.ROOT / cfg["video"]).exists():
+        return
+    monkeypatch.setattr(report, "site_cfg", lambda: {**cfg, "youtube": "https://youtu.be/AAAAAAAAAAA"})
+    html = report.video_html(1, loc)
+    assert '<source src="media/demo.mp4"' in html
+    assert '<a href="https://youtu.be/AAAAAAAAAAA"' in html and loc["video_youtube"] in html
+    monkeypatch.setattr(report, "site_cfg", lambda: {k: v for k, v in cfg.items() if k != "youtube"})
+    assert "youtu" not in report.video_html(1, loc)
+
+
+def test_committed_pages_carry_the_configured_youtube_link():
+    url = report.site_cfg().get("youtube")
+    if not url or not (config.ROOT / report.site_cfg()["video"]).exists():
+        return
+    for page in (SITE / "index.html", SITE / "ms" / "index.html"):
+        assert f'href="{url}"' in page.read_text()

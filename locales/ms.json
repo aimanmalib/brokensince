@@ -108,6 +108,7 @@
  "hero_shot_caption": "Halaman kes penuh #{n}: ujian yang gagal, draf balasan dan setiap tindakan ejen.",
  "video_caption": "Video demo, {secs} s, dibina sekitar larian sebenar yang dirakam pada #{n}.",
  "video_fallback": "Pelayar ini tidak dapat memainkan video di sini. Muat turun MP4 ({mb} MB).",
+ "video_youtube": "Juga di YouTube.",
  "proofs_label": "Keputusan yang diukur",
  "arm_open": "SIE + Claude, laporan terbuka pada keluaran yang dipakai pelapor",
  "open_title": "Barisan minggu ini",
