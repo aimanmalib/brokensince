@@ -1,4 +1,4 @@
-"""Command line entry: brokensince smoke | triage | eval | report | mcp."""
+"""Command line entry: brokensince smoke | triage | verify | eval | report | mcp."""
 
 from __future__ import annotations
 
@@ -15,6 +15,12 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("--arm", choices=["A", "B"], default="B")
     t.add_argument("--fixed-in", default=None, help="known fixing release, to prove pass-after-fix")
     t.add_argument("--no-bisect", action="store_true")
+    v = sub.add_parser("verify", help="re-run one committed result in the sandbox: docker + PyPI only, no API key")
+    v.add_argument("issue", nargs="?")
+    v.add_argument("--all", dest="all_proven", action="store_true",
+                   help="every proven arm B result (published run + open queue); writes eval/results/verify-<date>/")
+    v.add_argument("--open", dest="open_queue", action="store_true", help="look in this week's open queue, not the eval run")
+    v.add_argument("--stamp", default=None, help="results folder under eval/results/ (default: the published run)")
     e = sub.add_parser("eval", help="run arm A or B over a frozen set (resumable)")
     e.add_argument("--set", dest="set_name", choices=["dev", "set", "control", "control2"], required=True)
     e.add_argument("--arm", choices=["A", "B"], required=True)
@@ -45,6 +51,27 @@ def main(argv: list[str] | None = None) -> int:
     k = sub.add_parser("sie", help="start/stop the self-hosted SIE container (mode L)")
     k.add_argument("action", choices=["up", "down", "status"])
     args = parser.parse_args(argv)
+    if args.cmd == "verify":
+        import re
+
+        from . import verify
+        if args.all_proven:
+            import datetime
+
+            from . import config
+            out = config.ROOT / "eval" / "results" / f"verify-{datetime.datetime.now(datetime.UTC):%Y%m%d}"
+            summary = verify.verify_all(out)
+            print(f"{summary['proven']} of {summary['n']} PROVEN; {out.relative_to(config.ROOT)}/summary.md")
+            return 0 if summary["proven"] == summary["n"] else 1
+        if not args.issue:
+            parser.error("verify needs an issue number or --all")
+        num = int(re.findall(r"(\d+)$", args.issue.rstrip("/"))[0])
+        try:
+            path = verify.find(num, args.open_queue, args.stamp)
+        except FileNotFoundError as exc:
+            print(exc, file=sys.stderr)
+            return 1
+        return 0 if verify.verify(path) else 1
     if args.cmd == "eval":
         from . import evaluate
         only = [int(x) for x in args.only.split(",")] if args.only else None
@@ -78,6 +105,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.cmd == "control2":
         import json
+
         from . import control2
         if args.action == "build":
             print(json.dumps(control2.build(), indent=1))
@@ -137,12 +165,25 @@ def main(argv: list[str] | None = None) -> int:
         return smoke.run()
     if args.cmd == "triage":
         import json
+        import os
         import re
+        import uuid
 
-        from . import pipeline, progress
+        from . import config, evaluate, pipeline, progress
         num = int(re.findall(r"(\d+)$", args.issue.rstrip("/"))[0])
-        res = pipeline.triage_issue(num, args.arm, fixed_in=args.fixed_in, bisect_on=not args.no_bisect,
-                                    say=progress.stderr())
+        # Own SIE call log for this run, so the evidence block names the SIE models it really called (as eval does).
+        log = config.cache_dir("logs") / f"triage-{num}-{uuid.uuid4().hex[:8]}.sie.jsonl"
+        before = os.environ.get("BROKENSINCE_SIE_LOG")
+        os.environ["BROKENSINCE_SIE_LOG"] = str(log)
+        try:
+            res = pipeline.triage_issue(num, args.arm, fixed_in=args.fixed_in, bisect_on=not args.no_bisect,
+                                        say=progress.stderr())
+        finally:
+            if before is None:
+                os.environ.pop("BROKENSINCE_SIE_LOG", None)
+            else:
+                os.environ["BROKENSINCE_SIE_LOG"] = before
+        res["sie_calls"] = evaluate._sie_calls(log)
         brief = {k: res.get(k) for k in ("issue", "arm", "verdict", "reported_version", "fixed_in", "checks", "seconds")}
         brief["tokens"] = {k: (res.get("agent") or {}).get(k) for k in ("tokens_in", "tokens_out", "turns")}
         print(json.dumps(brief, indent=1, default=str))

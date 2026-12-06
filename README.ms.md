@@ -7,6 +7,13 @@
 
 <a href="https://aimanmalib.github.io/brokensince/ms/case/71567.html"><img src="docs/img/release-71567.png" alt="Kes demo 1, #71567: lulus hingga 3.0.6, gagal pada 3.1.0, lulus semula pada 3.1.1" width="460"></a>
 
+**Semak satu keputusan sendiri (2 minit, tanpa kunci API).** Hanya perlu Docker dan uv, tanpa kunci SIE dan tanpa panggilan
+Claude: `uv run brokensince verify 71567` menjalankan semula ujian terkomit #71567 dalam kotak pasir tanpa rangkaian yang sama, pada
+setiap keluaran yang keputusan itu sebut (3.0.6 lulus, 3.1.0 gagal dengan `ValueError`, 3.1.1 lulus) dan mencetak `PROVEN`. Ubah satu
+bait ujian itu, ia mencetak `NOT PROVEN` dan keluar dengan kod 1. CI menjalankannya pada setiap push (job `verify`). `verify --all` menjalankan semula kesemua 48 keputusan terbukti lengan B (27 pepijat dibaiki, 11 laporan kawalan,
+10 laporan terbuka): 48 daripada 48 `PROVEN` ([`summary.md`](eval/results/verify-20261206/summary.md), Inggeris). Keluaran penuh ada
+dalam [README.md](README.md#check-one-result-yourself-2-minutes-no-api-key).
+
 BrokenSince ialah ejen triage untuk laporan pepijat pandas. Ia membaca isu GitHub seperti yang orang tulis, memakai model kecil SIE
 untuk mengekstrak rekod bertaip, menapis laporan yang tidak boleh dihasilkan semula, mencari pendua dan ujian sedia ada yang paling
 hampir, dan menyemak kod pelapor sebelum dijalankan. Claude kemudian menulis satu ujian pytest kecil, dan ejen menjalankannya dalam

@@ -24,3 +24,18 @@ jobs:
       # tested with fixtures; the live runs are the frozen results under eval/results/.
       - name: Tests
         run: uv run --frozen pytest -q
+
+  verify:
+    # Anyone can re-run one committed result: docker + PyPI only, no SIE key, no Claude call. Builds pandas 3.0.6, 3.1.0 and 3.1.1
+    # from PyPI and runs eval/results/eval-20261205/set-B/71567.test.py on each in the network-less sandbox; rc 1 = NOT PROVEN.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Install (locked)
+        run: uv sync --frozen
+      - name: Verify demo case 1 (#71567)
+        run: uv run --frozen brokensince verify 71567

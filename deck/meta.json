@@ -77,7 +77,7 @@
   ]
  },
  {
-  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nFunctional\nTry it\nReport site with every case: https://aimanmalib.github.io/brokensince/\nCode and result files: https://github.com/aimanmalib/brokensince\nuv run brokensince triage <issue>\nuv run brokensince mcp: the same tools for Claude Code over stdio (fetch_issue, triage_issue, run_test, find_duplicates, ...)\nuv run pytest: the test suite, no keys needed.\nApache-2.0.",
+  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nFunctional\nTry it\nReport site with every case: https://aimanmalib.github.io/brokensince/\nCode and result files: https://github.com/aimanmalib/brokensince\nuv run brokensince triage <issue>\nuv run brokensince verify 71567: re-runs the committed test on 3.0.6, 3.1.0 and 3.1.1 with docker + PyPI only, no API key, and says whether each release still behaves as recorded.\nuv run brokensince mcp: the same tools for Claude Code over stdio (fetch_issue, triage_issue, run_test, find_duplicates, ...)\nuv run pytest: the test suite, no keys needed.\nApache-2.0.",
   "links": [
    {
     "href": "https://aimanmalib.github.io/brokensince/",

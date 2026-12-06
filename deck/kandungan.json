@@ -162,6 +162,7 @@
     "Report site with every case: https://aimanmalib.github.io/brokensince/",
     "Code and result files: https://github.com/aimanmalib/brokensince",
     "uv run brokensince triage <issue>",
+    "uv run brokensince verify 71567: re-runs the committed test on 3.0.6, 3.1.0 and 3.1.1 with docker + PyPI only, no API key, and says whether each release still behaves as recorded.",
     "uv run brokensince mcp: the same tools for Claude Code over stdio (fetch_issue, triage_issue, run_test, find_duplicates, ...)",
     "uv run pytest: the test suite, no keys needed.",
     "Apache-2.0."

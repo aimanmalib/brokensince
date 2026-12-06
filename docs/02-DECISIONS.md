@@ -207,3 +207,15 @@ orders the numbers 27/28 → 38/32 → 28/12. Case 3 is dated ("filed on 28 Nove
 The MCP rows arrive evenly with their real timestamps, because one cold SIE call took 83 s. Loudness stays at the house standard
 (-16.5 LUFS, gate V4) rather than the judges' -14: the gate is binding, YouTube only turns loud uploads down, and the raw render
 was -14.4. Rollback: `git revert` the JC4 commit (v2 stays on YouTube as `tMZHvcRiqLI`).
+
+## D32: `brokensince verify`, a keyless re-run of one committed result (7 Dec 2026)
+Judges could only trust the result files or set up an SIE key and a Claude account. `verify <issue>` needs Docker and PyPI only:
+it re-runs the committed `<issue>.test.py` in the same sandbox (`sandbox.run_test`, same static guard as `pipeline._verify`) on
+every release the result makes a claim about: the reported one (must fail with the recorded exception), the fixing one (must
+pass), the adjacent pair when the run dated the regression, the oldest tested release when the bug predates the range. `PROVEN`
+also needs the test file to be byte-identical (sha256) to `test_code` in the result, so an edited test is `NOT PROVEN` even when
+it still fails. pyarrow is installed only when the test names it (`pyarrow|ArrowDtype`): runs do not record their extras, and
+the issue text is not available without the GitHub API. `--all` writes `eval/results/verify-<date>/` and keeps every mismatch.
+`brokensince triage` now gives the run its own SIE call log, as `eval` does, so the evidence block names the SIE models it
+called instead of "no SIE call". Prompt, tool schemas, frozen sets and published results are unchanged.
+Rollback: `git revert` the JC3 commit; the CI job goes with it.

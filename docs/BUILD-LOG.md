@@ -220,3 +220,14 @@ Measured facts only; each line says how it was measured.
 - Pictures from `python3 -m brokensince.deckshots` (now also `deck-record-71567.png`, `deck-cases.png`, `deck-blocked.png`).
   `dek/semak.py`: 42 numbers on slides, 0 missing from the listed sources. `tests/test_deck.py` ties slide 6 and the case
   cards to the result files. Slide 11 `verify` waits for JC3; slide 10 guard numbers wait for JC7.
+
+## JC3: `brokensince verify` without any API key (7 Dec 2026)
+- `brokensince/verify.py` + `verify <issue>` / `--open` / `--all`: committed test re-run in the sandbox on the reported, fixing,
+  last good / first broken (or oldest tested) releases; `PROVEN` needs the test byte-identical to `test_code` (sha256). D32.
+- Local run `verify 71567`: rc 0, 3.0.6 pass, 3.1.0 fail (ValueError), 3.1.1 pass, 23 s with cached envs. The same file with
+  `s = s.copy()` added: rc 1, sha256 mismatch and 3.1.0 `MISMATCH`. `verify 72444 --open`: rc 0 (pyarrow env, oldest tested 2.2.3).
+- `verify --all` (nice 10, host): 48 of 48 proven arm B results re-run `PROVEN`, `eval/results/verify-20261206/`.
+- Tests both ways with a fake runner (`tests/test_verify.py`); sabotage: dropping the sha check or the exception match turns one
+  test red each. README block = the command's own output (test). CI job `verify` in `ci.yml`.
+- `brokensince triage` evidence block named no SIE model on arm B (only `eval` counted the SIE log): own log per CLI run;
+  `tests/test_cli_triage.py` is red on the old `cli.py`. Deck slide 11 adds the `verify` line (`pakej dek`).

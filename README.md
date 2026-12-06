@@ -17,6 +17,29 @@ Problem statement: Do real engineering work end to end using SIE, and prove it w
 
 <a href="https://aimanmalib.github.io/brokensince/case/71567.html"><img src="docs/img/release-71567.png" alt="Demo case 1, #71567: proven on 3.1.0 and 3.1.1, the release strip passes up to 3.0.6, fails on 3.1.0, passes again on 3.1.1" width="460"></a>
 
+## Check one result yourself (2 minutes, no API key)
+
+You need only Docker and [uv](https://docs.astral.sh/uv/): no SIE key, no Claude call. `verify` takes the committed test for
+#71567 and re-runs it in the same network-less sandbox, on every release the result makes a claim about. If you change one byte of
+the test, it prints `NOT PROVEN` and exits 1. CI runs it on every push (job `verify`).
+`verify --all` re-ran all 48 proven arm B results (27 fixed bugs, 11 control reports, 10 open reports): 48 of 48 `PROVEN`
+([`summary.md`](eval/results/verify-20261206/summary.md)). This is the output from a local run:
+
+```bash
+git clone https://github.com/aimanmalib/brokensince && cd brokensince
+uv run brokensince verify 71567      # any proven issue; --open for this week's queue; --all for every one
+```
+
+```text
+#71567  BUG: pd.Series.map on dtype: datetime64[us] makes underlying data values array read-only - .transform does not
+test     eval/results/eval-20261205/set-B/71567.test.py  sha256 f594dce6feab… = the test the run recorded
+sandbox  docker, no network, pandas + pytest from PyPI
+  3.0.6    last good                expect pass                   got pass                   ok
+  3.1.0    reported · first broken  expect fail (ValueError)      got fail (ValueError)      ok
+  3.1.1    fixing release           expect pass                   got pass                   ok
+PROVEN: every release behaves as the committed result says.
+```
+
 ## Judges in 2 minutes
 
 1. Watch the [99 s video](https://youtu.be/tMZHvcRiqLI) (MP4 copy: [release asset](https://github.com/aimanmalib/brokensince/releases/download/demo-20261201/demo.mp4)): a real run recorded end to end, a duplicate SIE and the pandas maintainers agree on, one blocked action, the measured numbers.
@@ -166,6 +189,7 @@ Reporter code is checked before it runs, by static rules and then by SIE Decide.
 uv sync
 uv run brokensince smoke          # one call per SIE task + sandbox on two pandas releases
 uv run brokensince triage 63993 --fixed-in 3.0.1   # one issue end to end (arm B = SIE + Claude)
+uv run brokensince verify 71567    # re-run a committed result: docker + PyPI only, no API key
 uv run brokensince eval --set dev --arm B          # frozen set, resumable; summary in eval/results/<stamp>/
 uv run brokensince open build && uv run brokensince open run   # this week's newest open reports, frozen first
 uv run brokensince redteam        # synthetic fixture that deletes ~: blocked before it runs, post denied
