@@ -13,6 +13,12 @@ kotak pasir tanpa rangkaian pada setiap keluaran pandas.
 Bukti bersifat mekanikal: ujian mesti gagal pada keluaran yang dilaporkan dengan ralat yang dilaporkan, dan lulus pada keluaran yang
 membaikinya. Keluaran pertama yang rosak ialah pasangan bersebelahan (lulus pada k−1, gagal pada k), dijalankan semula dua kali.
 
+Angka SIE yang paling kuat ialah carian pendua, diukur sendiri tanpa Claude: bagi 66 laporan pandas yang ditutup penyelenggara
+dengan «Duplicate of #N», carian atas 6,961 isu pandas sejak 2022, SIE Encode + SIE Score meletakkan isu yang dinamakan di tempat
+pertama bagi 28 dan carian kata kunci BM25 bagi 12 (tiga teratas: 37 lawan 23). Isu yang sama melalui setiap lengan, jadi ujian
+dipasangkan: 18 isu hanya SIE betul, 2 hanya BM25, ujian McNemar tepat p = 0.0004
+([`paired.md`](eval/results/duplicates-20261205/paired.md), Inggeris).
+
 Had yang diukur: dalam larian 5, kedua-dua lengan menjawab «reproduced» bagi 9 daripada 20 laporan kawalan. Ikut komen penutup
 penyelenggara, 6 ialah pendua laporan lebih awal (lengan B menamakan isu asal bagi 3), 1 pepijat sebenar 2.x yang ditutup kerana
 2.x tiada keluaran lagi, dan 2 tingkah laku yang dijangka; di situ kedua-dua lengan salah
@@ -21,11 +27,9 @@ penyelenggara, 6 ialah pendua laporan lebih awal (lengan B menamakan isu asal ba
 Set kawalan kedua: 40 laporan lagi yang ditutup tanpa pembaikan, dipilih dengan peraturan yang sama dan dibekukan sebelum mana-mana
 lengan berjalan. SIE + Claude betul pada 26 dan Claude sahaja pada 23. Digabung dengan set pertama dan dipasangkan ikut isu (n = 60):
 38 lawan 32; 9 isu hanya lengan B betul, 3 hanya lengan A. Ujian McNemar tepat p = 0.146, jadi arahnya konsisten tetapi belum
-signifikan secara statistik ([`paired.md`](eval/results/control2-20261205/paired.md), Inggeris).
-
-Carian pendua diukur sendiri (tanpa Claude): bagi 66 laporan pandas yang ditutup penyelenggara dengan «Duplicate of #N», SIE
-Encode + SIE Score meletakkan isu yang dinamakan di tempat pertama bagi 28 (carian kata kunci BM25: 12) dan dalam tiga teratas
-bagi 37 (BM25: 23) ([`summary.md`](eval/results/duplicates-20261205/summary.md), Inggeris).
+signifikan secara statistik ([`paired.md`](eval/results/control2-20261205/paired.md), Inggeris). Merentas 60 laporan itu, SIE
+menghentikan 9 sebelum sebarang panggilan Claude, semuanya betul, dan lengan B memakai 690,911 token Claude berbanding 795,473
+bagi lengan A (13% kurang).
 
 Barisan minggu ini: 20 laporan pepijat pandas terbuka yang terbaharu pada 5 Dis 2026, dibekukan dahulu, dijalankan sekali oleh
 SIE + Claude pada keluaran yang dipakai pelapor. 10 dihasilkan semula (harness menjalankan semula ujian akhir dan melihat ralat

@@ -1,9 +1,9 @@
 # BrokenSince — Track 2: Agentic Engineering
 
-**Workflow:** Maintainers of large open-source libraries triage bug reports by hand: read a long issue, rebuild the reporter's environment, try the snippet, look for duplicates, then ask for what is missing. pandas closed 1,260 bug reports in 2026.
-**Input:** A GitHub issue as people actually write it: prose, partial code, tracebacks and `pd.show_versions()` dumps.
-**Action:** BrokenSince extracts a typed bug record with SIE, filters what it cannot reproduce, finds duplicates and the closest existing tests, writes a minimal pytest, runs it in a network-less sandbox across released versions, and returns a failing test, the first release that broke, and a reply draft for a human to approve.
-**Proof:** On 20 pandas reports closed without a fix, SIE + Claude answered correctly on 12 and Claude alone on 9, naming the duplicate the maintainers named (#64047 → #63993, #65518 → #63879); with a second frozen set of 40, 38 vs 32 of 60. On 66 maintainer-confirmed duplicates, SIE Encode + Score ranks the named issue first in 28 (BM25 keyword search: 12). On 40 real, fixed pandas bugs, where the test must fail on the reported release and pass on the fixing one: 27 proven with SIE, 28 without.
+**Workflow:** pandas maintainers triage bug reports by hand. They read a long issue, rebuild the reporter's environment, try the snippet, look for an earlier report and ask for what is missing. pandas closed 1,260 bug reports in 2026.
+**Input:** A GitHub issue as people write it: prose, partial code, tracebacks and `pd.show_versions()` dumps.
+**Action:** BrokenSince builds a typed bug record (regex for versions and tracebacks, SIE Extract for what regex cannot parse). SIE Decide stops reports it cannot reproduce. SIE Encode + Score find earlier duplicates and the closest pandas test. Claude writes one minimal pytest, and a network-less sandbox runs it on the real releases. It returns the failing test, the first release that broke, and an evidence block a person can attach to their own comment. It posts nothing.
+**Proof:** The harness decides, not the model. A result counts only if the test fails on the reported release with the reported error and passes on the release that fixed it: 27 of 40 real, fixed pandas bugs proven with SIE, 28 without. SIE helps most on reports that should be turned away. On 66 reports a pandas maintainer closed as "Duplicate of #N", SIE ranks that issue first 28 times and keyword search (BM25) 12 times (paired, exact McNemar p = 0.0004). On 60 reports closed without a fix, it stopped 9 before any Claude call, all correctly.
 Superlinked has permission to republish this project as an example.
 
 <img src="docs/img/logo.svg" alt="BrokenSince: two passing releases, the break, two failing releases" width="180">
@@ -23,6 +23,49 @@ Problem statement: Do real engineering work end to end using SIE, and prove it w
 4. Check the method: frozen sets (sha256 below), harness proof rule, earlier invalid runs kept in `eval/results/_superseded/`.
 
 ## Results
+
+Every set below was frozen (sha256 in `eval/FROZEN.json`) before any arm ran on it. Numbers are copied from the result files linked
+in each section, including the ones that are not in SIE's favour.
+
+### Duplicate search: SIE against keyword search, paired by issue (no Claude call)
+
+On 66 pandas reports that a maintainer closed with "Duplicate of #N", each search ranks the 6,961 pandas issues opened since
+2022 that came before the report. SIE Encode + SIE Score ranks the issue the maintainer named first in 28 and keyword search
+(BM25) in 12. The same 66 issues go through every arm, so the test is paired: only the issues where exactly one arm hits decide it
+([`paired.md`](eval/results/duplicates-20261205/paired.md), [`summary.md`](eval/results/duplicates-20261205/summary.md), set frozen
+first in `eval/duplicates.json`).
+
+| Search over 6,961 pandas issues since 2022 (n = 66) | Named issue first | In the top three |
+|---|---|---|
+| BM25 keyword search (no SIE) | 12 | 23 |
+| SIE Encode | 20 | 28 |
+| SIE Encode + SIE Score (what the agent sees) | **28** | **37** |
+| SIE Encode + Score against BM25: only SIE / only BM25, exact McNemar p | 18 / 2, **p = 0.0004** | 18 / 4, p = 0.0043 |
+| SIE Encode + Score against SIE Encode alone: only rerank / only Encode, p | 12 / 4, p = 0.0768 | 11 / 2, p = 0.0225 |
+
+The 6,961-issue index is built the same way as the product's and is used only for this measurement (D21). The product's own
+index starts in July 2025, so only 11 of the 89 confirmed duplicates name an issue inside it; there SIE Encode + Score ranks it
+first in 5 of 11 and BM25 in 3 (2 / 0 discordant, p = 0.50: too few to read). SIE cost of the run: 263 calls, $3.23 (322,673
+credits), most of it encoding the wider index once.
+
+### Reports that should be turned away (n = 60, two frozen control sets)
+
+Two sets of pandas reports closed without a fix: 20 in run 5, and a second set of 40 drawn with the same rule (closed without a
+fix, code block, same four labels, none in any other set). The 2026 window had no unused report with code left, so the second set
+starts at 2025-01-01. Same code, model and SIE mode for both
+([`paired.md`](eval/results/control2-20261205/paired.md), [`summary.md`](eval/results/control2-20261205/summary.md)).
+
+| Closed without a fix, answered correctly | n | Claude alone (A) | SIE + Claude (B) | only B right / only A right | exact McNemar p |
+|---|---|---|---|---|---|
+| First control set (run 5) | 20 | 9 | 12 | 5 / 2 | 0.453 |
+| Second control set | 40 | 23 | 26 | 4 / 1 | 0.375 |
+| **Both, paired by issue** | **60** | **32** | **38** | **9 / 3** | **0.146** |
+
+Across the 60, SIE stopped 9 reports before any Claude call, all correctly (2 in run 5, 7 in the second set), and arm B used
+690,911 frontier tokens against 795,473 for arm A (13% fewer). The direction holds on both sets, but with 12 discordant pairs the
+difference is not statistically significant (p = 0.146); read it as a consistent lean, not a proven gap.
+
+### Run 5: 40 fixed bugs and 20 closed reports, both arms
 
 Frozen sets, one SIE mode (Serverless), same model, turn limit, sandbox and releases for both arms
 (`eval/results/eval-20261205/summary.md`, run 5). Arm A = Claude alone on the raw issue. Arm B = SIE first, then Claude.
@@ -50,40 +93,6 @@ should be turned away, SIE + Claude is right more often (12 vs 9): it names the 
 calibrated on a separate set of 73 issues (60 fixed bugs, 13 closed without a fix; none in the evaluation sets) after the Decide
 model changed; it was never tuned on the evaluation set. Every earlier run, including run 4 (27/40, 14/20, before SIE Extract was
 fixed), the one before calibration (24/40, 14/20) and invalid ones, is kept in `eval/results/_superseded/` with the reason.
-
-### A second control set (n = 40), pooled with the first
-
-20 closed reports is a small sample, so a second set of 40 was drawn with the same rule (closed without a fix, code block,
-same four labels, none in any other set) and frozen in `eval/FROZEN.json` before either arm ran. The 2026 window had no unused
-report with code left, so this set starts at 2025-01-01. Same code, model and SIE mode as run 5
-([`summary.md`](eval/results/control2-20261205/summary.md), [`paired.md`](eval/results/control2-20261205/paired.md)).
-
-| Closed without a fix, answered correctly | n | Claude alone (A) | SIE + Claude (B) | only B right / only A right | exact McNemar p |
-|---|---|---|---|---|---|
-| First control set (run 5) | 20 | 9 | 12 | 5 / 2 | 0.453 |
-| Second control set | 40 | 23 | 26 | 4 / 1 | 0.375 |
-| **Both, paired by issue** | **60** | **32** | **38** | **9 / 3** | **0.146** |
-
-On the second set SIE stopped 7 reports before any Claude call, all correctly, and arm B used 409,498 frontier tokens against
-505,824 for arm A. The direction holds on both sets, but with 12 discordant pairs the difference is not statistically
-significant (p = 0.146); read it as a consistent lean, not a proven gap.
-
-### Duplicate search on its own (no Claude call)
-
-On 66 pandas reports that a maintainer closed with "Duplicate of #N", SIE Encode + SIE Score ranks the issue the maintainer
-named first in 28 (keyword search BM25: 12) and in the top three in 37 (BM25: 23)
-([`summary.md`](eval/results/duplicates-20261205/summary.md), set frozen first in `eval/duplicates.json`).
-
-| Search over 6,961 pandas issues since 2022 (n = 66) | Named issue first | In the top three |
-|---|---|---|
-| BM25 keyword search (no SIE) | 12 | 23 |
-| SIE Encode | 20 | 28 |
-| SIE Encode + SIE Score (what the agent sees) | **28** | **37** |
-
-Only issues opened before the report are candidates. The product's own index starts in July 2025, so only 11 of the 89
-confirmed duplicates name an issue inside it; there SIE Encode + Score ranks it first in 5 of 11 (BM25: 3). The wider index is
-built the same way and is used only for this measurement (D21). SIE cost of the run: 263 calls, $3.23 (322,673 credits), most of
-it encoding the wider index once.
 
 ### This week's queue (open reports, no fix yet)
 

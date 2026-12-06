@@ -30,8 +30,8 @@ def main(argv: list[str] | None = None) -> int:
     cb.add_argument("action", choices=["build", "run", "report"])
     x = sub.add_parser("extract-check", help="SIE Extract only over frozen sets: whole text vs split items (D18)")
     x.add_argument("sets", nargs="+", choices=["dev", "set", "control"])
-    dv = sub.add_parser("dup-eval", help="duplicate search alone, no Claude (J3): build | run")
-    dv.add_argument("action", choices=["build", "run"])
+    dv = sub.add_parser("dup-eval", help="duplicate search alone, no Claude (J3): build | run | paired")
+    dv.add_argument("action", choices=["build", "run", "paired"])
     c2 = sub.add_parser("control2", help="second control set, n = 40 (JB9): build (freeze) | paired (McNemar with the first)")
     c2.add_argument("action", choices=["build", "paired"])
     c2.add_argument("--stamp", default=None, help="results folder of the control2 run (paired)")
@@ -70,6 +70,9 @@ def main(argv: list[str] | None = None) -> int:
         import json
 
         from . import dupeval
+        if args.action == "paired":
+            print(dupeval.write_paired()["text"])
+            return 0
         out = dupeval.build() if args.action == "build" else dupeval.run()
         print(json.dumps(out, indent=1) if isinstance(out, dict) else (out / "summary.md").read_text())
         return 0

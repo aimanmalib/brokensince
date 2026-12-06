@@ -334,19 +334,26 @@ def pooled_control() -> dict | None:
     return p if p["n"] == full else None
 
 
+def paired_duplicates() -> dict | None:
+    """JC1: SIE Encode + Score against BM25, named issue first, wide index (newest eval/results/duplicates-*/paired.json)."""
+    runs = sorted((config.ROOT / "eval" / "results").glob("duplicates-*/paired.json"))
+    wide = json.loads(runs[-1].read_text()).get("wide") if runs else None
+    rows = [r for r in (wide or {}).get("rows", []) if (r["arm"], r["against"], r["k"]) == ("sie-score", "bm25", 1)]
+    return {**wide, **rows[0]} if rows else None
+
+
 def hero_figures(m: dict, loc: dict) -> list[tuple[str, str]]:
-    """(figure, sentence) pairs, only from complete runs in the committed result files; a missing source drops its line."""
+    """(figure, sentence) pairs, strongest SIE result first, only from complete runs in the committed result files; a missing source drops its line."""
     out = []
+    if dup := paired_duplicates():
+        out.append((t(loc, "fig_vs", x=dup["arm_hits"], y=dup["against_hits"]),
+                    t(loc, "hero_dups", n=dup["n"], index=f'{dup["issues_in_index"]:,}', p=f'{dup["p"]:.4f}')))
     ca, cb = m.get("control-A"), m.get("control-B")
     if ca and cb and ca["ran"] == ca["n"] and cb["ran"] == cb["n"]:
         out.append((t(loc, "fig_vs", x=cb["M4"]["correct"], y=ca["M4"]["correct"]), t(loc, "hero_control", n=cb["n"])))
     if pooled := pooled_control():
         out.append((t(loc, "fig_vs", x=pooled["B_correct"], y=pooled["A_correct"]),
                     t(loc, "hero_control_pooled", n=pooled["n"], sets=len(pooled["sets"]), p=f'{pooled["p"]:.3f}')))
-    runs = sorted((config.ROOT / "eval" / "results").glob("duplicates-*/results.json"))
-    if runs and (wide := json.loads(runs[-1].read_text())["indexes"].get("wide")):
-        out.append((t(loc, "fig_vs", x=wide["arms"]["sie-score"]["hits@1"], y=wide["arms"]["bm25"]["hits@1"]),
-                    t(loc, "hero_dups", n=wide["n"])))
     a, b = m.get("set-A"), m.get("set-B")
     if a and b and a["ran"] == a["n"] and b["ran"] == b["n"]:
         out.append((t(loc, "fig_vs", x=b["M1"]["proven"], y=a["M1"]["proven"]), t(loc, "hero_bugs", n=b["n"])))

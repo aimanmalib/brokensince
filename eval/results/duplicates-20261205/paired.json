@@ -1,0 +1,272 @@
+{
+ "product": {
+  "n": 11,
+  "issues_in_index": 1195,
+  "since": "2025-07-01T12:09:36Z",
+  "until": "2026-11-30T05:51:56Z",
+  "rows": [
+   {
+    "arm": "sie-score",
+    "against": "bm25",
+    "k": 1,
+    "arm_hits": 5,
+    "against_hits": 3,
+    "only_arm": [
+     66012,
+     66017
+    ],
+    "only_against": [],
+    "p": 0.5
+   },
+   {
+    "arm": "sie-score",
+    "against": "bm25",
+    "k": 3,
+    "arm_hits": 8,
+    "against_hits": 7,
+    "only_arm": [
+     62881,
+     63089,
+     63167
+    ],
+    "only_against": [
+     63739,
+     66035
+    ],
+    "p": 1.0
+   },
+   {
+    "arm": "sie-encode",
+    "against": "bm25",
+    "k": 1,
+    "arm_hits": 5,
+    "against_hits": 3,
+    "only_arm": [
+     62881,
+     63089
+    ],
+    "only_against": [],
+    "p": 0.5
+   },
+   {
+    "arm": "sie-encode",
+    "against": "bm25",
+    "k": 3,
+    "arm_hits": 9,
+    "against_hits": 7,
+    "only_arm": [
+     62881,
+     63089,
+     63167
+    ],
+    "only_against": [
+     66012
+    ],
+    "p": 0.625
+   },
+   {
+    "arm": "sie-score",
+    "against": "sie-encode",
+    "k": 1,
+    "arm_hits": 5,
+    "against_hits": 5,
+    "only_arm": [
+     66012,
+     66017
+    ],
+    "only_against": [
+     62881,
+     63089
+    ],
+    "p": 1.0
+   },
+   {
+    "arm": "sie-score",
+    "against": "sie-encode",
+    "k": 3,
+    "arm_hits": 8,
+    "against_hits": 9,
+    "only_arm": [
+     66012
+    ],
+    "only_against": [
+     63739,
+     66035
+    ],
+    "p": 1.0
+   }
+  ]
+ },
+ "wide": {
+  "n": 66,
+  "issues_in_index": 6961,
+  "since": "2022-01-01T00:35:19Z",
+  "until": "2026-11-30T23:46:58Z",
+  "rows": [
+   {
+    "arm": "sie-score",
+    "against": "bm25",
+    "k": 1,
+    "arm_hits": 28,
+    "against_hits": 12,
+    "only_arm": [
+     58061,
+     58133,
+     58173,
+     58220,
+     58428,
+     59378,
+     59572,
+     60091,
+     60794,
+     61337,
+     62881,
+     62938,
+     63089,
+     64511,
+     66012,
+     66017,
+     66285,
+     67055
+    ],
+    "only_against": [
+     58747,
+     60684
+    ],
+    "p": 0.0004024505615234375
+   },
+   {
+    "arm": "sie-score",
+    "against": "bm25",
+    "k": 3,
+    "arm_hits": 37,
+    "against_hits": 23,
+    "only_arm": [
+     58061,
+     58133,
+     58220,
+     58260,
+     58428,
+     58827,
+     59378,
+     60091,
+     60106,
+     61251,
+     61337,
+     62084,
+     62881,
+     63089,
+     63527,
+     66012,
+     66285,
+     67055
+    ],
+    "only_against": [
+     57209,
+     58747,
+     63739,
+     66035
+    ],
+    "p": 0.004343509674072266
+   },
+   {
+    "arm": "sie-encode",
+    "against": "bm25",
+    "k": 1,
+    "arm_hits": 20,
+    "against_hits": 12,
+    "only_arm": [
+     58173,
+     58220,
+     58307,
+     59378,
+     59499,
+     60794,
+     61251,
+     61337,
+     62938,
+     64511
+    ],
+    "only_against": [
+     57147,
+     58747
+    ],
+    "p": 0.03857421875
+   },
+   {
+    "arm": "sie-encode",
+    "against": "bm25",
+    "k": 3,
+    "arm_hits": 28,
+    "against_hits": 23,
+    "only_arm": [
+     58133,
+     58220,
+     58260,
+     58827,
+     59378,
+     61251,
+     61337
+    ],
+    "only_against": [
+     57209,
+     58747
+    ],
+    "p": 0.1796875
+   },
+   {
+    "arm": "sie-score",
+    "against": "sie-encode",
+    "k": 1,
+    "arm_hits": 28,
+    "against_hits": 20,
+    "only_arm": [
+     57147,
+     58061,
+     58133,
+     58428,
+     59572,
+     60091,
+     62881,
+     63089,
+     66012,
+     66017,
+     66285,
+     67055
+    ],
+    "only_against": [
+     58307,
+     59499,
+     60684,
+     61251
+    ],
+    "p": 0.076812744140625
+   },
+   {
+    "arm": "sie-score",
+    "against": "sie-encode",
+    "k": 3,
+    "arm_hits": 37,
+    "against_hits": 28,
+    "only_arm": [
+     58061,
+     58428,
+     60091,
+     60106,
+     62084,
+     62881,
+     63089,
+     63527,
+     66012,
+     66285,
+     67055
+    ],
+    "only_against": [
+     63739,
+     66035
+    ],
+    "p": 0.0224609375
+   }
+  ]
+ }
+}

@@ -1,8 +1,10 @@
 """J3 duplicate-search measurement: ground-truth parsing, BM25, candidate filter and recall, without network or SIE."""
 
+import json
+
 import numpy as np
 
-from brokensince import dupeval
+from brokensince import config, dupeval
 
 
 def c(body, assoc="MEMBER", url="u"):
@@ -65,3 +67,33 @@ def test_frozen_set_has_maintainer_evidence_for_every_issue():
         assert it["author_association"] in dupeval.MAINTAINER
         assert it["comment_url"].startswith("https://github.com/pandas-dev/pandas/issues/")
         assert it["duplicate_of_created_at"] < it["created_at"]
+
+
+def test_paired_counts_and_exact_p():
+    # 5 issues: arm hits at k=1 on 1,2,3; other on 3,4; issue 5 nobody. Only-arm {1,2}, only-other {4}: p = 2*(1+3)/8 = 1.0
+    ranks = {1: (1, 5), 2: (1, None), 3: (1, 1), 4: (4, 1), 5: (None, None)}
+    res = {"indexes": {"wide": {"n": 5, "issues_in_index": 50, "since": "2022-01-01T00:00:00Z", "until": "2026-11-30T00:00:00Z",
+                                "issues": [{"number": n, "rank": {"sie-score": a, "bm25": b}} for n, (a, b) in ranks.items()]}}}
+    p = dupeval.paired(res, [["sie-score", "bm25"]], [1, 3])["wide"]
+    k1, k3 = p["rows"]
+    assert (k1["arm_hits"], k1["against_hits"], k1["only_arm"], k1["only_against"]) == (3, 2, [1, 2], [4])
+    assert k1["p"] == 1.0
+    # k = 3: issue 4 (arm rank 4) and issue 1 (other rank 5) stay outside, so the split is unchanged
+    assert (k3["only_arm"], k3["only_against"]) == ([1, 2], [4])
+
+
+def test_paired_mcnemar_known_value():
+    # 18 only-arm, 2 only-against: two-sided exact p = 2 * sum(C(20,k), k<=2) / 2**20 = 0.000402...
+    issues = [{"number": i, "rank": {"a": 1, "b": None}} for i in range(18)]
+    issues += [{"number": 100 + i, "rank": {"a": None, "b": 1}} for i in range(2)]
+    res = {"indexes": {"wide": {"n": 20, "issues_in_index": 9, "since": "x", "until": "y", "issues": issues}}}
+    row = dupeval.paired(res, [["a", "b"]], [1])["wide"]["rows"][0]
+    assert round(row["p"], 6) == 0.000402
+
+
+def test_paired_file_matches_results():
+    # the committed paired.json is derived from the committed results.json with the committed config
+    folder = config.ROOT / "eval" / "results" / "duplicates-20261205"
+    res = json.loads((folder / "results.json").read_text())
+    o = dupeval._opts()
+    assert json.loads((folder / "paired.json").read_text()) == dupeval.paired(res, o["paired"], o["paired_k"])

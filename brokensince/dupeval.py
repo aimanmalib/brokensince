@@ -26,7 +26,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import config, duplicates, issues, sie, triage
+from . import config, control2, duplicates, issues, sie, triage
 
 FILE = "duplicates.json"
 MAINTAINER = {"MEMBER", "COLLABORATOR", "OWNER"}
@@ -276,3 +276,49 @@ def summary_md(res: dict) -> str:
     c = res["sie_calls"]
     lines += [f"SIE calls in this run: {c['count']} ({c['failed']} failed); usage {json.dumps(c['usage'])}.", ""]
     return "\n".join(lines)
+
+
+def paired(res: dict, pairs: list[list[str]], ks: list[int]) -> dict:
+    """Exact McNemar on the `rank` field of results.json: per index, pair and cutoff k, count issues where only one arm
+    ranked the named issue within the top k. Reads a finished run; makes no SIE call."""
+    out = {}
+    for key, idx in res["indexes"].items():
+        rows = []
+        for arm, other in pairs:
+            for k in ks:
+                hit = {a: {p["number"] for p in idx["issues"] if p["rank"][a] is not None and p["rank"][a] <= k}
+                       for a in (arm, other)}
+                b, c = sorted(hit[arm] - hit[other]), sorted(hit[other] - hit[arm])
+                rows.append({"arm": arm, "against": other, "k": k, "arm_hits": len(hit[arm]), "against_hits": len(hit[other]),
+                             "only_arm": b, "only_against": c, "p": control2.mcnemar_exact(len(b), len(c))})
+        out[key] = {"n": idx["n"], "issues_in_index": idx["issues_in_index"], "since": idx["since"], "until": idx["until"],
+                    "rows": rows}
+    return out
+
+
+def paired_md(res: dict, p: dict) -> str:
+    lines = ["# Duplicate search, paired by issue (exact McNemar, two-sided)", "",
+             f"From `results.json` in this folder (set `eval/{res['set']}`, sha256 `{res['sha256'][:12]}…`); no new SIE call. "
+             "A hit at k = the issue the maintainer named is ranked within the top k. Only the issues where exactly one "
+             "arm hit decide the test.", ""]
+    for key, idx in p.items():
+        lines += [f"## {INDEX_NAMES[key]}: {idx['issues_in_index']} issues, {idx['since'][:10]} to {idx['until'][:10]}, "
+                  f"n = {idx['n']}", "", "| Arm | against | k | arm hits | against hits | only arm | only against | exact McNemar p |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for r in idx["rows"]:
+            lines.append(f"| {NAMES[r['arm']]} | {NAMES[r['against']]} | {r['k']} | {r['arm_hits']}/{idx['n']} | "
+                         f"{r['against_hits']}/{idx['n']} | {len(r['only_arm'])} | {len(r['only_against'])} | {r['p']:.4f} |")
+        lines.append("")
+    return "\n".join(lines)
+
+
+def write_paired(stamp: str | None = None) -> dict:
+    results = config.ROOT / "eval" / "results"
+    folder = results / (stamp or sorted(d.name for d in results.glob("duplicates-*") if d.is_dir())[-1])
+    res = json.loads((folder / "results.json").read_text())
+    o = _opts()
+    p = paired(res, o["paired"], o["paired_k"])
+    (folder / "paired.json").write_text(json.dumps(p, indent=1) + "\n")
+    text = paired_md(res, p)
+    (folder / "paired.md").write_text(text)
+    return {"indexes": p, "text": text}

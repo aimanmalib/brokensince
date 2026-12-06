@@ -100,6 +100,10 @@ wide_until = "2026-11-30T23:59:59Z"   # same end as the frozen product index
 search_pause_s = 8         # pause after each fresh issue-search month (GitHub search API: 30 requests per minute)
 bm25_k1 = 1.5
 bm25_b = 0.75
+# JC1: paired comparison on the same issues (brokensince dup-eval paired, exact McNemar, no SIE call). Each pair = [arm, against];
+# each cutoff k counts "named issue ranked within the top k".
+paired = [["sie-score", "bm25"], ["sie-encode", "bm25"], ["sie-score", "sie-encode"]]
+paired_k = [1, 3]
 
 [culprit]
 # J11: rank the commits between the dated release pair against the failing test (brokensince culprit). Ground truth =

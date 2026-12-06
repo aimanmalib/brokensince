@@ -77,19 +77,24 @@ def test_site_video_is_the_committed_video():
 
 
 def test_hero_numbers_come_from_the_result_files():
-    """The hero figures equal the committed summary and duplicate results; both languages show the same numbers."""
+    """The hero figures equal the committed summary and duplicate results, strongest SIE result (paired duplicates, JC1) first;
+    both languages show the same numbers."""
     stamp = report.latest_stamp()
     m = json.loads((stamp / "summary.json").read_text())
     dup = json.loads(sorted((config.ROOT / "eval" / "results").glob("duplicates-*/results.json"))[-1].read_text())
     wide = dup["indexes"]["wide"]["arms"]
-    want = [(m["control-B"]["M4"]["correct"], m["control-A"]["M4"]["correct"]),
-            (wide["sie-score"]["hits@1"], wide["bm25"]["hits@1"]),
+    want = [(wide["sie-score"]["hits@1"], wide["bm25"]["hits@1"]),
+            (m["control-B"]["M4"]["correct"], m["control-A"]["M4"]["correct"]),
             (m["set-B"]["M1"]["proven"], m["set-A"]["M1"]["proven"])]
     if pooled := report.pooled_control():   # JB9: both control sets paired, from eval/results/control2-*/paired.json
-        want.insert(1, (pooled["B_correct"], pooled["A_correct"]))
+        want.insert(2, (pooled["B_correct"], pooled["A_correct"]))
+    p = report.paired_duplicates()
+    assert (p["arm_hits"], p["against_hits"]) == want[0]   # paired.json agrees with results.json
     for page in (SITE / "index.html", SITE / "ms" / "index.html"):
-        figs = re.findall(r'<b class="fig">(\d+) \w+ (\d+)</b>', page.read_text())
+        text = page.read_text()
+        figs = re.findall(r'<b class="fig">(\d+) \w+ (\d+)</b>', text)
         assert [tuple(map(int, f)) for f in figs] == want, page
+        assert f"p = {p['p']:.4f}" in text, page
 
 
 def test_hero_case_is_the_rule_pick_with_strip_and_screenshot():

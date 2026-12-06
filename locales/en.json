@@ -101,7 +101,7 @@
  "fig_vs": "{x} vs {y}",
  "hero_control": "of {n} pandas reports closed without a fix answered correctly, SIE + Claude against Claude alone.",
  "hero_control_pooled": "of {n} closed-without-fix reports across {sets} frozen control sets, paired by issue: SIE + Claude against Claude alone (exact McNemar p = {p}).",
- "hero_dups": "of {n} maintainer-confirmed duplicates with the named issue ranked first, SIE Encode + Score against keyword search (BM25).",
+ "hero_dups": "of {n} maintainer-confirmed duplicates with the named issue ranked first among {index} pandas issues, SIE Encode + Score against keyword search (BM25); paired by issue, exact McNemar p = {p}.",
  "hero_bugs": "of {n} real, fixed pandas bugs proven by the harness, SIE + Claude against Claude alone: the test fails on the reported release and passes on the fixing one.",
  "hero_case": "Picked by rule: #{n}, {title}",
  "hero_shot_alt": "Screenshot of the case page for pandas issue #{n}: verdict, release strip and the failing test.",
