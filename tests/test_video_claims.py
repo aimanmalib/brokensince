@@ -56,3 +56,12 @@ def test_record_source_counts_in_readme_come_from_run_5():
     assert f"{regex} medan datang daripada\nregex dan {sie} daripada SIE; {with_sie} daripada {n} isu" in ms
     assert f"{regex} fields from regex, {sie} from SIE, {with_sie} of {n} issues" in usage
     assert f"| total | {regex} | {sie} | {with_sie}/{n} |" in (ROOT / "eval" / "results" / "eval-20261205" / "summary.md").read_text()
+
+
+def test_recorded_run_labels_sie_only_on_sie_fields():
+    """Run 5's recording showed 'SIE Extract 3.1.0 (regex) · ValueError (regex)' (JC8): the video's run must use the split trace."""
+    steps = [ln["text"] for ln in json.loads((V / "assets" / "rakaman.json").read_text())["lines"] if ln["text"].startswith("[")]
+    record = [s for s in steps if "] Record (regex) " in s]
+    sie = [s for s in steps if "] SIE Extract " in s]
+    assert len(record) == 1 and len(sie) == 1 and steps.index(record[0]) + 1 == steps.index(sie[0])
+    assert "regex" not in sie[0].split("SIE Extract", 1)[1]
