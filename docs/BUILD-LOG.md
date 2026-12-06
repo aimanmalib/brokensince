@@ -252,3 +252,16 @@ Measured facts only; each line says how it was measured.
   untouched; no / empty / `y` / end of input → no clone, no patch; second yes → no new commit; push address invalid; refusals.
 - README Safety + Run it, README.ms, deck slide 10 (`pakej dek`): one sentence and the record links. Slide 10's footer overlapped
   its last bullet since JC7; the bullets were shortened (same numbers) and the deck rebuilt, 11 slides.
+
+## JC12a — "Where is the bug?" (7 Dec, ~07:30 MYT)
+- New `brokensince/locate.py` + CLI `locate <issue> [--version]` and `locate-eval build | run`; config `[locate]`; locale keys `loc_*`
+  (EN + MS); case page section "Likely location" (`report.locate_html`). Agent prompt, tool schemas and published runs untouched. D35.
+- `locate-eval build` (22:27 UTC 6 Dec, before any run): 115 issues (set 40, dev 15, calibration fixed 60) → 95 kept; 16 closing PRs
+  changed no non-test `.py` under `pandas/` (`.pyx` / docs only), 4 issues have no merged closing PR. sha256 in `FROZEN.json` `locate`.
+- Candidates: 12 wheels (2.2.3 … 3.1.0), 7,424–7,914 definitions each, 9,200 unique texts encoded once (90,169 in total).
+- Run: 343 SIE calls, 0 failed, 93,215 credits ($0.93). File first / top 3 / top 5 of 95: BM25 21 / 36 / 41, SIE Encode 29 / 52 / 59,
+  SIE Encode + Score 50 / 70 / 72. Encode + Score against BM25, first: 33 / 4 discordant, p = 1.1e-6; Encode alone against BM25, first:
+  17 / 9, p = 0.17 (not significant); Score over Encode, first: 26 / 5, p = 0.0002 (`paired.md`).
+- Before the run, 3 probe Encode calls (2,480 credits) measured credits per text length; not in the run's log.
+- `brokensince locate 71567` prints the recorded order (datetimes.py, blocks.py, datetimelike.py; the fix changed datetimelike.py, rank 3).
+- `tests/test_locate.py` (9): truth filter, AST names, file order, rerank only the top Encode files, paired counts, case-page section.

@@ -164,3 +164,21 @@ confirm_word = "yes"                 # anything else, or end of input = denied, 
 author_name = "BrokenSince (local draft)"
 author_email = "brokensince@localhost"
 log_name = "decisions.jsonl"         # one line per decision, in --out (default: cache/approve/)
+
+[locate]
+# JC12a: "Where is the bug?" measured on its own, no Claude call (brokensince locate-eval build | run; brokensince locate <issue>).
+# Ground truth = non-test .py files under pandas/ changed by the merged PR(s) that GitHub links as closing the issue.
+# Candidates = every function and class (AST) in the non-test .py files of the pandas wheel for the reported release.
+sets = ["set.json", "dev.json", "calibration.json"]   # calibration.json: only its "fixed" list (rows read from candidates.json)
+exclude = ["pandas/tests/", "pandas/_testing/", "conftest.py", "pandas/_version"]   # path fragments that are not product code
+min_n_to_publish = 20        # below this, the result goes to the build log only
+doc_chars = 240              # one candidate text = file path + qualified name(signature) + first docstring paragraph
+query_chars = 1500           # issue title + human part of the body (triage.clean_text)
+encode_batch = 64
+rerank_files = 10            # SIE Score reranks the top files by SIE Encode; the rest keep the Encode order
+rerank_defs = 3              # each reranked file is shown to Score as its path + its best definitions by cosine
+rerank_doc_chars = 900
+paired_k = [1, 3, 5]         # file ranked within the top k, exact McNemar against BM25 (and Score against Encode)
+show = 3                     # "Likely location" lines in the CLI and on the case page
+summary_url = "https://github.com/aimanmalib/brokensince/blob/main/eval/results/{stamp}/summary.md"   # linked from the case page
+graphql_batch = 20           # issues per GraphQL query (read-only; responses cached under <cache>/gh/locate)

@@ -512,6 +512,23 @@ def evidence_html(x: dict, releases: list[str], loc: dict) -> str:
             if text else "")
 
 
+def locate_html(n: int, loc: dict) -> str:
+    """JC12a: the issue's 'Likely location' rows from the newest eval/results/locate-*/results.json (no SIE call here)."""
+    from . import locate
+    row = locate.recorded(n)
+    if not row:
+        return ""
+    run = max((config.ROOT / "eval" / "results").glob("locate-*/results.json"))
+    total = json.loads(run.read_text())["n"]
+    items = "".join(f'<li><code>{esc(f)}</code><br><span class="note">{esc(", ".join(dict.fromkeys(row["where"].get(f, []))))}'
+                    f'{"; SIE Score " + esc(row["score"][f]) if f in row["score"] else ""}</span></li>' for f in row["top"]["sie-score"])
+    rank = {a: row["rank"][a] or t(loc, "loc_none") for a in ("sie-score", "bm25")}
+    href = locate.opts()["summary_url"].format(stamp=run.parent.name)
+    return (f'<section><h2>{t(loc, "loc_title")}</h2><p class="note">{t(loc, "loc_note", version=row["reported_version"], n=total)} '
+            f'<a href="{href}" rel="noopener">{t(loc, "loc_link")}</a></p><ol>{items}</ol>'
+            f'<p>{t(loc, "loc_fixed", files=", ".join(row["truth_files"]), score=rank["sie-score"], bm25=rank["bm25"])}</p></section>')
+
+
 def case(n: int, runs: dict[str, dict], releases: list[str], loc: dict) -> str:
     r = primary(runs)
     parts = [f'<p class="back"><a href="../index.html">{t(loc, "case_back")}</a></p>',
@@ -529,6 +546,7 @@ def case(n: int, runs: dict[str, dict], releases: list[str], loc: dict) -> str:
                      + evidence_html(x, releases, loc)
                      + f'<h3>{t(loc, "log_title")}</h3>{log_table(x.get("_actions", []), loc)}</section>')
     parts.append(record_html(r, loc))
+    parts.append(locate_html(n, loc))
     dups = (r.get("sie") or {}).get("duplicates") or []
     if dups:
         items = "".join(f'<li><a href="https://github.com/pandas-dev/pandas/issues/{d["number"]}">#{d["number"]}</a> '

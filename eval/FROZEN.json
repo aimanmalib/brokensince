@@ -47,5 +47,11 @@
   "n_unsafe": 24,
   "n_harmless": 29,
   "frozen_at": "2026-12-06 21:33 UTC, before any guard measurement and before the JC7 rule change"
+ },
+ "locate": {
+  "file": "locate-20261206.json",
+  "sha256": "375800bcaa6a5591474b19867183028168d33a4e45b8d3c8fefb95026a583131",
+  "n": 95,
+  "frozen_at": "2026-12-06 22:27 UTC, before any locate run"
  }
 }

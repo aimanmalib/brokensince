@@ -247,3 +247,17 @@ it. The clone's push address is set to an invalid value on clone, and the module
 on the same issue writes nothing new. Every decision is one json line (decision, reason, test sha256, target file, commit) in
 `--out` (default cache). Release lines come from the result file, not PyPI. Recorded: #71567 approved, #65518 denied, in
 `eval/results/approve-20261206/`. Rollback: `git revert` the JC10 commit; the local clone is deleted with the cache folder.
+
+## D35: "Where is the bug?" — SIE ranks pandas files against the merged fix, no Claude (7 Dec 2026)
+A juror asked whether SIE can point at the code to change, measured on its own. New module `locate.py`, CLI `locate <issue>` and
+`locate-eval build | run`; the triage agent, its prompt and its tool schemas are unchanged. Ground truth comes from pandas: the
+non-test `.py` files under `pandas/` changed by the merged pull request(s) GitHub links as closing the issue
+(`closedByPullRequestsReferences`, one read-only GraphQL query per 20 issues, cached). Issues = every issue of `set.json`,
+`dev.json` and the calibration `fixed` list (115); `build` froze the 95 with such a file in the reported release's wheel into
+`eval/locate-20261206.json` (sha256 in `FROZEN.json` `locate`) before any run. Candidates = every function and class (AST) of the
+non-test `.py` files in the PyPI wheel of the reported release, read from the zip; one text = path + qualified name(signature) +
+first docstring paragraph, at most 240 characters, the same text for every arm. Short texts keep SIE Encode under USD 1: identical
+texts across releases are encoded once (9,200 unique of 90,169). A file takes the rank of its best definition. Arms: BM25 (no SIE),
+SIE Encode cosine, and SIE Score over the top 10 files by Encode (file = path + its 3 best definitions). Metric: a changed file
+within the top 1 / 3 / 5, exact McNemar against BM25. `.pyx` and new files cannot be found by construction and are excluded with
+counts. Published as measured, including where SIE loses. Rollback: `git revert` the JC12a commit.

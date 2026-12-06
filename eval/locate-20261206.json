@@ -1,0 +1,1292 @@
+[
+ {
+  "number": 61709,
+  "set": "set.json",
+  "title": "BUG: Index[Float64].insert(1, False) casts False to 0",
+  "created_at": "2025-06-26T02:47:49Z",
+  "reported_version": "2.3.0",
+  "closing_prs": [
+   64818
+  ],
+  "truth_files": [
+   "pandas/core/arrays/masked.py"
+  ]
+ },
+ {
+  "number": 61819,
+  "set": "set.json",
+  "title": "BUG: Series created from pre-2.1 legacy pickles lose their names during .copy operations",
+  "created_at": "2025-07-09T16:28:53Z",
+  "reported_version": "2.3.0",
+  "closing_prs": [
+   69116
+  ],
+  "truth_files": [
+   "pandas/core/generic.py"
+  ]
+ },
+ {
+  "number": 62200,
+  "set": "set.json",
+  "title": "BUG: Behavior change in pandas 3.x with `Series.resample` and `closed=\"right\", how=\"right\"`",
+  "created_at": "2025-08-26T22:07:19Z",
+  "reported_version": "2.3.2",
+  "closing_prs": [
+   6,
+   27,
+   64793
+  ],
+  "truth_files": [
+   "pandas/core/generic.py",
+   "pandas/core/resample.py"
+  ]
+ },
+ {
+  "number": 62816,
+  "set": "set.json",
+  "title": "BUG: `.unstack(sort=False)` reorders columns labels without the column values",
+  "created_at": "2025-10-24T06:22:06Z",
+  "reported_version": "2.3.0",
+  "closing_prs": [
+   66680
+  ],
+  "truth_files": [
+   "pandas/core/frame.py",
+   "pandas/core/reshape/reshape.py",
+   "pandas/core/series.py"
+  ]
+ },
+ {
+  "number": 63685,
+  "set": "set.json",
+  "title": "BUG: data races when simultaneously reading data frames in multiple threads",
+  "created_at": "2026-01-14T17:35:21Z",
+  "reported_version": "2.3.3",
+  "closing_prs": [
+   63783
+  ],
+  "truth_files": [
+   "pandas/util/_test_decorators.py"
+  ]
+ },
+ {
+  "number": 63889,
+  "set": "set.json",
+  "title": "BUG: Handling of `None` column name in `from_records()` is now all-NaN instead of values",
+  "created_at": "2026-01-26T17:45:31Z",
+  "reported_version": "3.0.0",
+  "closing_prs": [
+   64104
+  ],
+  "truth_files": [
+   "pandas/core/internals/construction.py"
+  ]
+ },
+ {
+  "number": 63903,
+  "set": "set.json",
+  "title": "BUG: Pandas converts nullable int to float, even when this loses data",
+  "created_at": "2026-01-27T18:04:37Z",
+  "reported_version": "3.0.0",
+  "closing_prs": [
+   63925
+  ],
+  "truth_files": [
+   "pandas/core/arrays/masked.py"
+  ]
+ },
+ {
+  "number": 63935,
+  "set": "set.json",
+  "title": "BUG: 3.0.0 Regression - can no longer shuffle `Series[string]` with numpy",
+  "created_at": "2026-01-29T11:57:45Z",
+  "reported_version": "2.3.3",
+  "closing_prs": [
+   64035
+  ],
+  "truth_files": [
+   "pandas/core/dtypes/astype.py"
+  ]
+ },
+ {
+  "number": 63939,
+  "set": "set.json",
+  "title": "BUG: unary operators not supported with `pd.col`",
+  "created_at": "2026-01-29T19:35:57Z",
+  "reported_version": "3.0.0",
+  "closing_prs": [
+   63945
+  ],
+  "truth_files": [
+   "pandas/core/col.py"
+  ]
+ },
+ {
+  "number": 64123,
+  "set": "set.json",
+  "title": "BUG: Different result from str.find depending on dtype",
+  "created_at": "2026-02-12T00:14:15Z",
+  "reported_version": "3.0.0",
+  "closing_prs": [
+   64133
+  ],
+  "truth_files": [
+   "pandas/core/arrays/_arrow_string_mixins.py",
+   "pandas/core/arrays/string_arrow.py"
+  ]
+ },
+ {
+  "number": 64267,
+  "set": "set.json",
+  "title": "BUG: Error message when using pd.col() and power operator ** in new expression syntax",
+  "created_at": "2026-02-21T19:06:04Z",
+  "reported_version": "3.0.1",
+  "closing_prs": [
+   64270
+  ],
+  "truth_files": [
+   "pandas/core/col.py"
+  ]
+ },
+ {
+  "number": 64322,
+  "set": "set.json",
+  "title": "BUG: Regression with interpolate: \"ValueError: window shape cannot be larger than input array shape\"",
+  "created_at": "2026-02-26T14:31:28Z",
+  "reported_version": "3.0.1",
+  "closing_prs": [
+   64332
+  ],
+  "truth_files": [
+   "pandas/core/missing.py"
+  ]
+ },
+ {
+  "number": 64383,
+  "set": "set.json",
+  "title": "BUG: DataFrame.sort_index does fails with `AssertionError`",
+  "created_at": "2026-03-03T13:14:42Z",
+  "reported_version": "3.0.1",
+  "closing_prs": [
+   64386
+  ],
+  "truth_files": [
+   "pandas/core/indexes/range.py"
+  ]
+ },
+ {
+  "number": 64657,
+  "set": "set.json",
+  "title": "BUG: DataFrame.sum() crashes on empty DataFrame with string + numeric columns",
+  "created_at": "2026-03-17T14:37:56Z",
+  "reported_version": "3.0.1",
+  "closing_prs": [
+   64664,
+   9
+  ],
+  "truth_files": [
+   "pandas/core/frame.py"
+  ]
+ },
+ {
+  "number": 64825,
+  "set": "set.json",
+  "title": "BUG: concatenating Series with overlapping Interval names fails",
+  "created_at": "2026-03-24T13:12:06Z",
+  "reported_version": "3.0.1",
+  "closing_prs": [
+   127,
+   65942
+  ],
+  "truth_files": [
+   "pandas/core/reshape/concat.py"
+  ]
+ },
+ {
+  "number": 64978,
+  "set": "set.json",
+  "title": "BUG: read_parquet fails with tz aware data",
+  "created_at": "2026-04-01T12:19:42Z",
+  "reported_version": "3.0.2",
+  "closing_prs": [
+   65133
+  ],
+  "truth_files": [
+   "pandas/compat/_optional.py"
+  ]
+ },
+ {
+  "number": 65112,
+  "set": "set.json",
+  "title": "BUG: Regression when using `.str[...]` accessor on `ArrowExtensionArray`",
+  "created_at": "2026-04-07T14:03:36Z",
+  "reported_version": "3.0.2",
+  "closing_prs": [
+   65113
+  ],
+  "truth_files": [
+   "pandas/core/arrays/_arrow_string_mixins.py",
+   "pandas/core/arrays/string_arrow.py"
+  ]
+ },
+ {
+  "number": 65315,
+  "set": "set.json",
+  "title": "BUG: DataFrame/Series.rename silently downcasts nullable index/column dtypes to NumPy dtypes",
+  "created_at": "2026-04-21T02:26:55Z",
+  "reported_version": "3.0.2",
+  "closing_prs": [
+   65316
+  ],
+  "truth_files": [
+   "pandas/core/indexes/base.py"
+  ]
+ },
+ {
+  "number": 65588,
+  "set": "set.json",
+  "title": "BUG: `DataFrame.eval` inconsistently handles duplicated columns",
+  "created_at": "2026-05-11T13:56:09Z",
+  "reported_version": "3.0.0",
+  "closing_prs": [
+   65656,
+   67997
+  ],
+  "truth_files": [
+   "pandas/core/frame.py",
+   "pandas/core/generic.py"
+  ]
+ },
+ {
+  "number": 65770,
+  "set": "set.json",
+  "title": "BUG: assert_series_equal ignores check_series_type=False for ndarray subclass-backed Series on exact comparison path",
+  "created_at": "2026-06-01T16:06:51Z",
+  "reported_version": "2.3.1",
+  "closing_prs": [
+   65820,
+   66311
+  ],
+  "truth_files": [
+   "pandas/core/dtypes/base.py",
+   "pandas/core/frame.py",
+   "pandas/core/indexes/multi.py",
+   "pandas/core/reshape/concat.py",
+   "pandas/core/reshape/pivot.py",
+   "pandas/core/window/ewm.py",
+   "pandas/io/json/_json.py",
+   "pandas/io/sql.py"
+  ]
+ },
+ {
+  "number": 65778,
+  "set": "set.json",
+  "title": "BUG: `DataFrame.to_dict(orient=\"index\", into=...)` does not apply `into` to nested mappings",
+  "created_at": "2026-06-02T10:16:55Z",
+  "reported_version": "3.0.3",
+  "closing_prs": [
+   65806
+  ],
+  "truth_files": [
+   "pandas/core/methods/to_dict.py"
+  ]
+ },
+ {
+  "number": 65837,
+  "set": "set.json",
+  "title": "PERF: Big slowdown of searchsorted on pd.Series",
+  "created_at": "2026-06-09T23:04:59Z",
+  "reported_version": "3.0.3",
+  "closing_prs": [
+   65840
+  ],
+  "truth_files": [
+   "pandas/core/arrays/string_.py"
+  ]
+ },
+ {
+  "number": 66100,
+  "set": "set.json",
+  "title": "BUG: Assignment on negative slice gives error",
+  "created_at": "2026-06-30T03:35:08Z",
+  "reported_version": "3.0.3",
+  "closing_prs": [
+   66101
+  ],
+  "truth_files": [
+   "pandas/core/indexers/utils.py"
+  ]
+ },
+ {
+  "number": 66542,
+  "set": "set.json",
+  "title": "BUG: to_datetime raises bare AssertionError for invalid errors= value",
+  "created_at": "2026-07-30T06:21:14Z",
+  "reported_version": "3.0.5",
+  "closing_prs": [
+   66543
+  ],
+  "truth_files": [
+   "pandas/core/tools/datetimes.py"
+  ]
+ },
+ {
+  "number": 66639,
+  "set": "set.json",
+  "title": "BUG: read_csv(sep=None) raises TypeError instead of falling back to the python engine",
+  "created_at": "2026-08-06T16:58:16Z",
+  "reported_version": "3.0.5",
+  "closing_prs": [
+   66790
+  ],
+  "truth_files": [
+   "pandas/io/parsers/readers.py"
+  ]
+ },
+ {
+  "number": 66672,
+  "set": "set.json",
+  "title": "BUG: Series.unstack(sort=False) puts the NaN column first while its values stay in place",
+  "created_at": "2026-08-09T18:21:12Z",
+  "reported_version": "3.0.5",
+  "closing_prs": [
+   66719
+  ],
+  "truth_files": [
+   "pandas/core/reshape/reshape.py"
+  ]
+ },
+ {
+  "number": 66893,
+  "set": "set.json",
+  "title": "BUG: `groupby(...).indices` / `get_group()` return the wrong group with `sort=False` + Categorical key + multiple keys",
+  "created_at": "2026-08-21T01:27:54Z",
+  "reported_version": "3.0.5",
+  "closing_prs": [
+   68090
+  ],
+  "truth_files": [
+   "pandas/core/groupby/ops.py",
+   "pandas/core/sorting.py"
+  ]
+ },
+ {
+  "number": 67375,
+  "set": "set.json",
+  "title": "BUG: read_csv with usecols raises IndexError in low-memory mixed-dtype warning path",
+  "created_at": "2026-08-30T04:40:23Z",
+  "reported_version": "3.0.5",
+  "closing_prs": [
+   67725
+  ],
+  "truth_files": [
+   "pandas/io/parsers/c_parser_wrapper.py"
+  ]
+ },
+ {
+  "number": 67753,
+  "set": "set.json",
+  "title": "BUG: IntervalArray.__arrow_array__ rejects ExtensionDtype subtypes, and ArrowIntervalType metadata cannot round-trip them",
+  "created_at": "2026-09-01T16:10:26Z",
+  "reported_version": "3.0.5",
+  "closing_prs": [
+   67897
+  ],
+  "truth_files": [
+   "pandas/core/arrays/arrow/extension_types.py",
+   "pandas/core/arrays/interval.py",
+   "pandas/core/dtypes/dtypes.py"
+  ]
+ },
+ {
+  "number": 70770,
+  "set": "set.json",
+  "title": "BUG: str.replace/contains/match/count with \\w, \\d, \\s, \\b only match ASCII for default str dtype",
+  "created_at": "2026-10-07T02:07:13Z",
+  "reported_version": "3.0.6",
+  "closing_prs": [
+   70773
+  ],
+  "truth_files": [
+   "pandas/core/arrays/_arrow_string_mixins.py",
+   "pandas/core/arrays/string_arrow.py"
+  ]
+ },
+ {
+  "number": 71567,
+  "set": "set.json",
+  "title": "BUG: pd.Series.map on dtype: datetime64[us] makes underlying data values array read-only - .transform does not",
+  "created_at": "2026-10-25T12:42:54Z",
+  "reported_version": "3.1.0",
+  "closing_prs": [
+   71865
+  ],
+  "truth_files": [
+   "pandas/core/arrays/datetimelike.py"
+  ]
+ },
+ {
+  "number": 71743,
+  "set": "set.json",
+  "title": "BUG: astype to a pyarrow timestamp type overwrites NaT in the original data",
+  "created_at": "2026-10-27T21:07:56Z",
+  "reported_version": "3.1.0",
+  "closing_prs": [
+   71744
+  ],
+  "truth_files": [
+   "pandas/core/arrays/arrow/array.py"
+  ]
+ },
+ {
+  "number": 62051,
+  "set": "dev.json",
+  "title": "BUG: ArrowEA.astype to categorical returning all-NaT",
+  "created_at": "2025-08-05T18:15:40Z",
+  "reported_version": "2.3.1",
+  "closing_prs": [
+   64953,
+   70961
+  ],
+  "truth_files": [
+   "pandas/core/dtypes/common.py",
+   "pandas/core/indexes/datetimes.py"
+  ]
+ },
+ {
+  "number": 63071,
+  "set": "dev.json",
+  "title": "BUG: DataFrame.loc[] returns object type instead of float",
+  "created_at": "2025-11-11T04:15:34Z",
+  "reported_version": "2.3.3",
+  "closing_prs": [
+   63413
+  ],
+  "truth_files": [
+   "pandas/core/indexing.py"
+  ]
+ },
+ {
+  "number": 63993,
+  "set": "dev.json",
+  "title": "BUG: `DataFrame.reindex` with multiple `columns` and a string `fill_value` raises `AssertionError` with `3.0.0`",
+  "created_at": "2026-02-02T20:19:05Z",
+  "reported_version": "3.0.0",
+  "closing_prs": [
+   63994
+  ],
+  "truth_files": [
+   "pandas/core/internals/managers.py"
+  ]
+ },
+ {
+  "number": 64188,
+  "set": "dev.json",
+  "title": "BUG: normalize_json no longer supports top-level missing entries",
+  "created_at": "2026-02-17T13:07:23Z",
+  "reported_version": "3.0.0",
+  "closing_prs": [
+   64235
+  ],
+  "truth_files": [
+   "pandas/io/json/_normalize.py"
+  ]
+ },
+ {
+  "number": 65210,
+  "set": "dev.json",
+  "title": "API: Index.take discards fill_value and raises unnecessarily",
+  "created_at": "2026-04-13T17:28:10Z",
+  "reported_version": "3.0.2",
+  "closing_prs": [
+   65268
+  ],
+  "truth_files": [
+   "pandas/core/arrays/categorical.py",
+   "pandas/core/arrays/datetimelike.py",
+   "pandas/core/frame.py",
+   "pandas/core/indexes/base.py",
+   "pandas/core/indexes/datetimelike.py",
+   "pandas/core/indexes/multi.py",
+   "pandas/core/indexes/range.py",
+   "pandas/core/reshape/merge.py",
+   "pandas/io/formats/excel.py"
+  ]
+ },
+ {
+  "number": 65833,
+  "set": "dev.json",
+  "title": "BUG: ignore_index=True has no effect on already sorted Series",
+  "created_at": "2026-06-09T14:02:43Z",
+  "reported_version": "3.0.3",
+  "closing_prs": [
+   65836
+  ],
+  "truth_files": [
+   "pandas/core/series.py"
+  ]
+ },
+ {
+  "number": 65894,
+  "set": "dev.json",
+  "title": "BUG: Series.dt.isocalendar() does not align index when using pyarrow dates",
+  "created_at": "2026-06-17T02:41:21Z",
+  "reported_version": "3.0.3",
+  "closing_prs": [
+   65902
+  ],
+  "truth_files": [
+   "pandas/core/indexes/accessors.py"
+  ]
+ },
+ {
+  "number": 66443,
+  "set": "dev.json",
+  "title": "BUG: Series.dt.to_pydatetime() returns a Series with a reset RangeIndex instead of preserving the parent index",
+  "created_at": "2026-07-23T15:45:12Z",
+  "reported_version": "3.0.3",
+  "closing_prs": [
+   66444
+  ],
+  "truth_files": [
+   "pandas/core/indexes/accessors.py"
+  ]
+ },
+ {
+  "number": 66518,
+  "set": "dev.json",
+  "title": "BUG: IntervalArray silently builds interval[int64] with an object-dtype right side",
+  "created_at": "2026-07-29T03:27:10Z",
+  "reported_version": "3.0.5",
+  "closing_prs": [
+   66530
+  ],
+  "truth_files": [
+   "pandas/core/arrays/interval.py"
+  ]
+ },
+ {
+  "number": 66551,
+  "set": "dev.json",
+  "title": "BUG: datetimelike arithmetic landing on the NaT sentinel returns NaT, plus float64 precision loss in timedelta64 arithmetic/reductions",
+  "created_at": "2026-07-30T16:22:17Z",
+  "reported_version": "3.0.5",
+  "closing_prs": [
+   66640
+  ],
+  "truth_files": [
+   "pandas/core/arrays/timedeltas.py"
+  ]
+ },
+ {
+  "number": 60104,
+  "set": "calibration.json",
+  "title": "BUG: Unknown slicing behavior for Multiindexing when passing through str for int",
+  "created_at": "2024-10-24T23:50:01Z",
+  "reported_version": "2.2.3",
+  "closing_prs": [
+   65230
+  ],
+  "truth_files": [
+   "pandas/core/indexes/multi.py"
+  ]
+ },
+ {
+  "number": 60677,
+  "set": "calibration.json",
+  "title": "BUG: scalar out of bounds input does not raise for to_datetime",
+  "created_at": "2025-01-08T14:36:13Z",
+  "reported_version": "2.2.3",
+  "closing_prs": [
+   64755
+  ],
+  "truth_files": [
+   "pandas/core/arrays/timedeltas.py",
+   "pandas/core/tools/datetimes.py"
+  ]
+ },
+ {
+  "number": 60699,
+  "set": "calibration.json",
+  "title": "BUG: quoting=csv.QUOTE_NONNUMERIC adds extra decimal places",
+  "created_at": "2025-01-12T13:47:32Z",
+  "reported_version": "2.2.3",
+  "closing_prs": [
+   69490
+  ],
+  "truth_files": [
+   "pandas/core/indexes/base.py"
+  ]
+ },
+ {
+  "number": 61086,
+  "set": "calibration.json",
+  "title": "BUG: Collision between equivalent frequencies 'QS-FEB' and 'QS-NOV'",
+  "created_at": "2025-03-08T22:12:32Z",
+  "reported_version": "2.2.3",
+  "closing_prs": [
+   65012,
+   66174
+  ],
+  "truth_files": [
+   "pandas/core/arrays/datetimelike.py",
+   "pandas/core/indexes/datetimelike.py"
+  ]
+ },
+ {
+  "number": 61191,
+  "set": "calibration.json",
+  "title": "BUG: Boolean selection edge case.",
+  "created_at": "2025-03-27T22:27:30Z",
+  "reported_version": "2.2.3",
+  "closing_prs": [
+   65217
+  ],
+  "truth_files": [
+   "pandas/core/frame.py"
+  ]
+ },
+ {
+  "number": 61581,
+  "set": "calibration.json",
+  "title": "BUG: pd.DataFrame.mul has not support fill_value?",
+  "created_at": "2025-06-06T06:15:20Z",
+  "reported_version": "2.3.0",
+  "closing_prs": [
+   61828
+  ],
+  "truth_files": [
+   "pandas/core/frame.py"
+  ]
+ },
+ {
+  "number": 61671,
+  "set": "calibration.json",
+  "title": "BUG: np.nan to datetime assertionerror when too large datetime given",
+  "created_at": "2025-06-16T15:43:04Z",
+  "reported_version": "2.2.3",
+  "closing_prs": [
+   65009
+  ],
+  "truth_files": [
+   "pandas/core/internals/blocks.py"
+  ]
+ },
+ {
+  "number": 61676,
+  "set": "calibration.json",
+  "title": "BUG: Implicit conversion to float64 with isin()",
+  "created_at": "2025-06-18T14:15:38Z",
+  "reported_version": "2.2.3",
+  "closing_prs": [
+   66794
+  ],
+  "truth_files": [
+   "pandas/core/algorithms.py"
+  ]
+ },
+ {
+  "number": 61807,
+  "set": "calibration.json",
+  "title": "BUG: union of MultiIndex throws exception for datetime and pd.Timestamp with identical values",
+  "created_at": "2025-07-07T20:36:01Z",
+  "reported_version": "2.3.1",
+  "closing_prs": [
+   66136
+  ],
+  "truth_files": [
+   "pandas/core/indexes/base.py"
+  ]
+ },
+ {
+  "number": 62169,
+  "set": "calibration.json",
+  "title": "BUG: Index.get_level_values() does not handle boolean, pd.NA, np.nan, or pd.NaT `level` correctly",
+  "created_at": "2025-08-21T23:52:04Z",
+  "reported_version": "2.3.2",
+  "closing_prs": [
+   63514
+  ],
+  "truth_files": [
+   "pandas/core/indexes/base.py"
+  ]
+ },
+ {
+  "number": 62343,
+  "set": "calibration.json",
+  "title": "BUG: _get_common_dtype with date32[pyarrow] and null[pyarrow]",
+  "created_at": "2025-09-15T15:06:38Z",
+  "reported_version": "2.3.2",
+  "closing_prs": [
+   66687
+  ],
+  "truth_files": [
+   "pandas/core/dtypes/dtypes.py"
+  ]
+ },
+ {
+  "number": 62682,
+  "set": "calibration.json",
+  "title": "BUG: self,_box_pa throws unique error when passed categorical or interval dtype",
+  "created_at": "2025-10-13T19:32:13Z",
+  "reported_version": "2.3.3",
+  "closing_prs": [
+   68456,
+   71135
+  ],
+  "truth_files": [
+   "pandas/core/arrays/arrow/array.py"
+  ]
+ },
+ {
+  "number": 62710,
+  "set": "calibration.json",
+  "title": "BUG: Series with NA values are replaced with NaN when mapping over categorial data with a default providing dictionary",
+  "created_at": "2025-10-16T07:58:50Z",
+  "reported_version": "2.3.3",
+  "closing_prs": [
+   65413
+  ],
+  "truth_files": [
+   "pandas/core/arrays/categorical.py"
+  ]
+ },
+ {
+  "number": 62775,
+  "set": "calibration.json",
+  "title": "BUG: DataFrame.from_dict() drops empty rows with orient='index', inconsistently with empty columns",
+  "created_at": "2025-10-21T18:20:43Z",
+  "reported_version": "2.3.3",
+  "closing_prs": [
+   65615
+  ],
+  "truth_files": [
+   "pandas/core/frame.py"
+  ]
+ },
+ {
+  "number": 62864,
+  "set": "calibration.json",
+  "title": "BUG: Wrong skewness and kurtosis for degenerate distributions",
+  "created_at": "2025-10-26T17:57:26Z",
+  "reported_version": "2.3.3",
+  "closing_prs": [
+   64366
+  ],
+  "truth_files": [
+   "pandas/core/frame.py",
+   "pandas/core/nanops.py",
+   "pandas/core/series.py"
+  ]
+ },
+ {
+  "number": 63205,
+  "set": "calibration.json",
+  "title": "BUG: Unexpected `TypeError` for subclasses of `np.ndarray` in `comparison_op`",
+  "created_at": "2025-11-26T01:21:52Z",
+  "reported_version": "2.3.3",
+  "closing_prs": [
+   63659
+  ],
+  "truth_files": [
+   "pandas/core/ops/array_ops.py"
+  ]
+ },
+ {
+  "number": 63283,
+  "set": "calibration.json",
+  "title": "BUG: `.dt.seconds` Discrepancy Between NumPy and PyArrow Timedelta Dtypes",
+  "created_at": "2025-12-06T15:35:09Z",
+  "reported_version": "2.3.3",
+  "closing_prs": [
+   63470,
+   66637,
+   66654
+  ],
+  "truth_files": [
+   "pandas/core/arrays/arrow/array.py",
+   "pandas/core/arrays/string_arrow.py",
+   "pandas/core/indexes/accessors.py"
+  ]
+ },
+ {
+  "number": 63304,
+  "set": "calibration.json",
+  "title": "BUG(pandas 3.0 regression): `drop(index=...)` doesn't accept NA values when using arrow dtype in index",
+  "created_at": "2025-12-08T22:53:41Z",
+  "reported_version": "2.3.3",
+  "closing_prs": [
+   14,
+   22,
+   65682
+  ],
+  "truth_files": [
+   "pandas/core/arrays/arrow/array.py",
+   "pandas/core/generic.py"
+  ]
+ },
+ {
+  "number": 63419,
+  "set": "calibration.json",
+  "title": "BUG: pd.to_datetime with low-reso unit and high-reso origin",
+  "created_at": "2025-12-19T00:20:40Z",
+  "reported_version": "2.3.3",
+  "closing_prs": [
+   63915
+  ],
+  "truth_files": [
+   "pandas/core/tools/datetimes.py"
+  ]
+ },
+ {
+  "number": 63429,
+  "set": "calibration.json",
+  "title": "BUG: `NotImplementedError: eq not implemented for <class 'range'>` when comparing `columns` and `range` in pandas 3.0.0rc0 with pyarrow",
+  "created_at": "2025-12-19T09:04:19Z",
+  "reported_version": "2.3.3",
+  "closing_prs": [
+   63802
+  ],
+  "truth_files": [
+   "pandas/core/arrays/arrow/array.py",
+   "pandas/core/ops/invalid.py"
+  ]
+ },
+ {
+  "number": 63876,
+  "set": "calibration.json",
+  "title": "BUG: AttributeError: 'ArrowStringArray' object has no attribute 'item'",
+  "created_at": "2026-01-25T21:49:16Z",
+  "reported_version": "3.0.0",
+  "closing_prs": [
+   64134
+  ],
+  "truth_files": [
+   "pandas/core/arrays/base.py"
+  ]
+ },
+ {
+  "number": 63936,
+  "set": "calibration.json",
+  "title": "BUG: refs not set when creating DataFrame from Series/Index with StringDtype and infer_string=False",
+  "created_at": "2026-01-29T15:13:51Z",
+  "reported_version": "3.0.0",
+  "closing_prs": [
+   65943
+  ],
+  "truth_files": [
+   "pandas/core/dtypes/astype.py"
+  ]
+ },
+ {
+  "number": 64060,
+  "set": "calibration.json",
+  "title": "BUG: pandas 3.0.0 and pyarrow 21.0.0, pd.merge left join with 3 keys incorrectly matches a NaN key with a non-NaN value.",
+  "created_at": "2026-02-07T06:05:21Z",
+  "reported_version": "3.0.0",
+  "closing_prs": [
+   64081
+  ],
+  "truth_files": [
+   "pandas/core/arrays/arrow/array.py",
+   "pandas/core/reshape/merge.py"
+  ]
+ },
+ {
+  "number": 64320,
+  "set": "calibration.json",
+  "title": "BUG: Assigning pd.NA to StringDtype column causes \"Unknown error: Wrapping .. failed\" after pd.concat with PyArrow",
+  "created_at": "2026-02-26T11:00:23Z",
+  "reported_version": "3.0.1",
+  "closing_prs": [
+   64339,
+   66704
+  ],
+  "truth_files": [
+   "pandas/core/arrays/arrow/array.py"
+  ]
+ },
+ {
+  "number": 64428,
+  "set": "calibration.json",
+  "title": "BUG: `DataFrame.div()` ignores `axis`",
+  "created_at": "2026-03-06T17:37:05Z",
+  "reported_version": "3.0.1",
+  "closing_prs": [
+   64448
+  ],
+  "truth_files": [
+   "pandas/core/frame.py"
+  ]
+ },
+ {
+  "number": 64524,
+  "set": "calibration.json",
+  "title": "BUG: `read_html` parses nested table incorrectly when using `html5lib` or `bs4` flavors",
+  "created_at": "2026-03-11T06:36:03Z",
+  "reported_version": "3.0.1",
+  "closing_prs": [
+   64571,
+   110
+  ],
+  "truth_files": [
+   "pandas/io/html.py"
+  ]
+ },
+ {
+  "number": 64702,
+  "set": "calibration.json",
+  "title": "BUG: Wrong dataframe data after `convert_dtypes`",
+  "created_at": "2026-03-19T10:11:31Z",
+  "reported_version": "3.0.1",
+  "closing_prs": [
+   64712
+  ],
+  "truth_files": [
+   "pandas/core/internals/blocks.py"
+  ]
+ },
+ {
+  "number": 64969,
+  "set": "calibration.json",
+  "title": "BUG: dtype check fails for `object` due to being `NumpyEADtype` in `frame.to_series`",
+  "created_at": "2026-03-31T18:59:03Z",
+  "reported_version": "3.0.2",
+  "closing_prs": [
+   64990
+  ],
+  "truth_files": [
+   "pandas/core/frame.py"
+  ]
+ },
+ {
+  "number": 65100,
+  "set": "calibration.json",
+  "title": "BUG: `GroupBy.any()`/`all()` on NumPy `bool` columns return `NaN` for empty groups and upcast to `float64` instead of `bool`",
+  "created_at": "2026-04-06T19:36:19Z",
+  "reported_version": "3.0.2",
+  "closing_prs": [
+   65101
+  ],
+  "truth_files": [
+   "pandas/core/groupby/groupby.py"
+  ]
+ },
+ {
+  "number": 65118,
+  "set": "calibration.json",
+  "title": "BUG: Regression - `df[key] = df[key] / x` silently drops assignment on MultiIndex columns with mixed-dtype level and single sub-column",
+  "created_at": "2026-04-08T09:25:52Z",
+  "reported_version": "3.0.2",
+  "closing_prs": [
+   66051
+  ],
+  "truth_files": [
+   "pandas/core/frame.py"
+  ]
+ },
+ {
+  "number": 65140,
+  "set": "calibration.json",
+  "title": "BUG: `groupby(..., as_index=False)[col].ohlc()` returns group keys in the index",
+  "created_at": "2026-04-09T22:54:16Z",
+  "reported_version": "3.0.2",
+  "closing_prs": [
+   65141
+  ],
+  "truth_files": [
+   "pandas/core/groupby/groupby.py"
+  ]
+ },
+ {
+  "number": 65220,
+  "set": "calibration.json",
+  "title": "BUG: `operation 'add' not supported for dtype 'string[pyarrow]' with dtype 'str'`",
+  "created_at": "2026-04-14T09:45:48Z",
+  "reported_version": "3.0.2",
+  "closing_prs": [
+   65255
+  ],
+  "truth_files": [
+   "pandas/core/arrays/arrow/array.py"
+  ]
+ },
+ {
+  "number": 65333,
+  "set": "calibration.json",
+  "title": "BUG: Series.combine_first fails when names are of type Timestamp",
+  "created_at": "2026-04-22T14:13:57Z",
+  "reported_version": "3.0.2",
+  "closing_prs": [
+   65342
+  ],
+  "truth_files": [
+   "pandas/core/reshape/concat.py"
+  ]
+ },
+ {
+  "number": 65345,
+  "set": "calibration.json",
+  "title": "BUG: interpolate(method=\"linear\", limit_direction=\"forward\") leaves NAs unchanged for pyarrow dtype",
+  "created_at": "2026-04-23T12:34:36Z",
+  "reported_version": "3.0.2",
+  "closing_prs": [
+   66117
+  ],
+  "truth_files": [
+   "pandas/core/arrays/arrow/array.py"
+  ]
+ },
+ {
+  "number": 65458,
+  "set": "calibration.json",
+  "title": "BUG: `Series.values` returns inconsistent type (`ndarray` vs `MaskedArray`) depending on whether DataFrame rows are pre-sorted by groupby key",
+  "created_at": "2026-05-04T06:56:26Z",
+  "reported_version": "3.0.2",
+  "closing_prs": [
+   65495
+  ],
+  "truth_files": [
+   "pandas/core/construction.py"
+  ]
+ },
+ {
+  "number": 65500,
+  "set": "calibration.json",
+  "title": "BUG: pandas.DataFrame.max fails on datetime64[ns, ...] columns with different time zones and NaT in the data",
+  "created_at": "2026-05-07T14:42:16Z",
+  "reported_version": "3.0.2",
+  "closing_prs": [
+   65526
+  ],
+  "truth_files": [
+   "pandas/core/frame.py",
+   "pandas/core/nanops.py"
+  ]
+ },
+ {
+  "number": 65550,
+  "set": "calibration.json",
+  "title": "BUG:  `groupby` cumprod/cummin/cummax returns `Float64` for nullable integers when group key contains `NA`",
+  "created_at": "2026-05-08T22:56:54Z",
+  "reported_version": "3.0.2",
+  "closing_prs": [
+   65551
+  ],
+  "truth_files": [
+   "pandas/core/groupby/ops.py"
+  ]
+ },
+ {
+  "number": 65654,
+  "set": "calibration.json",
+  "title": "BUG: DataFrame.melt silently corrupts data on var_name output-name collisions",
+  "created_at": "2026-05-15T23:58:58Z",
+  "reported_version": "3.0.3",
+  "closing_prs": [
+   65655
+  ],
+  "truth_files": [
+   "pandas/core/reshape/melt.py"
+  ]
+ },
+ {
+  "number": 65710,
+  "set": "calibration.json",
+  "title": "BUG: `DataFrame.any`/`all(skipna=False)` raises ValueError instead of returning NA",
+  "created_at": "2026-05-22T14:26:32Z",
+  "reported_version": "3.0.3",
+  "closing_prs": [
+   65711
+  ],
+  "truth_files": [
+   "pandas/core/arrays/masked.py",
+   "pandas/core/frame.py"
+  ]
+ },
+ {
+  "number": 65810,
+  "set": "calibration.json",
+  "title": "BUG: to_parquet (pyarrow engine) opens the local file path twice",
+  "created_at": "2026-06-04T13:22:09Z",
+  "reported_version": "3.0.3",
+  "closing_prs": [
+   65811
+  ],
+  "truth_files": [
+   "pandas/io/parquet.py"
+  ]
+ },
+ {
+  "number": 66069,
+  "set": "calibration.json",
+  "title": "BUG: Series.str.match returns wrong result for ^a|b patterns on string[pyarrow] dtype",
+  "created_at": "2026-06-27T22:03:09Z",
+  "reported_version": "3.0.3",
+  "closing_prs": [
+   66070
+  ],
+  "truth_files": [
+   "pandas/core/arrays/_arrow_string_mixins.py"
+  ]
+ },
+ {
+  "number": 66105,
+  "set": "calibration.json",
+  "title": "BUG: DataFrame.loc partial assignment upcasts dtype of untouched columns",
+  "created_at": "2026-06-30T21:54:04Z",
+  "reported_version": "3.0.3",
+  "closing_prs": [
+   66106
+  ],
+  "truth_files": [
+   "pandas/core/indexing.py"
+  ]
+ },
+ {
+  "number": 66151,
+  "set": "calibration.json",
+  "title": "BUG: `pivot_table` with `margins=True` raises KeyError when dict aggfunc doesn't cover every aggregated column",
+  "created_at": "2026-07-05T19:12:54Z",
+  "reported_version": "3.0.3",
+  "closing_prs": [
+   66234
+  ],
+  "truth_files": [
+   "pandas/core/reshape/pivot.py"
+  ]
+ },
+ {
+  "number": 66192,
+  "set": "calibration.json",
+  "title": "BUG: Incorrect formatting of empty `frozenset` in object Series",
+  "created_at": "2026-07-07T11:20:42Z",
+  "reported_version": "3.0.3",
+  "closing_prs": [
+   66200
+  ],
+  "truth_files": [
+   "pandas/io/formats/printing.py"
+  ]
+ },
+ {
+  "number": 66287,
+  "set": "calibration.json",
+  "title": "BUG: MultiIndex.set_levels/set_codes give self-contradictory \"must be list-like\" error for a nested value with a scalar level",
+  "created_at": "2026-07-11T01:08:18Z",
+  "reported_version": "3.0.3",
+  "closing_prs": [
+   68122
+  ],
+  "truth_files": [
+   "pandas/core/indexes/multi.py"
+  ]
+ },
+ {
+  "number": 66289,
+  "set": "calibration.json",
+  "title": "BUG: merge_asof says \"tolerance must be positive\" but accepts tolerance=0",
+  "created_at": "2026-07-11T07:35:49Z",
+  "reported_version": "3.0.3",
+  "closing_prs": [
+   68195
+  ],
+  "truth_files": [
+   "pandas/core/reshape/merge.py"
+  ]
+ },
+ {
+  "number": 66522,
+  "set": "calibration.json",
+  "title": "BUG: DataFrame.ewm(...).online().mean() ignores the decay for single-column frames",
+  "created_at": "2026-07-29T03:34:32Z",
+  "reported_version": "3.0.5",
+  "closing_prs": [
+   68278
+  ],
+  "truth_files": [
+   "pandas/core/window/ewm.py",
+   "pandas/core/window/online.py"
+  ]
+ },
+ {
+  "number": 66527,
+  "set": "calibration.json",
+  "title": "BUG: DataFrame.loc assignment with boolean column indexer raises NotImplementedError for single-column DataFrame",
+  "created_at": "2026-07-29T06:42:14Z",
+  "reported_version": "3.0.5",
+  "closing_prs": [
+   68820
+  ],
+  "truth_files": [
+   "pandas/core/indexing.py",
+   "pandas/core/internals/blocks.py"
+  ]
+ },
+ {
+  "number": 66622,
+  "set": "calibration.json",
+  "title": "BUG: segfault on next() after a chunked read_csv chunk raised (C engine)",
+  "created_at": "2026-08-04T20:00:59Z",
+  "reported_version": "3.0.5",
+  "closing_prs": [
+   66642
+  ],
+  "truth_files": [
+   "pandas/io/parsers/c_parser_wrapper.py"
+  ]
+ },
+ {
+  "number": 66709,
+  "set": "calibration.json",
+  "title": "BUG: to_json(date_format=\"epoch\") ignores date_unit for datetime-likes behind Categorical/Sparse dtypes",
+  "created_at": "2026-08-10T19:27:37Z",
+  "reported_version": "3.0.5",
+  "closing_prs": [
+   66713
+  ],
+  "truth_files": [
+   "pandas/io/json/_json.py"
+  ]
+ },
+ {
+  "number": 67024,
+  "set": "calibration.json",
+  "title": "BUG: `Series.str.extract` with `ArrowDtype` raises on unnamed capture groups, and drops them when mixed with named ones",
+  "created_at": "2026-08-27T12:55:16Z",
+  "reported_version": "3.0.5",
+  "closing_prs": [
+   67025
+  ],
+  "truth_files": [
+   "pandas/core/arrays/arrow/array.py",
+   "pandas/core/strings/accessor.py"
+  ]
+ },
+ {
+  "number": 70991,
+  "set": "calibration.json",
+  "title": "BUG: str.contains/match/fullmatch/count with \\s on pyarrow-backed strings miss \\v and \\x1c-\\x1f",
+  "created_at": "2026-10-10T13:33:45Z",
+  "reported_version": "3.0.6",
+  "closing_prs": [
+   71025
+  ],
+  "truth_files": [
+   "pandas/core/arrays/_arrow_string_mixins.py"
+  ]
+ },
+ {
+  "number": 71769,
+  "set": "calibration.json",
+  "title": "BUG: read_csv fails with TypeError: open() argument 'mode' must be str, not int (with LocalPath)",
+  "created_at": "2026-10-29T12:58:23Z",
+  "reported_version": "3.1.0",
+  "closing_prs": [
+   71782
+  ],
+  "truth_files": [
+   "pandas/io/common.py"
+  ]
+ }
+]

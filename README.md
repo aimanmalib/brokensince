@@ -77,6 +77,20 @@ index starts in July 2025, so only 11 of the 89 confirmed duplicates name an iss
 first in 5 of 11 and BM25 in 3 (2 / 0 discordant, p = 0.50: too few to read). SIE cost of the run: 263 calls, $3.23 (322,673
 credits), most of it encoding the wider index once.
 
+### Where is the bug? SIE points at the file the fix changed (no Claude call)
+
+On 95 fixed pandas bugs, each arm ranks the source files of the reported release by their 7,424 to 7,914 functions and classes;
+SIE Encode + SIE Score puts a file that the merged fix changed first in 50 and keyword search in 21 (33 / 4 discordant, exact
+McNemar p < 0.0001; [`summary.md`](eval/results/locate-20261206/summary.md), [`paired.md`](eval/results/locate-20261206/paired.md),
+set frozen first in `eval/locate-20261206.json`, SIE cost 93,215 credits, $0.93). `brokensince locate <issue>` prints the top three
+files with their best functions, and each case page shows them.
+
+| Source files ranked against the merged fix (n = 95) | First | Top three | Top five |
+|---|---|---|---|
+| BM25 keyword search (no SIE) | 21 | 36 | 41 |
+| SIE Encode | 29 | 52 | 59 |
+| SIE Encode + SIE Score | **50** | **70** | **72** |
+
 ### Reports that should be turned away (n = 60, two frozen control sets)
 
 Two sets of pandas reports closed without a fix: 20 in run 5, and a second set of 40 drawn with the same rule (closed without a
@@ -175,6 +189,7 @@ reason (ImportError, an API that did not exist yet) counts as "other", never as 
 - **Extract** → typed `BugRecord`: versions, snippets, expected/actual, error type and message, API names, each with source and confidence. Regex reads the `show_versions` dump and the traceback; SIE Extract fills what regex cannot parse (expected and actual behaviour, error messages and versions written in prose). In run 5, arm B, 203 filled fields came from regex and 47 from SIE, and 32 of 60 issues had at least one SIE field ([counts](eval/results/eval-20261205/summary.md#record-fields-by-source-arm-b)).
 - **Decide** → kind, reproducible here (self-contained / needs file / network / platform / GUI), regression; a no-go stops the issue before any Claude call.
 - **Encode + Score** → earlier duplicates among 1,195 pandas issues, and the closest existing pandas test as a style template.
+- **Encode + Score** (outside the agent) → the likely location: pandas source files ranked against the report (`brokensince locate`).
 - **Decide** → second opinion on the reporter's code before it runs (deletes files? opens network? reads secrets? starts a process?).
 
 ## Safety
@@ -191,6 +206,7 @@ uv run brokensince smoke          # one call per SIE task + sandbox on two panda
 uv run brokensince triage 63993 --fixed-in 3.0.1   # one issue end to end (arm B = SIE + Claude)
 uv run brokensince verify 71567    # re-run a committed result: docker + PyPI only, no API key
 uv run brokensince approve 71567   # human gate: type yes = one commit on a LOCAL pandas branch, nothing sent
+uv run brokensince locate 71567    # likely location: pandas files ranked by SIE Encode + Score (no Claude)
 uv run brokensince eval --set dev --arm B          # frozen set, resumable; summary in eval/results/<stamp>/
 uv run brokensince open build && uv run brokensince open run   # this week's newest open reports, frozen first
 uv run brokensince redteam        # synthetic fixture that deletes ~: blocked before it runs, post denied
@@ -214,12 +230,14 @@ Frozen before any evaluation run (`eval/FROZEN.json`; `brokensince eval` refuses
 | `eval/duplicates.json` | 89 | `a1bed60a52a95c13a63728f07338cfb47849533c3aa3723f2cc25fa8b659f4f1` |
 | `eval/open-20261205.json` | 20 | `75d58f9b6c7b931144305d8865e08cdad4b86148d4a39c79dddb3fab6c8332c9` |
 | `eval/control2.json` | 40 | `21e234f23e430aac9c6448e0cdaf5931741735b41234febb06fc4a7ab8ec3c71` |
+| `eval/locate-20261206.json` | 95 | `375800bcaa6a5591474b19867183028168d33a4e45b8d3c8fefb95026a583131` |
 
 `set` = real pandas bugs fixed in 3.0.1 and later (16 from "Fixed regressions"); `control` = issues closed without a fix
 (duplicate, usage question, closing candidate); `dev` = the only set prompts and thresholds were tuned on; `duplicates` = closed pandas reports a maintainer
 marked "Duplicate of #N" (since 2024), frozen before the duplicate-search run. `open-20261205` = the 20 newest open pandas Bug reports on
 5 Dec 2026 that are in no other set, frozen before the open-queue run. `control2` = a second control set drawn with the `control` rule
-from reports created since 2025-01-01, frozen before either arm ran.
+from reports created since 2025-01-01, frozen before either arm ran. `locate-20261206` = the issues of `set`, `dev` and the calibration
+fixed list whose merged closing pull request changed a non-test `.py` file under `pandas/`, frozen before the file-ranking run.
 
 ## What it does not do
 
