@@ -161,5 +161,14 @@
  "vf_ok": "ok",
  "vf_mismatch": "TIDAK SEPADAN",
  "vf_proven": "TERBUKTI: setiap keluaran berkelakuan seperti keputusan terkomit.",
- "vf_not_proven": "TIDAK TERBUKTI: sekurang-kurangnya satu baris di atas tidak sepadan dengan keputusan terkomit."
+ "vf_not_proven": "TIDAK TERBUKTI: sekurang-kurangnya satu baris di atas tidak sepadan dengan keputusan terkomit.",
+ "ap_result": "keputusan",
+ "ap_target": "SIE Score meletakkan ujian pandas sedia ada yang paling hampir dalam {file} ({name}, skor {score}); ujian ini masuk ke fail itu.",
+ "ap_will": "Jika anda luluskan: satu komit pada cawangan TEMPATAN {branch} dalam {clone} (pandas {ref}). Tiada apa dihantar ke GitHub.",
+ "ap_ask": "Taip {word} untuk menulisnya; jawapan lain tidak menulis apa-apa:",
+ "ap_denied": "Ditolak ({reason}). Tiada apa ditulis.",
+ "ap_written": "Diluluskan. Komit {commit} pada cawangan tempatan {branch} dalam {clone}.",
+ "ap_local": "Ia kekal di mesin ini: klon itu tidak boleh menghantarnya ke mana-mana. Buka pull request sendiri jika mahu.",
+ "ap_error": "Diluluskan, tetapi tiada apa baharu ditulis: {error}.",
+ "ap_refused": "#{issue}: tiada apa untuk diluluskan ({reason})."
 }

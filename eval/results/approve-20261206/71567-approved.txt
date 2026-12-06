@@ -1,0 +1,32 @@
+#71567  BUG: pd.Series.map on dtype: datetime64[us] makes underlying data values array read-only - .transform does not
+result  eval/results/eval-20261205/set-B/71567.json
+
+> Tool output from BrokenSince (agent claude-sonnet-5-5; SIE fastino/gliner2-large-v1, fastino/GLiNER2.5-Decide, BAAI/bge-m3, Qwen/Qwen3-Reranker-4B), quoted as evidence.
+
+Test:
+```python
+import pandas as pd
+
+def test_map_then_setitem():
+    dtindex = pd.date_range("2026-10-24 23:56", "2026-10-25 00:56", freq="10min")
+    s = pd.Series(dtindex)
+    s = s.map(lambda dt: dt.replace(year=2067))
+    s.iloc[-1] = s.iloc[-1]
+```
+
+Harness result on each pandas release:
+```text
+2.2.3  passes
+3.0.0  passes
+3.0.3  passes
+3.0.5  passes
+3.0.6  passes
+3.1.0  fails (reported error)  reported release
+3.1.1  passes                  fixing release
+```
+
+SIE Score put the closest existing pandas test in pandas/tests/frame/methods/test_map.py (test_map_box_timestamps, score 0.986); the test goes into that file.
+If you approve: one commit on the LOCAL branch brokensince/71567 in ~/.cache/brokensince/pandas-approve (pandas main). Nothing is sent to GitHub.
+Type yes to write it; anything else writes nothing: yes
+Approved. Commit 0eff1fa609aa on the local branch brokensince/71567 in ~/.cache/brokensince/pandas-approve.
+It stays on this machine: the clone cannot send it anywhere. Open a pull request yourself if you want one.

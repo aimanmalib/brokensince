@@ -1,0 +1,29 @@
+From 0eff1fa609aa2f66b5e31474b67ebc6a5d795a5c Mon Sep 17 00:00:00 2001
+From: "BrokenSince (local draft)" <brokensince@localhost>
+Date: Sun, 6 Dec 2026 21:57:46 +0000
+Subject: [PATCH] TST: add failing test for GH#71567
+
+Drafted by BrokenSince from a proven result (eval/results/eval-20261205/set-B/71567.json, test sha256 f594dce6feab); approved by a person. Local branch only.
+---
+ pandas/tests/frame/methods/test_map.py | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pandas/tests/frame/methods/test_map.py b/pandas/tests/frame/methods/test_map.py
+index e353903..e7da339 100644
+--- a/pandas/tests/frame/methods/test_map.py
++++ b/pandas/tests/frame/methods/test_map.py
+@@ -200,3 +200,11 @@ def test_map_invalid_na_action(float_frame):
+     # GH 23803
+     with pytest.raises(ValueError, match="na_action must be .*Got 'abc'"):
+         float_frame.map(lambda x: len(str(x)), na_action="abc")
++
++
++# GH 71567: fails on pandas 3.1.0 with ValueError; drafted by BrokenSince, approved by a person
++def test_map_then_setitem():
++    dtindex = pd.date_range("2026-10-24 23:56", "2026-10-25 00:56", freq="10min")
++    s = pd.Series(dtindex)
++    s = s.map(lambda dt: dt.replace(year=2067))
++    s.iloc[-1] = s.iloc[-1]
+-- 
+2.43.0
+

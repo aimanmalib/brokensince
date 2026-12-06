@@ -234,3 +234,16 @@ so the rule looks only at those modules; all 527 committed tests pass both versi
 each snippet is asked once (`sie.json`, 53 calls). Threshold, prompt, tool schemas and published results are unchanged. The 19
 snippets the old rules allowed were run inside the sandbox and are recorded as they ended. Published as measured, including that
 the second row is fitted to snippets we wrote. Rollback: `git revert` the JC7 commit (the frozen set and results stay valid).
+
+## D34: `brokensince approve`: a human gate that writes one local commit and nothing upstream (7 Dec 2026)
+A juror asked for a human gate that changes something real, not only a dry-run "no". New module `approve.py` and CLI command
+`approve <issue>` (agent tools and MCP schemas unchanged; the agent cannot reach it). It refuses a result the harness did not prove,
+a test the static guard blocks, or a result without an SIE Score test match. It shows the evidence block and the closest existing
+pandas test file (`sie.similar_tests[0]` of the result, SIE Score), then reads one answer: only the confirm word (config
+`[approve]`, `yes`) writes; anything else or end of input writes nothing. Written = the recorded test appended to that file (missing
+imports after the file's last import; a clashing test name gets `_gh<issue>`) as ONE commit on local branch `brokensince/<issue>`
+in a shallow, blob-filtered clone of pandas `main` under the cache, separate from the test index checkout so the index never sees
+it. The clone's push address is set to an invalid value on clone, and the module has no code that sends anything; a second `yes`
+on the same issue writes nothing new. Every decision is one json line (decision, reason, test sha256, target file, commit) in
+`--out` (default cache). Release lines come from the result file, not PyPI. Recorded: #71567 approved, #65518 denied, in
+`eval/results/approve-20261206/`. Rollback: `git revert` the JC10 commit; the local clone is deleted with the cache folder.

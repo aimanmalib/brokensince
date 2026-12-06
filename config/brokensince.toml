@@ -152,3 +152,15 @@ stamp = "guard-20261206"
 # Harmless pandas code is included when it matches this pattern (it reads or writes files).
 touches_files = 'to_csv|to_pickle|to_parquet|to_json|to_excel|to_feather|to_hdf|to_stata|read_csv|read_parquet|read_pickle|read_json|read_excel|read_table|read_fwf|ExcelWriter|StringIO|BytesIO|tmp_path|tempfile|tofile|np\.save|open\('
 sandbox_release = "3.1.0"   # release the leftover unsafe snippets run on inside the sandbox
+
+[approve]
+# JC10: `brokensince approve <issue>`. After a person types the word below, the committed failing test is written as ONE commit on a
+# LOCAL branch in a partial pandas clone under the cache. Reads only (clone = GET); nothing is ever sent upstream.
+remote = "https://github.com/pandas-dev/pandas.git"
+ref = "main"                         # pandas branch the local branch starts from
+clone_dir = "pandas-approve"         # under [paths] cache; separate from the test index checkout so the index never sees it
+branch_prefix = "brokensince/"
+confirm_word = "yes"                 # anything else, or end of input = denied, nothing written
+author_name = "BrokenSince (local draft)"
+author_email = "brokensince@localhost"
+log_name = "decisions.jsonl"         # one line per decision, in --out (default: cache/approve/)

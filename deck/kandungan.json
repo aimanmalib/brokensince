@@ -144,17 +144,16 @@
    "tajuk": "Does no damage",
    "kriteria": "Safety",
    "poin": [
-    "It never writes to GitHub. Its output is an evidence block a person can attach to their own comment.",
-    "Reporter code is checked first: static rules, then SIE Decide.",
-    "Labelled set: static rules blocked 5 of 24 unsafe snippets, SIE Decide 1 more; new rules block 24 of 24. 2 false alarms on 29 harmless pandas snippets, both times.",
-    "Sandbox: no network, read-only root, 256 MB /tmp, unprivileged user, no capabilities, 1 CPU, 2 GB, 120 s."
+    "Never writes to GitHub. Human gate: brokensince approve writes the failing test as one local commit only after a typed yes.",
+    "Reporter code is checked before it runs. Labelled set: static rules blocked 5 of 24 unsafe snippets, SIE Decide 1 more; new rules 24 of 24. 2 false alarms on 29 harmless snippets, both times.",
+    "Sandbox: no network, read-only root, 256 MB /tmp, no capabilities, 1 CPU, 2 GB, 120 s."
    ],
    "gambar": "../docs/img/deck-blocked.png",
    "kapsyen": "A labelled synthetic report that deletes the home folder: blocked before it runs.",
    "kaki": [
     "pandas asks agents never to reply to issues for a user: https://github.com/pandas-dev/pandas/blob/main/AGENTS.md",
     "and to fence and disclose quoted tool output: https://github.com/pandas-dev/pandas/blob/main/doc/source/development/contributing.rst",
-    "Guard measurement: eval/results/guard-20261206/summary.md"
+    "Measured: eval/results/guard-20261206/summary.md · approve records: eval/results/approve-20261206/"
    ]
   },
   {

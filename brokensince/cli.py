@@ -1,4 +1,4 @@
-"""Command line entry: brokensince smoke | triage | verify | eval | report | mcp."""
+"""Command line entry: brokensince smoke | triage | verify | approve | eval | report | mcp."""
 
 from __future__ import annotations
 
@@ -21,6 +21,12 @@ def main(argv: list[str] | None = None) -> int:
                    help="every proven arm B result (published run + open queue); writes eval/results/verify-<date>/")
     v.add_argument("--open", dest="open_queue", action="store_true", help="look in this week's open queue, not the eval run")
     v.add_argument("--stamp", default=None, help="results folder under eval/results/ (default: the published run)")
+    ap = sub.add_parser("approve", help="human gate: after you type yes, the proven failing test becomes one commit on a "
+                        "LOCAL pandas branch (nothing sent to GitHub)")
+    ap.add_argument("issue")
+    ap.add_argument("--open", dest="open_queue", action="store_true", help="look in this week's open queue, not the eval run")
+    ap.add_argument("--stamp", default=None, help="results folder under eval/results/ (default: the published run)")
+    ap.add_argument("--out", default=None, help="folder for the decision log, screen and patch (default: cache/approve/)")
     e = sub.add_parser("eval", help="run arm A or B over a frozen set (resumable)")
     e.add_argument("--set", dest="set_name", choices=["dev", "set", "control", "control2"], required=True)
     e.add_argument("--arm", choices=["A", "B"], required=True)
@@ -75,6 +81,26 @@ def main(argv: list[str] | None = None) -> int:
             print(exc, file=sys.stderr)
             return 1
         return 0 if verify.verify(path) else 1
+    if args.cmd == "approve":
+        import re
+        from pathlib import Path
+
+        from . import approve, config, verify
+        num = int(re.findall(r"(\d+)$", args.issue.rstrip("/"))[0])
+        try:
+            path = verify.find(num, args.open_queue, args.stamp)
+        except FileNotFoundError as exc:
+            print(exc, file=sys.stderr)
+            return 1
+        out = Path(args.out) if args.out else config.cache_dir("approve")
+        def ask(question: str) -> str:
+            answer = input(question)
+            if not sys.stdin.isatty():  # piped answer: show it, as a terminal would
+                print(answer)
+            return answer
+
+        row = approve.approve(path, out, ask)
+        return 1 if row.get("refused") or row.get("error") else 0
     if args.cmd == "eval":
         from . import evaluate
         only = [int(x) for x in args.only.split(",")] if args.only else None

@@ -161,5 +161,14 @@
  "vf_ok": "ok",
  "vf_mismatch": "MISMATCH",
  "vf_proven": "PROVEN: every release behaves as the committed result says.",
- "vf_not_proven": "NOT PROVEN: at least one line above does not match the committed result."
+ "vf_not_proven": "NOT PROVEN: at least one line above does not match the committed result.",
+ "ap_result": "result",
+ "ap_target": "SIE Score put the closest existing pandas test in {file} ({name}, score {score}); the test goes into that file.",
+ "ap_will": "If you approve: one commit on the LOCAL branch {branch} in {clone} (pandas {ref}). Nothing is sent to GitHub.",
+ "ap_ask": "Type {word} to write it; anything else writes nothing:",
+ "ap_denied": "Denied ({reason}). Nothing was written.",
+ "ap_written": "Approved. Commit {commit} on the local branch {branch} in {clone}.",
+ "ap_local": "It stays on this machine: the clone cannot send it anywhere. Open a pull request yourself if you want one.",
+ "ap_error": "Approved, but nothing new was written: {error}.",
+ "ap_refused": "#{issue}: nothing to approve ({reason})."
 }

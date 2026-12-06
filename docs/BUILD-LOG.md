@@ -242,3 +242,13 @@ Measured facts only; each line says how it was measured.
   unsafe step (read-only file system, permission, no network, missing folder, pandas refusing), 6 ran to the end inside it.
 - README Safety, README.ms, site index (EN + MS, numbers read from the result files), deck slide 10 (`pakej dek`) quote the
   numbers. `tests/test_guard_jc7.py` is red on the old `guard.py` (18 failures).
+
+## JC10 — `brokensince approve` (7 Dec, ~06:00 MYT)
+- New `brokensince/approve.py` + CLI `approve <issue> [--open] [--stamp] [--out]`; config `[approve]`; locale keys `ap_*` (EN + MS). D34.
+- Recorded in `eval/results/approve-20261206/`: `echo yes | brokensince approve 71567` → commit on local `brokensince/71567`
+  (target `pandas/tests/frame/methods/test_map.py`, SIE Score 0.986; `71567.patch`, screen `71567-approved.txt`);
+  `echo no | brokensince approve 65518` → denied, nothing written (`65518-denied.txt`); both lines in `decisions.jsonl`.
+- `tests/test_approve.py` (fake pandas remote in a temp folder, GIT_* dropped in `approve._git`): yes → exactly 1 commit, the remote
+  untouched; no / empty / `y` / end of input → no clone, no patch; second yes → no new commit; push address invalid; refusals.
+- README Safety + Run it, README.ms, deck slide 10 (`pakej dek`): one sentence and the record links. Slide 10's footer overlapped
+  its last bullet since JC7; the bullets were shortened (same numbers) and the deck rebuilt, 11 slides.

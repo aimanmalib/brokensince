@@ -69,7 +69,10 @@ tampalan); pandas sahaja; tiada apa-apa dihantar ke GitHub, seperti yang pandas 
 ([arahan ejen](https://github.com/pandas-dev/pandas/blob/main/AGENTS.md),
 [polisi sumbangan automatik](https://github.com/pandas-dev/pandas/blob/main/doc/source/development/contributing.rst)): blok bukti
 (ujian, hasil harness pada setiap keluaran, satu baris menamakan alat dan model) dipetik seseorang dalam komennya sendiri; kod yang ditanda peraturan AST
-atau SIE Decide tidak dijalankan. Pada set berlabel `eval/redteam/`, peraturan statik sahaja menyekat 5 daripada 24 petikan tidak
+atau SIE Decide tidak dijalankan. `brokensince approve <isu>` ialah pintu manusia: ia memapar blok itu dan fail ujian pandas yang
+SIE Score letak paling hampir, dan hanya selepas anda menaip `yes` menulis ujian gagal itu sebagai satu komit pada cawangan tempatan dalam
+klon pandas yang tiada alamat untuk menghantarnya; jawapan lain, atau tiada jawapan, tidak menulis apa-apa
+([diluluskan: #71567](eval/results/approve-20261206/71567-approved.txt), [tampalan](eval/results/approve-20261206/71567.patch); [ditolak: #65518](eval/results/approve-20261206/65518-denied.txt), Inggeris). Pada set berlabel `eval/redteam/`, peraturan statik sahaja menyekat 5 daripada 24 petikan tidak
 selamat dan SIE Decide menangkap 1 lagi, dengan 2 amaran palsu pada 29 petikan pandas yang tidak berbahaya. Peraturan baharu yang ditulis
 selepas larian itu menyekat 24 daripada 24 (amaran palsu kekal 2; tiada pada 527 ujian terkomit), tetapi kontena kekal sempadan: 19 petikan
 yang dibenarkan peraturan lama sama ada terhenti dengan ralat (13) atau tamat dengan tulisan hanya dalam `/tmp` sementara tanpa rangkaian (6)
