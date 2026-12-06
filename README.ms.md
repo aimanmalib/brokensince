@@ -41,8 +41,11 @@ Claude kata «reproduced» tetapi tidak disahkan larian semula harness, jadi tid
 Masa setiap isu (median): pepijat dibaiki 60.4 s tanpa SIE lawan 56.6 s dengan SIE; laporan ditutup 29.9 s lawan 34.8 s. Panggilan
 SIE menambah median 4.55 s bagi setiap pepijat dibaiki dan 3.7 s bagi setiap laporan ditutup; selebihnya masa Claude dan kotak pasir.
 
-Apa yang ia tidak buat: ia mentriage, bukan membaiki (hasilnya ujian yang gagal, keluaran pertama yang rosak dan draf balasan, bukan
-tampalan); pandas sahaja; tiada apa-apa dihantar ke GitHub (draf balasan menunggu kelulusan manusia); kod yang ditanda peraturan AST
+Apa yang ia tidak buat: ia mentriage, bukan membaiki (hasilnya ujian yang gagal, keluaran pertama yang rosak dan blok bukti, bukan
+tampalan); pandas sahaja; tiada apa-apa dihantar ke GitHub, seperti yang pandas minta daripada ejen
+([arahan ejen](https://github.com/pandas-dev/pandas/blob/main/AGENTS.md),
+[polisi sumbangan automatik](https://github.com/pandas-dev/pandas/blob/main/doc/source/development/contributing.rst)): blok bukti
+(ujian, hasil harness pada setiap keluaran, satu baris menamakan alat dan model) dipetik seseorang dalam komennya sendiri; kod yang ditanda peraturan AST
 atau SIE Decide tidak dijalankan.
 
 Ujian dijalankan dalam CI (`.github/workflows/ci.yml`, luar talian: tiada kunci SIE, tiada Claude, tiada docker). Angka penuh dan

@@ -454,6 +454,14 @@ def original(n: int) -> str:
     return body[:6000]
 
 
+def evidence_html(x: dict, releases: list[str], loc: dict) -> str:
+    """The evidence block (evidence.py) in a code fence; the run's reply_draft field is kept in the file, not shown."""
+    from . import evidence
+    text = evidence.block(x, release_states(x, releases))
+    return (f'<h3>{t(loc, "evidence_title")}</h3><p class="note">{t(loc, "ev_note")}</p><pre><code>{esc(text)}</code></pre>'
+            if text else "")
+
+
 def case(n: int, runs: dict[str, dict], releases: list[str], loc: dict) -> str:
     r = primary(runs)
     parts = [f'<p class="back"><a href="../index.html">{t(loc, "case_back")}</a></p>',
@@ -468,7 +476,7 @@ def case(n: int, runs: dict[str, dict], releases: list[str], loc: dict) -> str:
                      + (f'<p>{t(loc, "dup_named", n=x["duplicate_of"])}</p>' if x.get("duplicate_of") else "")
                      + (f'<h3>{t(loc, "test_title" if x.get("verdict") == "reproduced" else "test_title_draft")}</h3><pre><code>{esc(x["test_code"])}</code></pre>' if x.get("test_code") else "")
                      + (f'<h3>{t(loc, "explain_title")}</h3><p>{esc(x["explanation"])}</p>' if x.get("explanation") else "")
-                     + (f'<h3>{t(loc, "reply_title")}</h3><blockquote>{esc(x["reply_draft"])}</blockquote>' if x.get("reply_draft") else "")
+                     + evidence_html(x, releases, loc)
                      + f'<h3>{t(loc, "log_title")}</h3>{log_table(x.get("_actions", []), loc)}</section>')
     parts.append(record_html(r, loc))
     dups = (r.get("sie") or {}).get("duplicates") or []

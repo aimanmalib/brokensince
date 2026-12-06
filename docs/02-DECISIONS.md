@@ -171,3 +171,13 @@ is excluded, the draw uses a new seed, and the set was frozen in its own commit 
 pairing each issue's arm A and arm B answers and testing the discordant pairs (exact McNemar), not by adding rates. The result is
 published whatever it is: 38 vs 32 of 60, p = 0.146, stated as a consistent lean, not a proven gap. Rollback: `git revert` the JB9
 commits; the frozen file and its FROZEN entry are additive and the first control set is untouched.
+
+## D28 — Pages and CLI show an evidence block, not a reply draft (7 Dec 2026)
+
+pandas asks that agents never perform issue actions for a user and that tool output quoted in an issue is fenced and disclosed
+(`AGENTS.md`, `contributing.rst` "Automated contributions policy"). A ready-to-post "reply draft" invited exactly that, so the case
+pages and `brokensince triage` now show an evidence block built by `brokensince/evidence.py`: one disclosure line naming the tool,
+the agent model and the SIE models the run actually called (read from the result file and config), the test in a code fence, and
+the harness outcome on each release it ran in a code fence. The block is English on both locales because it is meant for a pandas
+issue. The agent prompt, tool schemas and result files are unchanged: `reply_draft` stays in the result files and is no longer
+shown. Rollback: `git revert` the JC2 commit and rebuild the site.

@@ -3,8 +3,8 @@
 `build` freezes the list (newest first by creation date, label from config, every number already in another eval file left
 out) into eval/open-<date>.json and adds its sha256 to eval/FROZEN.json; existing entries are not touched. `run` checks the
 sha, runs arm B on the reported release (no fixing release exists yet), and `summarize` counts what came out: reproduced on
-the reported release with the harness check, dated to the first broken release, or stopped with a reason. Reply drafts stay
-in the result files and on the site; post_comment is never called.
+the reported release with the harness check, dated to the first broken release, or stopped with a reason. Each case page
+shows an evidence block for a person's own comment (evidence.py); post_comment is never called.
 """
 
 from __future__ import annotations
@@ -168,7 +168,7 @@ def render(s: dict) -> str:
              f"- Failing on every release back to the oldest tested: {s['broken_before_range']}",
              f"- Stopped with a reason: {s['stopped']} ({', '.join(f'{k} {v}' for k, v in s['stop_reasons'].items()) or 'none'})",
              f"- Earlier duplicate named: {s['duplicates_named']}",
-             f"- SIE cost: ${s['sie_usd']}", "", "Nothing was posted to GitHub: reply drafts stay in the result files.", "",
+             f"- SIE cost: ${s['sie_usd']}", "", "Nothing was posted to GitHub: each case page shows an evidence block for a person's own comment.", "",
              "| Issue | Reported | Outcome | First broken | Seconds |", "|---|---|---|---|---|"]
     for x in s["issues"]:
         outcome = "reproduced" if x["reproduced"] else f"stopped: {x['stop']}"

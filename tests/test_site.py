@@ -154,3 +154,17 @@ def test_committed_pages_carry_the_configured_youtube_link():
         return
     for page in (SITE / "index.html", SITE / "ms" / "index.html"):
         assert f'href="{url}"' in page.read_text()
+
+
+def test_no_page_shows_a_reply_draft():
+    """JC2: pandas asks agents never to reply for a user; pages show an evidence block, not a ready-to-post reply."""
+    for page in PAGES:
+        text = page.read_text().lower()
+        assert "reply draft" not in text and "draf balasan" not in text, page
+
+
+def test_case_pages_carry_the_evidence_block_with_disclosure():
+    en, ms = report.load_locale("en"), report.load_locale("ms")
+    page = (SITE / "case" / "71567.html").read_text()
+    assert report.esc(en["evidence_title"]) in page and "Tool output from BrokenSince (agent " in page
+    assert report.esc(ms["evidence_title"]) in (SITE / "ms" / "case" / "71567.html").read_text()

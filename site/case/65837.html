@@ -33,7 +33,32 @@ def test_searchsorted_str_fast():
     for _ in range(3):
         s.searchsorted(&quot;A1500&quot;, &quot;left&quot;)
     assert (time.perf_counter() - t) / 3 &lt; 0.05
-</code></pre><h3>Agent&#x27;s explanation</h3><p>Series.searchsorted on a 2M-element sorted string Series takes about 65 ms per call or more on 3.0.3, against well under 50 ms on 2.3.3. The test fails on 3.0.3 with an AssertionError on the timing threshold and passes on 2.3.3. The slowdown is probably a per-call cost proportional to the array length (for example a conversion or copy) rather than an O(log n) binary search. I did not profile it to confirm. The 0.05 s threshold is timing-based, so it may be somewhat machine-dependent.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. I reproduced the slowdown. On a 2M-element sorted string Series, searchsorted takes noticeably longer on pandas 3.0.3 than on 2.3.3, where it is effectively instant. It looks like the call does work proportional to the array length instead of a pure binary search. Would you be interested in profiling it or opening a PR?</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.3</code></td><td>yes</td><td>fails (reported error)</td><td class="num">5.19</td></tr><tr class="ok"><td><code>run_test</code> <code>2.3.3</code></td><td>yes</td><td>passes</td><td class="num">4.92</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_since</td><td class="num">58.71</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>3.0.3</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.14.5</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.4.6</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Windows</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">api_names</th><td>searchsorted</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind performance; example self_contained; reporter says it worked in an earlier release: no (p = 0.346).</p></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
+</code></pre><h3>Agent&#x27;s explanation</h3><p>Series.searchsorted on a 2M-element sorted string Series takes about 65 ms per call or more on 3.0.3, against well under 50 ms on 2.3.3. The test fails on 3.0.3 with an AssertionError on the timing threshold and passes on 2.3.3. The slowdown is probably a per-call cost proportional to the array length (for example a conversion or copy) rather than an O(log n) binary search. I did not profile it to confirm. The 0.05 s threshold is timing-based, so it may be somewhat machine-dependent.</p><h3>Evidence block (tool output, for a person&#x27;s own comment)</h3><p class="note">pandas asks that agents never reply to issues for a user and that quoted tool output is fenced and disclosed. BrokenSince posts nothing: a person can paste this block under their own words.</p><pre><code>&gt; Tool output from BrokenSince (agent claude-sonnet-5-5; no SIE call), quoted as evidence.
+
+Test:
+```python
+import time
+import pandas as pd
+
+def test_searchsorted_str_fast():
+    vals = [&quot;A&quot; + str(i) for i in range(1, 2000)]
+    data = [v for v in vals for _ in range(1000)]
+    s = pd.Series(data)
+    t = time.perf_counter()
+    for _ in range(3):
+        s.searchsorted(&quot;A1500&quot;, &quot;left&quot;)
+    assert (time.perf_counter() - t) / 3 &lt; 0.05
+```
+
+Harness result on each pandas release:
+```text
+2.2.3  passes
+2.3.3  passes
+3.0.0  fails (reported error)
+3.0.1  fails (reported error)
+3.0.3  fails (reported error)  reported release
+3.0.5  passes                  fixing release
+```</code></pre><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.0.3</code></td><td>yes</td><td>fails (reported error)</td><td class="num">5.19</td></tr><tr class="ok"><td><code>run_test</code> <code>2.3.3</code></td><td>yes</td><td>passes</td><td class="num">4.92</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_since</td><td class="num">58.71</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">reported_version</th><td>3.0.3</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">python_version</th><td>3.14.5</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">numpy_version</th><td>2.4.6</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">os</th><td>Windows</td><td>regex</td><td class="num"><span class="conf" style="--c:1.00">1.0</span></td></tr><tr><th scope="row">api_names</th><td>searchsorted</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind performance; example self_contained; reporter says it worked in an earlier release: no (p = 0.346).</p></section><section><h2>The report as written</h2><pre class="orig">### Pandas version checks
 
 - [x] I have checked that this issue has not already been reported.
 

@@ -35,7 +35,30 @@ def test_to_xml_text_buffer(parser):
     buf = io.StringIO()
     df.to_xml(buf, parser=parser)
     assert &quot;&lt;a&gt;1&lt;/a&gt;&quot; in buf.getvalue()
-</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 3.1.2, df.to_xml(io.StringIO(), parser=&quot;etree&quot;) raises TypeError: string argument expected, got &#x27;bytes&#x27; (xml.py write_output, handles.handle.write(xml_doc)). The lxml variant was skipped in the sandbox because lxml isn&#x27;t installed, so I only confirmed the etree case. The reporter says lxml fails the same way.</p><h3>Reply draft (not posted)</h3><blockquote>Thanks for the report. I reproduced this on 3.1.2 with parser=&quot;etree&quot;: to_xml(io.StringIO()) raises &quot;TypeError: string argument expected, got &#x27;bytes&#x27;&quot;, because write_output writes encoded bytes to the handle. I couldn&#x27;t test lxml here because it isn&#x27;t installed in my sandbox. A fix would write the decoded str when the target is a text buffer, with a StringIO test for both parsers. Contributions welcome.</blockquote><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.1.2</code></td><td>yes</td><td>fails (reported error)</td><td class="num">5.93</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_before_range</td><td class="num">9.38</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">error_type</th><td>TypeError</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">api_names</th><td>to_csv, to_json, to_xml</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example self_contained; reporter says it worked in an earlier release: no (p = 0.422).</p></section><section><h2>Closest earlier issues (SIE Encode + Score; the agent decides if one is the same bug)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/62057">#62057</a> DOC: DataFrame.to_feather() does not accept *all* file-like objects <span class="note">cosine 0.742</span></li></ul></section><section><h2>The report as written</h2><pre class="orig">### Reproducible Example
+</code></pre><h3>Agent&#x27;s explanation</h3><p>On pandas 3.1.2, df.to_xml(io.StringIO(), parser=&quot;etree&quot;) raises TypeError: string argument expected, got &#x27;bytes&#x27; (xml.py write_output, handles.handle.write(xml_doc)). The lxml variant was skipped in the sandbox because lxml isn&#x27;t installed, so I only confirmed the etree case. The reporter says lxml fails the same way.</p><h3>Evidence block (tool output, for a person&#x27;s own comment)</h3><p class="note">pandas asks that agents never reply to issues for a user and that quoted tool output is fenced and disclosed. BrokenSince posts nothing: a person can paste this block under their own words.</p><pre><code>&gt; Tool output from BrokenSince (agent claude-sonnet-5-5; SIE fastino/gliner2-large-v1, fastino/GLiNER2.5-Decide, BAAI/bge-m3, Qwen/Qwen3-Reranker-4B), quoted as evidence.
+
+Test:
+```python
+import io
+import pytest
+import pandas as pd
+
+
+@pytest.mark.parametrize(&quot;parser&quot;, [&quot;lxml&quot;, &quot;etree&quot;])
+def test_to_xml_text_buffer(parser):
+    if parser == &quot;lxml&quot;:
+        pytest.importorskip(&quot;lxml&quot;)
+    df = pd.DataFrame({&quot;a&quot;: [1]})
+    buf = io.StringIO()
+    df.to_xml(buf, parser=parser)
+    assert &quot;&lt;a&gt;1&lt;/a&gt;&quot; in buf.getvalue()
+```
+
+Harness result on each pandas release:
+```text
+2.2.3  fails (reported error)
+3.1.2  fails (reported error)  reported release
+```</code></pre><h3>Every action</h3><div class="scroll"><table class="log"><thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead><tbody><tr class="ok"><td><code>run_test</code> <code>3.1.2</code></td><td>yes</td><td>fails (reported error)</td><td class="num">5.93</td></tr><tr class="ok"><td><code>write_report</code></td><td>yes</td><td>reproduced</td><td class="num">0</td></tr><tr class="ok"><td><code>bisect_releases</code></td><td>yes</td><td>broken_before_range</td><td class="num">9.38</td></tr></tbody></table></div></section><section><h2>What SIE extracted</h2><p class="note">Typed record from SIE Extract; regex wins for the version dump. Confidence 0–1.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Confidence</th></tr></thead><tbody><tr><th scope="row">error_type</th><td>TypeError</td><td>sie</td><td class="num"><span class="conf" style="--c:0.50">0.5</span></td></tr><tr><th scope="row">api_names</th><td>to_csv, to_json, to_xml</td><td></td><td></td></tr></tbody></table></div><h3>SIE decision</h3><p>Kind bug; example self_contained; reporter says it worked in an earlier release: no (p = 0.422).</p></section><section><h2>Closest earlier issues (SIE Encode + Score; the agent decides if one is the same bug)</h2><ul><li><a href="https://github.com/pandas-dev/pandas/issues/62057">#62057</a> DOC: DataFrame.to_feather() does not accept *all* file-like objects <span class="note">cosine 0.742</span></li></ul></section><section><h2>The report as written</h2><pre class="orig">### Reproducible Example
 
 ```python
 import io

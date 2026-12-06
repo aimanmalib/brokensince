@@ -112,7 +112,7 @@
    "poin": [
     "#71567 regression: broken since 3.1.0, 3.0.6 passes, confirmed twice.",
     "#65518 duplicate: SIE named #63879 first, the issue the maintainer named.",
-    "#72413 open bug: reproduced on 3.1.1, reply drafted, not posted.",
+    "#72413 open bug: reproduced on 3.1.1, evidence block ready, nothing posted.",
     "Blocked: a fixture that deletes your home folder never runs."
    ]
   },

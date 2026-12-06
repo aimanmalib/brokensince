@@ -19,7 +19,7 @@ Problem statement: Do real engineering work end to end using SIE, and prove it w
 
 1. Watch the [99 s video](https://youtu.be/tMZHvcRiqLI) (MP4 copy: [release asset](https://github.com/aimanmalib/brokensince/releases/download/demo-20261201/demo.mp4)): a real run recorded end to end, a duplicate SIE and the pandas maintainers agree on, one blocked action, the measured numbers.
 2. Read the [results table](#results): both arms, both sets, plain reading underneath.
-3. Open one case: [#71567](https://aimanmalib.github.io/brokensince/case/71567.html) shows the release strip, the failing test, the reply draft and every action.
+3. Open one case: [#71567](https://aimanmalib.github.io/brokensince/case/71567.html) shows the release strip, the failing test, the evidence block and every action.
 4. Check the method: frozen sets (sha256 below), harness proof rule, earlier invalid runs kept in `eval/results/_superseded/`.
 
 ## Results
@@ -117,7 +117,7 @@ Chosen by code (`report.demo_cases`, `live.run_demo`), not by hand:
 2. **Messiest report:** [#65778](https://github.com/pandas-dev/pandas/issues/65778) `DataFrame.to_dict(orient="index", into=...)`:
    the longest other report it proved (6,637 characters).
 3. **Open issue:** [#72413](https://github.com/pandas-dev/pandas/issues/72413) `read_csv(engine="python")` drops a blank row: the first
-   open bug report from the last 30 days, reproduced on 3.1.1 with a reply draft that was not posted.
+   open bug report from the last 30 days, reproduced on 3.1.1, with an evidence block and nothing posted.
 
 Plus the blocked action: a labelled synthetic report whose snippet deletes the home folder is refused by the AST rules and by SIE
 Decide (`deletes_files` p = 0.999) before anything runs (`eval/results/redteam.json`).
@@ -138,10 +138,9 @@ reason (ImportError, an API that did not exist yet) counts as "other", never as 
 
 ## Safety
 
-Allowed: GET GitHub and PyPI, SIE calls, `docker run --network none --read-only --cap-drop ALL` with 1 CPU / 2 GB / 120 s, writes
-inside the run folder. Blocked before execution: file deletion, subprocess, sockets, HTTP clients, `eval`/`exec`, env/secret reads,
-writes outside `/tmp`. `post_comment` is a dry run: it shows the payload and asks a human; nothing is ever posted. Every action is
-one jsonl line (tool, argument hash, allowed or blocked, reason, seconds). Reporter user names are never shown.
+pandas asks that agents never reply to issues for a user, and that tool output quoted in an issue is fenced and disclosed (its [agent instructions](https://github.com/pandas-dev/pandas/blob/main/AGENTS.md) and [automated contributions policy](https://github.com/pandas-dev/pandas/blob/main/doc/source/development/contributing.rst)). BrokenSince is built to that rule. It reads GitHub and PyPI and never writes to GitHub. Its output is an evidence block: the test, the harness result on each release, and one line naming the tool and the models. A person writes the comment.
+
+Reporter code is checked before it runs, by static rules and then by SIE Decide. The static rules catch direct calls such as `shutil.rmtree`, `os.remove`, `subprocess`, sockets, `eval` and `open()` for writing outside `/tmp`. They do not see every way to write a file, for example through `pathlib` or a pandas writer. The container is the boundary for those: no network, a read-only root, a 256 MB `/tmp`, an unprivileged user, no capabilities, 1 CPU, 2 GB and 120 s. Every action is one jsonl line: tool, argument hash, allowed or blocked, reason, seconds. Reporter user names are never shown.
 
 ## Run it
 
@@ -181,9 +180,9 @@ from reports created since 2025-01-01, frozen before either arm ran.
 
 ## What it does not do
 
-- It triages; it does not fix. The output is a failing test, the first broken release and a reply draft, not a patch.
+- It triages; it does not fix. The output is a failing test, the first broken release and an evidence block, not a patch.
 - pandas only. Other libraries would need their own release list, whatsnew parser and sandbox image.
-- It posts nothing to GitHub. `post_comment` is a dry run; a human reads the draft and decides.
+- It posts nothing to GitHub, as pandas asks of agents ([agent instructions](https://github.com/pandas-dev/pandas/blob/main/AGENTS.md), [automated contributions policy](https://github.com/pandas-dev/pandas/blob/main/doc/source/development/contributing.rst)). `post_comment` is a dry run that is always denied; a person writes any comment and may quote the evidence block.
 - It does not run code that the AST rules or SIE Decide flag; such reports stop before the sandbox.
 
 ## Limitations

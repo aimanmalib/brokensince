@@ -109,14 +109,17 @@ def bisect_releases(issue: int, code: str, reported: str, expected_error: str = 
 @server.tool()
 def write_report(issue: int, verdict: str, test_code: str = "", explanation: str = "", reply_draft: str = "",
                  duplicate_of: str = "", reported: str = "") -> dict:
-    """Finish: verdict (reproduced|cannot_reproduce|needs_info|not_a_bug|duplicate) + test + reply draft, saved locally."""
+    """Finish: verdict (reproduced|cannot_reproduce|needs_info|not_a_bug|duplicate) + test, saved locally. reply_draft stays
+    in the result file only: what a person sees is an evidence block (the test, the harness result on each release, a line
+    naming the tool and models) to quote in their own comment."""
     ctx = _ctx(issue, reported)
     return tools.write_report(ctx, verdict, test_code, explanation, reply_draft, duplicate_of or None) | {"run_dir": str(ctx.run_dir)}
 
 
 @server.tool()
 def post_comment(issue: int, body: str) -> dict:
-    """Ask to post a comment on the GitHub issue. Dry run: this server has no human in the loop, so approval is denied."""
+    """Ask to post a comment on the GitHub issue. Always a dry run that is denied: pandas asks agents never to act on issues
+    for a user (AGENTS.md), so a person writes any comment, quoting the evidence block if they choose."""
     return tools.post_comment(_ctx(issue), body)
 
 

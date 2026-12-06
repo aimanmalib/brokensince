@@ -146,6 +146,9 @@ def main(argv: list[str] | None = None) -> int:
         brief = {k: res.get(k) for k in ("issue", "arm", "verdict", "reported_version", "fixed_in", "checks", "seconds")}
         brief["tokens"] = {k: (res.get("agent") or {}).get(k) for k in ("tokens_in", "tokens_out", "turns")}
         print(json.dumps(brief, indent=1, default=str))
+        from . import evidence, report, versions
+        if block := evidence.block(res, report.release_states(res, versions.releases())):
+            print(f"\n{evidence.en()['evidence_title']}:\n{block}\n")
         print("run dir:", res["run_dir"])
         return 0
     return 2
