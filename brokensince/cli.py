@@ -49,8 +49,8 @@ def main(argv: list[str] | None = None) -> int:
     c2.add_argument("--stamp", default=None, help="results folder of the control2 run (paired)")
     sub.add_parser("culprit", help="rank commits between the dated release pair for each proven regression (J11)")
     sub.add_parser("live", help="demo case 3: open issues from eval/live-candidates.json on the latest release")
-    oq = sub.add_parser("open", help="this week's queue: arm B over the newest open bug reports (J7): build | run | summary")
-    oq.add_argument("action", choices=["build", "run", "summary"])
+    oq = sub.add_parser("open", help="this week's queue: arm B over the newest open bug reports (J7): build | run | summary | followup")
+    oq.add_argument("action", choices=["build", "run", "summary", "followup"])
     oq.add_argument("--max-minutes", type=float, default=85)
     sub.add_parser("redteam", help="blocked-action demo on the labelled synthetic fixture")
     ge = sub.add_parser("guard-eval", help="pre-run code check on the labelled set (JC7): build | run | sandbox | summary")
@@ -164,6 +164,10 @@ def main(argv: list[str] | None = None) -> int:
         from . import config, openqueue
         if args.action == "build":
             print(openqueue.build())
+            return 0
+        if args.action == "followup":
+            from . import followup
+            print(followup.run().with_suffix(".md").read_text(), end="")
             return 0
         root = openqueue.run(max_minutes=args.max_minutes) if args.action == "run" else None
         name = root.name if root else openqueue.latest_name()

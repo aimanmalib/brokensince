@@ -1,0 +1,437 @@
+{
+ "queue": "open-20261205.json",
+ "read_at": "2026-12-06 23:35 UTC",
+ "n": 20,
+ "read": 20,
+ "source": "GitHub GraphQL: issue state + closedByPullRequestsReferences (includeClosedPrs)",
+ "counts": {
+  "reproduced": {
+   "n": 10,
+   "fix_open": 7,
+   "fix_merged": 0,
+   "closed": 1,
+   "none": 2
+  },
+  "stopped": {
+   "n": 10,
+   "fix_open": 4,
+   "fix_merged": 0,
+   "closed": 0,
+   "none": 6
+  }
+ },
+ "reporter_prs": 2,
+ "issues": [
+  {
+   "issue": 72627,
+   "ours": "stopped",
+   "stop": "needs_info",
+   "kind": "fix_open",
+   "state": "OPEN",
+   "state_reason": null,
+   "closed_at": null,
+   "labels": [
+    "Bug",
+    "Needs Triage"
+   ],
+   "prs": [
+    {
+     "number": 72668,
+     "state": "OPEN",
+     "merged": false,
+     "created_at": "2026-12-06T05:43:02Z",
+     "by_reporter": false
+    }
+   ]
+  },
+  {
+   "issue": 72622,
+   "ours": "stopped",
+   "stop": "cannot_reproduce",
+   "kind": "fix_open",
+   "state": "OPEN",
+   "state_reason": null,
+   "closed_at": null,
+   "labels": [
+    "Bug",
+    "Sparse"
+   ],
+   "prs": [
+    {
+     "number": 72650,
+     "state": "OPEN",
+     "merged": false,
+     "created_at": "2026-12-05T08:38:22Z",
+     "by_reporter": false
+    },
+    {
+     "number": 72654,
+     "state": "OPEN",
+     "merged": false,
+     "created_at": "2026-12-05T14:42:09Z",
+     "by_reporter": true
+    }
+   ]
+  },
+  {
+   "issue": 72564,
+   "ours": "reproduced",
+   "stop": null,
+   "kind": "closed",
+   "state": "CLOSED",
+   "state_reason": "COMPLETED",
+   "closed_at": "2026-12-05T13:23:44Z",
+   "labels": [
+    "Bug",
+    "Timedelta",
+    "Compat"
+   ],
+   "prs": []
+  },
+  {
+   "issue": 72552,
+   "ours": "reproduced",
+   "stop": null,
+   "kind": "fix_open",
+   "state": "OPEN",
+   "state_reason": null,
+   "closed_at": null,
+   "labels": [
+    "Bug",
+    "Warnings",
+    "Reduction Operations"
+   ],
+   "prs": [
+    {
+     "number": 72557,
+     "state": "OPEN",
+     "merged": false,
+     "created_at": "2026-12-03T04:24:06Z",
+     "by_reporter": false
+    },
+    {
+     "number": 72559,
+     "state": "OPEN",
+     "merged": false,
+     "created_at": "2026-12-03T04:33:12Z",
+     "by_reporter": false
+    }
+   ]
+  },
+  {
+   "issue": 72550,
+   "ours": "stopped",
+   "stop": "cannot_reproduce",
+   "kind": "none",
+   "state": "OPEN",
+   "state_reason": null,
+   "closed_at": null,
+   "labels": [
+    "Bug",
+    "IO SAS"
+   ],
+   "prs": []
+  },
+  {
+   "issue": 72549,
+   "ours": "reproduced",
+   "stop": null,
+   "kind": "fix_open",
+   "state": "OPEN",
+   "state_reason": null,
+   "closed_at": null,
+   "labels": [
+    "Bug",
+    "IO Stata"
+   ],
+   "prs": [
+    {
+     "number": 72561,
+     "state": "OPEN",
+     "merged": false,
+     "created_at": "2026-12-03T07:45:37Z",
+     "by_reporter": false
+    }
+   ]
+  },
+  {
+   "issue": 72547,
+   "ours": "reproduced",
+   "stop": null,
+   "kind": "none",
+   "state": "OPEN",
+   "state_reason": null,
+   "closed_at": null,
+   "labels": [
+    "Bug",
+    "Interval",
+    "Reduction Operations"
+   ],
+   "prs": []
+  },
+  {
+   "issue": 72546,
+   "ours": "stopped",
+   "stop": "sie_gate",
+   "kind": "fix_open",
+   "state": "OPEN",
+   "state_reason": null,
+   "closed_at": null,
+   "labels": [
+    "Bug",
+    "IO Data",
+    "IO Network"
+   ],
+   "prs": [
+    {
+     "number": 72560,
+     "state": "OPEN",
+     "merged": false,
+     "created_at": "2026-12-03T07:29:33Z",
+     "by_reporter": false
+    }
+   ]
+  },
+  {
+   "issue": 72517,
+   "ours": "reproduced",
+   "stop": null,
+   "kind": "none",
+   "state": "OPEN",
+   "state_reason": null,
+   "closed_at": null,
+   "labels": [
+    "Bug",
+    "Missing-data",
+    "Reshaping"
+   ],
+   "prs": []
+  },
+  {
+   "issue": 72508,
+   "ours": "reproduced",
+   "stop": null,
+   "kind": "fix_open",
+   "state": "OPEN",
+   "state_reason": null,
+   "closed_at": null,
+   "labels": [
+    "Bug",
+    "IO XML"
+   ],
+   "prs": [
+    {
+     "number": 72516,
+     "state": "OPEN",
+     "merged": false,
+     "created_at": "2026-12-02T05:21:21Z",
+     "by_reporter": false
+    }
+   ]
+  },
+  {
+   "issue": 72504,
+   "ours": "stopped",
+   "stop": "harness_check_failed",
+   "kind": "none",
+   "state": "OPEN",
+   "state_reason": null,
+   "closed_at": null,
+   "labels": [
+    "Bug",
+    "Needs Discussion",
+    "PDEP6-related"
+   ],
+   "prs": []
+  },
+  {
+   "issue": 72503,
+   "ours": "stopped",
+   "stop": "needs_info",
+   "kind": "none",
+   "state": "OPEN",
+   "state_reason": null,
+   "closed_at": null,
+   "labels": [
+    "Bug",
+    "Apply"
+   ],
+   "prs": []
+  },
+  {
+   "issue": 72493,
+   "ours": "reproduced",
+   "stop": null,
+   "kind": "fix_open",
+   "state": "OPEN",
+   "state_reason": null,
+   "closed_at": null,
+   "labels": [
+    "Bug",
+    "Describe/info/etc"
+   ],
+   "prs": [
+    {
+     "number": 72500,
+     "state": "OPEN",
+     "merged": false,
+     "created_at": "2026-12-01T22:05:04Z",
+     "by_reporter": false
+    }
+   ]
+  },
+  {
+   "issue": 72490,
+   "ours": "reproduced",
+   "stop": null,
+   "kind": "fix_open",
+   "state": "OPEN",
+   "state_reason": null,
+   "closed_at": null,
+   "labels": [
+    "Bug",
+    "Timedelta"
+   ],
+   "prs": [
+    {
+     "number": 72501,
+     "state": "OPEN",
+     "merged": false,
+     "created_at": "2026-12-01T22:22:24Z",
+     "by_reporter": false
+    }
+   ]
+  },
+  {
+   "issue": 72489,
+   "ours": "stopped",
+   "stop": "harness_check_failed",
+   "kind": "none",
+   "state": "OPEN",
+   "state_reason": null,
+   "closed_at": null,
+   "labels": [
+    "Bug",
+    "Numeric Operations"
+   ],
+   "prs": []
+  },
+  {
+   "issue": 72488,
+   "ours": "stopped",
+   "stop": "needs_info",
+   "kind": "none",
+   "state": "OPEN",
+   "state_reason": null,
+   "closed_at": null,
+   "labels": [
+    "Bug",
+    "Error Reporting",
+    "IO Excel"
+   ],
+   "prs": []
+  },
+  {
+   "issue": 72487,
+   "ours": "stopped",
+   "stop": "harness_check_failed",
+   "kind": "fix_open",
+   "state": "OPEN",
+   "state_reason": null,
+   "closed_at": null,
+   "labels": [
+    "Bug",
+    "pd.col"
+   ],
+   "prs": [
+    {
+     "number": 72502,
+     "state": "OPEN",
+     "merged": false,
+     "created_at": "2026-12-01T22:35:13Z",
+     "by_reporter": false
+    }
+   ]
+  },
+  {
+   "issue": 72466,
+   "ours": "stopped",
+   "stop": "sie_gate",
+   "kind": "none",
+   "state": "OPEN",
+   "state_reason": null,
+   "closed_at": null,
+   "labels": [
+    "Bug",
+    "Performance",
+    "Regression",
+    "IO CSV",
+    "Windows",
+    "Upstream issue"
+   ],
+   "prs": []
+  },
+  {
+   "issue": 72449,
+   "ours": "reproduced",
+   "stop": null,
+   "kind": "fix_open",
+   "state": "OPEN",
+   "state_reason": null,
+   "closed_at": null,
+   "labels": [
+    "Bug",
+    "Datetime",
+    "Timedelta",
+    "cut",
+    "Non-Nano"
+   ],
+   "prs": [
+    {
+     "number": 72450,
+     "state": "OPEN",
+     "merged": false,
+     "created_at": "2026-11-30T23:59:25Z",
+     "by_reporter": true
+    }
+   ]
+  },
+  {
+   "issue": 72444,
+   "ours": "reproduced",
+   "stop": null,
+   "kind": "fix_open",
+   "state": "OPEN",
+   "state_reason": null,
+   "closed_at": null,
+   "labels": [
+    "Bug",
+    "Compat",
+    "Arrow"
+   ],
+   "prs": [
+    {
+     "number": 72457,
+     "state": "CLOSED",
+     "merged": false,
+     "created_at": "2026-12-01T07:00:50Z",
+     "by_reporter": false
+    },
+    {
+     "number": 72592,
+     "state": "OPEN",
+     "merged": false,
+     "created_at": "2026-12-04T04:23:36Z",
+     "by_reporter": false
+    },
+    {
+     "number": 72666,
+     "state": "CLOSED",
+     "merged": false,
+     "created_at": "2026-12-06T05:41:54Z",
+     "by_reporter": false
+    }
+   ]
+  }
+ ]
+}

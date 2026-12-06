@@ -149,6 +149,11 @@ in 3 Claude said "reproduced" but the harness re-run did not confirm it, so they
 drafts are on the [queue page](https://aimanmalib.github.io/brokensince/open.html)
 ([`summary.md`](eval/results/open-20261205/summary.md), SIE cost $0.0146).
 
+What happened next, read from GitHub on 6 Dec 2026 at 23:35 UTC (read-only,
+[`followup-20261206.md`](eval/results/open-20261205/followup-20261206.md)): of the 10 we reproduced, 7 have a fix open, 1 is
+closed and 2 have no fix linked; of the 10 we stopped, 4 also have a fix open, so there we were too cautious or wrong. A fix being
+open is somebody's proposed pull request (2 were opened by the reporter), not a maintainer confirming the bug.
+
 <img src="docs/img/site-index.png" alt="Report site index: what BrokenSince does, the four measured comparisons and the 137 s demo video" width="720">
 
 <img src="docs/img/site-case-iphone.png" alt="Demo case 1, #71567 on an iPhone: proven on the reported and fixing releases, release strip with the broken-since edge" width="300">

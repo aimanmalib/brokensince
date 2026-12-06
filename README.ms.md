@@ -69,6 +69,12 @@ dengan sebab: 3 perlu maklumat lanjut, 2 tidak dapat dihasilkan semula, 2 dihent
 Claude kata «reproduced» tetapi tidak disahkan larian semula harness, jadi tidak dikira. Tiada apa-apa dipos
 ([`summary.md`](eval/results/open-20261205/summary.md), Inggeris).
 
+Apa jadi selepas itu, dibaca dari GitHub pada 6 Dis 2026 jam 23:35 UTC (baca sahaja,
+[`followup-20261206.md`](eval/results/open-20261205/followup-20261206.md), Inggeris): daripada 10 yang kami hasilkan semula, 7
+ada pembaikan dibuka, 1 ditutup dan 2 tiada pembaikan dipaut; daripada 10 yang kami hentikan, 4 juga ada pembaikan dibuka, jadi
+di situ kami terlalu berhati-hati atau salah. Pembaikan dibuka ialah permintaan gabung seseorang (2 dibuka oleh pelapor sendiri),
+bukan pengesahan penyelenggara bahawa pepijat itu benar.
+
 Masa setiap isu (median): pepijat dibaiki 60.4 s tanpa SIE lawan 56.6 s dengan SIE; laporan ditutup 29.9 s lawan 34.8 s. Panggilan
 SIE menambah median 4.55 s bagi setiap pepijat dibaiki dan 3.7 s bagi setiap laporan ditutup; selebihnya masa Claude dan kotak pasir.
 
