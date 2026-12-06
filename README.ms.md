@@ -38,10 +38,10 @@ dipasangkan: 18 isu hanya SIE betul, 2 hanya BM25, ujian McNemar tepat p = 0.000
 «Di mana pepijatnya?», juga tanpa Claude: bagi 95 pepijat pandas yang sudah dibaiki, setiap lengan menyusun fail sumber keluaran
 yang dilaporkan melalui 7,424 hingga 7,914 fungsi dan kelasnya. SIE Encode + SIE Score meletakkan fail yang diubah oleh pembaikan
 yang digabung di tempat pertama bagi 50 dan BM25 bagi 21 (tiga teratas: 70 lawan 36; 33 isu hanya SIE, 4 hanya BM25, McNemar tepat
-p < 0.0001; kos SIE 93,215 kredit, $0.93). `brokensince locate <isu>` mencetak tiga fail teratas, dan setiap halaman kes
-memaparnya ([`summary.md`](eval/results/locate-20261206/summary.md), Inggeris): 95 isu yang diukur bersama fail yang diubah oleh
-pembaikan, 49 yang lain (barisan terbuka, kawalan, belum dibaiki) dari [`likely-20261206`](eval/results/likely-20261206/summary.md)
-tanpa pembaikan untuk dibandingkan (1,004 kredit).
+p < 0.0001; kos SIE 93,215 kredit, $0.93). `brokensince locate <isu>` mencetak tiga fail teratas, dan setiap satu daripada 81
+halaman kes memaparnya ([`summary.md`](eval/results/locate-20261206/summary.md), Inggeris): 32 yang isunya dalam set terukur turut
+menamakan fail yang diubah oleh pembaikan yang digabung; 49 yang lain (barisan terbuka, kawalan, belum dibaiki) datang dari
+[`likely-20261206`](eval/results/likely-20261206/summary.md) tanpa pembaikan untuk dibandingkan (1,004 kredit).
 
 Tiga kes demo, dipilih oleh kod (`report.demo_cases`), bukan dengan tangan, dan sama dalam README, laman, dek dan video:
 regresi [#71567](https://aimanmalib.github.io/brokensince/ms/case/71567.html) (gagal pada 3.1.0, lulus pada 3.0.6 dan 3.1.1,
