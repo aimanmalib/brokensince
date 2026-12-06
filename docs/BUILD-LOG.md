@@ -199,3 +199,11 @@ Measured facts only; each line says how it was measured.
   as a copy), README.ms links it, deck slide 1 footer carries it (deck rebuilt, 11 slides), and the site keeps its self-hosted player
   with the caption linking the YouTube copy (`[site] youtube` in `config/brokensince.toml`; empty = no link).
 - WebKit, iPhone 13 and 320 px, both languages: `scrollWidth == clientWidth` on the home page after the caption change.
+
+## 7 Dec 2026: demo video v3 (JC4)
+- Rendered off the host (`video/render-jauh.sh`): 137.1 s, 1920×1080, -16.5 LUFS, peak -3.2 dBTP (V3–V5 pass). Only silence ≥ 1.5 s
+  is the 3.4 s closing card. 20 frames sampled and checked; recorded in `video/JANA.json` with the sha256 of `demo.mp4`.
+- New recordings: `rakaman-65518.json` (SIE dups closest #63879), `rakaman-72413.json` (3.1.1 FAIL, bisect 2.2.3 FAIL),
+  `rakaman-mcp.json` (Claude Code, three tool calls, rc 0). Every SIE sentence in the script resolves to a result field
+  (`video/sie-claims.json`, tests in `tests/test_video_claims.py`).
+- Not uploaded here: the YouTube upload and the form link change are separate steps (JC4c).

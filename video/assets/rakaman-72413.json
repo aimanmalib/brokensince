@@ -1,0 +1,281 @@
+{
+ "cmd": "brokensince triage 72413",
+ "commit": "e8f79fe",
+ "rc": 0,
+ "seconds": 89.7,
+ "recorded_utc": "2026-12-06T19:05:31Z",
+ "lines": [
+  {
+   "t": 7.7,
+   "text": "[   0.0s] issue          #72413 BUG: read_csv(engine=\"python\") drops one blank row after header… (3,087 chars)"
+  },
+  {
+   "t": 10.5,
+   "text": "[   2.8s] Record (regex) 3.1.1 · read_csv"
+  },
+  {
+   "t": 10.5,
+   "text": "[   2.8s] SIE Extract    nothing beyond the regex record"
+  },
+  {
+   "t": 10.5,
+   "text": "[   2.8s] SIE Decide     bug 0.88 · self_contained 0.53 → go"
+  },
+  {
+   "t": 12.69,
+   "text": "[   5.0s] SIE dups       5 earlier report(s) ≥ 0.50; closest #66657 (0.94), handed to Claude to judge"
+  },
+  {
+   "t": 32.38,
+   "text": "[  24.6s] SIE tests      closest pandas test test_empty_lines (1.00)"
+  },
+  {
+   "t": 52.0,
+   "text": "[  44.3s] Claude test    pandas 3.1.1: FAIL, the error the report shows"
+  },
+  {
+   "t": 56.4,
+   "text": "[  48.7s] Claude         verdict reproduced"
+  },
+  {
+   "t": 73.18,
+   "text": "[  65.5s] harness        reported pandas 3.1.1: FAIL AssertionError"
+  },
+  {
+   "t": 86.8,
+   "text": "[  79.1s] bisect         2.2.3 FAIL · 3.1.1 FAIL → broken_before_range"
+  },
+  {
+   "t": 86.8,
+   "text": "[  79.1s] done           reproduced, proof True"
+  },
+  {
+   "t": 86.8,
+   "text": "{"
+  },
+  {
+   "t": 86.8,
+   "text": " \"issue\": 72413,"
+  },
+  {
+   "t": 86.8,
+   "text": " \"arm\": \"B\","
+  },
+  {
+   "t": 86.8,
+   "text": " \"verdict\": \"reproduced\","
+  },
+  {
+   "t": 86.8,
+   "text": " \"reported_version\": \"3.1.1\","
+  },
+  {
+   "t": 86.8,
+   "text": " \"fixed_in\": null,"
+  },
+  {
+   "t": 86.8,
+   "text": " \"checks\": {"
+  },
+  {
+   "t": 86.8,
+   "text": "  \"reported\": {"
+  },
+  {
+   "t": 86.8,
+   "text": "   \"version\": \"3.1.1\","
+  },
+  {
+   "t": 86.8,
+   "text": "   \"status\": \"gagal\","
+  },
+  {
+   "t": 86.8,
+   "text": "   \"symptom\": \"gagal_sepadan\","
+  },
+  {
+   "t": 86.8,
+   "text": "   \"exc_type\": \"AssertionError\""
+  },
+  {
+   "t": 86.8,
+   "text": "  },"
+  },
+  {
+   "t": 86.8,
+   "text": "  \"proof\": true,"
+  },
+  {
+   "t": 86.8,
+   "text": "  \"bisect\": {"
+  },
+  {
+   "t": 86.8,
+   "text": "   \"verdict\": \"broken_before_range\","
+  },
+  {
+   "t": 86.8,
+   "text": "   \"first_broken\": null,"
+  },
+  {
+   "t": 86.8,
+   "text": "   \"oldest_tested\": \"2.2.3\","
+  },
+  {
+   "t": 86.8,
+   "text": "   \"runs\": {"
+  },
+  {
+   "t": 86.8,
+   "text": "    \"3.1.1\": \"gagal\","
+  },
+  {
+   "t": 86.8,
+   "text": "    \"2.2.3\": \"gagal\""
+  },
+  {
+   "t": 86.8,
+   "text": "   }"
+  },
+  {
+   "t": 86.8,
+   "text": "  }"
+  },
+  {
+   "t": 86.8,
+   "text": " },"
+  },
+  {
+   "t": 86.8,
+   "text": " \"seconds\": 79.1,"
+  },
+  {
+   "t": 86.8,
+   "text": " \"tokens\": {"
+  },
+  {
+   "t": 86.8,
+   "text": "  \"tokens_in\": 11584,"
+  },
+  {
+   "t": 86.8,
+   "text": "  \"tokens_out\": 1033,"
+  },
+  {
+   "t": 86.8,
+   "text": "  \"turns\": 3"
+  },
+  {
+   "t": 86.8,
+   "text": " }"
+  },
+  {
+   "t": 86.8,
+   "text": "}"
+  },
+  {
+   "t": 87.08,
+   "text": ""
+  },
+  {
+   "t": 87.08,
+   "text": "Evidence block (tool output, for a person's own comment):"
+  },
+  {
+   "t": 87.08,
+   "text": "> Tool output from BrokenSince (agent claude-sonnet-5-5; no SIE call), quoted as evidence."
+  },
+  {
+   "t": 87.08,
+   "text": ""
+  },
+  {
+   "t": 87.08,
+   "text": "Test:"
+  },
+  {
+   "t": 87.08,
+   "text": "```python"
+  },
+  {
+   "t": 87.08,
+   "text": "from io import StringIO"
+  },
+  {
+   "t": 87.08,
+   "text": "import numpy as np"
+  },
+  {
+   "t": 87.08,
+   "text": "import pandas as pd"
+  },
+  {
+   "t": 87.08,
+   "text": "import pandas._testing as tm"
+  },
+  {
+   "t": 87.08,
+   "text": ""
+  },
+  {
+   "t": 87.08,
+   "text": ""
+  },
+  {
+   "t": 87.08,
+   "text": "def test_python_engine_keeps_single_blank_row_after_header():"
+  },
+  {
+   "t": 87.08,
+   "text": "    csv = \"a,b\\n\\n1,2\\n\""
+  },
+  {
+   "t": 87.08,
+   "text": "    expected = pd.DataFrame({\"a\": [np.nan, 1.0], \"b\": [np.nan, 2.0]})"
+  },
+  {
+   "t": 87.08,
+   "text": "    result = pd.read_csv(StringIO(csv), engine=\"python\", skip_blank_lines=False)"
+  },
+  {
+   "t": 87.08,
+   "text": "    tm.assert_frame_equal(result, expected)"
+  },
+  {
+   "t": 87.08,
+   "text": "```"
+  },
+  {
+   "t": 87.08,
+   "text": ""
+  },
+  {
+   "t": 87.08,
+   "text": "Harness result on each pandas release:"
+  },
+  {
+   "t": 87.08,
+   "text": "```text"
+  },
+  {
+   "t": 87.08,
+   "text": "2.2.3  fails (reported error)"
+  },
+  {
+   "t": 87.08,
+   "text": "3.1.1  fails (reported error)  reported release"
+  },
+  {
+   "t": 87.08,
+   "text": "```"
+  },
+  {
+   "t": 87.09,
+   "text": ""
+  },
+  {
+   "t": 87.09,
+   "text": "run dir: ~/.cache/brokensince/runs/72413-B-6e62db"
+  }
+ ]
+}

@@ -65,3 +65,51 @@ def test_recorded_run_labels_sie_only_on_sie_fields():
     sie = [s for s in steps if "] SIE Extract " in s]
     assert len(record) == 1 and len(sie) == 1 and steps.index(record[0]) + 1 == steps.index(sie[0])
     assert "regex" not in sie[0].split("SIE Extract", 1)[1]
+
+
+def test_claimed_empty_fields_are_empty():
+    """'never named the earlier report' (case 2): Claude alone's duplicate_of is empty in the committed result file."""
+    for c in json.loads((V / "sie-claims.json").read_text())["klaim"]:
+        for ref in c.get("kosong", []):
+            assert _field(ref) in (None, "", []), ref
+
+
+def _steps(name: str) -> list[str]:
+    rec = json.loads((V / "assets" / name).read_text())
+    assert rec["rc"] == 0 and "/home/" not in json.dumps(rec), name
+    return [ln["text"] for ln in rec["lines"] if ln["text"].startswith("[")]
+
+
+def test_v3_cases_2_and_3_are_real_recorded_runs_that_back_the_narration():
+    """JC4 v3: case 2 and case 3 are recorded runs, not panels; what the voice says about them is in the recording."""
+    script = {b["id"]: b["sari"] for b in json.loads((V / "skrip.json").read_text())["baris"]}
+    dup = _steps("rakaman-65518.json")
+    assert any("SIE dups" in s and "closest #63879" in s for s in dup) and "63879" in script["kes2"]
+    open_issue = _steps("rakaman-72413.json")
+    assert any("harness" in s and "3.1.1: FAIL" in s for s in open_issue)
+    assert any("bisect" in s and "2.2.3 FAIL" in s for s in open_issue) and "fails on 2.2.3" in script["kes3"]
+
+
+def test_v3_mcp_clip_is_a_real_claude_code_session_calling_the_tools():
+    rec = json.loads((V / "assets" / "rakaman-mcp.json").read_text())
+    calls = [ln["text"] for ln in rec["lines"] if ln["kind"] == "call"]
+    assert rec["rc"] == 0 and rec["result"]["is_error"] is False and "/home/" not in json.dumps(rec)
+    assert calls and all(c.startswith("brokensince · ") for c in calls) and any("run_test(" in c for c in calls)
+
+
+def test_v3_voice_starts_at_once_and_the_numbers_end_on_the_strongest():
+    """Round-2 judges: v2 opened with 4.45 s of silence and ended on a tie; v3 speaks within 0.8 s and ends on 28 vs 12."""
+    film = json.loads((V / "filem.json").read_text())
+    assert film["suara"][0]["mula"] <= 0.8
+    angka = next(b["sari"] for b in json.loads((V / "skrip.json").read_text())["baris"] if b["id"] == "angka")
+    assert angka.index("27 with SIE") < angka.index("right 38 times") < angka.index("first 28 times")
+
+
+def test_jana_describes_the_committed_video():
+    """video/JANA.json is the record of THIS demo.mp4: same sha256, measured length within 170 s, voice within 0.8 s, 20 frames."""
+    import hashlib
+    jana = json.loads((V / "JANA.json").read_text())
+    assert jana["sha256_mp4"] == hashlib.sha256((V / "demo.mp4").read_bytes()).hexdigest()
+    assert jana["ukur"]["lulus"] and jana["ukur"]["tempoh_video"] <= 170
+    assert jana["v3"]["suara_mula_s"] <= 0.8 and all(s["mula"] >= 2.0 for s in jana["v3"]["senyap_1_5s"])
+    assert len(jana["v3"]["bingkai"]) == 20

@@ -118,7 +118,7 @@
  "hero_case": "Picked by rule: #{n}, {title}",
  "hero_shot_alt": "Screenshot of the case page for pandas issue #{n}: verdict, release strip and the failing test.",
  "hero_shot_caption": "The full case page for #{n}: the failing test, the evidence block and every action the agent took.",
- "video_caption": "Demo video, {secs} s, built around a recorded real run on #{n}.",
+ "video_caption": "Demo video, {secs} s: three recorded real runs, starting with #{n}, and a Claude Code session calling the same tools over MCP.",
  "video_fallback": "This browser cannot play the video here. Download the MP4 ({mb} MB).",
  "video_youtube": "Also on YouTube.",
  "proofs_label": "Measured results",

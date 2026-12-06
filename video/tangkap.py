@@ -27,6 +27,8 @@ SCENES = {
 }
 # The maintainer's own words on the public pandas issue: the comment that names the earlier report.
 GITHUB = {"pendua-gh": ("https://github.com/pandas-dev/pandas/issues/65518", "Duplicate of")}
+# The opening shot: the real issue as the reporter wrote it (title + the top of the body), before the command runs.
+ISSUE = {"gh-71567": "https://github.com/pandas-dev/pandas/issues/71567"}
 
 
 def uncertain_case() -> int:
@@ -54,6 +56,14 @@ def github_comment(pg, url: str, text: str, path: pathlib.Path) -> None:
     hit.locator("xpath=ancestor::div[contains(@class,'react-issue-comment')][1]").screenshot(path=str(path), animations="disabled")
 
 
+def github_issue(pg, url: str, path: pathlib.Path) -> None:
+    pg.goto(url, wait_until="domcontentloaded")
+    pg.locator("h1").first.wait_for(timeout=30000)
+    top = pg.locator("h1").first.bounding_box()["y"] - 24
+    pg.screenshot(path=str(path), clip={"x": 0, "y": max(top, 0), "width": pg.viewport_size["width"], "height": 760},
+                  animations="disabled")
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
@@ -71,6 +81,11 @@ def main() -> int:
         for scene, (url, text) in GITHUB.items():
             pg = b.new_page(viewport={"width": WIDTH + 280, "height": 900}, device_scale_factor=SCALE, color_scheme="light")
             github_comment(pg, url, text, OUT / f"{scene}.png")
+            print(scene, url, Image.open(OUT / f"{scene}.png").size)
+            pg.close()
+        for scene, url in ISSUE.items():
+            pg = b.new_page(viewport={"width": WIDTH + 280, "height": 1400}, device_scale_factor=SCALE, color_scheme="light")
+            github_issue(pg, url, OUT / f"{scene}.png")
             print(scene, url, Image.open(OUT / f"{scene}.png").size)
             pg.close()
         b.close()

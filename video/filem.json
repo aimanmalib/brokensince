@@ -1,6 +1,6 @@
 {
  "_nota": "Nilai filem (kaedah v2) yang boleh diubah tanpa sentuh kod: tempoh, masa mula setiap baris suara (saat), had sari kata, teks {{kunci}} templat. Lepas ubah: python3 -P -E ~/hackathon/pakej video bina <repo>",
- "tempoh": 98.99,
+ "tempoh": 137.12,
  "sari": {
   "maks_perkataan": 7,
   "tanpa": [
@@ -10,60 +10,63 @@
  "suara": [
   {
    "id": "buka",
-   "mula": 4.45
+   "mula": 0.3
   },
   {
-   "id": "masalah",
-   "mula": 8.31
+   "id": "kad",
+   "mula": 5.98
   },
   {
-   "id": "jalan",
-   "mula": 15.54
+   "id": "kes1",
+   "mula": 21.75
   },
   {
-   "id": "bukti",
-   "mula": 32.67
-  },
-  {
-   "id": "pendua",
-   "mula": 41.08
+   "id": "kes2",
+   "mula": 47.21
   },
   {
    "id": "kes3",
-   "mula": 48.86
+   "mula": 59.46
+  },
+  {
+   "id": "mcp",
+   "mula": 81.63
   },
   {
    "id": "tidakpasti",
-   "mula": 56.64
+   "mula": 94.37
   },
   {
    "id": "sekat",
-   "mula": 62.59
+   "mula": 99.98
   },
   {
    "id": "angka",
-   "mula": 69.32
+   "mula": 106.41
   },
   {
    "id": "tutup",
-   "mula": 89.82
+   "mula": 128.81
   }
  ],
  "teks": {
   "tajuk": "BrokenSince",
   "slogan": "pandas bug reports, reproduced and dated.",
   "url": "github.com/aimanmalib/brokensince",
-  "badge": "1,260 pandas bug reports closed in 2026",
+  "t_buka2": "One command",
   "label_ai": "Voice: AI clone of the author's own voice. Built with Claude Code; the agent uses SIE + Claude.",
   "t_buka": "A real pandas bug report",
-  "t_masalah": "Triage today: by hand",
-  "t_jalan": "A real run, recorded",
-  "t_bukti": "The harness checks the work",
-  "t_pendua": "Duplicate: SIE and the maintainers agree",
-  "t_kes3": "Open issue #72413, this week",
-  "t_tidakpasti": "Not sure? It says so",
-  "t_sekat": "Unsafe code: blocked",
+  "t_kad": "What BrokenSince does",
+  "t_kes1": "Case 1 of 3 · regression #71567",
+  "t_kes2": "Case 2 of 3 · duplicate #65518",
+  "t_kes3": "Case 3 of 3 · open issue #72413",
+  "t_mcp": "Claude Code, calling the same tools over MCP",
+  "t_tidakpasti": "Not sure? It says what is missing",
+  "t_sekat": "Unsafe code: blocked before it runs",
   "t_angka": "Measured, with and without SIE",
-  "t_tutup": "BrokenSince"
+  "t_tutup": "BrokenSince",
+  "c_kes1": "Checked: fails on 3.1.0 with the reported ValueError, passes on 3.1.1; bisection confirmed twice",
+  "c_kes2": "Checked: the maintainer closed it as “Duplicate of #63879”",
+  "c_kes3": "Checked: the harness re-ran the test on 3.1.1 and saw the reported error; nothing posted"
  }
 }

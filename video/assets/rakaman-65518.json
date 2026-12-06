@@ -1,0 +1,277 @@
+{
+ "cmd": "brokensince triage 65518",
+ "commit": "e8f79fe",
+ "rc": 0,
+ "seconds": 59.0,
+ "recorded_utc": "2026-12-06T19:04:01Z",
+ "lines": [
+  {
+   "t": 6.26,
+   "text": "[   0.0s] issue          #65518 BUG: Conversion from np.ma.masked_array to pd.array does not pr… (1,832 chars)"
+  },
+  {
+   "t": 8.55,
+   "text": "[   2.3s] Record (regex) 3.0.0 · array"
+  },
+  {
+   "t": 8.55,
+   "text": "[   2.3s] SIE Extract    API Series"
+  },
+  {
+   "t": 8.55,
+   "text": "[   2.3s] SIE Decide     bug 0.78 · self_contained 0.55 → go"
+  },
+  {
+   "t": 10.38,
+   "text": "[   4.1s] SIE dups       3 earlier report(s) ≥ 0.50; closest #63879 (1.00), handed to Claude to judge"
+  },
+  {
+   "t": 15.35,
+   "text": "[   9.1s] SIE tests      closest pandas test test_floating_array_constructor (0.79)"
+  },
+  {
+   "t": 30.67,
+   "text": "[  24.4s] Claude test    pandas 3.0.0: FAIL, the error the report shows"
+  },
+  {
+   "t": 35.07,
+   "text": "[  28.8s] Claude         verdict reproduced"
+  },
+  {
+   "t": 44.97,
+   "text": "[  38.7s] harness        reported pandas 3.0.0: FAIL AssertionError"
+  },
+  {
+   "t": 56.07,
+   "text": "[  49.8s] bisect         2.2.3 FAIL · 3.0.0 FAIL → broken_before_range"
+  },
+  {
+   "t": 56.07,
+   "text": "[  49.8s] done           reproduced, proof True"
+  },
+  {
+   "t": 56.07,
+   "text": "{"
+  },
+  {
+   "t": 56.07,
+   "text": " \"issue\": 65518,"
+  },
+  {
+   "t": 56.07,
+   "text": " \"arm\": \"B\","
+  },
+  {
+   "t": 56.07,
+   "text": " \"verdict\": \"reproduced\","
+  },
+  {
+   "t": 56.07,
+   "text": " \"reported_version\": \"3.0.0\","
+  },
+  {
+   "t": 56.07,
+   "text": " \"fixed_in\": null,"
+  },
+  {
+   "t": 56.07,
+   "text": " \"checks\": {"
+  },
+  {
+   "t": 56.07,
+   "text": "  \"reported\": {"
+  },
+  {
+   "t": 56.07,
+   "text": "   \"version\": \"3.0.0\","
+  },
+  {
+   "t": 56.07,
+   "text": "   \"status\": \"gagal\","
+  },
+  {
+   "t": 56.07,
+   "text": "   \"symptom\": \"gagal_sepadan\","
+  },
+  {
+   "t": 56.07,
+   "text": "   \"exc_type\": \"AssertionError\""
+  },
+  {
+   "t": 56.07,
+   "text": "  },"
+  },
+  {
+   "t": 56.07,
+   "text": "  \"proof\": true,"
+  },
+  {
+   "t": 56.07,
+   "text": "  \"bisect\": {"
+  },
+  {
+   "t": 56.07,
+   "text": "   \"verdict\": \"broken_before_range\","
+  },
+  {
+   "t": 56.07,
+   "text": "   \"first_broken\": null,"
+  },
+  {
+   "t": 56.07,
+   "text": "   \"oldest_tested\": \"2.2.3\","
+  },
+  {
+   "t": 56.07,
+   "text": "   \"runs\": {"
+  },
+  {
+   "t": 56.07,
+   "text": "    \"3.0.0\": \"gagal\","
+  },
+  {
+   "t": 56.07,
+   "text": "    \"2.2.3\": \"gagal\""
+  },
+  {
+   "t": 56.07,
+   "text": "   }"
+  },
+  {
+   "t": 56.07,
+   "text": "  }"
+  },
+  {
+   "t": 56.07,
+   "text": " },"
+  },
+  {
+   "t": 56.07,
+   "text": " \"seconds\": 49.8,"
+  },
+  {
+   "t": 56.07,
+   "text": " \"tokens\": {"
+  },
+  {
+   "t": 56.07,
+   "text": "  \"tokens_in\": 12601,"
+  },
+  {
+   "t": 56.07,
+   "text": "  \"tokens_out\": 1014,"
+  },
+  {
+   "t": 56.07,
+   "text": "  \"turns\": 3"
+  },
+  {
+   "t": 56.07,
+   "text": " }"
+  },
+  {
+   "t": 56.07,
+   "text": "}"
+  },
+  {
+   "t": 56.27,
+   "text": ""
+  },
+  {
+   "t": 56.27,
+   "text": "Evidence block (tool output, for a person's own comment):"
+  },
+  {
+   "t": 56.27,
+   "text": "> Tool output from BrokenSince (agent claude-sonnet-5-5; no SIE call), quoted as evidence."
+  },
+  {
+   "t": 56.27,
+   "text": ""
+  },
+  {
+   "t": 56.27,
+   "text": "Test:"
+  },
+  {
+   "t": 56.27,
+   "text": "```python"
+  },
+  {
+   "t": 56.27,
+   "text": "import numpy as np"
+  },
+  {
+   "t": 56.27,
+   "text": "import pandas as pd"
+  },
+  {
+   "t": 56.27,
+   "text": "import pandas._testing as tm"
+  },
+  {
+   "t": 56.27,
+   "text": ""
+  },
+  {
+   "t": 56.27,
+   "text": ""
+  },
+  {
+   "t": 56.27,
+   "text": "def test_array_masked():"
+  },
+  {
+   "t": 56.27,
+   "text": "    a = np.ma.array([1, 2, 3, 4], mask=[False, True, False, True])"
+  },
+  {
+   "t": 56.27,
+   "text": "    result = pd.array(a)"
+  },
+  {
+   "t": 56.27,
+   "text": "    expected = pd.array([1, pd.NA, 3, pd.NA], dtype=\"Int64\")"
+  },
+  {
+   "t": 56.27,
+   "text": "    tm.assert_extension_array_equal(result, expected)"
+  },
+  {
+   "t": 56.27,
+   "text": "```"
+  },
+  {
+   "t": 56.27,
+   "text": ""
+  },
+  {
+   "t": 56.27,
+   "text": "Harness result on each pandas release:"
+  },
+  {
+   "t": 56.27,
+   "text": "```text"
+  },
+  {
+   "t": 56.27,
+   "text": "2.2.3  fails (reported error)"
+  },
+  {
+   "t": 56.27,
+   "text": "3.0.0  fails (reported error)  reported release"
+  },
+  {
+   "t": 56.27,
+   "text": "```"
+  },
+  {
+   "t": 56.27,
+   "text": ""
+  },
+  {
+   "t": 56.27,
+   "text": "run dir: ~/.cache/brokensince/runs/65518-B-da62de"
+  }
+ ]
+}

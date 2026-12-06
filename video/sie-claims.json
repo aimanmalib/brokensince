@@ -1,17 +1,15 @@
 {
- "_nota": "Every narration/caption sentence in video/skrip.json that names SIE, matched to a field of a committed result file (path:dotted.field). 'sama' = the exact value the sentence states. tests/test_video_claims.py enforces both.",
+ "_nota": "Every narration/caption sentence in video/skrip.json that names SIE (plus the case 2 'Claude alone' sentence and 'Keyword search, 12.'), matched to a field of a committed result file (path:dotted.field). 'sama' = the exact value the sentence states. tests/test_video_claims.py enforces both.",
  "klaim": [
   {
-   "ayat": "SIE sorts the report first: go or no-go, earlier reports, the closest pandas test.",
+   "ayat": "SIE goes first.",
    "bukti": [
     "eval/results/eval-20261205/set-B/71567.json:sie.gate.go",
-    "eval/results/eval-20261205/set-B/71567.json:sie.duplicates_considered.0.number",
-    "eval/results/eval-20261205/set-B/71567.json:sie.similar_tests.0.name",
     "eval/results/eval-20261205/set-B/71567.json:sie_calls.by_task.decide"
    ]
   },
   {
-   "ayat": "SIE found the earlier report, 63879.",
+   "ayat": "SIE ranks issue 63879 first.",
    "bukti": [
     "eval/results/eval-20261205/control-B/65518.json:sie.duplicates.0.number"
    ],
@@ -20,31 +18,19 @@
    }
   },
   {
-   "ayat": "On 20 reports closed without a fix, SIE plus Claude was right 12 times, Claude alone 9.",
+   "ayat": "Claude alone reproduced the bug and never named the earlier report.",
    "bukti": [
-    "eval/results/eval-20261205/summary.json:control-B.M4.correct",
-    "eval/results/eval-20261205/summary.json:control-A.M4.correct"
+    "eval/results/eval-20261205/control-A/65518.json:verdict"
    ],
    "sama": {
-    "eval/results/eval-20261205/summary.json:control-B.M4.correct": 12,
-    "eval/results/eval-20261205/summary.json:control-A.M4.correct": 9,
-    "eval/results/eval-20261205/summary.json:control-B.n": 20
-   }
+    "eval/results/eval-20261205/control-A/65518.json:verdict": "reproduced"
+   },
+   "kosong": [
+    "eval/results/eval-20261205/control-A/65518.json:duplicate_of"
+   ]
   },
   {
-   "ayat": "On 66 confirmed duplicates, SIE ranks the named issue first 28 times, keyword search 12.",
-   "bukti": [
-    "eval/results/duplicates-20261205/results.json:indexes.wide.arms.sie-score.hits@1",
-    "eval/results/duplicates-20261205/results.json:indexes.wide.arms.bm25.hits@1"
-   ],
-   "sama": {
-    "eval/results/duplicates-20261205/results.json:indexes.wide.n": 66,
-    "eval/results/duplicates-20261205/results.json:indexes.wide.arms.sie-score.hits@1": 28,
-    "eval/results/duplicates-20261205/results.json:indexes.wide.arms.bm25.hits@1": 12
-   }
-  },
-  {
-   "ayat": "On 40 fixed bugs, both prove about the same: 27 with SIE, 28 without.",
+   "ayat": "On 40 fixed bugs, both arms prove about the same: 27 with SIE, 28 without.",
    "bukti": [
     "eval/results/eval-20261205/summary.json:set-B.M1.proven",
     "eval/results/eval-20261205/summary.json:set-A.M1.proven"
@@ -53,6 +39,37 @@
     "eval/results/eval-20261205/summary.json:set-B.M1.proven": 27,
     "eval/results/eval-20261205/summary.json:set-A.M1.proven": 28,
     "eval/results/eval-20261205/summary.json:set-B.n": 40
+   }
+  },
+  {
+   "ayat": "On 60 reports closed without a fix, SIE plus Claude was right 38 times, Claude alone 32.",
+   "bukti": [
+    "eval/results/control2-20261205/paired.json:B_correct",
+    "eval/results/control2-20261205/paired.json:A_correct"
+   ],
+   "sama": {
+    "eval/results/control2-20261205/paired.json:B_correct": 38,
+    "eval/results/control2-20261205/paired.json:A_correct": 32,
+    "eval/results/control2-20261205/paired.json:n": 60
+   }
+  },
+  {
+   "ayat": "On 66 duplicates confirmed by maintainers, SIE ranks the right issue first 28 times.",
+   "bukti": [
+    "eval/results/duplicates-20261205/results.json:indexes.wide.arms.sie-score.hits@1"
+   ],
+   "sama": {
+    "eval/results/duplicates-20261205/results.json:indexes.wide.n": 66,
+    "eval/results/duplicates-20261205/results.json:indexes.wide.arms.sie-score.hits@1": 28
+   }
+  },
+  {
+   "ayat": "Keyword search, 12.",
+   "bukti": [
+    "eval/results/duplicates-20261205/results.json:indexes.wide.arms.bm25.hits@1"
+   ],
+   "sama": {
+    "eval/results/duplicates-20261205/results.json:indexes.wide.arms.bm25.hits@1": 12
    }
   }
  ]

@@ -1,6 +1,7 @@
 """Record a REAL `brokensince triage` run line by line, with the second each line appeared (the video replays it, no mock-up).
 
-    python3 video/rakam.py            → video/assets/rakaman.json  {"cmd", "commit", "recorded_utc", "lines": [{"t", "text"}]}
+    python3 video/rakam.py                  → video/assets/rakaman.json  {"cmd", "commit", "recorded_utc", "lines": [{"t", "text"}]}
+    python3 video/rakam.py 65518            → video/assets/rakaman-65518.json (case 2; case 3 = 72413, an open issue)
 
 The film (susun.py) shows these lines at their recorded times, sped up, with the real elapsed clock beside them.
 """
@@ -13,12 +14,14 @@ import sys
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "video" / "assets" / "rakaman.json"
-CMD = ["uv", "run", "--frozen", "brokensince", "triage", "71567", "--fixed-in", "3.1.1"]
-SHOWN = "brokensince triage 71567 --fixed-in 3.1.1"
+CASE1 = ["71567", "--fixed-in", "3.1.1"]
 
 
 def main() -> int:
+    args = sys.argv[1:] or CASE1
+    OUT = ROOT / "video" / "assets" / ("rakaman.json" if args == CASE1 else f"rakaman-{args[0]}.json")
+    CMD = ["uv", "run", "--frozen", "brokensince", "triage", *args]
+    SHOWN = " ".join(["brokensince", "triage", *args])
     home = str(pathlib.Path.home())
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     t0, lines = time.monotonic(), []

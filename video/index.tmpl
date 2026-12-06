@@ -29,7 +29,7 @@
         padding: 22px 30px; border-radius: 14px; box-shadow: 0 16px 40px rgba(20,25,34,.25); }
       .shot .label { left: 244px; }
       .dark { background: var(--dakwat); color: var(--latar); }
-      .term { position: absolute; left: 130px; right: 130px; top: 140px; font: 500 30px/1.38 var(--fon-mono); }
+      .term { position: absolute; left: 130px; right: 130px; top: 176px; font: 500 30px/1.38 var(--fon-mono); }
       .term .cmd { font: 600 36px/1.2 var(--fon-mono); margin-bottom: 34px; }
       .term .pr { color: color-mix(in srgb, var(--aksen) 45%, var(--latar)); }
       .term .tl { display: grid; grid-template-columns: 150px 270px 1fr; column-gap: 8px; margin: 9px 0; }
@@ -38,28 +38,46 @@
       .term .fin .tx { font-weight: 700; }
       .laju { position: absolute; right: 160px; top: 56px; font: 500 28px/1.2 var(--fon-mono); color: color-mix(in srgb, var(--latar) 60%, var(--dakwat)); }
       .cap-img { position: absolute; left: 244px; z-index: 2; font: 500 28px/1.2 var(--fon-teks); color: var(--lembut); }
-      .angka { display: grid; row-gap: 52px; margin-top: 70px; }
+      .angka { display: grid; row-gap: 44px; margin-top: 56px; }
       .angka .row { display: grid; grid-template-columns: 600px 1fr; align-items: baseline; column-gap: 40px; }
       .angka b { font: 800 112px/1 var(--fon-paparan); letter-spacing: -0.03em; color: var(--aksen); font-variant-numeric: tabular-nums; }
       .angka span { font: 500 40px/1.3 var(--fon-teks); max-width: 1100px; }
       .card .badge { top: 836px; bottom: auto; }
+      .cek { position: absolute; left: 244px; top: 106px; font: 500 28px/1.2 var(--fon-mono); color: color-mix(in srgb, var(--latar) 62%, var(--dakwat)); }
+      .over { position: absolute; inset: 0; }
+      .over .label { position: absolute; left: 244px; top: 44px; font: 700 46px/1.1 var(--fon-paparan); }
+      .term-mcp { font-size: 26px; line-height: 1.32; }
+      .term-mcp .tl { grid-template-columns: 120px 180px 1fr; margin: 12px 0; }
+      .laju-bawah { top: 112px; right: auto; left: 244px; }
+      .note { position: absolute; left: 130px; top: 922px; width: 1500px; font: 600 34px/1.3 var(--fon-teks);
+        border-left: 8px solid var(--aksen); padding-left: 26px; }
+      .cap-side { position: absolute; left: 130px; top: 868px; font: 500 26px/1.2 var(--fon-teks); color: color-mix(in srgb, var(--latar) 62%, var(--dakwat)); }
+      .dark .frame { box-shadow: 0 18px 50px rgba(0, 0, 0, .45); }
+      .baris { display: grid; row-gap: 38px; margin-top: 90px; }
+      .baris .row { display: grid; grid-template-columns: 300px 1fr; align-items: baseline; column-gap: 40px; padding-bottom: 30px;
+        border-bottom: 2px solid var(--garis); }
+      .baris b { font: 700 50px/1 var(--fon-mono); color: var(--aksen); }
+      .baris span { font: 500 46px/1.25 var(--fon-teks); max-width: 1220px; }
+      .angka .row { grid-template-columns: 660px 1fr; }
+      .angka b { white-space: nowrap; }
+      .angka .kuat b { font-size: 140px; }
+      .angka .kuat span { font-weight: 600; font-size: 38px; max-width: 900px; }
       .cap { position: absolute; left: 0; right: 0; bottom: 40px; text-align: center; z-index: 50; }
       .cap span { display: inline-block; font: 600 40px/1.25 var(--fon-teks); color: #fff; background: rgba(10,12,15,.84); padding: 8px 22px 10px; border-radius: 10px; max-width: 1600px; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{{tempoh}}" data-width="1920" data-height="1080">
-      <div id="s-intro" class="clip scene card" data-start="0" data-duration="2.6" data-track-index="1" data-track-kind="graphics"><div class="garis-aksen"></div><div class="tajuk">{{tajuk}}</div><div class="slogan">{{slogan}}</div></div>
-      <div id="s-buka" class="clip scene shot dark" data-start="2.6" data-duration="5.46" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_buka}}</div><div class="term"><div class="cmd" id="buka-cmd"><span class="pr">$</span> brokensince triage 71567 --fixed-in 3.1.1</div><div class="out"><div class="tl" id="buka-l0"><span class="ts">0.0s</span><span class="st">issue</span><span class="tx">#71567 BUG: pd.Series.map on dtype: datetime64[us] makes underlying da… (8,425 chars)</span></div></div></div></div>
-      <div id="s-masalah" class="clip scene card" data-start="8.06" data-duration="7.23" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_masalah}}</div><ol class="langkah"><li id="m0">Read a long issue</li><li id="m1">Rebuild the reporter&#x27;s setup</li><li id="m2">Try the snippet</li><li id="m3">Hunt for duplicates</li><li id="m4">Ask for what is missing</li></ol><div id="badge" class="badge">{{badge}}</div></div>
-      <div id="s-jalan" class="clip scene shot dark" data-start="15.29" data-duration="17.13" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_jalan}}</div><div class="term"><div class="cmd" id="jalan-cmd"><span class="pr">$</span> brokensince triage 71567 --fixed-in 3.1.1</div><div class="out"><div class="tl" id="jalan-l0"><span class="ts">0.0s</span><span class="st">issue</span><span class="tx">#71567 BUG: pd.Series.map on dtype: datetime64[us] makes underlying da… (8,425 chars)</span></div><div class="tl" id="jalan-l1"><span class="ts">5.0s</span><span class="st">SIE Extract</span><span class="tx">3.1.0 (regex) · ValueError (regex) · Series, date_range, map</span></div><div class="tl" id="jalan-l2"><span class="ts">5.0s</span><span class="st">SIE Decide</span><span class="tx">bug 0.87 · self_contained 0.42 → go</span></div><div class="tl" id="jalan-l3"><span class="ts">5.9s</span><span class="st">SIE dups</span><span class="tx">4 earlier report(s) ≥ 0.50; closest #62307 (0.75), handed to Claude to judge</span></div><div class="tl" id="jalan-l4"><span class="ts">7.2s</span><span class="st">SIE tests</span><span class="tx">closest pandas test test_map_box_timestamps (0.99)</span></div><div class="tl" id="jalan-l5"><span class="ts">18.2s</span><span class="st">Claude test</span><span class="tx">pandas 3.1.0: FAIL, the error the report shows</span></div><div class="tl" id="jalan-l6"><span class="ts">22.1s</span><span class="st">Claude</span><span class="tx">verdict reproduced</span></div><div class="tl" id="jalan-l7"><span class="ts">32.2s</span><span class="st">harness</span><span class="tx">reported pandas 3.1.0: FAIL ValueError</span></div><div class="tl" id="jalan-l8"><span class="ts">36.7s</span><span class="st">harness</span><span class="tx">fixed pandas 3.1.1: PASS</span></div><div class="tl fin" id="jalan-l9"><span class="ts">87.7s</span><span class="st">bisect</span><span class="tx">2.2.3 PASS · 3.0.0 PASS · 3.0.3 PASS · 3.0.5 PASS · 3.0.6 PASS · 3.1.0 FAIL → broken since 3.1.0 (last good 3.0.6)</span></div><div class="tl fin" id="jalan-l10"><span class="ts">87.7s</span><span class="st">done</span><span class="tx">reproduced, proof True</span></div></div></div><div class="laju">real run 92 s, shown 6× faster</div></div>
-      <div id="s-bukti" class="clip scene shot" data-start="32.42" data-duration="8.41" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_bukti}}</div><div class="frame" id="f-bukti" style="top: 130px; height: 346px; width: 1432px; left: 244px"><img id="i-bukti" src="assets/bukti.png" alt="" style="width: 1376px"></div></div>
-      <div id="s-pendua" class="clip scene shot" data-start="40.83" data-duration="7.78" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_pendua}}</div><div class="frame" id="f-pendua" style="top: 130px; height: 554px; width: 1432px; left: 244px"><img id="i-pendua" src="assets/pendua.png" alt="" style="width: 1376px"></div><div class="frame" id="f-pendua-gh" style="top: 554px; height: 262px; width: 1428px; left: 246px"><img id="i-pendua-gh" src="assets/pendua-gh.png" alt="" style="width: 1372px"></div><div class="cap-img" id="c-pendua-gh" style="top: 828px">pandas issue #65518, a maintainer&#x27;s comment</div></div>
-      <div id="s-kes3" class="clip scene shot" data-start="48.61" data-duration="7.78" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_kes3}}</div><div class="frame" id="f-kes3" style="top: 130px; height: 816px; width: 1432px; left: 244px"><img id="i-kes3" src="assets/kes3.png" alt="" style="width: 1376px"></div></div>
-      <div id="s-tidakpasti" class="clip scene shot" data-start="56.39" data-duration="5.95" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_tidakpasti}}</div><div class="frame" id="f-tidakpasti" style="top: 130px; height: 816px; width: 1432px; left: 244px"><img id="i-tidakpasti" src="assets/tidakpasti.png" alt="" style="width: 1376px"></div></div>
-      <div id="s-sekat" class="clip scene shot" data-start="62.34" data-duration="6.73" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_sekat}}</div><div class="frame" id="f-sekat" style="top: 130px; height: 794px; width: 1432px; left: 244px"><img id="i-sekat" src="assets/sekat.png" alt="" style="width: 1376px"></div></div>
-      <div id="s-angka" class="clip scene card" data-start="69.07" data-duration="20.5" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_angka}}</div><div class="angka"><div class="row" id="a0"><b>12 vs 9</b><span>of 20 reports closed without a fix, answered right: SIE + Claude vs Claude alone</span></div><div class="row" id="a1"><b>28 vs 12</b><span>of 66 maintainer-confirmed duplicates, named issue ranked first: SIE vs keyword search</span></div><div class="row" id="a2"><b>27 vs 28</b><span>of 40 fixed bugs, proven on the releases: with SIE vs without</span></div></div></div>
-      <div id="s-tutup" class="clip scene card" data-start="89.57" data-duration="9.42" data-track-index="1" data-track-kind="graphics"><div class="garis-aksen"></div><div id="tutup-tajuk" class="tajuk">{{tajuk}}</div><div id="tutup-url" class="url">{{url}}</div><div class="halus">{{label_ai}}</div></div>
+      <div id="s-buka" class="clip scene shot" data-start="0.0" data-duration="5.68" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_buka}}</div><div class="frame" id="f-gh-71567" style="top: 130px; height: 876px; width: 1500px; left: 210px"><img id="i-gh-71567" src="assets/gh-71567.png" alt="" style="width: 1444px"></div><div class="over dark" id="buka-term"><div class="label">{{t_buka2}}</div><div class="term"><div class="cmd" id="buka-cmd"><span class="pr">$</span> brokensince triage 71567 --fixed-in 3.1.1</div><div class="out"><div class="tl" id="buka-l0"><span class="ts">0.0s</span><span class="st">issue</span><span class="tx">#71567 BUG: pd.Series.map on dtype: datetime64[us] makes underlying da… (8,425 chars)</span></div></div></div></div></div>
+      <div id="s-kad" class="clip scene card" data-start="5.68" data-duration="15.77" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_kad}}</div><div class="baris"><div class="row" id="b0"><b>Workflow</b><span>pandas maintainers triage bug reports by hand: 1,260 closed in 2026</span></div><div class="row" id="b1"><b>Input</b><span>a GitHub issue as people write it: prose, partial code, tracebacks</span></div><div class="row" id="b2"><b>Action</b><span>SIE sorts it, Claude writes one test, a network-less sandbox runs it on real releases</span></div><div class="row" id="b3"><b>Proof</b><span>the harness decides: fails on the reported release, passes on the fixing one</span></div></div></div>
+      <div id="s-kes1" class="clip scene shot dark" data-start="21.45" data-duration="25.46" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_kes1}}</div><div class="cek">{{c_kes1}}</div><div class="term"><div class="cmd" id="kes1-cmd"><span class="pr">$</span> brokensince triage 71567 --fixed-in 3.1.1</div><div class="out"><div class="tl" id="kes1-l0"><span class="ts">0.0s</span><span class="st">issue</span><span class="tx">#71567 BUG: pd.Series.map on dtype: datetime64[us] makes underlying da… (8,425 chars)</span></div><div class="tl" id="kes1-l1"><span class="ts">5.8s</span><span class="st">Record (regex)</span><span class="tx">3.1.0 · ValueError · date_range</span></div><div class="tl" id="kes1-l2"><span class="ts">5.8s</span><span class="st">SIE Extract</span><span class="tx">expected: .transform · API Series, map</span></div><div class="tl" id="kes1-l3"><span class="ts">5.8s</span><span class="st">SIE Decide</span><span class="tx">bug 0.87 · self_contained 0.42 → go</span></div><div class="tl" id="kes1-l4"><span class="ts">6.8s</span><span class="st">SIE dups</span><span class="tx">4 earlier report(s) ≥ 0.50; closest #62307 (0.75), handed to Claude to judge</span></div><div class="tl" id="kes1-l5"><span class="ts">8.4s</span><span class="st">SIE tests</span><span class="tx">closest pandas test test_map_box_timestamps (0.99)</span></div><div class="tl" id="kes1-l6"><span class="ts">34.3s</span><span class="st">Claude test</span><span class="tx">pandas 3.1.0: FAIL, the error the report shows</span></div><div class="tl" id="kes1-l7"><span class="ts">38.3s</span><span class="st">Claude</span><span class="tx">verdict reproduced</span></div><div class="tl" id="kes1-l8"><span class="ts">48.5s</span><span class="st">harness</span><span class="tx">reported pandas 3.1.0: FAIL ValueError</span></div><div class="tl" id="kes1-l9"><span class="ts">63.4s</span><span class="st">harness</span><span class="tx">fixed pandas 3.1.1: PASS</span></div><div class="tl fin" id="kes1-l10"><span class="ts">143.0s</span><span class="st">bisect</span><span class="tx">2.2.3 PASS · 3.0.0 PASS · 3.0.3 PASS · 3.0.5 PASS · 3.0.6 PASS · 3.1.0 FAIL → broken since 3.1.0 (last good 3.0.6)</span></div><div class="tl fin" id="kes1-l11"><span class="ts">143.0s</span><span class="st">done</span><span class="tx">reproduced, proof True</span></div></div></div><div class="laju">real run, 150 s, shown 6× faster</div></div>
+      <div id="s-kes2" class="clip scene shot dark" data-start="46.91" data-duration="12.25" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_kes2}}</div><div class="cek">{{c_kes2}}</div><div class="term"><div class="cmd" id="kes2-cmd"><span class="pr">$</span> brokensince triage 65518</div><div class="out"><div class="tl" id="kes2-l0"><span class="ts">0.0s</span><span class="st">issue</span><span class="tx">#65518 BUG: Conversion from np.ma.masked_array to pd.array does not pr… (1,832 chars)</span></div><div class="tl" id="kes2-l1"><span class="ts">2.3s</span><span class="st">Record (regex)</span><span class="tx">3.0.0 · array</span></div><div class="tl" id="kes2-l2"><span class="ts">2.3s</span><span class="st">SIE Extract</span><span class="tx">API Series</span></div><div class="tl" id="kes2-l3"><span class="ts">2.3s</span><span class="st">SIE Decide</span><span class="tx">bug 0.78 · self_contained 0.55 → go</span></div><div class="tl fin" id="kes2-l4"><span class="ts">4.1s</span><span class="st">SIE dups</span><span class="tx">3 earlier report(s) ≥ 0.50; closest #63879 (1.00), handed to Claude to judge</span></div></div></div><div class="laju">real run, first 10 s of 59 s, real time</div><div class="frame" id="f-pendua-gh" style="top: 590px; height: 262px; width: 1428px; left: 102px"><img id="i-pendua-gh" src="assets/pendua-gh.png" alt="" style="width: 1372px"></div><div class="cap-side" id="c-pendua-gh">pandas issue #65518: the maintainer&#x27;s own comment</div><div class="note" id="n-kes2">Claude alone, same report: “reproduced”, no earlier report named</div></div>
+      <div id="s-kes3" class="clip scene shot dark" data-start="59.16" data-duration="22.17" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_kes3}}</div><div class="cek">{{c_kes3}}</div><div class="term"><div class="cmd" id="kes3-cmd"><span class="pr">$</span> brokensince triage 72413</div><div class="out"><div class="tl" id="kes3-l0"><span class="ts">0.0s</span><span class="st">issue</span><span class="tx">#72413 BUG: read_csv(engine=&quot;python&quot;) drops one blank row after header… (3,087 chars)</span></div><div class="tl" id="kes3-l1"><span class="ts">2.8s</span><span class="st">Record (regex)</span><span class="tx">3.1.1 · read_csv</span></div><div class="tl" id="kes3-l2"><span class="ts">2.8s</span><span class="st">SIE Extract</span><span class="tx">nothing beyond the regex record</span></div><div class="tl" id="kes3-l3"><span class="ts">2.8s</span><span class="st">SIE Decide</span><span class="tx">bug 0.88 · self_contained 0.53 → go</span></div><div class="tl" id="kes3-l4"><span class="ts">5.0s</span><span class="st">SIE dups</span><span class="tx">5 earlier report(s) ≥ 0.50; closest #66657 (0.94), handed to Claude to judge</span></div><div class="tl" id="kes3-l5"><span class="ts">24.6s</span><span class="st">SIE tests</span><span class="tx">closest pandas test test_empty_lines (1.00)</span></div><div class="tl" id="kes3-l6"><span class="ts">44.3s</span><span class="st">Claude test</span><span class="tx">pandas 3.1.1: FAIL, the error the report shows</span></div><div class="tl" id="kes3-l7"><span class="ts">48.7s</span><span class="st">Claude</span><span class="tx">verdict reproduced</span></div><div class="tl" id="kes3-l8"><span class="ts">65.5s</span><span class="st">harness</span><span class="tx">reported pandas 3.1.1: FAIL AssertionError</span></div><div class="tl fin" id="kes3-l9"><span class="ts">79.1s</span><span class="st">bisect</span><span class="tx">2.2.3 FAIL · 3.1.1 FAIL → broken_before_range</span></div><div class="tl fin" id="kes3-l10"><span class="ts">79.1s</span><span class="st">done</span><span class="tx">reproduced, proof True</span></div><div class="tl fin" id="kes3-l11"><span class="ts"></span><span class="st">output</span><span class="tx">Evidence block (tool output, for a person&#x27;s own comment). Nothing is posted.</span></div></div></div><div class="laju">real run, 90 s, shown 4× faster</div></div>
+      <div id="s-mcp" class="clip scene shot dark" data-start="81.33" data-duration="12.74" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_mcp}}</div><div class="term term-mcp"><div class="cmd" id="mcp-cmd"><span class="pr">$</span> claude -p &quot;…issue 72413…&quot;   (MCP server: brokensince)</div><div class="out"><div class="tl" id="mcp-l0"><span class="ts">20.1s</span><span class="st">tool call</span><span class="tx">brokensince · fetch_issue(issue=72413)</span></div><div class="tl" id="mcp-l1"><span class="ts">20.7s</span><span class="st">result</span><span class="tx">{ &quot;number&quot;: 72413, &quot;url&quot;: &quot;https://github.com/pandas-dev/pandas/issues/72413&quot;, &quot;title&quot;: &quot;BUG: read_csv(engine…</span></div><div class="tl" id="mcp-l2"><span class="ts">23.6s</span><span class="st">tool call</span><span class="tx">brokensince · triage_issue(issue=72413)</span></div><div class="tl" id="mcp-l3"><span class="ts">106.3s</span><span class="st">result</span><span class="tx">{ &quot;decision&quot;: { &quot;kind&quot;: { &quot;answer&quot;: &quot;bug&quot;, &quot;probabilities&quot;: { &quot;bug&quot;: 0.881, &quot;enhancement&quot;: 0.025, &quot;usage_ques…</span></div><div class="tl" id="mcp-l4"><span class="ts">110.0s</span><span class="st">tool call</span><span class="tx">brokensince · run_test(issue=72413, version=&quot;3.1.1&quot;, code=&quot;from io import StringIO import pandas as pd def…&quot;)</span></div><div class="tl" id="mcp-l5"><span class="ts">117.6s</span><span class="st">result</span><span class="tx">{ &quot;status&quot;: &quot;gagal&quot;, &quot;symptom&quot;: &quot;gagal_sepadan&quot;, &quot;exc_type&quot;: &quot;AssertionError&quot;, &quot;message&quot;: &quot;&quot;, &quot;seconds&quot;: 6.2,…</span></div><div class="tl fin" id="mcp-l6"><span class="ts">119.7s</span><span class="st">Claude</span><span class="tx">The minimal test failed on pandas 3.1.1 with `assert 1 == 2`, so `read_csv(engine=&quot;python&quot;, skip_blank_lines=False)` drops the blank row after the header, as i…</span></div></div></div><div class="laju laju-bawah">real run, 120 s, waits shortened; times are real</div></div>
+      <div id="s-tidakpasti" class="clip scene shot" data-start="94.07" data-duration="5.61" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_tidakpasti}}</div><div class="frame" id="f-tidakpasti" style="top: 130px; height: 816px; width: 1432px; left: 244px"><img id="i-tidakpasti" src="assets/tidakpasti.png" alt="" style="width: 1376px"></div></div>
+      <div id="s-sekat" class="clip scene shot" data-start="99.68" data-duration="6.42" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_sekat}}</div><div class="frame" id="f-sekat" style="top: 130px; height: 794px; width: 1432px; left: 244px"><img id="i-sekat" src="assets/sekat.png" alt="" style="width: 1376px"></div></div>
+      <div id="s-angka" class="clip scene card" data-start="106.11" data-duration="22.41" data-track-index="1" data-track-kind="graphics"><div class="label">{{t_angka}}</div><div class="angka"><div class="row" id="a0"><b>27 vs 28</b><span>of 40 fixed bugs proven on the real releases: with SIE vs without</span></div><div class="row" id="a1"><b>38 vs 32</b><span>of 60 reports closed without a fix, answered right: SIE + Claude vs Claude alone</span></div><div class="row kuat" id="a2"><b>28 vs 12</b><span>of 66 maintainer-confirmed duplicates, named issue first: SIE vs keyword search (BM25), exact McNemar p = 0.0004</span></div></div></div>
+      <div id="s-tutup" class="clip scene card" data-start="128.51" data-duration="8.61" data-track-index="1" data-track-kind="graphics"><div class="garis-aksen"></div><div id="tutup-tajuk" class="tajuk">{{tajuk}}</div><div class="slogan">{{slogan}}</div><div id="tutup-url" class="url">{{url}}</div><div class="halus">{{label_ai}}</div></div>
       <div id="captions" data-track-kind="captions">
         <!--SARI-->
       </div>
@@ -68,49 +86,74 @@
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#s-intro .garis-aksen", {width: 0}, {width: 160, duration: 0.8, ease: "expo.out"}, 0.1);
-      tl.fromTo("#s-intro .slogan", {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: 0.8, ease: "expo.out"}, 0.5);
-      tl.fromTo("#s-buka .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 2.65);
-      tl.fromTo("#buka-cmd", {clipPath: "inset(0 100% 0 0)"}, {clipPath: "inset(0 0% 0 0)", duration: 1.2, ease: "none"}, 2.90);
-      tl.fromTo("#buka-l0", {opacity: 0}, {opacity: 1, duration: 0.2, ease: "none"}, 4.40);
-      tl.fromTo("#s-masalah .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 8.11);
-      tl.fromTo("#m0", {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 8.36);
-      tl.fromTo("#m1", {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 9.26);
-      tl.fromTo("#m2", {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 10.16);
-      tl.fromTo("#m3", {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 11.06);
-      tl.fromTo("#m4", {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 11.96);
-      tl.fromTo("#badge", {scale: 0.8, opacity: 0}, {scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.6)"}, 11.27);
-      tl.fromTo("#s-jalan .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 15.34);
-      tl.set("#jalan-l0", {opacity: 1}, 15.29);
-      tl.fromTo("#jalan-l1", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 16.91);
-      tl.fromTo("#jalan-l2", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 16.91);
-      tl.fromTo("#jalan-l3", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 17.07);
-      tl.fromTo("#jalan-l4", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 17.28);
-      tl.fromTo("#jalan-l5", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 19.09);
-      tl.fromTo("#jalan-l6", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 19.73);
-      tl.fromTo("#jalan-l7", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 21.39);
-      tl.fromTo("#jalan-l8", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 22.14);
-      tl.fromTo("#jalan-l9", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 30.52);
-      tl.fromTo("#jalan-l10", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 30.52);
-      tl.fromTo("#s-bukti .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 32.47);
-      tl.fromTo("#f-bukti", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 32.42);
-      tl.fromTo("#s-pendua .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 40.88);
-      tl.fromTo("#f-pendua", {y: 40, opacity: 0}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 41.03);
-      tl.fromTo("#f-pendua-gh", {y: 40, opacity: 0}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 44.97);
-      tl.fromTo("#c-pendua-gh", {opacity: 0}, {opacity: 1, duration: 0.4, ease: "none"}, 44.97);
-      tl.fromTo("#s-kes3 .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 48.66);
-      tl.fromTo("#f-kes3", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 48.61);
-      tl.fromTo("#i-kes3", {y: 0}, {y: -1552, duration: 5.28, ease: "sine.inOut"}, 49.81);
-      tl.fromTo("#s-tidakpasti .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 56.44);
-      tl.fromTo("#f-tidakpasti", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 56.39);
-      tl.fromTo("#i-tidakpasti", {y: 0}, {y: -1448, duration: 3.45, ease: "sine.inOut"}, 57.59);
-      tl.fromTo("#s-sekat .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 62.39);
-      tl.fromTo("#f-sekat", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 62.34);
-      tl.fromTo("#s-angka .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 69.12);
-      tl.fromTo("#a0", {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 69.37);
-      tl.fromTo("#a1", {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 75.97);
-      tl.fromTo("#a2", {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 82.57);
-      tl.fromTo("#tutup-tajuk", {clipPath: "inset(0 100% 0 0)"}, {clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out"}, 89.67);
+      tl.fromTo("#s-buka .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 0.05);
+      tl.fromTo("#f-gh-71567", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 0.00);
+      tl.fromTo("#buka-term", {opacity: 0}, {opacity: 1, duration: 0.4, ease: "power2.out"}, 2.60);
+      tl.fromTo("#buka-cmd", {clipPath: "inset(0 100% 0 0)"}, {clipPath: "inset(0 0% 0 0)", duration: 1.0, ease: "none"}, 2.90);
+      tl.fromTo("#buka-l0", {opacity: 0}, {opacity: 1, duration: 0.2, ease: "none"}, 4.10);
+      tl.fromTo("#s-kad .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 5.73);
+      tl.fromTo("#b0", {x: -18, opacity: 0}, {x: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 5.98);
+      tl.fromTo("#b1", {x: -18, opacity: 0}, {x: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 13.33);
+      tl.fromTo("#b2", {x: -18, opacity: 0}, {x: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 15.16);
+      tl.fromTo("#b3", {x: -18, opacity: 0}, {x: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 18.34);
+      tl.fromTo("#s-kes1 .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 21.50);
+      tl.fromTo("#s-kes1 .cek", {opacity: 0}, {opacity: 1, duration: 0.4, ease: "none"}, 21.85);
+      tl.set("#kes1-l0", {opacity: 1}, 21.45);
+      tl.fromTo("#kes1-l1", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 23.17);
+      tl.fromTo("#kes1-l2", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 23.17);
+      tl.fromTo("#kes1-l3", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 23.17);
+      tl.fromTo("#kes1-l4", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 23.33);
+      tl.fromTo("#kes1-l5", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 23.59);
+      tl.fromTo("#kes1-l6", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 27.71);
+      tl.fromTo("#kes1-l7", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 28.34);
+      tl.fromTo("#kes1-l8", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 29.97);
+      tl.fromTo("#kes1-l9", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 32.34);
+      tl.fromTo("#kes1-l10", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 45.01);
+      tl.fromTo("#kes1-l11", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 45.01);
+      tl.fromTo("#s-kes2 .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 46.96);
+      tl.fromTo("#s-kes2 .cek", {opacity: 0}, {opacity: 1, duration: 0.4, ease: "none"}, 47.31);
+      tl.fromTo("#f-pendua-gh", {y: 60, opacity: 0}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 51.41);
+      tl.fromTo("#c-pendua-gh", {opacity: 0}, {opacity: 1, duration: 0.4, ease: "none"}, 51.61);
+      tl.fromTo("#n-kes2", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.4, ease: "expo.out"}, 55.36);
+      tl.set("#kes2-l0", {opacity: 1}, 46.91);
+      tl.fromTo("#kes2-l1", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 49.43);
+      tl.fromTo("#kes2-l2", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 49.43);
+      tl.fromTo("#kes2-l3", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 49.43);
+      tl.fromTo("#kes2-l4", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 50.81);
+      tl.fromTo("#s-kes3 .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 59.21);
+      tl.fromTo("#s-kes3 .cek", {opacity: 0}, {opacity: 1, duration: 0.4, ease: "none"}, 59.56);
+      tl.set("#kes3-l0", {opacity: 1}, 59.16);
+      tl.fromTo("#kes3-l1", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 60.65);
+      tl.fromTo("#kes3-l2", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 60.65);
+      tl.fromTo("#kes3-l3", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 60.65);
+      tl.fromTo("#kes3-l4", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 61.18);
+      tl.fromTo("#kes3-l5", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 66.01);
+      tl.fromTo("#kes3-l6", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 70.83);
+      tl.fromTo("#kes3-l7", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 71.90);
+      tl.fromTo("#kes3-l8", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 76.02);
+      tl.fromTo("#kes3-l9", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 79.36);
+      tl.fromTo("#kes3-l10", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 79.36);
+      tl.fromTo("#kes3-l11", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 79.43);
+      tl.fromTo("#s-mcp .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 81.38);
+      tl.set("#mcp-l0", {opacity: 1}, 81.33);
+      tl.fromTo("#mcp-l1", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 83.80);
+      tl.fromTo("#mcp-l2", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 85.48);
+      tl.fromTo("#mcp-l3", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 87.15);
+      tl.fromTo("#mcp-l4", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 88.82);
+      tl.fromTo("#mcp-l5", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 90.50);
+      tl.fromTo("#mcp-l6", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 92.17);
+      tl.fromTo("#s-tidakpasti .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 94.12);
+      tl.fromTo("#f-tidakpasti", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 94.07);
+      tl.fromTo("#i-tidakpasti", {y: 0}, {y: -1448, duration: 3.11, ease: "sine.inOut"}, 95.27);
+      tl.fromTo("#s-sekat .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 99.73);
+      tl.fromTo("#f-sekat", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 99.68);
+      tl.fromTo("#s-angka .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 106.16);
+      tl.fromTo("#a0", {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 107.93);
+      tl.fromTo("#a1", {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 113.72);
+      tl.fromTo("#a2", {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 120.30);
+      tl.to("#a0", {opacity: 0.42, duration: 0.5, ease: "power2.out"}, 120.30);
+      tl.to("#a1", {opacity: 0.42, duration: 0.5, ease: "power2.out"}, 120.30);
+      tl.fromTo("#tutup-tajuk", {clipPath: "inset(0 100% 0 0)"}, {clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out"}, 128.61);
       document.querySelectorAll(".cap span").forEach((s) => {
         const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
         tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);

@@ -1,16 +1,16 @@
 {
  "enjin": "pakej-juri",
  "versi": "e30d642d4b43",
- "masa": "2026-12-05T01:28:30Z",
+ "masa": "2026-12-06T19:36:51Z",
  "mp4": "video/demo.mp4",
- "sha256_mp4": "ea7b9746f59ce3b91a882bf94f4204988d1c744d2787a755ffdfad8aec019c53",
- "bait_mp4": 12625152,
+ "sha256_mp4": "f918944a0925aca8f501d52177b60d028b74704ca0e658493b3933beabf454fe",
+ "bait_mp4": 14546542,
  "ukur": {
   "fail": "video/demo.mp4",
-  "tempoh_video": 99.0,
-  "tempoh_audio": 98.986,
+  "tempoh_video": 137.133,
+  "tempoh_audio": 137.13,
   "lufs": -16.5,
-  "puncak_dbtp": -3.5,
+  "puncak_dbtp": -3.2,
   "lebar": 1920,
   "tinggi": 1080,
   "semak": {
@@ -21,8 +21,8 @@
   "lulus": true
  },
  "sebelum": {
-  "lufs": -14.1,
-  "puncak_dbtp": -1.0
+  "lufs": -14.4,
+  "puncak_dbtp": -1.1
  },
  "suara": {
   "penjana": "vp",
@@ -32,50 +32,50 @@
   "baris": [
    {
     "id": "buka",
-    "sha256": "a8dd13b3fcff964528f08c001deb908a021ef576dcc34b38b3587870af499e85"
+    "sha256": "1261deae966dbee26b4be40466fc44c74343b4e634d1a457c085a90290b30c40"
    },
    {
-    "id": "masalah",
-    "sha256": "2971fd1d995884f24438db204c81dde372869741de5baeee7a8a6cd6a9e9be51"
+    "id": "kad",
+    "sha256": "8d689d3313d3fbc0b9217b0dc428790132f9e250c2a98d966b642adf3c57437c"
    },
    {
-    "id": "jalan",
-    "sha256": "156410be611b587debab715a8ff1921eb2a789acaebf460fd202c92ab4fd36d3"
+    "id": "kes1",
+    "sha256": "a840bfe6a3967d9d00484e3d750ac7004574975ef7b1206f7a49ae3b414ba63b"
    },
    {
-    "id": "bukti",
-    "sha256": "2dfef622e95f327a3d1232ed7194150b531c81bc5f65c239828414ad2561424a"
-   },
-   {
-    "id": "pendua",
-    "sha256": "d6a4e06eea8a9e794021343f1fc6b10d9e3bc5243cfabfd17dc9126b6f3e3df2"
+    "id": "kes2",
+    "sha256": "be56a800564f4e02ea2179dd173f3a3aef88aa6df3600dd0a3823de80699df51"
    },
    {
     "id": "kes3",
-    "sha256": "6c86cb965684b601292d85d5d5adb6f8ba35233567ada92dff04cd032a8bbfc6"
+    "sha256": "02e88d69070111dba0d7af650d66cfce5c472b5fac1e3c076a813a7aa4dbaf16"
+   },
+   {
+    "id": "mcp",
+    "sha256": "4a98afab43f93d08bb4fb7341fe5941d1a787d843470ca9200aaa5929c57ea1b"
    },
    {
     "id": "tidakpasti",
-    "sha256": "625ea3cd83fa6984a9353c65237cb88a85fa022f2a77af01015289fdcaf2f81f"
+    "sha256": "cc1145a9d1cf0480c7e5139e2d483a88536aceeafb77b4e1e60e371edf567fd4"
    },
    {
     "id": "sekat",
-    "sha256": "f6c4fb71b3083852120c800cf3d2a56c2ec0063f3e9efa6e5046e8647a5406ea"
+    "sha256": "94c59ceadd8ce6833b28f0221e962a3379ee718815538775d2d0c5fd87a496aa"
    },
    {
     "id": "angka",
-    "sha256": "bb1335a183267ff4c638941b218897ce0c91bbc98fc5819a0b0e63bc03741949"
+    "sha256": "e01c375bbfe3d8403254ad497bf954b9bca07de29f00feba0fd630af74d67603"
    },
    {
     "id": "tutup",
-    "sha256": "e3aa66977bbc4c77f1c3b2b65f6ee515946e6d2075f70e0f57c91d18d7284995"
+    "sha256": "678f21ac8345db132b991a58dd48ebe4df553f4cd042b6f85d453511f00b6855"
    }
   ]
  },
  "hyperframes": "0.9.52",
  "filem": {
   "fail": "video/filem.json",
-  "sha256": "a6382d3e2524f87359b300bcf540c9092a58c516337abe4a6e68f4c4b275cfe3"
+  "sha256": "62b8efaa7f4b459a52ad1c4faf9d22573aa4074e55f36304a8e72d65da1fc55a"
  },
  "tema": {
   "fail": [
@@ -92,5 +92,104 @@
    "fon_mono": "--mono"
   },
   "fon_dibuang": []
+ },
+ "v3": {
+  "_nota": "JC4 v3: 20 frames sampled evenly from video/demo.mp4 (ffmpeg -ss t -frames:v 1) and looked at; silence = ffmpeg silencedetect noise=-40dB d=1.5 on this file. Loudness stays at the house standard (-16.5 LUFS, V4); the raw render measured -14.4 LUFS before loudnorm (D31).",
+  "senyap_1_5s": [
+   {
+    "mula": 133.69,
+    "tamat": 137.131,
+    "saat": 3.44
+   }
+  ],
+  "suara_mula_s": 0.3,
+  "rakaman": {
+   "rakaman.json": "2026-12-06T18:54:08Z",
+   "rakaman-65518.json": "2026-12-06T19:04:01Z",
+   "rakaman-72413.json": "2026-12-06T19:05:31Z",
+   "rakaman-mcp.json": "2026-12-06T19:21:24Z"
+  },
+  "bingkai": [
+   {
+    "t": 3.43,
+    "sha256_png": "a4a8f4bccf717b83"
+   },
+   {
+    "t": 10.28,
+    "sha256_png": "9405b6f04e1cdbd5"
+   },
+   {
+    "t": 17.14,
+    "sha256_png": "ca0fd87006a51aa0"
+   },
+   {
+    "t": 24.0,
+    "sha256_png": "6e38cb87aa70acfb"
+   },
+   {
+    "t": 30.85,
+    "sha256_png": "40e34243a4e05004"
+   },
+   {
+    "t": 37.71,
+    "sha256_png": "c8790ea2496720a3"
+   },
+   {
+    "t": 44.57,
+    "sha256_png": "c87bd00501b04e85"
+   },
+   {
+    "t": 51.42,
+    "sha256_png": "206301fac6eb6926"
+   },
+   {
+    "t": 58.28,
+    "sha256_png": "03314052089a5a4f"
+   },
+   {
+    "t": 65.14,
+    "sha256_png": "18c79734792db91d"
+   },
+   {
+    "t": 71.99,
+    "sha256_png": "94129d68c918d284"
+   },
+   {
+    "t": 78.85,
+    "sha256_png": "4853c32c7dc2509a"
+   },
+   {
+    "t": 85.71,
+    "sha256_png": "371698fa697e4395"
+   },
+   {
+    "t": 92.56,
+    "sha256_png": "f3408f05812a8082"
+   },
+   {
+    "t": 99.42,
+    "sha256_png": "5802a47a858733c0"
+   },
+   {
+    "t": 106.28,
+    "sha256_png": "a49981bc29f6d577"
+   },
+   {
+    "t": 113.13,
+    "sha256_png": "cb9c8f3c73047c35"
+   },
+   {
+    "t": 119.99,
+    "sha256_png": "0a219c4b974552b6"
+   },
+   {
+    "t": 126.85,
+    "sha256_png": "6a168bf088114763"
+   },
+   {
+    "t": 133.7,
+    "sha256_png": "cf74501863acabb2"
+   }
+  ]
  }
 }

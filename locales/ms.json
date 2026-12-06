@@ -118,7 +118,7 @@
  "hero_case": "Dipilih ikut peraturan: #{n}, {title}",
  "hero_shot_alt": "Tangkapan skrin halaman kes isu pandas #{n}: keputusan, jalur keluaran dan ujian yang gagal.",
  "hero_shot_caption": "Halaman kes penuh #{n}: ujian yang gagal, blok bukti dan setiap tindakan ejen.",
- "video_caption": "Video demo, {secs} s, dibina sekitar larian sebenar yang dirakam pada #{n}.",
+ "video_caption": "Video demo, {secs} s: tiga larian sebenar yang dirakam, bermula dengan #{n}, dan satu sesi Claude Code yang memanggil alat yang sama melalui MCP.",
  "video_fallback": "Pelayar ini tidak dapat memainkan video di sini. Muat turun MP4 ({mb} MB).",
  "video_youtube": "Juga di YouTube.",
  "proofs_label": "Keputusan yang diukur",

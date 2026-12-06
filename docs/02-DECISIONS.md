@@ -198,3 +198,12 @@ regex found) and "SIE Extract" (fields whose source is `sie`, API names only SIE
 of unknown origin are never credited to SIE. `brokensince summary` counts fields by source per arm (`metrics.record_sources`), and
 README, README.ms and AI_USAGE quote those counts; a test fails if they drift. Result files and the extraction code are unchanged;
 summary.md/summary.json of run 5 only gained the new section. Rollback: `git revert` the JC8 commits and rerun `brokensince summary`.
+
+## D31: demo video v3, three recorded runs, a real MCP session, the strongest number last (7 Dec 2026)
+Round-2 judges found v2 opened with 4.45 s of silence, showed one case as a run and two as panels, never showed MCP, and ended on a
+tie. v3 (137 s) speaks at 0.3 s, shows cases 2 (#65518) and 3 (#72413) as real recorded `brokensince triage` runs (`video/rakam.py`),
+adds a real headless Claude Code session calling `fetch_issue`, `triage_issue` and `run_test` over MCP (`video/rakam_mcp.py`), and
+orders the numbers 27/28 → 38/32 → 28/12. Case 3 is dated ("filed on 28 November") instead of "this week", which was no longer true.
+The MCP rows arrive evenly with their real timestamps, because one cold SIE call took 83 s. Loudness stays at the house standard
+(-16.5 LUFS, gate V4) rather than the judges' -14: the gate is binding, YouTube only turns loud uploads down, and the raw render
+was -14.4. Rollback: `git revert` the JC4 commit (v2 stays on YouTube as `tMZHvcRiqLI`).

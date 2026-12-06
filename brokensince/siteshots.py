@@ -23,7 +23,7 @@ from PIL import Image
 from . import config, report
 
 SITE = config.ROOT / "site"
-POSTER_AT = "00:00:04"   # a frame from the opening scene (title over the real terminal)
+POSTER_AT = "00:00:46.2"   # v3: case 1 finished on screen, "Broken since 3.1.0" (JC4)
 CHECK_PAGES = ["index.html", "ms/index.html", "case/{n}.html", "ms/case/{n}.html", "case/65518.html", "open.html", "ms/open.html"]
 VIEWPORTS = {"chromium-1440": ("chromium", {"viewport": {"width": 1440, "height": 900}}),
              "chromium-320": ("chromium", {"viewport": {"width": 320, "height": 640}})}
