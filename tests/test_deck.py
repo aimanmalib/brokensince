@@ -58,3 +58,28 @@ def test_pdf_and_content_match_the_generation_record():
     assert hashlib.sha256((ROOT / jana["pdf"]).read_bytes()).hexdigest() == jana["sha256_pdf"]
     assert hashlib.sha256((ROOT / jana["kandungan"]["fail"]).read_bytes()).hexdigest() == jana["kandungan"]["sha256"]
     assert jana["slaid"] == len(DECK["slaid"])
+
+
+def test_measured_slide_leads_with_the_duplicate_result():
+    """Slide 6 puts the strongest paired result first and alone in the big figure (JC5); the rest is the footer."""
+    w = json.loads((ROOT / "eval/results/duplicates-20261205/paired.json").read_text())["wide"]
+    row = next(r for r in w["rows"] if (r["arm"], r["against"], r["k"]) == ("sie-score", "bm25", 1))
+    s = slide("Measured, with and without SIE")
+    assert [a["nilai"] for a in s["angka"]] == [f"{row['arm_hits']}/{w['n']}"]
+    label = s["angka"][0]["label"]
+    assert f"BM25): {row['against_hits']} of {w['n']}" in label
+    assert f"p = {row['p']:.4f}" in label
+    assert f"{w['issues_in_index']:,} pandas issues" in label
+    pooled = next(x for x in (ROOT / "eval/results/control2-20261205/paired.md").read_text().splitlines() if "**pooled**" in x)
+    n, b, a = [c.strip(" *") for c in pooled.split("|")[2:5]]
+    assert s["kaki"][0].startswith(f"{b} of {n}:") and f"Claude alone: {a} of {n}" in s["kaki"][0]
+
+
+def test_cases_picture_states_what_the_result_files_say():
+    """deck/kad.html (rendered to docs/img/deck-cases.png) quotes the duplicate result file and the open-issue case."""
+    kad = (ROOT / "deck" / "kad.html").read_text()
+    top = json.loads((ROOT / "eval/results/eval-20261205/control-B/65518.json").read_text())["sie"]["duplicates"][0]
+    assert f"<strong>#{top['number']}</strong> cosine {top['cosine']}" in kad
+    for n in (71567, 65518, 72413):
+        assert f"#{n}" in kad
+    assert slide("Three cases, picked by rule")["gambar"].endswith("deck-cases.png")

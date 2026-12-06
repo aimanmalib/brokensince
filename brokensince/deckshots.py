@@ -1,12 +1,15 @@
 """Deck images cut from the rendered report site (PJ7). Real UI only, no mock-ups.
 
     uv run brokensince report            # build site/ first
-    python3 -m brokensince.deckshots     # writes docs/img/flow.svg, release-<n>.png and dup-<n>.png
+    python3 -m brokensince.deckshots     # writes docs/img/flow.svg, release-<n>.png, dup-<n>.png and the deck-*.png
 
 The deck's picture column is a little under half a slide wide, so pictures are cut tall, not wide:
 - the flow diagram, text from docs/img/flow.json, colours from the site's light tokens (templates/style.css);
 - the release strip of the rule-picked regression, from site/index.html at a phone-like width so the cells wrap;
-- the duplicate case: the SIE candidates captured for the video stacked over the maintainer's public GitHub comment.
+- the duplicate case: the SIE candidates captured for the video stacked over the maintainer's public GitHub comment;
+- deck-record-<n>.png: the "What SIE extracted" table of the lead case page (source of every field);
+- deck-cases.png: deck/kad.html, the three demo cases, styled by the site's own stylesheet;
+- deck-blocked.png: the blocked unsafe report, one frame of video/demo.mp4 without its burned-in caption (needs ffmpeg).
 Needs Playwright Chromium; the test suite never imports this module.
 """
 from __future__ import annotations
@@ -25,6 +28,10 @@ OUT = config.ROOT / "docs" / "img"
 STRIP_WIDTH = 520                     # css px: the strip wraps to rows of about five releases
 DUP_CASE = 65518                      # the duplicate case the video shows (video/sie-claims.json)
 DUP_PARTS = ["video/assets/pendua.png", "video/assets/pendua-gh.png"]   # SIE candidates, then the maintainer comment
+PANEL_WIDTH = 760                     # css px: about the width the deck shows a picture at on a 1920 px slide
+CASES_HTML = config.ROOT / "deck" / "kad.html"
+BLOCKED_AT_S = 104                    # video/demo.mp4 second showing the blocked report
+BLOCKED_CROP = (230, 120, 1690, 950)  # px of the 1920x1080 frame: the panel, above the caption
 
 
 STYLE = config.ROOT / "brokensince" / "templates" / "style.css"
@@ -82,14 +89,32 @@ def main() -> int:
                                color_scheme="light")
             page.goto(base + "index.html")
             png_small(page.locator("figure.lead-case").screenshot(), OUT / f"release-{n}.png")
+            page.set_viewport_size({"width": PANEL_WIDTH, "height": 900})
+            page.goto(base + f"case/{n}.html")
+            png_small(page.locator("section:has(h2:text-is('What SIE extracted'))").screenshot(),
+                      OUT / f"deck-record-{n}.png")
+            page.goto(CASES_HTML.as_uri())
+            png_small(page.locator(".panel").screenshot(), OUT / "deck-cases.png")
             br.close()
     finally:
         srv.shutdown()
+    video_frame(BLOCKED_AT_S, BLOCKED_CROP, OUT / "deck-blocked.png")
     tok = tokens()
     (OUT / "flow.svg").write_text(flow_svg(json.loads((OUT / "flow.json").read_text()), tok))
     stack(DUP_PARTS, OUT / f"dup-{DUP_CASE}.png", tok["ground"])
     print(OUT / "flow.svg", OUT / f"release-{n}.png", OUT / f"dup-{DUP_CASE}.png")
     return 0
+
+
+def video_frame(at_s: float, box: tuple, out) -> None:
+    """One frame of the demo video, cropped."""
+    import subprocess
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        frame = f"{d}/frame.png"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(at_s), "-i", str(config.ROOT / "video" / "demo.mp4"),
+                        "-frames:v", "1", frame], check=True)
+        Image.open(frame).convert("RGB").crop(box).save(out, optimize=True)
 
 
 def stack(parts: list[str], out, ground: str, gap: int = 48) -> None:

@@ -207,3 +207,16 @@ Measured facts only; each line says how it was measured.
   `rakaman-mcp.json` (Claude Code, three tool calls, rc 0). Every SIE sentence in the script resolves to a result field
   (`video/sie-claims.json`, tests in `tests/test_video_claims.py`).
 - Not uploaded here: the YouTube upload and the form link change are separate steps (JC4c).
+
+## JC5 — deck v3 (7 Dec, before 05:00 MYT)
+
+- `docs/deck.pdf` path kept (the form links it), still 11 slides. Slide 2 = the four README lines (Workflow, Input, Action,
+  Proof). Slide 4 = the real #71567 run: the "What SIE extracted" table of its case page, every field with its source
+  (regex or sie), next to the run 5 count (203 regex, 47 SIE, 32 of 60 issues). Slide 6 = 28/66 alone in the big figure
+  (BM25 12/66, paired exact McNemar p = 0.0004, 6,961-issue index named); 38/60 and 27/40 follow in the footer.
+  Slide 8 = three case cards (`deck/kad.html`, styled by the site's stylesheet). Slide 10 = pandas' two policy links,
+  the sandbox limits and the blocked-report frame; "Replies are drafts" is gone (evidence block since JC2). Slide 11 adds
+  the MCP tools and the keyless `uv run pytest`.
+- Pictures from `python3 -m brokensince.deckshots` (now also `deck-record-71567.png`, `deck-cases.png`, `deck-blocked.png`).
+  `dek/semak.py`: 42 numbers on slides, 0 missing from the listed sources. `tests/test_deck.py` ties slide 6 and the case
+  cards to the result files. Slide 11 `verify` waits for JC3; slide 10 guard numbers wait for JC7.

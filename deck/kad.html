@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BrokenSince: three demo cases</title>
+<!-- Rendered to docs/img/deck-cases.png by deck/gambar.py for slide 8 of docs/deck.pdf. Colours and faces come from the
+     report site's stylesheet, so the slide matches the site. Facts: README "Three demo cases" and the three case pages. -->
+<link rel="stylesheet" href="../brokensince/templates/style.css">
+<style>
+  :root { color-scheme: light; }
+  body { background: var(--paper); margin: 0; }
+  .panel { width: 760px; padding: 4px 0; font: 20px/1.35 var(--font-sans); color: var(--ink); }
+  .case { display: grid; grid-template-columns: 196px 1fr; gap: 0 20px; padding: 18px 0; border-top: 2px solid var(--rule); }
+  .case:first-child { border-top: 0; padding-top: 6px; }
+  .kind { font-weight: 650; font-size: 21px; line-height: 1.2; }
+  .kind a { display: block; margin-top: 4px; font: 600 19px var(--mono); color: var(--accent); text-decoration: none; }
+  .how { margin: 10px 0 0; color: var(--muted); font-size: 18px; }
+  .strip { display: flex; gap: 8px; }
+  .strip .cell { flex: 1; padding: 10px 4px 8px; border: 2px solid transparent; border-radius: 6px; font-size: 19px; }
+  .strip .cell b { font-weight: 600; font-size: 16px; }
+  .gap { align-self: center; color: var(--muted); font: 600 22px var(--mono); }
+  .pair { display: grid; gap: 8px; }
+  .pair p { margin: 0; padding: 10px 12px; border-radius: 6px; background: var(--ground); }
+  .pair p span { display: block; color: var(--muted); font-size: 16px; }
+  .pair p strong { font-family: var(--mono); font-weight: 600; }
+  .pair .no { font-size: 18px; background: transparent; border: 2px dashed var(--rule); color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="panel">
+  <section class="case">
+    <div class="kind">Regression<a>#71567</a></div>
+    <div>
+      <div class="strip">
+        <div class="cell pass"><span class="v">3.0.6</span><b>passes</b></div>
+        <div class="cell fail edge"><span class="v">3.1.0</span><b>ValueError</b></div>
+        <div class="cell pass"><span class="v">3.1.1</span><b>passes</b></div>
+      </div>
+      <p class="how">Broken since 3.1.0. The first broken pair was confirmed twice.</p>
+    </div>
+  </section>
+  <section class="case">
+    <div class="kind">Duplicate<a>#65518</a></div>
+    <div class="pair">
+      <p><span>SIE Encode + Score, ranked first</span><strong>#63879</strong> cosine 0.936</p>
+      <p><span>pandas maintainer, closing the report</span>“Duplicate of <strong>#63879</strong>”</p>
+      <p class="no">Claude alone: “reproduced”, no earlier report named</p>
+    </div>
+  </section>
+  <section class="case">
+    <div class="kind">Open issue<a>#72413</a></div>
+    <div>
+      <div class="strip">
+        <div class="cell fail"><span class="v">2.2.3</span><b>fails</b></div>
+        <span class="gap">…</span>
+        <div class="cell fail"><span class="v">3.1.1</span><b>AssertionError</b></div>
+      </div>
+      <p class="how">Fails on the newest release too, so not a recent regression. Evidence block ready; nothing posted.</p>
+    </div>
+  </section>
+</div>
+</body>
+</html>

@@ -10,7 +10,8 @@
   "eval/FROZEN.json",
   "eval/results/open-20261205/summary.md",
   "eval/results/eval-20261205/control-B/65518.json",
-  "eval/results/control2-20261205/paired.md"
+  "eval/results/control2-20261205/paired.md",
+  "eval/results/duplicates-20261205/paired.md"
  ],
  "tema": [
   "brokensince/templates/style.css"
@@ -29,12 +30,13 @@
   },
   {
    "jenis": "biasa",
-   "tajuk": "The work",
+   "tajuk": "Workflow, input, action, proof",
    "kriteria": "Real engineering work",
    "poin": [
-    "pandas closed 1260 bug reports in 2026.",
-    "Each one: read the issue, rebuild the reporter's setup, try the snippet, look for duplicates, ask for what is missing.",
-    "BrokenSince does that end to end on the real pandas repo and its real releases."
+    "Workflow: pandas maintainers triage bug reports by hand. pandas closed 1,260 bug reports in 2026.",
+    "Input: a GitHub issue as people write it: prose, partial code, tracebacks and pd.show_versions() dumps.",
+    "Action: Claude writes one minimal pytest, and a network-less sandbox runs it on the real releases. It returns the failing test, the first release that broke, and an evidence block. It posts nothing.",
+    "Proof: the harness decides, not the model. The test must fail on the reported release with the reported error and pass on the release that fixed it."
    ]
   },
   {
@@ -51,14 +53,16 @@
   },
   {
    "jenis": "biasa",
-   "tajuk": "SIE does the volume work",
+   "tajuk": "One real run: #71567",
    "kriteria": "Use SIE meaningfully",
    "poin": [
-    "Extract: typed bug record with confidence per field.",
-    "Decide: bug or not, reproducible here, regression; a no-go stops before Claude.",
-    "Encode + Score: earlier duplicates and the closest existing pandas test.",
-    "Decide: second opinion on the reporter's code before it runs."
-   ]
+    "Regex reads the version dump and the traceback.",
+    "SIE Extract fills what regex cannot parse: here, the expected behaviour.",
+    "In run 5, SIE arm: 203 fields from regex, 47 from SIE; 32 of 60 issues had a field from SIE.",
+    "Then SIE Decide says go or no-go, and SIE Encode + Score bring earlier reports and the closest pandas test."
+   ],
+   "gambar": "../docs/img/deck-record-71567.png",
+   "kapsyen": "The #71567 case page on the report site: every field with its source."
   },
   {
    "jenis": "biasa",
@@ -77,21 +81,16 @@
    "tajuk": "Measured, with and without SIE",
    "angka": [
     {
-     "nilai": "12/20",
-     "label": "closed-without-fix reports answered right with SIE (9/20 without); with a second frozen set of 40: 38/60 vs 32/60, exact McNemar p = 0.146"
-    },
-    {
-     "nilai": "27/40",
-     "label": "fixed bugs proven with SIE (28/40 without)"
-    },
-    {
      "nilai": "28/66",
-     "label": "maintainer-named duplicates ranked first by SIE Encode + Score (keyword search: 12/66)"
+     "label": "maintainer-confirmed duplicates where SIE Encode + Score ranks the named issue first, searching 6,961 pandas issues since 2022. Keyword search (BM25): 12 of 66. Paired, exact McNemar p = 0.0004."
     }
    ],
    "kaki": [
-    "SIE gate calibrated on 73 separate issues, never on the evaluation set. Sources: eval/results/eval-20261205/summary.md, eval/results/control2-20261205/paired.md, eval/results/duplicates-20261205/summary.md"
-   ]
+    "38 of 60: reports closed without a fix, answered correctly with SIE. Claude alone: 32 of 60 (p = 0.146, not significant). SIE stopped 9 before any Claude call, all correctly, and the SIE arm used 13% fewer Claude tokens on these reports (690,911 against 795,473).",
+    "27 of 40: fixed bugs proven with SIE. Claude alone: 28 of 40. No gain here, and we say so.",
+    "Sets frozen by sha256 before any run. The SIE gate was calibrated on 73 separate issues. Sources: eval/results/duplicates-20261205/paired.md, eval/results/control2-20261205/paired.md, eval/results/eval-20261205/summary.md"
+   ],
+   "lead": "SIE helps most on reports that should be turned away."
   },
   {
    "jenis": "biasa",
@@ -110,11 +109,12 @@
    "tajuk": "Three cases, picked by rule",
    "kriteria": "Three real cases end to end",
    "poin": [
-    "#71567 regression: broken since 3.1.0, 3.0.6 passes, confirmed twice.",
-    "#65518 duplicate: SIE named #63879 first, the issue the maintainer named.",
-    "#72413 open bug: reproduced on 3.1.1, evidence block ready, nothing posted.",
-    "Blocked: a fixture that deletes your home folder never runs."
-   ]
+    "Picked by code (report.demo_cases), not by hand.",
+    "Each case has its own page on the report site, with every action the agent took.",
+    "Plus the blocked one: a report whose snippet deletes your home folder never runs."
+   ],
+   "gambar": "../docs/img/deck-cases.png",
+   "kapsyen": "Regression, duplicate and open issue, with how each was checked."
   },
   {
    "jenis": "angka",
@@ -143,9 +143,15 @@
    "tajuk": "Does no damage",
    "kriteria": "Safety",
    "poin": [
-    "Network-less, read-only sandbox; code checked before it runs.",
-    "A report that deletes your home folder is blocked, never executed.",
-    "Replies are drafts; posting needs a human and is off."
+    "It never writes to GitHub. Its output is an evidence block a person can attach to their own comment.",
+    "Reporter code is checked first: static rules, then SIE Decide.",
+    "Sandbox: no network, read-only root, 256 MB /tmp, unprivileged user, no capabilities, 1 CPU, 2 GB, 120 s."
+   ],
+   "gambar": "../docs/img/deck-blocked.png",
+   "kapsyen": "A labelled synthetic report that deletes the home folder: blocked before it runs.",
+   "kaki": [
+    "pandas asks agents never to reply to issues for a user: https://github.com/pandas-dev/pandas/blob/main/AGENTS.md",
+    "and to fence and disclose quoted tool output: https://github.com/pandas-dev/pandas/blob/main/doc/source/development/contributing.rst"
    ]
   },
   {
@@ -156,7 +162,8 @@
     "Report site with every case: https://aimanmalib.github.io/brokensince/",
     "Code and result files: https://github.com/aimanmalib/brokensince",
     "uv run brokensince triage <issue>",
-    "uv run brokensince mcp (same tools for Claude Code)",
+    "uv run brokensince mcp: the same tools for Claude Code over stdio (fetch_issue, triage_issue, run_test, find_duplicates, ...)",
+    "uv run pytest: the test suite, no keys needed.",
     "Apache-2.0."
    ]
   }
