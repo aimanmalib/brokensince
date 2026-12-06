@@ -261,3 +261,12 @@ texts across releases are encoded once (9,200 unique of 90,169). A file takes th
 SIE Encode cosine, and SIE Score over the top 10 files by Encode (file = path + its 3 best definitions). Metric: a changed file
 within the top 1 / 3 / 5, exact McNemar against BM25. `.pyx` and new files cannot be found by construction and are excluded with
 counts. Published as measured, including where SIE loses. Rollback: `git revert` the JC12a commit.
+
+## D36: "Likely location" on every case page, not only the measured ones (7 Dec 2026)
+Review of JC12a found the README sentence "each case page shows them" untrue: only the 32 case pages whose issue is in the measured
+locate set had the section. Choice: run the same product line (SIE Encode + Score, no Claude) for the 49 other case pages rather than
+weaken the sentence, because jurors open the open-queue pages first. New command `brokensince locate-pages` writes a separate result
+folder `eval/results/likely-<date>/` (prefix in config `[locate] pages_prefix`), so the measured run and its numbers are untouched;
+`locate.recorded` still reads only `locate-*`. Release searched = the one the run recorded, else the newest release before the issue
+opened (marked on the page and in `summary.md`). Those pages carry no hit and no merged-fix line, only a note that there is nothing to
+compare against. Rollback: `git revert` this commit and rebuild the site.

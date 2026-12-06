@@ -339,3 +339,76 @@ def recorded(number: int) -> dict | None:
     if run is None:
         return None
     return next((p for p in json.loads(run.read_text())["issues"] if p["number"] == number), None)
+
+
+# ---------------------------------------------------------------- case pages outside the measured set
+
+def _newest(pattern: str) -> Path | None:
+    return max((config.ROOT / "eval" / "results").glob(pattern), default=None)
+
+
+def page_version(primary: dict, number: int) -> tuple[str, str]:
+    """The release to search for one case page: the one the run recorded, else the newest release before the issue opened."""
+    known = versions.releases()
+    if primary.get("reported_version") in known:
+        return primary["reported_version"], "reported"
+    opened = issues.fetch(number).get("created_at") or ""
+    return (versions.last_release_before(opened) or known[-1]), "newest_before_issue"
+
+
+def pages(stamp: str | None = None) -> Path:
+    """'Likely location' for every case page whose issue is not in the measured set (SIE Encode + Score only; there is
+    no merged fix to compare against, so no hit is counted). Writes eval/results/<pages_prefix>-<stamp>/results.json."""
+    from . import report
+    measured = {p["number"] for p in json.loads(_newest("locate-*/results.json").read_text())["issues"]}
+    o = opts()
+    out = config.ROOT / "eval" / "results" / f"{o['pages_prefix']}-{stamp or time.strftime('%Y%m%d', time.gmtime())}"
+    out.mkdir(parents=True, exist_ok=True)
+    log = out / "sie-calls.jsonl"
+    log.unlink(missing_ok=True)
+    os.environ["BROKENSINCE_SIE_LOG"] = str(log)
+    cache: dict = {}
+    rows = []
+    for n, runs in sorted(report.case_pages().items()):
+        if n in measured:
+            continue
+        version, source = page_version(report.primary(runs), n)
+        cands, mat, bm = _index(version, cache)
+        r = rank_issue(_issue_query(n), cands, mat, bm)
+        top = r["order"]["sie-score"][: o["show"]]
+        rows.append({"number": n, "reported_version": version, "version_source": source, "top": top,
+                     "where": {f: r["where"].get(f, []) for f in top}, "score": {f: r["score"][f] for f in top if f in r["score"]}})
+    calls = [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
+    usage: Counter = Counter()
+    for c in calls:
+        usage.update({k: v for k, v in (c.get("usage") or {}).items() if isinstance(v, (int, float))})
+    res = {"what": "Likely location for case pages outside the measured locate set; SIE Encode + Score, no Claude, no ground truth",
+           "measured_run": _newest("locate-*/results.json").parent.name, "n": len(rows), "sie_mode": sie.mode(),
+           "models": {k: sie.models()[k] for k in ("encode", "score")}, "issues": rows,
+           "sie_calls": {"count": len(calls), "failed": sum(1 for c in calls if not c.get("ok")), "usage": dict(usage)}}
+    (out / "results.json").write_text(json.dumps(res, indent=1) + "\n")
+    (out / "summary.md").write_text(pages_md(res))
+    return out
+
+
+def pages_md(res: dict) -> str:
+    lines = ["# Likely location on the other case pages (no Claude call, no ground truth)", "",
+             f"{res['n']} case pages whose issue is not in the measured set (`{res['measured_run']}`): open queue, controls, "
+             "issues without a merged fix. The ranking is the measured SIE Encode + SIE Score arm; no hit is counted here. "
+             "`version` = the release the run recorded, or (`*`) the newest release before the issue was opened.", "",
+             "| Issue | version | first file | SIE Score |", "|---|---|---|---|"]
+    for r in res["issues"]:
+        f = r["top"][0] if r["top"] else ""
+        lines.append(f"| #{r['number']} | {r['reported_version']}{'' if r['version_source'] == 'reported' else ' *'} | "
+                     f"`{f}` | {r['score'].get(f, '')} |")
+    c = res["sie_calls"]
+    lines += ["", f"SIE calls in this run: {c['count']} ({c['failed']} failed); usage {json.dumps(c['usage'])}.", ""]
+    return "\n".join(lines)
+
+
+def page_row(number: int) -> dict | None:
+    """The issue's row in the newest likely-* run, or None (case pages outside the measured set; no SIE call)."""
+    run = _newest(f"{opts()['pages_prefix']}-*/results.json")
+    if run is None:
+        return None
+    return next((p for p in json.loads(run.read_text())["issues"] if p["number"] == number), None)

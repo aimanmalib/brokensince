@@ -61,6 +61,7 @@ def main(argv: list[str] | None = None) -> int:
     lo.add_argument("--version", default=None, help="pandas release to search (default: the recorded one, else the newest)")
     le = sub.add_parser("locate-eval", help="file ranking alone against the merged fix, no Claude (JC12a): build | run")
     le.add_argument("action", choices=["build", "run"])
+    sub.add_parser("locate-pages", help="likely location for every case page outside the measured set (SIE only, no Claude)")
     sub.add_parser("mcp", help="serve the tools over stdio MCP (for Claude Code or any MCP client)")
     k = sub.add_parser("sie", help="start/stop the self-hosted SIE container (mode L)")
     k.add_argument("action", choices=["up", "down", "status"])
@@ -193,17 +194,20 @@ def main(argv: list[str] | None = None) -> int:
         out = acts[args.action]()
         print(out if isinstance(out, str) else json.dumps(out, indent=1))
         return 0
-    if args.cmd in ("locate", "locate-eval"):
+    if args.cmd in ("locate", "locate-eval", "locate-pages"):
         import json
         import re
 
         from . import locate, versions
+        if args.cmd == "locate-pages":
+            print((locate.pages() / "summary.md").read_text())
+            return 0
         if args.cmd == "locate-eval":
             out = locate.build() if args.action == "build" else locate.run()
             print(json.dumps(out, indent=1) if isinstance(out, dict) else (out / "summary.md").read_text())
             return 0
         num = int(re.findall(r"(\d+)$", args.issue.rstrip("/"))[0])
-        version = args.version or (locate.recorded(num) or {}).get("reported_version") or versions.releases()[-1]
+        version = args.version or (locate.recorded(num) or locate.page_row(num) or {}).get("reported_version") or versions.releases()[-1]
         print(f"Likely location for #{num} in pandas {version} (SIE Encode + Score, no Claude):")
         for i, row in enumerate(locate.likely_location(num, version), 1):
             print(f"  {i}. {row['file']}  {', '.join(dict.fromkeys(row['where']))}  score {row['score']}")

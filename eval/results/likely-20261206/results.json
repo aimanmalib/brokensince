@@ -1,0 +1,1564 @@
+{
+ "what": "Likely location for case pages outside the measured locate set; SIE Encode + Score, no Claude, no ground truth",
+ "measured_run": "locate-20261206",
+ "n": 49,
+ "sie_mode": "S",
+ "models": {
+  "encode": "BAAI/bge-m3",
+  "score": "Qwen/Qwen3-Reranker-4B"
+ },
+ "issues": [
+  {
+   "number": 63581,
+   "reported_version": "2.2.3",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/arrays/sparse/array.py",
+    "pandas/core/indexing.py",
+    "pandas/core/dtypes/dtypes.py"
+   ],
+   "where": {
+    "pandas/core/arrays/sparse/array.py": [
+     "SparseArray.any",
+     "SparseArray.fill_value",
+     "SparseArray.fillna"
+    ],
+    "pandas/core/indexing.py": [
+     "_iLocIndexer._setitem_with_indexer_missing",
+     "_LocationIndexer._maybe_mask_setitem_value",
+     "_iLocIndexer._setitem_with_indexer_2d_value"
+    ],
+    "pandas/core/dtypes/dtypes.py": [
+     "SparseDtype.fill_value",
+     "SparseDtype._is_na_fill_value",
+     "SparseDtype._is_numeric"
+    ]
+   },
+   "score": {
+    "pandas/core/arrays/sparse/array.py": 0.946,
+    "pandas/core/indexing.py": 0.279,
+    "pandas/core/dtypes/dtypes.py": 0.163
+   }
+  },
+  {
+   "number": 63757,
+   "reported_version": "2.2.3",
+   "version_source": "reported",
+   "top": [
+    "pandas/plotting/_matplotlib/converter.py",
+    "pandas/core/arrays/datetimes.py",
+    "pandas/plotting/_matplotlib/timeseries.py"
+   ],
+   "where": {
+    "pandas/plotting/_matplotlib/converter.py": [
+     "TimeFormatter.__call__",
+     "DatetimeConverter._convert_1d.try_parse",
+     "get_datevalue"
+    ],
+    "pandas/core/arrays/datetimes.py": [
+     "DatetimeArray.std",
+     "objects_to_datetime64",
+     "_sequence_to_dt64"
+    ],
+    "pandas/plotting/_matplotlib/timeseries.py": [
+     "format_dateaxis",
+     "maybe_convert_index",
+     "maybe_resample"
+    ]
+   },
+   "score": {
+    "pandas/plotting/_matplotlib/converter.py": 0.969,
+    "pandas/core/arrays/datetimes.py": 0.811,
+    "pandas/plotting/_matplotlib/timeseries.py": 0.741
+   }
+  },
+  {
+   "number": 64037,
+   "reported_version": "3.0.0",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/arrays/string_.py",
+    "pandas/core/series.py",
+    "pandas/core/dtypes/base.py"
+   ],
+   "where": {
+    "pandas/core/arrays/string_.py": [
+     "StringDtype._get_common_dtype",
+     "StringDtype.type",
+     "BaseStringArray._str_map_nan_semantics"
+    ],
+    "pandas/core/series.py": [
+     "Series.__array__",
+     "Series.to_string"
+    ],
+    "pandas/core/dtypes/base.py": [
+     "Registry.find",
+     "ExtensionDtype.na_value",
+     "ExtensionDtype._can_hold_na"
+    ]
+   },
+   "score": {
+    "pandas/core/arrays/string_.py": 0.932,
+    "pandas/core/series.py": 0.895,
+    "pandas/core/dtypes/base.py": 0.52
+   }
+  },
+  {
+   "number": 64044,
+   "reported_version": "3.0.0",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/arrays/timedeltas.py",
+    "pandas/core/tools/timedeltas.py",
+    "pandas/core/arrays/datetimelike.py"
+   ],
+   "where": {
+    "pandas/core/arrays/timedeltas.py": [
+     "sequence_to_td64ns",
+     "TimedeltaArray._from_sequence_not_strict",
+     "TimedeltaArray.__mul__"
+    ],
+    "pandas/core/tools/timedeltas.py": [
+     "to_timedelta"
+    ],
+    "pandas/core/arrays/datetimelike.py": [
+     "TimelikeOps.unit",
+     "TimelikeOps.as_unit",
+     "TimelikeOps.freq"
+    ]
+   },
+   "score": {
+    "pandas/core/arrays/timedeltas.py": 0.998,
+    "pandas/core/tools/timedeltas.py": 0.996,
+    "pandas/core/arrays/datetimelike.py": 0.972
+   }
+  },
+  {
+   "number": 64047,
+   "reported_version": "3.0.0",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/generic.py",
+    "pandas/core/frame.py",
+    "pandas/core/missing.py"
+   ],
+   "where": {
+    "pandas/core/generic.py": [
+     "NDFrame.reindex",
+     "NDFrame._reindex_multi",
+     "NDFrame._reindex_axes"
+    ],
+    "pandas/core/frame.py": [
+     "DataFrame.reindex",
+     "DataFrame.reset_index",
+     "DataFrame._should_reindex_frame_op"
+    ],
+    "pandas/core/missing.py": [
+     "clean_reindex_fill_method",
+     "find_valid_index",
+     "pad_or_backfill_inplace"
+    ]
+   },
+   "score": {
+    "pandas/core/generic.py": 0.994,
+    "pandas/core/frame.py": 0.983,
+    "pandas/core/missing.py": 0.886
+   }
+  },
+  {
+   "number": 64129,
+   "reported_version": "3.0.0",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/algorithms.py",
+    "pandas/core/arrays/string_arrow.py",
+    "pandas/core/series.py"
+   ],
+   "where": {
+    "pandas/core/algorithms.py": [
+     "unique_with_mask",
+     "unique"
+    ],
+    "pandas/core/arrays/string_arrow.py": [
+     "ArrowStringArray._maybe_convert_setitem_value",
+     "ArrowStringArray._convert_int_result",
+     "ArrowStringArray._str_repeat"
+    ],
+    "pandas/core/series.py": [
+     "Series.unique",
+     "Series.array",
+     "Series.pop"
+    ]
+   },
+   "score": {
+    "pandas/core/algorithms.py": 0.952,
+    "pandas/core/arrays/string_arrow.py": 0.946,
+    "pandas/core/series.py": 0.92
+   }
+  },
+  {
+   "number": 64184,
+   "reported_version": "3.0.0",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/internals/blocks.py",
+    "pandas/errors/__init__.py",
+    "pandas/core/dtypes/missing.py"
+   ],
+   "where": {
+    "pandas/core/internals/blocks.py": [
+     "Block.round",
+     "ensure_block_shape",
+     "NumpyBlock.is_numeric"
+    ],
+    "pandas/errors/__init__.py": [
+     "IndexingError",
+     "DataError",
+     "PossiblePrecisionLoss"
+    ],
+    "pandas/core/dtypes/missing.py": [
+     "_isna",
+     "_isna_array",
+     "isna"
+    ]
+   },
+   "score": {
+    "pandas/core/internals/blocks.py": 0.035,
+    "pandas/errors/__init__.py": 0.034,
+    "pandas/core/dtypes/missing.py": 0.031
+   }
+  },
+  {
+   "number": 64240,
+   "reported_version": "3.0.1",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/tools/timedeltas.py",
+    "pandas/core/arrays/timedeltas.py",
+    "pandas/core/indexes/timedeltas.py"
+   ],
+   "where": {
+    "pandas/core/tools/timedeltas.py": [
+     "to_timedelta",
+     "_coerce_scalar_to_timedelta_type",
+     "_convert_listlike"
+    ],
+    "pandas/core/arrays/timedeltas.py": [
+     "sequence_to_td64ns",
+     "TimedeltaArray._from_sequence_not_strict",
+     "TimedeltaArray._add_offset"
+    ],
+    "pandas/core/indexes/timedeltas.py": [
+     "timedelta_range",
+     "TimedeltaIndex._parsed_string_to_bounds",
+     "TimedeltaIndex._parse_with_reso"
+    ]
+   },
+   "score": {
+    "pandas/core/tools/timedeltas.py": 0.999,
+    "pandas/core/arrays/timedeltas.py": 0.882,
+    "pandas/core/indexes/timedeltas.py": 0.878
+   }
+  },
+  {
+   "number": 64655,
+   "reported_version": "3.0.1",
+   "version_source": "reported",
+   "top": [
+    "pandas/io/parsers/readers.py",
+    "pandas/io/parsers/python_parser.py",
+    "pandas/io/parsers/arrow_parser_wrapper.py"
+   ],
+   "where": {
+    "pandas/io/parsers/readers.py": [
+     "TextFileReader.__init__",
+     "TextFileReader._make_engine",
+     "read_csv"
+    ],
+    "pandas/io/parsers/python_parser.py": [
+     "PythonParser._make_reader._read",
+     "PythonParser._check_thousands",
+     "PythonParser._make_reader"
+    ],
+    "pandas/io/parsers/arrow_parser_wrapper.py": [
+     "ArrowParserWrapper",
+     "ArrowParserWrapper.read",
+     "ArrowParserWrapper._finalize_pandas_output"
+    ]
+   },
+   "score": {
+    "pandas/io/parsers/readers.py": 0.873,
+    "pandas/io/parsers/python_parser.py": 0.846,
+    "pandas/io/parsers/arrow_parser_wrapper.py": 0.194
+   }
+  },
+  {
+   "number": 64834,
+   "reported_version": "3.0.1",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/indexes/datetimes.py",
+    "pandas/core/arrays/datetimelike.py",
+    "pandas/core/arrays/datetimes.py"
+   ],
+   "where": {
+    "pandas/core/indexes/datetimes.py": [
+     "bdate_range",
+     "date_range",
+     "DatetimeIndex.__reduce__"
+    ],
+    "pandas/core/arrays/datetimelike.py": [
+     "TimelikeOps._generate_range",
+     "validate_periods"
+    ],
+    "pandas/core/arrays/datetimes.py": [
+     "_generate_range",
+     "DatetimeArray._generate_range",
+     "_maybe_normalize_endpoints"
+    ]
+   },
+   "score": {
+    "pandas/core/indexes/datetimes.py": 0.99,
+    "pandas/core/arrays/datetimelike.py": 0.934,
+    "pandas/core/arrays/datetimes.py": 0.651
+   }
+  },
+  {
+   "number": 65150,
+   "reported_version": "3.0.2",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/tools/timedeltas.py",
+    "pandas/core/arrays/timedeltas.py",
+    "pandas/core/indexes/timedeltas.py"
+   ],
+   "where": {
+    "pandas/core/tools/timedeltas.py": [
+     "to_timedelta",
+     "_convert_listlike"
+    ],
+    "pandas/core/arrays/timedeltas.py": [
+     "sequence_to_td64ns",
+     "TimedeltaArray._from_sequence_not_strict",
+     "_ints_to_td64ns"
+    ],
+    "pandas/core/indexes/timedeltas.py": [
+     "timedelta_range",
+     "TimedeltaIndex",
+     "TimedeltaIndex._resolution_obj"
+    ]
+   },
+   "score": {
+    "pandas/core/tools/timedeltas.py": 0.999,
+    "pandas/core/arrays/timedeltas.py": 0.997,
+    "pandas/core/indexes/timedeltas.py": 0.987
+   }
+  },
+  {
+   "number": 65308,
+   "reported_version": "3.0.2",
+   "version_source": "reported",
+   "top": [
+    "pandas/io/parsers/arrow_parser_wrapper.py",
+    "pandas/core/arrays/arrow/array.py",
+    "pandas/io/parsers/readers.py"
+   ],
+   "where": {
+    "pandas/io/parsers/arrow_parser_wrapper.py": [
+     "ArrowParserWrapper",
+     "ArrowParserWrapper._get_pyarrow_options",
+     "ArrowParserWrapper._parse_kwds"
+    ],
+    "pandas/core/arrays/arrow/array.py": [
+     "ArrowExtensionArray._to_datetimearray",
+     "ArrowExtensionArray._dt_to_pydatetime",
+     "ArrowExtensionArray._dt_strftime"
+    ],
+    "pandas/io/parsers/readers.py": [
+     "read_csv",
+     "TextFileReader._failover_to_python",
+     "TextFileReader._make_engine"
+    ]
+   },
+   "score": {
+    "pandas/io/parsers/arrow_parser_wrapper.py": 0.986,
+    "pandas/core/arrays/arrow/array.py": 0.983,
+    "pandas/io/parsers/readers.py": 0.872
+   }
+  },
+  {
+   "number": 65375,
+   "reported_version": "2.2.3",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/indexes/base.py",
+    "pandas/core/arrays/integer.py",
+    "pandas/core/indexes/range.py"
+   ],
+   "where": {
+    "pandas/core/indexes/base.py": [
+     "Index._intersection_via_get_indexer",
+     "_new_Index",
+     "Index._wrap_intersection_result"
+    ],
+    "pandas/core/arrays/integer.py": [
+     "Int32Dtype",
+     "Int64Dtype",
+     "UInt32Dtype"
+    ],
+    "pandas/core/indexes/range.py": [
+     "RangeIndex._intersection",
+     "RangeIndex._union",
+     "RangeIndex.__iter__"
+    ]
+   },
+   "score": {
+    "pandas/core/indexes/base.py": 0.837,
+    "pandas/core/arrays/integer.py": 0.756,
+    "pandas/core/indexes/range.py": 0.648
+   }
+  },
+  {
+   "number": 65518,
+   "reported_version": "3.0.0",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/arrays/masked.py",
+    "pandas/core/arrays/boolean.py",
+    "pandas/core/arrays/datetimelike.py"
+   ],
+   "where": {
+    "pandas/core/arrays/masked.py": [
+     "BaseMaskedArray.to_numpy",
+     "BaseMaskedArray.__array__",
+     "BaseMaskedArray._maybe_mask_result"
+    ],
+    "pandas/core/arrays/boolean.py": [
+     "coerce_to_array",
+     "BooleanArray.__init__",
+     "BooleanArray._simple_new"
+    ],
+    "pandas/core/arrays/datetimelike.py": [
+     "DatetimeLikeArrayMixin._maybe_mask_results",
+     "DatetimeLikeArrayMixin._putmask",
+     "DatetimeLikeArrayMixin._get_i8_values_and_mask"
+    ]
+   },
+   "score": {
+    "pandas/core/arrays/masked.py": 0.927,
+    "pandas/core/arrays/boolean.py": 0.323,
+    "pandas/core/arrays/datetimelike.py": 0.215
+   }
+  },
+  {
+   "number": 65676,
+   "reported_version": "3.0.3",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/computation/eval.py",
+    "pandas/core/internals/blocks.py",
+    "pandas/core/frame.py"
+   ],
+   "where": {
+    "pandas/core/computation/eval.py": [
+     "_check_engine",
+     "_check_parser",
+     "_check_resolvers"
+    ],
+    "pandas/core/internals/blocks.py": [
+     "Block._maybe_copy",
+     "extract_pandas_array",
+     "EABackedBlock.pad_or_backfill"
+    ],
+    "pandas/core/frame.py": [
+     "DataFrame._sanitize_column",
+     "DataFrame.update",
+     "DataFrame.corrwith.c"
+    ]
+   },
+   "score": {
+    "pandas/core/computation/eval.py": 0.991,
+    "pandas/core/internals/blocks.py": 0.94,
+    "pandas/core/frame.py": 0.939
+   }
+  },
+  {
+   "number": 65765,
+   "reported_version": "3.0.3",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/reshape/pivot.py",
+    "pandas/core/frame.py",
+    "pandas/util/_doctools.py"
+   ],
+   "where": {
+    "pandas/core/reshape/pivot.py": [
+     "_compute_grand_margin",
+     "pivot_table",
+     "_add_margins"
+    ],
+    "pandas/core/frame.py": [
+     "DataFrame.pivot_table",
+     "DataFrame.unstack",
+     "DataFrame.pivot"
+    ],
+    "pandas/util/_doctools.py": [
+     "TablePlotter._get_cells",
+     "TablePlotter._conv",
+     "TablePlotter._shape"
+    ]
+   },
+   "score": {
+    "pandas/core/reshape/pivot.py": 0.996,
+    "pandas/core/frame.py": 0.727,
+    "pandas/util/_doctools.py": 0.011
+   }
+  },
+  {
+   "number": 65804,
+   "reported_version": "3.0.3",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/construction.py",
+    "pandas/core/arrays/masked.py",
+    "pandas/core/arrays/boolean.py"
+   ],
+   "where": {
+    "pandas/core/construction.py": [
+     "sanitize_masked_array",
+     "_try_cast",
+     "_sanitize_ndim"
+    ],
+    "pandas/core/arrays/masked.py": [
+     "BaseMaskedArray.to_numpy",
+     "BaseMaskedArray.__array__",
+     "BaseMaskedArray._maybe_mask_result"
+    ],
+    "pandas/core/arrays/boolean.py": [
+     "coerce_to_array",
+     "BooleanArray",
+     "BooleanArray.__init__"
+    ]
+   },
+   "score": {
+    "pandas/core/construction.py": 0.928,
+    "pandas/core/arrays/masked.py": 0.892,
+    "pandas/core/arrays/boolean.py": 0.875
+   }
+  },
+  {
+   "number": 65838,
+   "reported_version": "3.0.3",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/indexes/base.py",
+    "pandas/core/frame.py",
+    "pandas/api/internals.py"
+   ],
+   "where": {
+    "pandas/core/indexes/base.py": [
+     "Index.to_frame",
+     "Index._shallow_copy",
+     "Index._simple_new"
+    ],
+    "pandas/core/frame.py": [
+     "DataFrame._ensure_valid_index",
+     "DataFrame.reindex",
+     "DataFrame.__init__"
+    ],
+    "pandas/api/internals.py": [
+     "create_dataframe_from_blocks"
+    ]
+   },
+   "score": {
+    "pandas/core/indexes/base.py": 0.945,
+    "pandas/core/frame.py": 0.919,
+    "pandas/api/internals.py": 0.645
+   }
+  },
+  {
+   "number": 65870,
+   "reported_version": "3.0.3",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/indexes/base.py",
+    "pandas/core/interchange/dataframe.py",
+    "pandas/core/internals/construction.py"
+   ],
+   "where": {
+    "pandas/core/indexes/base.py": [
+     "Index._simple_new",
+     "Index.to_frame",
+     "Index.infer_objects"
+    ],
+    "pandas/core/interchange/dataframe.py": [
+     "PandasDataFrameXchg.__init__",
+     "PandasDataFrameXchg.select_columns",
+     "PandasDataFrameXchg.__dataframe__"
+    ],
+    "pandas/core/internals/construction.py": [
+     "_extract_index",
+     "dict_to_mgr",
+     "_list_of_series_to_arrays"
+    ]
+   },
+   "score": {
+    "pandas/core/indexes/base.py": 0.914,
+    "pandas/core/interchange/dataframe.py": 0.772,
+    "pandas/core/internals/construction.py": 0.765
+   }
+  },
+  {
+   "number": 66009,
+   "reported_version": "3.0.3",
+   "version_source": "reported",
+   "top": [
+    "pandas/errors/__init__.py",
+    "pandas/core/series.py",
+    "pandas/core/generic.py"
+   ],
+   "where": {
+    "pandas/errors/__init__.py": [
+     "DuplicateLabelError",
+     "IndexingError",
+     "InvalidIndexError"
+    ],
+    "pandas/core/series.py": [
+     "Series.reset_index"
+    ],
+    "pandas/core/generic.py": [
+     "NDFrame._set_axis",
+     "NDFrame.reindex",
+     "NDFrame._reindex_axes"
+    ]
+   },
+   "score": {
+    "pandas/errors/__init__.py": 0.916,
+    "pandas/core/series.py": 0.681,
+    "pandas/core/generic.py": 0.367
+   }
+  },
+  {
+   "number": 66389,
+   "reported_version": "3.0.3",
+   "version_source": "newest_before_issue",
+   "top": [
+    "pandas/core/arrays/datetimes.py",
+    "pandas/core/indexes/datetimes.py",
+    "pandas/core/generic.py"
+   ],
+   "where": {
+    "pandas/core/arrays/datetimes.py": [
+     "DatetimeArray.tz_localize",
+     "_construct_from_dt64_naive",
+     "DatetimeArray.tz_convert"
+    ],
+    "pandas/core/indexes/datetimes.py": [
+     "DatetimeIndex.tz_localize",
+     "DatetimeIndex.tz_convert",
+     "date_range"
+    ],
+    "pandas/core/generic.py": [
+     "NDFrame.tz_convert",
+     "NDFrame.tz_localize",
+     "NDFrame.shift"
+    ]
+   },
+   "score": {
+    "pandas/core/arrays/datetimes.py": 0.999,
+    "pandas/core/indexes/datetimes.py": 0.998,
+    "pandas/core/generic.py": 0.994
+   }
+  },
+  {
+   "number": 66390,
+   "reported_version": "3.0.3",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/arrays/arrow/array.py",
+    "pandas/core/dtypes/dtypes.py",
+    "pandas/core/arrays/datetimes.py"
+   ],
+   "where": {
+    "pandas/core/arrays/arrow/array.py": [
+     "ArrowExtensionArray._to_datetimearray",
+     "ArrowExtensionArray._dt_to_pydatetime",
+     "ArrowExtensionArray._maybe_convert_datelike_array"
+    ],
+    "pandas/core/dtypes/dtypes.py": [
+     "ArrowDtype.type",
+     "ArrowDtype.__init__",
+     "ArrowDtype.__repr__"
+    ],
+    "pandas/core/arrays/datetimes.py": [
+     "DatetimeArray._scalar_type",
+     "_validate_dt64_dtype",
+     "DatetimeArray._check_compatible_with"
+    ]
+   },
+   "score": {
+    "pandas/core/arrays/arrow/array.py": 0.818,
+    "pandas/core/dtypes/dtypes.py": 0.495,
+    "pandas/core/arrays/datetimes.py": 0.064
+   }
+  },
+  {
+   "number": 66524,
+   "reported_version": "3.0.5",
+   "version_source": "reported",
+   "top": [
+    "pandas/io/parsers/readers.py",
+    "pandas/errors/__init__.py",
+    "pandas/_typing.py"
+   ],
+   "where": {
+    "pandas/io/parsers/readers.py": [
+     "read_csv"
+    ],
+    "pandas/errors/__init__.py": [
+     "EmptyDataError",
+     "ParserWarning",
+     "NumbaUtilError"
+    ],
+    "pandas/_typing.py": [
+     "ReadCsvBuffer",
+     "ReadCsvBuffer.fileno",
+     "ReadCsvBuffer.closed"
+    ]
+   },
+   "score": {
+    "pandas/io/parsers/readers.py": 0.969,
+    "pandas/errors/__init__.py": 0.023,
+    "pandas/_typing.py": 0.01
+   }
+  },
+  {
+   "number": 66525,
+   "reported_version": "3.0.5",
+   "version_source": "reported",
+   "top": [
+    "pandas/io/parsers/readers.py",
+    "pandas/core/arrays/string_.py",
+    "pandas/core/indexes/category.py"
+   ],
+   "where": {
+    "pandas/io/parsers/readers.py": [
+     "read_csv"
+    ],
+    "pandas/core/arrays/string_.py": [
+     "StringDtype.__hash__",
+     "StringDtype._get_common_dtype",
+     "StringDtype.type"
+    ],
+    "pandas/core/indexes/category.py": [
+     "CategoricalIndex._engine_type",
+     "CategoricalIndex._is_dtype_compat",
+     "CategoricalIndex._is_comparable_dtype"
+    ]
+   },
+   "score": {
+    "pandas/io/parsers/readers.py": 0.996,
+    "pandas/core/arrays/string_.py": 0.651,
+    "pandas/core/indexes/category.py": 0.325
+   }
+  },
+  {
+   "number": 67756,
+   "reported_version": "3.0.5",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/base.py",
+    "pandas/core/groupby/generic.py",
+    "pandas/core/algorithms.py"
+   ],
+   "where": {
+    "pandas/core/base.py": [
+     "IndexOpsMixin.value_counts",
+     "IndexOpsMixin.to_numpy",
+     "NoNewAttributesMixin.__setattr__"
+    ],
+    "pandas/core/groupby/generic.py": [
+     "SeriesGroupBy.value_counts",
+     "DataFrameGroupBy.value_counts",
+     "DataFrameGroupBy._wrap_applied_output_series"
+    ],
+    "pandas/core/algorithms.py": [
+     "value_counts_internal",
+     "nunique_ints",
+     "value_counts_arraylike"
+    ]
+   },
+   "score": {
+    "pandas/core/base.py": 0.989,
+    "pandas/core/groupby/generic.py": 0.971,
+    "pandas/core/algorithms.py": 0.923
+   }
+  },
+  {
+   "number": 70005,
+   "reported_version": "3.0.6",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/indexes/multi.py",
+    "pandas/core/reshape/reshape.py",
+    "pandas/core/frame.py"
+   ],
+   "where": {
+    "pandas/core/indexes/multi.py": [
+     "MultiIndex.dtypes",
+     "MultiIndex.to_frame",
+     "MultiIndex.array"
+    ],
+    "pandas/core/reshape/reshape.py": [
+     "stack",
+     "_stack_multi_column_index",
+     "_stack_multi_columns"
+    ],
+    "pandas/core/frame.py": [
+     "DataFrame.duplicated",
+     "DataFrame._series",
+     "DataFrame.reset_index"
+    ]
+   },
+   "score": {
+    "pandas/core/indexes/multi.py": 0.801,
+    "pandas/core/reshape/reshape.py": 0.139,
+    "pandas/core/frame.py": 0.115
+   }
+  },
+  {
+   "number": 70748,
+   "reported_version": "3.0.1",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/methods/describe.py",
+    "pandas/core/arrays/floating.py",
+    "pandas/core/dtypes/base.py"
+   ],
+   "where": {
+    "pandas/core/methods/describe.py": [
+     "SeriesDescriber.describe",
+     "DataFrameDescriber.describe",
+     "describe_timestamp_1d"
+    ],
+    "pandas/core/arrays/floating.py": [
+     "Float32Dtype",
+     "FloatingDtype",
+     "Float64Dtype"
+    ],
+    "pandas/core/dtypes/base.py": [
+     "Registry.find",
+     "ExtensionDtype.type",
+     "ExtensionDtype"
+    ]
+   },
+   "score": {
+    "pandas/core/methods/describe.py": 0.999,
+    "pandas/core/arrays/floating.py": 0.992,
+    "pandas/core/dtypes/base.py": 0.972
+   }
+  },
+  {
+   "number": 71254,
+   "reported_version": "3.0.6",
+   "version_source": "newest_before_issue",
+   "top": [
+    "pandas/core/algorithms.py",
+    "pandas/errors/__init__.py",
+    "pandas/compat/pyarrow.py"
+   ],
+   "where": {
+    "pandas/core/algorithms.py": [
+     "safe_sort",
+     "unique_with_mask",
+     "isin.f"
+    ],
+    "pandas/errors/__init__.py": [
+     "IncompatibilityWarning",
+     "PyperclipWindowsException",
+     "InvalidIndexError"
+    ],
+    "pandas/compat/pyarrow.py": [
+     "_safe_fill_null",
+     "_safe_fill_null.fill_null_duration"
+    ]
+   },
+   "score": {
+    "pandas/core/algorithms.py": 0.995,
+    "pandas/errors/__init__.py": 0.006,
+    "pandas/compat/pyarrow.py": 0.002
+   }
+  },
+  {
+   "number": 72413,
+   "reported_version": "3.1.1",
+   "version_source": "reported",
+   "top": [
+    "pandas/io/parsers/python_parser.py",
+    "pandas/io/parsers/readers.py",
+    "pandas/_typing.py"
+   ],
+   "where": {
+    "pandas/io/parsers/python_parser.py": [
+     "PythonParser._remove_skipped_rows",
+     "PythonParser._check_for_bom",
+     "PythonParser._remove_empty_lines"
+    ],
+    "pandas/io/parsers/readers.py": [
+     "read_csv",
+     "_read_csv_chunks",
+     "read_table"
+    ],
+    "pandas/_typing.py": [
+     "ReadCsvBuffer.readline",
+     "ReadCsvBuffer",
+     "ReadCsvBuffer.fileno"
+    ]
+   },
+   "score": {
+    "pandas/io/parsers/python_parser.py": 0.992,
+    "pandas/io/parsers/readers.py": 0.841,
+    "pandas/_typing.py": 0.038
+   }
+  },
+  {
+   "number": 72444,
+   "reported_version": "3.1.2",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/arrays/arrow/array.py",
+    "pandas/core/arrays/base.py",
+    "pandas/core/arrays/arrow/_arrow_utils.py"
+   ],
+   "where": {
+    "pandas/core/arrays/arrow/array.py": [
+     "ArrowExtensionArray.__array__",
+     "to_pyarrow_type",
+     "ArrowExtensionArray.to_numpy"
+    ],
+    "pandas/core/arrays/base.py": [
+     "ExtensionArray.to_numpy",
+     "ExtensionArray.__ne__",
+     "ExtensionArrayNaResult.all"
+    ],
+    "pandas/core/arrays/arrow/_arrow_utils.py": [
+     "pyarrow_array_to_numpy_and_mask"
+    ]
+   },
+   "score": {
+    "pandas/core/arrays/arrow/array.py": 0.983,
+    "pandas/core/arrays/base.py": 0.963,
+    "pandas/core/arrays/arrow/_arrow_utils.py": 0.683
+   }
+  },
+  {
+   "number": 72449,
+   "reported_version": "3.1.2",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/reshape/tile.py",
+    "pandas/core/resample.py",
+    "pandas/core/arrays/datetimes.py"
+   ],
+   "where": {
+    "pandas/core/reshape/tile.py": [
+     "cut",
+     "_bins_to_cuts",
+     "_coerce_to_type"
+    ],
+    "pandas/core/resample.py": [
+     "_get_timestamp_range_edges",
+     "_get_period_range_edges",
+     "Resampler.first"
+    ],
+    "pandas/core/arrays/datetimes.py": [
+     "DatetimeArray._reduce",
+     "DatetimeArray.std",
+     "_generate_range"
+    ]
+   },
+   "score": {
+    "pandas/core/reshape/tile.py": 0.981,
+    "pandas/core/resample.py": 0.069,
+    "pandas/core/arrays/datetimes.py": 0.068
+   }
+  },
+  {
+   "number": 72466,
+   "reported_version": "3.1.2",
+   "version_source": "newest_before_issue",
+   "top": [
+    "pandas/io/parsers/readers.py",
+    "pandas/io/parsers/python_parser.py",
+    "pandas/_typing.py"
+   ],
+   "where": {
+    "pandas/io/parsers/readers.py": [
+     "_read_csv_parallel",
+     "_can_parallelize_csv",
+     "read_csv"
+    ],
+    "pandas/io/parsers/python_parser.py": [
+     "FixedWidthReader.get_rows",
+     "PythonParser._next_iter_line",
+     "PythonParser.read"
+    ],
+    "pandas/_typing.py": [
+     "ReadCsvBuffer",
+     "ReadCsvBuffer.fileno",
+     "ReadCsvBuffer.__iter__"
+    ]
+   },
+   "score": {
+    "pandas/io/parsers/readers.py": 0.996,
+    "pandas/io/parsers/python_parser.py": 0.186,
+    "pandas/_typing.py": 0.101
+   }
+  },
+  {
+   "number": 72487,
+   "reported_version": "3.1.2",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/col.py",
+    "pandas/core/arraylike.py",
+    "pandas/core/generic.py"
+   ],
+   "where": {
+    "pandas/core/col.py": [
+     "Expression.__call__.func",
+     "Expression.case_when.func",
+     "Expression.__array_ufunc__.func"
+    ],
+    "pandas/core/arraylike.py": [
+     "dispatch_ufunc_with_out",
+     "_assign_where",
+     "_standardize_out_kwarg"
+    ],
+    "pandas/core/generic.py": [
+     "NDFrame.__array_ufunc__",
+     "NDFrame._where",
+     "NDFrame.where"
+    ]
+   },
+   "score": {
+    "pandas/core/col.py": 0.999,
+    "pandas/core/arraylike.py": 0.899,
+    "pandas/core/generic.py": 0.895
+   }
+  },
+  {
+   "number": 72488,
+   "reported_version": "3.1.2",
+   "version_source": "reported",
+   "top": [
+    "pandas/io/excel/_base.py",
+    "pandas/io/excel/_util.py",
+    "pandas/io/excel/_xlsxwriter.py"
+   ],
+   "where": {
+    "pandas/io/excel/_base.py": [
+     "ExcelWriter.check_extension",
+     "ExcelWriter.engine",
+     "ExcelWriter.supported_extensions"
+    ],
+    "pandas/io/excel/_util.py": [
+     "register_writer",
+     "get_writer",
+     "get_default_engine"
+    ],
+    "pandas/io/excel/_xlsxwriter.py": [
+     "XlsxWriter.__init__",
+     "XlsxWriter",
+     "XlsxWriter.sheets"
+    ]
+   },
+   "score": {
+    "pandas/io/excel/_base.py": 1.0,
+    "pandas/io/excel/_util.py": 0.994,
+    "pandas/io/excel/_xlsxwriter.py": 0.941
+   }
+  },
+  {
+   "number": 72489,
+   "reported_version": "3.1.2",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/generic.py",
+    "pandas/compat/numpy/function.py",
+    "pandas/core/frame.py"
+   ],
+   "where": {
+    "pandas/core/generic.py": [
+     "NDFrame._clip_with_scalar",
+     "NDFrame.clip",
+     "NDFrame._clip_with_one_bound"
+    ],
+    "pandas/compat/numpy/function.py": [
+     "validate_clip_with_axis"
+    ],
+    "pandas/core/frame.py": [
+     "DataFrame.to_numpy",
+     "DataFrame._series",
+     "DataFrame.to_records"
+    ]
+   },
+   "score": {
+    "pandas/core/generic.py": 1.0,
+    "pandas/compat/numpy/function.py": 0.951,
+    "pandas/core/frame.py": 0.039
+   }
+  },
+  {
+   "number": 72490,
+   "reported_version": "3.1.2",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/arrays/timedeltas.py",
+    "pandas/core/indexes/timedeltas.py",
+    "pandas/core/arrays/datetimes.py"
+   ],
+   "where": {
+    "pandas/core/arrays/timedeltas.py": [
+     "TimedeltaArray._generate_range",
+     "sequence_to_td64ns",
+     "_objects_to_td64ns"
+    ],
+    "pandas/core/indexes/timedeltas.py": [
+     "timedelta_range",
+     "TimedeltaIndex.seconds",
+     "TimedeltaIndex.std"
+    ],
+    "pandas/core/arrays/datetimes.py": [
+     "_generate_range",
+     "DatetimeArray._generate_range",
+     "_maybe_normalize_endpoints"
+    ]
+   },
+   "score": {
+    "pandas/core/arrays/timedeltas.py": 1.0,
+    "pandas/core/indexes/timedeltas.py": 0.998,
+    "pandas/core/arrays/datetimes.py": 0.998
+   }
+  },
+  {
+   "number": 72493,
+   "reported_version": "3.1.2",
+   "version_source": "reported",
+   "top": [
+    "pandas/io/formats/info.py",
+    "pandas/core/indexes/multi.py",
+    "pandas/core/frame.py"
+   ],
+   "where": {
+    "pandas/io/formats/info.py": [
+     "DataFrameInfo.memory_usage_bytes",
+     "DataFrameInfo.__init__",
+     "_TableBuilderAbstract.memory_usage_string"
+    ],
+    "pandas/core/indexes/multi.py": [
+     "MultiIndex._is_memory_usage_qualified.f",
+     "MultiIndex._is_memory_usage_qualified",
+     "MultiIndex.memory_usage"
+    ],
+    "pandas/core/frame.py": [
+     "DataFrame.memory_usage",
+     "DataFrame.info",
+     "DataFrame.select_dtypes.to_callable.check_resolution"
+    ]
+   },
+   "score": {
+    "pandas/io/formats/info.py": 0.999,
+    "pandas/core/indexes/multi.py": 0.999,
+    "pandas/core/frame.py": 0.949
+   }
+  },
+  {
+   "number": 72503,
+   "reported_version": "3.1.1",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/frame.py",
+    "pandas/core/groupby/generic.py",
+    "pandas/core/generic.py"
+   ],
+   "where": {
+    "pandas/core/frame.py": [
+     "DataFrame.assign",
+     "DataFrame.insert",
+     "DataFrame.set_index"
+    ],
+    "pandas/core/groupby/generic.py": [
+     "DataFrameGroupBy._apply_to_column_groupbys",
+     "NamedAgg.__init__",
+     "DataFrameGroupBy._transform_single_column"
+    ],
+    "pandas/core/generic.py": [
+     "NDFrame.__setattr__",
+     "NDFrame.__getattr__",
+     "NDFrame._rename"
+    ]
+   },
+   "score": {
+    "pandas/core/frame.py": 0.995,
+    "pandas/core/groupby/generic.py": 0.955,
+    "pandas/core/generic.py": 0.249
+   }
+  },
+  {
+   "number": 72504,
+   "reported_version": "3.1.2",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/generic.py",
+    "pandas/core/internals/blocks.py",
+    "pandas/core/dtypes/cast.py"
+   ],
+   "where": {
+    "pandas/core/generic.py": [
+     "NDFrame.mask",
+     "NDFrame._where",
+     "NDFrame.where"
+    ],
+    "pandas/core/internals/blocks.py": [
+     "Block.coerce_to_target_dtype",
+     "ExtensionBlock._unstack",
+     "Block.replace"
+    ],
+    "pandas/core/dtypes/cast.py": [
+     "maybe_upcast_numeric_to_64bit",
+     "maybe_downcast_to_dtype"
+    ]
+   },
+   "score": {
+    "pandas/core/generic.py": 0.998,
+    "pandas/core/internals/blocks.py": 0.967,
+    "pandas/core/dtypes/cast.py": 0.936
+   }
+  },
+  {
+   "number": 72508,
+   "reported_version": "3.1.2",
+   "version_source": "reported",
+   "top": [
+    "pandas/io/formats/xml.py",
+    "pandas/core/frame.py",
+    "pandas/io/formats/format.py"
+   ],
+   "where": {
+    "pandas/io/formats/xml.py": [
+     "_BaseXMLFormatter._process_dataframe",
+     "LxmlXMLFormatter._transform_doc",
+     "_BaseXMLFormatter.write_output"
+    ],
+    "pandas/core/frame.py": [
+     "DataFrame.to_feather",
+     "DataFrame.to_xml"
+    ],
+    "pandas/io/formats/format.py": [
+     "save_to_buffer",
+     "DataFrameRenderer.to_string",
+     "DataFrameRenderer.to_html"
+    ]
+   },
+   "score": {
+    "pandas/io/formats/xml.py": 0.999,
+    "pandas/core/frame.py": 0.995,
+    "pandas/io/formats/format.py": 0.974
+   }
+  },
+  {
+   "number": 72517,
+   "reported_version": "3.1.2",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/reshape/merge.py",
+    "pandas/core/groupby/groupby.py",
+    "pandas/core/groupby/grouper.py"
+   ],
+   "where": {
+    "pandas/core/reshape/merge.py": [
+     "_groupby_and_merge",
+     "_MergeOperation._get_merge_keys",
+     "_MergeOperation._maybe_require_matching_dtypes"
+    ],
+    "pandas/core/groupby/groupby.py": [
+     "GroupBy.__init__",
+     "GroupByPlot.__call__.f",
+     "GroupBy._nth"
+    ],
+    "pandas/core/groupby/grouper.py": [
+     "Grouper.__init__",
+     "Grouping.__init__",
+     "Grouping._observed_grouping"
+    ]
+   },
+   "score": {
+    "pandas/core/reshape/merge.py": 0.998,
+    "pandas/core/groupby/groupby.py": 0.214,
+    "pandas/core/groupby/grouper.py": 0.139
+   }
+  },
+  {
+   "number": 72546,
+   "reported_version": "3.1.2",
+   "version_source": "newest_before_issue",
+   "top": [
+    "pandas/io/common.py",
+    "pandas/io/parsers/python_parser.py",
+    "pandas/io/parsers/readers.py"
+   ],
+   "where": {
+    "pandas/io/common.py": [
+     "infer_compression",
+     "_get_filepath_or_buffer",
+     "get_handle"
+    ],
+    "pandas/io/parsers/python_parser.py": [
+     "PythonParser._infer_columns",
+     "FixedWidthReader.get_rows",
+     "FixedWidthReader.detect_colspecs"
+    ],
+    "pandas/io/parsers/readers.py": [
+     "read_fwf"
+    ]
+   },
+   "score": {
+    "pandas/io/common.py": 1.0,
+    "pandas/io/parsers/python_parser.py": 0.043,
+    "pandas/io/parsers/readers.py": 0.005
+   }
+  },
+  {
+   "number": 72547,
+   "reported_version": "3.1.2",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/arrays/interval.py",
+    "pandas/core/arrays/sparse/array.py",
+    "pandas/core/arrays/base.py"
+   ],
+   "where": {
+    "pandas/core/arrays/interval.py": [
+     "IntervalArray.min",
+     "IntervalArray.max",
+     "IntervalArray.fillna"
+    ],
+    "pandas/core/arrays/sparse/array.py": [
+     "SparseArray.min",
+     "SparseArray._min_max",
+     "SparseArray.max"
+    ],
+    "pandas/core/arrays/base.py": [
+     "ExtensionArray.argmin",
+     "ExtensionArray.argmax",
+     "ExtensionArray.isna"
+    ]
+   },
+   "score": {
+    "pandas/core/arrays/interval.py": 1.0,
+    "pandas/core/arrays/sparse/array.py": 0.997,
+    "pandas/core/arrays/base.py": 0.992
+   }
+  },
+  {
+   "number": 72549,
+   "reported_version": "3.1.2",
+   "version_source": "reported",
+   "top": [
+    "pandas/io/stata.py",
+    "pandas/errors/__init__.py",
+    "pandas/io/parsers/readers.py"
+   ],
+   "where": {
+    "pandas/io/stata.py": [
+     "StataReader._do_select_columns",
+     "StataReader.__init__",
+     "StataReader._read_strls"
+    ],
+    "pandas/errors/__init__.py": [
+     "InvalidColumnName",
+     "DtypeWarning",
+     "ValueLabelTypeMismatch"
+    ],
+    "pandas/io/parsers/readers.py": [
+     "TextFileReader.read",
+     "read_table",
+     "_validate_names"
+    ]
+   },
+   "score": {
+    "pandas/io/stata.py": 1.0,
+    "pandas/errors/__init__.py": 0.226,
+    "pandas/io/parsers/readers.py": 0.053
+   }
+  },
+  {
+   "number": 72550,
+   "reported_version": "3.1.2",
+   "version_source": "reported",
+   "top": [
+    "pandas/io/sas/sas7bdat.py",
+    "pandas/io/sas/sasreader.py",
+    "pandas/io/sas/sas_xport.py"
+   ],
+   "where": {
+    "pandas/io/sas/sas7bdat.py": [
+     "SAS7BDATReader.read",
+     "SAS7BDATReader._read_page_data",
+     "SAS7BDATReader._read_next_page"
+    ],
+    "pandas/io/sas/sasreader.py": [
+     "SASReader.read",
+     "SASReader.close",
+     "SASReader"
+    ],
+    "pandas/io/sas/sas_xport.py": [
+     "XportReader.read",
+     "XportReader._get_row",
+     "XportReader._read_header"
+    ]
+   },
+   "score": {
+    "pandas/io/sas/sas7bdat.py": 1.0,
+    "pandas/io/sas/sasreader.py": 0.995,
+    "pandas/io/sas/sas_xport.py": 0.828
+   }
+  },
+  {
+   "number": 72552,
+   "reported_version": "3.1.2",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/series.py",
+    "pandas/core/frame.py",
+    "pandas/core/nanops.py"
+   ],
+   "where": {
+    "pandas/core/series.py": [
+     "Series.sem",
+     "Series.std",
+     "Series.mean"
+    ],
+    "pandas/core/frame.py": [
+     "_widen_for_nan",
+     "DataFrame.mean"
+    ],
+    "pandas/core/nanops.py": [
+     "_ensure_numeric_input",
+     "nansem",
+     "nanprod"
+    ]
+   },
+   "score": {
+    "pandas/core/series.py": 0.986,
+    "pandas/core/frame.py": 0.974,
+    "pandas/core/nanops.py": 0.963
+   }
+  },
+  {
+   "number": 72564,
+   "reported_version": "2.3.3",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/tools/timedeltas.py",
+    "pandas/core/indexes/timedeltas.py",
+    "pandas/core/arrays/timedeltas.py"
+   ],
+   "where": {
+    "pandas/core/tools/timedeltas.py": [
+     "to_timedelta",
+     "_coerce_scalar_to_timedelta_type",
+     "_convert_listlike"
+    ],
+    "pandas/core/indexes/timedeltas.py": [
+     "timedelta_range",
+     "TimedeltaIndex.inferred_type",
+     "TimedeltaIndex._engine_type"
+    ],
+    "pandas/core/arrays/timedeltas.py": [
+     "sequence_to_td64ns",
+     "_ints_to_td64ns",
+     "_objects_to_td64ns"
+    ]
+   },
+   "score": {
+    "pandas/core/tools/timedeltas.py": 0.99,
+    "pandas/core/indexes/timedeltas.py": 0.979,
+    "pandas/core/arrays/timedeltas.py": 0.956
+   }
+  },
+  {
+   "number": 72622,
+   "reported_version": "3.1.2",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/arrays/sparse/accessor.py",
+    "pandas/core/arrays/sparse/scipy_sparse.py",
+    "pandas/core/arrays/sparse/array.py"
+   ],
+   "where": {
+    "pandas/core/arrays/sparse/accessor.py": [
+     "SparseAccessor.from_coo",
+     "SparseAccessor.to_coo",
+     "SparseFrameAccessor.to_coo"
+    ],
+    "pandas/core/arrays/sparse/scipy_sparse.py": [
+     "coo_to_sparse_series",
+     "sparse_series_to_coo",
+     "_levels_to_axis"
+    ],
+    "pandas/core/arrays/sparse/array.py": [
+     "_prune_fill_value",
+     "SparseArray.duplicated",
+     "SparseArray.kind"
+    ]
+   },
+   "score": {
+    "pandas/core/arrays/sparse/accessor.py": 1.0,
+    "pandas/core/arrays/sparse/scipy_sparse.py": 0.997,
+    "pandas/core/arrays/sparse/array.py": 0.974
+   }
+  },
+  {
+   "number": 72627,
+   "reported_version": "3.1.2",
+   "version_source": "reported",
+   "top": [
+    "pandas/core/_numba/kernels/var_.py",
+    "pandas/core/window/rolling.py",
+    "pandas/core/_numba/kernels/mean_.py"
+   ],
+   "where": {
+    "pandas/core/_numba/kernels/var_.py": [
+     "sliding_var",
+     "remove_var",
+     "add_var"
+    ],
+    "pandas/core/window/rolling.py": [
+     "Rolling.var",
+     "Rolling.std",
+     "RollingAndExpandingMixin.var"
+    ],
+    "pandas/core/_numba/kernels/mean_.py": [
+     "sliding_mean",
+     "remove_mean",
+     "add_mean"
+    ]
+   },
+   "score": {
+    "pandas/core/_numba/kernels/var_.py": 1.0,
+    "pandas/core/window/rolling.py": 0.997,
+    "pandas/core/_numba/kernels/mean_.py": 0.983
+   }
+  }
+ ],
+ "sie_calls": {
+  "count": 99,
+  "failed": 0,
+  "usage": {
+   "input_tokens": 261592,
+   "credits_charged": 1004
+  }
+ }
+}

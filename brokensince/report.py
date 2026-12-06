@@ -513,20 +513,28 @@ def evidence_html(x: dict, releases: list[str], loc: dict) -> str:
 
 
 def locate_html(n: int, loc: dict) -> str:
-    """JC12a: the issue's 'Likely location' rows from the newest eval/results/locate-*/results.json (no SIE call here)."""
+    """JC12a: the issue's 'Likely location' rows (no SIE call here). Issues in the measured set read the newest
+    eval/results/locate-*/results.json and add the merged-fix line; every other case page reads the newest
+    eval/results/likely-*/results.json (`brokensince locate-pages`), which has no fix to compare against."""
     from . import locate
+    run = max((config.ROOT / "eval" / "results").glob("locate-*/results.json"), default=None)
     row = locate.recorded(n)
-    if not row:
+    page = None if row else locate.page_row(n)
+    if not (row or page) or run is None:
         return ""
-    run = max((config.ROOT / "eval" / "results").glob("locate-*/results.json"))
+    src = row or page
+    files = src["top"]["sie-score"] if row else src["top"]
+    items = "".join(f'<li><code>{esc(f)}</code><br><span class="note">{esc(", ".join(dict.fromkeys(src["where"].get(f, []))))}'
+                    f'{"; SIE Score " + esc(src["score"][f]) if f in src["score"] else ""}</span></li>' for f in files)
     total = json.loads(run.read_text())["n"]
-    items = "".join(f'<li><code>{esc(f)}</code><br><span class="note">{esc(", ".join(dict.fromkeys(row["where"].get(f, []))))}'
-                    f'{"; SIE Score " + esc(row["score"][f]) if f in row["score"] else ""}</span></li>' for f in row["top"]["sie-score"])
-    rank = {a: row["rank"][a] or t(loc, "loc_none") for a in ("sie-score", "bm25")}
     href = locate.opts()["summary_url"].format(stamp=run.parent.name)
-    return (f'<section><h2>{t(loc, "loc_title")}</h2><p class="note">{t(loc, "loc_note", version=row["reported_version"], n=total)} '
-            f'<a href="{href}" rel="noopener">{t(loc, "loc_link")}</a></p><ol>{items}</ol>'
-            f'<p>{t(loc, "loc_fixed", files=", ".join(row["truth_files"]), score=rank["sie-score"], bm25=rank["bm25"])}</p></section>')
+    head = (f'<section><h2>{t(loc, "loc_title")}</h2><p class="note">{t(loc, "loc_note", version=src["reported_version"], n=total)} '
+            f'<a href="{href}" rel="noopener">{t(loc, "loc_link")}</a></p><ol>{items}</ol>')
+    if page:
+        guess = f' {t(loc, "loc_version_newest", version=page["reported_version"])}' if page["version_source"] != "reported" else ""
+        return head + f'<p class="note">{t(loc, "loc_unmeasured")}{guess}</p></section>'
+    rank = {a: row["rank"][a] or t(loc, "loc_none") for a in ("sie-score", "bm25")}
+    return head + f'<p>{t(loc, "loc_fixed", files=", ".join(row["truth_files"]), score=rank["sie-score"], bm25=rank["bm25"])}</p></section>'
 
 
 def case(n: int, runs: dict[str, dict], releases: list[str], loc: dict) -> str:
@@ -557,6 +565,18 @@ def case(n: int, runs: dict[str, dict], releases: list[str], loc: dict) -> str:
     return "".join(parts)
 
 
+def merge_pages(results: dict, open_runs: dict) -> dict[int, dict[str, dict]]:
+    return {**results, **{n: {**results.get(n, {}), **runs} for n, runs in open_runs.items()}}
+
+
+def case_pages(stamp: Path | None = None) -> dict[int, dict[str, dict]]:
+    """Every issue that gets a case page, with its runs (the same list build() writes)."""
+    from . import openpage
+    results = load_results(stamp or latest_stamp())
+    load_live(results)
+    return merge_pages(results, openpage.load_results())
+
+
 def build(stamp: Path | None = None, out: Path | None = None) -> Path:
     stamp = stamp or latest_stamp()
     out = out or config.ROOT / "site"
@@ -575,7 +595,7 @@ def build(stamp: Path | None = None, out: Path | None = None) -> Path:
         shutil.copy(video, out / "media" / "demo.mp4")
     from . import openpage
     open_runs = openpage.load_results()
-    pages = {**results, **{n: {**results.get(n, {}), **runs} for n, runs in open_runs.items()}}
+    pages = merge_pages(results, open_runs)
     for lang in LANGS:
         loc = load_locale(lang)
         root = out if lang == "en" else out / lang

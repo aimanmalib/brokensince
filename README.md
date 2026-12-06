@@ -83,7 +83,8 @@ On 95 fixed pandas bugs, each arm ranks the source files of the reported release
 SIE Encode + SIE Score puts a file that the merged fix changed first in 50 and keyword search in 21 (33 / 4 discordant, exact
 McNemar p < 0.0001; [`summary.md`](eval/results/locate-20261206/summary.md), [`paired.md`](eval/results/locate-20261206/paired.md),
 set frozen first in `eval/locate-20261206.json`, SIE cost 93,215 credits, $0.93). `brokensince locate <issue>` prints the top three
-files with their best functions, and each case page shows them.
+files with their best functions, and each case page shows them: the 95 measured issues with the files the fix changed, the other
+49 (open queue, controls, unfixed) from [`likely-20261206`](eval/results/likely-20261206/summary.md), with no fix to compare (1,004 credits).
 
 | Source files ranked against the merged fix (n = 95) | First | Top three | Top five |
 |---|---|---|---|

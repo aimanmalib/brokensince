@@ -264,4 +264,9 @@ Measured facts only; each line says how it was measured.
   17 / 9, p = 0.17 (not significant); Score over Encode, first: 26 / 5, p = 0.0002 (`paired.md`).
 - Before the run, 3 probe Encode calls (2,480 credits) measured credits per text length; not in the run's log.
 - `brokensince locate 71567` prints the recorded order (datetimes.py, blocks.py, datetimelike.py; the fix changed datetimelike.py, rank 3).
-- `tests/test_locate.py` (9): truth filter, AST names, file order, rerank only the top Encode files, paired counts, case-page section.
+- `tests/test_locate.py` (8): truth filter, AST names, file order, rerank only the top Encode files, paired counts, case-page section.
+- Fix after review: the commit said "each case page shows them", but only the 32 case pages of measured issues did (49 of 81 had
+  no section). `brokensince locate-pages` ranks the same way (SIE Encode + Score) for the 49 other case pages and writes
+  `eval/results/likely-20261206/` (99 SIE calls, 0 failed, 1,004 credits; 4 issues name no release → newest release before the issue
+  opened). Those pages show the files and say there is no merged fix to compare; all 81 EN + 81 MS pages now have the section.
+  `tests/test_locate_pages.py` (3, red on the JC12a code).

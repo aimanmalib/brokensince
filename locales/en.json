@@ -83,6 +83,8 @@
  "loc_fixed": "The merged fix changed: {files}. Best rank of those files: SIE Encode + Score {score}, BM25 {bm25}.",
  "loc_link": "How this was measured",
  "loc_none": "not in the list",
+ "loc_unmeasured": "This issue is not in the measured set, so there is no merged fix to compare these files with.",
+ "loc_version_newest": "The issue names no release; this is the newest release before it was opened ({version}).",
  "dups_title": "Closest earlier issues (SIE Encode + Score; the agent decides if one is the same bug)",
  "dup_named": "The agent named #{n} as the same bug.",
  "log_title": "Every action",

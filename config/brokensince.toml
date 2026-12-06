@@ -180,5 +180,6 @@ rerank_defs = 3              # each reranked file is shown to Score as its path 
 rerank_doc_chars = 900
 paired_k = [1, 3, 5]         # file ranked within the top k, exact McNemar against BM25 (and Score against Encode)
 show = 3                     # "Likely location" lines in the CLI and on the case page
+pages_prefix = "likely"      # brokensince locate-pages: the same lines for case pages outside the set -> eval/results/likely-<date>/
 summary_url = "https://github.com/aimanmalib/brokensince/blob/main/eval/results/{stamp}/summary.md"   # linked from the case page
 graphql_batch = 20           # issues per GraphQL query (read-only; responses cached under <cache>/gh/locate)
