@@ -15,6 +15,8 @@ Problem statement: Do real engineering work end to end using SIE, and prove it w
 
 <a href="https://youtu.be/tMZHvcRiqLI"><b>▶︎ Demo video, 99 s</b></a> · <a href="docs/deck.pdf">Deck (PDF)</a> · <a href="https://aimanmalib.github.io/brokensince/">Report site</a>
 
+<a href="https://aimanmalib.github.io/brokensince/case/71567.html"><img src="docs/img/release-71567.png" alt="Demo case 1, #71567: proven on 3.1.0 and 3.1.1, the release strip passes up to 3.0.6, fails on 3.1.0, passes again on 3.1.1" width="460"></a>
+
 ## Judges in 2 minutes
 
 1. Watch the [99 s video](https://youtu.be/tMZHvcRiqLI) (MP4 copy: [release asset](https://github.com/aimanmalib/brokensince/releases/download/demo-20261201/demo.mp4)): a real run recorded end to end, a duplicate SIE and the pandas maintainers agree on, one blocked action, the measured numbers.
@@ -25,7 +27,11 @@ Problem statement: Do real engineering work end to end using SIE, and prove it w
 ## Results
 
 Every set below was frozen (sha256 in `eval/FROZEN.json`) before any arm ran on it. Numbers are copied from the result files linked
-in each section, including the ones that are not in SIE's favour.
+in each section, including the ones that are not in SIE's favour.[^status]
+
+[^status]: Result files keep the harness status words in Malay: `lulus` = pass, `gagal` = fail, `gagal_sepadan` = fails with the
+    reported symptom, `gagal_lain` = fails for another reason, `lain` = other, `tamat_masa` = timeout. Glossary:
+    [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#status-words).
 
 ### Duplicate search: SIE against keyword search, paired by issue (no Claude call)
 
@@ -104,7 +110,7 @@ in 3 Claude said "reproduced" but the harness re-run did not confirm it, so they
 drafts are on the [queue page](https://aimanmalib.github.io/brokensince/open.html)
 ([`summary.md`](eval/results/open-20261205/summary.md), SIE cost $0.0146).
 
-<img src="docs/img/site-index.png" alt="Report site index: what BrokenSince is, how a result counts, and the measured table" width="720">
+<img src="docs/img/site-index.png" alt="Report site index: what BrokenSince does, the four measured comparisons and the 137 s demo video" width="720">
 
 <img src="docs/img/site-case-iphone.png" alt="Demo case 1, #71567 on an iPhone: proven on the reported and fixing releases, release strip with the broken-since edge" width="300">
 

@@ -5,6 +5,8 @@
 
 ▶︎ [Video demo, 99 s](https://youtu.be/tMZHvcRiqLI) (Inggeris)
 
+<a href="https://aimanmalib.github.io/brokensince/ms/case/71567.html"><img src="docs/img/release-71567.png" alt="Kes demo 1, #71567: lulus hingga 3.0.6, gagal pada 3.1.0, lulus semula pada 3.1.1" width="460"></a>
+
 BrokenSince ialah ejen triage untuk laporan pepijat pandas. Ia membaca isu GitHub seperti yang orang tulis, memakai model kecil SIE
 untuk mengekstrak rekod bertaip, menapis laporan yang tidak boleh dihasilkan semula, mencari pendua dan ujian sedia ada yang paling
 hampir, dan menyemak kod pelapor sebelum dijalankan. Claude kemudian menulis satu ujian pytest kecil, dan ejen menjalankannya dalam
@@ -16,7 +18,9 @@ regex dan 47 daripada SIE; 32 daripada 60 isu ada sekurang-kurangnya satu medan 
 ([`summary.md`](eval/results/eval-20261205/summary.md#record-fields-by-source-arm-b), Inggeris).
 
 Bukti bersifat mekanikal: ujian mesti gagal pada keluaran yang dilaporkan dengan ralat yang dilaporkan, dan lulus pada keluaran yang
-membaikinya. Keluaran pertama yang rosak ialah pasangan bersebelahan (lulus pada k−1, gagal pada k), dijalankan semula dua kali.
+membaikinya. Keluaran pertama yang rosak ialah pasangan bersebelahan (lulus pada k−1, gagal pada k), dijalankan semula dua kali. Fail keputusan
+memakai perkataan status ini: `lulus`, `gagal`, `gagal_sepadan` (gagal dengan simptom yang dilaporkan), `gagal_lain` (gagal kerana
+sebab lain), `lain` dan `tamat_masa`.
 
 Angka SIE yang paling kuat ialah carian pendua, diukur sendiri tanpa Claude: bagi 66 laporan pandas yang ditutup penyelenggara
 dengan «Duplicate of #N», carian atas 6,961 isu pandas sejak 2022, SIE Encode + SIE Score meletakkan isu yang dinamakan di tempat

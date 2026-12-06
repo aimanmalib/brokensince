@@ -131,6 +131,10 @@ youtube = ""  # unlisted YouTube copy of the SAME video (linked in the caption; 
 case_shot = "img/case-{n}.png"      # screenshot of the hero case page, under the hero
 shot_width = 1280                   # aspect of the case-page screenshot (content column, device scale 1.5)
 shot_height = 900
+# README screenshots (`python3 -m brokensince.siteshots --readme`): the index top on a desktop and the hero case on an iPhone 13
+readme_index_shot = "docs/img/site-index.png"
+readme_index_size = [1280, 820]     # CSS pixels at device scale 1.5
+readme_case_shot = "docs/img/site-case-iphone.png"   # first screen of the hero case page, WebKit iPhone 13
 
 [control2]
 # JB9: a second, larger control set drawn with the same rule as eval/control.json (closed without a fix, code block, one of the

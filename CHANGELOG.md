@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (in progress)
+## Unreleased
 
 - Triage pipeline: SIE Extract / Decide / Encode / Score, Claude Agent SDK with in-process MCP tools, guarded network-less sandbox.
 - Harness proof (fails on reported release, passes on fixing release) and first-broken-release bisect.

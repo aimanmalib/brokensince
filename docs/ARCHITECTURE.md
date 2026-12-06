@@ -39,3 +39,7 @@ result.json + actions.jsonl + test file → eval metrics M1–M7 → static repo
 | `report.py` · `redteam.py` | static site; blocked-action demo |
 
 Every tunable value is in `config/brokensince.toml`; every interface string in `locales/{en,ms}.json`.
+
+## Status words
+
+Result files keep the harness status words in Malay: `lulus` = pass, `gagal` = fail, `gagal_sepadan` = fails with the reported symptom, `gagal_lain` = fails for another reason, `lain` = other, `tamat_masa` = timeout.
