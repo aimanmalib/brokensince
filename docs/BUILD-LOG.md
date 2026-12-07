@@ -313,3 +313,18 @@ Measured facts only; each line says how it was measured.
   release), the tools over MCP, one blocked report, the numbers.
 - `video/youtube-description.txt` = the description pasted on YouTube (adds the 50 vs 21 file-ranking line from
   `eval/results/locate-20261206/summary.md`; "a sandbox with no network" for "a network-less sandbox").
+
+## JD1 — README head (7 Dec, 03:40–04:30 UTC)
+- Lines 3–6 = the four lines of the third jury round's text A, as given (184 words, was 240). Every figure checked against its file:
+  28/66 vs 12, p = 0.0004 (`duplicates-20261205/paired.md`); 50/95 vs 21, p < 0.0001 (`locate-20261206/paired.md`); 16 of 18
+  (`fix-20261207/summary.md`); 27 of 40 vs 28 (`eval-20261205`).
+- "At a glance" table (text C) under the link line, before the #71567 image: the five rows above plus 38 vs 32 of 60, p = 0.146
+  (`control2-20261205/paired.md`) and 15 of 16 touching a file the merged fix changed (`fix-20261207/summary.md`).
+- `## Where SIE does the work (arm B)` replaced with `## SIE models: which one, and where` (text B): the four model names match
+  `eval/results/eval-20261205/meta.json` `sie_models` and `config [sie.models.S]`; each listed module calls that SIE call
+  (`test_index.py` uses Score). "47 of 250" keeps its link to the run-5 counts (203 regex + 47 SIE).
+- `## What already exists` (text E) right after `## How a result counts`. `git bisect` links to https://git-scm.com/docs/git-bisect
+  ("binary search to find the commit that introduced a bug"). SWE-bench: its home page (https://www.swebench.com/) does not say how
+  a patch is scored, so the link goes to https://www.swebench.com/original.html, the official page that does ("Fail-to-Pass" tests
+  from the pull request are the primary signal). No sentence removed.
+- README.ms: the same two tables (At a glance, SIE models) and the "What already exists" paragraph in Malay.

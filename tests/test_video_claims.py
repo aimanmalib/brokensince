@@ -47,12 +47,13 @@ def test_run_lines_come_from_a_real_recorded_run():
 
 
 def test_record_source_counts_in_readme_come_from_run_5():
-    """README «Where SIE does the work», README.ms and AI_USAGE state the regex / SIE split that `brokensince summary` counts (JC8)."""
+    """README «SIE models» table, README.ms and AI_USAGE state the regex / SIE split that `brokensince summary` counts (JC8)."""
     from brokensince import metrics
     tot = metrics.sources_total(metrics.load(ROOT / "eval" / "results" / "eval-20261205"))
     regex, sie, n, with_sie = tot["fields"]["regex"], tot["fields"]["sie"], tot["issues"], tot["issues_with_sie_field"]
     readme, ms, usage = ((ROOT / f).read_text() for f in ("README.md", "README.ms.md", "AI_USAGE.md"))
-    assert f"{regex} filled fields came from regex and {sie} from SIE, and {with_sie} of {n} issues" in readme
+    assert f"{sie} of {regex + sie} filled fields in run 5" in readme
+    assert f"{sie} daripada {regex + sie} medan terisi dalam larian 5" in ms
     assert f"{regex} medan datang daripada\nregex dan {sie} daripada SIE; {with_sie} daripada {n} isu" in ms
     assert f"{regex} fields from regex, {sie} from SIE, {with_sie} of {n} issues" in usage
     assert f"| total | {regex} | {sie} | {with_sie}/{n} |" in (ROOT / "eval" / "results" / "eval-20261205" / "summary.md").read_text()

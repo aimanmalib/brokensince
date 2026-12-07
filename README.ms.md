@@ -5,6 +5,14 @@
 
 ▶︎ [Video demo, 137 s](https://youtu.be/g3m6J5AbEgU) (Inggeris)
 
+| Diukur pada isu pandas sebenar, setiap set dibekukan dahulu | Tanpa SIE | Dengan SIE |
+|---|---|---|
+| Carian pendua: isu yang dinamakan penyelenggara, di tempat pertama (n = 66) | 12, carian kata kunci | **28**, p = 0.0004 |
+| Di mana pepijatnya: fail yang diubah pembaikan yang digabung, di tempat pertama (n = 95) | 21, carian kata kunci | **50**, p < 0.0001 |
+| Laporan yang patut ditolak, dijawab betul (n = 60) | 32, Claude sahaja | 38, p = 0.146, tidak signifikan. SIE menghentikan 9 sebelum sebarang panggilan Claude, semuanya betul |
+| Pepijat dibaiki yang dihasilkan semula dan dibuktikan harness (n = 40) | 28, Claude sahaja | 27. Tiada kelebihan di sini |
+| Lengan pembaikan: tampalan yang diterima harness (n = 18) | tidak dijalankan | 16. 15 daripadanya mengubah fail yang turut diubah pembaikan yang digabung |
+
 <a href="https://aimanmalib.github.io/brokensince/ms/case/71567.html"><img src="docs/img/release-71567.png" alt="Kes demo 1, #71567: lulus hingga 3.0.6, gagal pada 3.1.0, lulus semula pada 3.1.1" width="460"></a>
 
 **Semak satu keputusan sendiri (2 minit, tanpa kunci API).** Hanya perlu Docker dan uv, tanpa kunci SIE dan tanpa panggilan
@@ -23,6 +31,22 @@ Rekod itu dibina dua lapis: regex membaca longgokan `show_versions` dan tracebac
 (tingkah laku dijangka dan sebenar, mesej ralat, versi yang ditulis dalam ayat). Dalam larian 5, lengan B, 203 medan datang daripada
 regex dan 47 daripada SIE; 32 daripada 60 isu ada sekurang-kurangnya satu medan SIE
 ([`summary.md`](eval/results/eval-20261205/summary.md#record-fields-by-source-arm-b), Inggeris).
+
+**Model SIE: yang mana, dan di mana.** Keempat-empatnya berjalan pada SIE Serverless, ditetapkan dalam `config/brokensince.toml` dan
+direkod bagi setiap larian dalam `eval/results/eval-20261205/meta.json`. Claude Sonnet 5.5 satu-satunya model frontier.
+
+| Model SIE | Panggilan | Kerjanya di sini | Kod |
+|---|---|---|---|
+| `fastino/gliner2-large-v1` | Extract | Mengisi medan rekod pepijat yang regex tidak dapat urai. 47 daripada 250 medan terisi dalam larian 5 | `brokensince/triage.py` |
+| `fastino/GLiNER2.5-Decide` | Decide | Jalan atau henti sebelum sebarang panggilan Claude; juga pendapat kedua atas kod pelapor sebelum ia dijalankan | `brokensince/triage.py`, `brokensince/guard.py` |
+| `BAAI/bge-m3` | Encode | Membenam laporan, 1,195 isu pandas terdahulu, dan setiap fungsi dan kelas keluaran yang dilaporkan | `brokensince/duplicates.py`, `brokensince/locate.py` |
+| `Qwen/Qwen3-Reranker-4B` | Score | Menyusun semula senarai pendek bagi pendua terdahulu, ujian pandas paling hampir dan fail sumber yang mungkin | `brokensince/duplicates.py`, `brokensince/test_index.py`, `brokensince/locate.py` |
+
+**Apa yang sudah wujud.** [`git bisect`](https://git-scm.com/docs/git-bisect) mencari komit yang memperkenalkan pepijat, tetapi
+seseorang masih perlu menulis ujiannya dahulu dan pandas perlu dibina pada setiap langkah. BrokenSince menulis ujian daripada laporan
+dan melalui wheel yang sudah dikeluarkan, jadi setiap langkah ialah satu pemasangan dalam kotak pasir. Penanda aras seperti
+[SWE-bench](https://www.swebench.com/original.html) menilai tampalan ejen dengan ujian yang diambil daripada pembaikan sebenar. Di
+sini ejen mesti menghasilkan ujian gagal itu sendiri, dan harness menyemaknya pada keluaran yang rosak dan keluaran yang membaikinya.
 
 Bukti bersifat mekanikal: ujian mesti gagal pada keluaran yang dilaporkan dengan ralat yang dilaporkan, dan lulus pada keluaran yang
 membaikinya. Keluaran pertama yang rosak ialah pasangan bersebelahan (lulus pada k−1, gagal pada k), dijalankan semula dua kali. Fail keputusan

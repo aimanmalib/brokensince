@@ -1,9 +1,9 @@
 # BrokenSince — Track 2: Agentic Engineering
 
-**Workflow:** pandas maintainers triage bug reports by hand. They read a long issue, rebuild the reporter's environment, try the snippet, look for an earlier report and ask for what is missing. pandas closed 1,260 bug reports in 2026.
+**Workflow:** pandas maintainers triage bug reports by hand: read the issue, rebuild the reporter's environment, try the snippet, search for an earlier report. pandas closed 1,260 bug reports in 2026.
 **Input:** A GitHub issue as people write it: prose, partial code, tracebacks and `pd.show_versions()` dumps.
-**Action:** BrokenSince builds a typed bug record (regex for versions and tracebacks, SIE Extract for what regex cannot parse). SIE Decide stops reports it cannot reproduce. SIE Encode + Score find earlier duplicates and the closest pandas test. Claude writes one minimal pytest, and a network-less sandbox runs it on the real releases. It returns the failing test, the first release that broke, and an evidence block a person can attach to their own comment. It posts nothing.
-**Proof:** The harness decides, not the model. A result counts only if the test fails on the reported release with the reported error and passes on the release that fixed it: 27 of 40 real, fixed pandas bugs proven with SIE, 28 without. SIE helps most on reports that should be turned away. On 66 reports a pandas maintainer closed as "Duplicate of #N", SIE ranks that issue first 28 times and keyword search (BM25) 12 times (paired, exact McNemar p = 0.0004). On 60 reports closed without a fix, it stopped 9 before any Claude call, all correctly.
+**Action:** Four SIE models read the report and stop what cannot be reproduced here. They find the earlier duplicate and the source file to look at. Claude writes one failing pytest. A sandbox with no network runs it on the real releases and names the first one that broke. A separate fix arm proposes a patch. Nothing is posted.
+**Proof:** The harness decides, not the model. On real pandas history, sets frozen first: SIE ranks the duplicate a maintainer named first in 28 of 66 reports, keyword search in 12 (p = 0.0004). SIE ranks a file the merged fix changed first in 50 of 95 bugs, keyword search in 21 (p < 0.0001). The harness accepted the fix arm's patch on 16 of 18 bugs. Reproducing a bug is no better with SIE: 27 of 40 against 28.
 Superlinked has permission to republish this project as an example.
 
 <img src="docs/img/logo.svg" alt="BrokenSince: two passing releases, the break, two failing releases" width="180">
@@ -14,6 +14,14 @@ Superlinked has permission to republish this project as an example.
 Problem statement: Do real engineering work end to end using SIE, and prove it worked
 
 <a href="https://youtu.be/g3m6J5AbEgU"><b>▶︎ Demo video, 137 s</b></a> · <a href="docs/deck.pdf">Deck (PDF)</a> · <a href="https://aimanmalib.github.io/brokensince/">Report site</a>
+
+| Measured on real pandas issues, every set frozen first | Without SIE | With SIE |
+|---|---|---|
+| Duplicate search: the issue a maintainer named, ranked first (n = 66) | 12, keyword search | **28**, p = 0.0004 |
+| Where is the bug: a file the merged fix changed, ranked first (n = 95) | 21, keyword search | **50**, p < 0.0001 |
+| Reports that should be turned away, answered correctly (n = 60) | 32, Claude alone | 38, p = 0.146, not significant. SIE stopped 9 before any Claude call, all correctly |
+| Fixed bugs reproduced and proven by the harness (n = 40) | 28, Claude alone | 27. No gain here |
+| Fix arm: patches the harness accepted (n = 18) | not run | 16. 15 of them change a file the merged fix also changed |
 
 <a href="https://aimanmalib.github.io/brokensince/case/71567.html"><img src="docs/img/release-71567.png" alt="Demo case 1, #71567: proven on 3.1.0 and 3.1.1, the release strip passes up to 3.0.6, fails on 3.1.0, passes again on 3.1.1" width="460"></a>
 
@@ -206,13 +214,22 @@ reported exception type (or an assertion when the report shows a wrong value), a
 fix. The first broken release is the adjacent pair (passes on k−1, fails on k), re-run twice. A test that fails for another
 reason (ImportError, an API that did not exist yet) counts as "other", never as proof. See `docs/ARCHITECTURE.md`.
 
-## Where SIE does the work (arm B)
+## What already exists
 
-- **Extract** → typed `BugRecord`: versions, snippets, expected/actual, error type and message, API names, each with source and confidence. Regex reads the `show_versions` dump and the traceback; SIE Extract fills what regex cannot parse (expected and actual behaviour, error messages and versions written in prose). In run 5, arm B, 203 filled fields came from regex and 47 from SIE, and 32 of 60 issues had at least one SIE field ([counts](eval/results/eval-20261205/summary.md#record-fields-by-source-arm-b)).
-- **Decide** → kind, reproducible here (self-contained / needs file / network / platform / GUI), regression; a no-go stops the issue before any Claude call.
-- **Encode + Score** → earlier duplicates among 1,195 pandas issues, and the closest existing pandas test as a style template.
-- **Encode + Score** (outside the agent) → the likely location: pandas source files ranked against the report (`brokensince locate`).
-- **Decide** → second opinion on the reporter's code before it runs (deletes files? opens network? reads secrets? starts a process?).
+[`git bisect`](https://git-scm.com/docs/git-bisect) finds the commit that introduced a bug. Someone still has to write the test first, and pandas has to be built at every step. BrokenSince writes the test from the report and walks the released wheels instead, so each step is one install inside the sandbox.
+
+Benchmarks such as [SWE-bench](https://www.swebench.com/original.html) score an agent's patch with tests taken from the real fix. Here the agent has to produce the failing test itself, and the harness checks it on the release that broke and on the release that fixed it.
+
+## SIE models: which one, and where
+
+All four run on SIE Serverless. They are set in `config/brokensince.toml` and recorded for each run in `eval/results/eval-20261205/meta.json`. Claude Sonnet 5.5 is the only frontier model.
+
+| SIE model | Call | What it does here | Code |
+|---|---|---|---|
+| `fastino/gliner2-large-v1` | Extract | Fills the bug record fields regex cannot parse: expected and actual behaviour, versions and errors written in prose. [47 of 250 filled fields in run 5](eval/results/eval-20261205/summary.md#record-fields-by-source-arm-b) | `brokensince/triage.py` |
+| `fastino/GLiNER2.5-Decide` | Decide | Go or no-go before any Claude call. It also gives a second opinion on the reporter's code before it runs | `brokensince/triage.py`, `brokensince/guard.py` |
+| `BAAI/bge-m3` | Encode | Embeds the report, 1,195 earlier pandas issues, and every function and class of the reported release | `brokensince/duplicates.py`, `brokensince/locate.py` |
+| `Qwen/Qwen3-Reranker-4B` | Score | Reranks the shortlist for the earlier duplicate, the closest pandas test and the likely source file | `brokensince/duplicates.py`, `brokensince/test_index.py`, `brokensince/locate.py` |
 
 ## Safety
 
