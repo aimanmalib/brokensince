@@ -1,8 +1,8 @@
 # Product
 <!-- impeccable:product-schema 1 -->
 
-> Inferred from `~/PASTE-INFER-A-2026-PRD.md` (owner-approved spec, 30 Nov 2026); no design interview was held. Items marked
-> *(inferred)* are the builder's reading of the PRD, not owner answers.
+> Inferred from the project spec of 30 Nov 2026; no design interview was held. Items marked
+> *(inferred)* are the builder's reading of that spec.
 
 ## Platform
 web

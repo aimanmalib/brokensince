@@ -1,6 +1,6 @@
 # 02-DECISIONS — BrokenSince
 
-- **D1 (30 Nov 2026)** Idea, track and scope come from the stage-1 verification session (`~/PASTE-INFER-A-2026-PRD.md`, R1–R13):
+- **D1 (30 Nov 2026)** Idea, track and scope come from the project spec of 30 Nov 2026 (R1–R13):
   Track 2, target repository pandas, SIE for extraction / classification / retrieval / decide, proof = failing test on the reported
   release and passing test on the fixing release, plus first-broken-release bisect. Build runs in a direct interactive session, not
   autopilot (owner, 29 Nov 2026: autopilot too slow for dated competition entries). Undo: delete the repo; nothing is public.
@@ -76,8 +76,8 @@
   listed. Arm A is unchanged (no SIE). Undo: set `sie.options.S.reproducible_min = 0.5`.
 - **D17 (2 Dec 2026)** Arm B run 4 hit the 5-hour limit of the Claude account the SDK used: 4 set and 18 control issues returned
   "You've hit your 5-hour limit" before any turn and were recorded as `no_report`. Those files moved to
-  `eval/results/_superseded/eval-20261130-B-run4-quota/` and the issues were re-run on another of the owner's accounts
-  (`CLAUDE_CONFIG_DIR`, account rotation decided by the owner, PELAN-KUOTA P4). `evaluate.run` now records nothing and stops when
+  `eval/results/_superseded/eval-20261130-B-run4-quota/` and the issues that hit the limit were re-run on
+  another Claude account; the failed attempts are kept in that folder. `evaluate.run` now records nothing and stops when
   an account limit is hit, so a quota error can never count as an agent answer. Arm A, dev A and dev B had no such errors (checked).
 - **D18 (4 Dec 2026)** SIE Extract (gliner2 on Serverless) rejects a text that does not fit one window by returning
   `{"error": {"code": "INPUT_TOO_LONG"}}` in the response body, not by raising. The old `_shrinking` only retried on an exception, so
