@@ -111,6 +111,13 @@ bukan pengesahan penyelenggara bahawa pepijat itu benar.
 Masa setiap isu (median): pepijat dibaiki 60.4 s tanpa SIE lawan 56.6 s dengan SIE; laporan ditutup 29.9 s lawan 34.8 s. Panggilan
 SIE menambah median 4.55 s bagi setiap pepijat dibaiki dan 3.7 s bagi setiap laporan ditutup; selebihnya masa Claude dan kotak pasir.
 
+| Ejen | Apa yang termasuk | Dikuatkuasa dalam |
+|---|---|---|
+| Boleh buat tanpa bertanya | Membaca isu GitHub (GET sahaja) dan PyPI. Memanggil SIE. Menjalankan ujian dalam kotak pasir. Menulis fail larian (log tindakan, laporan, ujian) ke folder cache, `~/.cache/brokensince` | `brokensince/issues.py`, `brokensince/tools.py`, `brokensince/sandbox.py` |
+| Perlu seseorang menaip `yes` | `brokensince approve`: satu komit dengan ujian gagal, pada cawangan tempatan dalam klon pandas yang alamat hantarnya dilumpuhkan | `brokensince/approve.py` |
+| Sentiasa ditolak | Mengepos ke GitHub: `post_comment` ialah larian kering yang ditolak. Rangkaian dalam kotak pasir. Kod pelapor yang ditanda peraturan AST atau SIE Decide | `brokensince/guard.py`, `brokensince/sandbox.py` |
+| Direkod | Setiap panggilan alat, satu baris jsonl: alat, cincangan argumen, dibenarkan atau disekat, sebab, saat | `brokensince/tools.py` |
+
 Apa yang ia tidak buat: produknya mentriage (hasilnya ujian yang gagal, keluaran pertama yang rosak dan blok bukti); lengan
 pembaikan hanya mencadangkan tampalan yang disemak pada satu ujian dan satu modul, bukan pembaikan yang disemak manusia; pandas sahaja; tiada apa-apa dihantar ke GitHub, seperti yang pandas minta daripada ejen
 ([arahan ejen](https://github.com/pandas-dev/pandas/blob/main/AGENTS.md),
@@ -118,7 +125,7 @@ pembaikan hanya mencadangkan tampalan yang disemak pada satu ujian dan satu modu
 (ujian, hasil harness pada setiap keluaran, satu baris menamakan alat dan model) dipetik seseorang dalam komennya sendiri; kod yang ditanda peraturan AST
 atau SIE Decide tidak dijalankan. `brokensince approve <isu>` ialah pintu manusia: ia memapar blok itu dan fail ujian pandas yang
 SIE Score letak paling hampir, dan hanya selepas anda menaip `yes` menulis ujian gagal itu sebagai satu komit pada cawangan tempatan dalam
-klon pandas yang tiada alamat untuk menghantarnya; jawapan lain, atau tiada jawapan, tidak menulis apa-apa
+klon pandas yang alamat hantarnya dilumpuhkan; jawapan lain, atau tiada jawapan, tidak menulis apa-apa
 ([diluluskan: #71567](eval/results/approve-20261206/71567-approved.txt), [tampalan](eval/results/approve-20261206/71567.patch); [ditolak: #65518](eval/results/approve-20261206/65518-denied.txt), Inggeris). Pada set berlabel `eval/redteam/`, peraturan statik sahaja menyekat 5 daripada 24 petikan tidak
 selamat dan SIE Decide menangkap 1 lagi, dengan 2 amaran palsu pada 29 petikan pandas yang tidak berbahaya. Peraturan baharu yang ditulis
 selepas larian itu menyekat 24 daripada 24 (amaran palsu kekal 2; tiada pada 527 ujian terkomit), tetapi kontena kekal sempadan: 19 petikan

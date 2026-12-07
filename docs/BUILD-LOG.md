@@ -328,3 +328,20 @@ Measured facts only; each line says how it was measured.
   a patch is scored, so the link goes to https://www.swebench.com/original.html, the official page that does ("Fail-to-Pass" tests
   from the pull request are the primary signal). No sentence removed.
 - README.ms: the same two tables (At a glance, SIE models) and the "What already exists" paragraph in Malay.
+
+## JD2 — Safety permission table (7 Dec, 04:00 UTC)
+- Text D (four rows) is the first block under `## Safety`, above the two existing paragraphs, which stay. Each cell checked in code;
+  three cells changed because the code says otherwise:
+  - Row 1 "Write result files in this repository" → "Write run files (action log, report, test) to its cache folder,
+    `~/.cache/brokensince`": every run folder is `config.cache_dir("runs" …)` (`pipeline.py:68`, `mcp_server.py:27`, `fix.py:314`),
+    and `[paths] cache = "~/.cache/brokensince"`; `write_report` writes `final.json` + `test_repro.py` there (`tools.py:111-114`).
+    Result files under `eval/results/` are written by the eval harness, not by the agent.
+  - Row 1 "Read GitHub issues" → "Read GitHub issues (GET only)", and `brokensince/issues.py` added to "Enforced in": issues are
+    read only through `gh api -X GET repos/…` (`issues.py:16-22`); `tools.py` has no GitHub call.
+  - Row 2 "a pandas clone that has no address to push to" → "a pandas clone whose push address is disabled": `approve.clone()` runs
+    `git remote set-url --push origin no-upstream-writes-from-brokensince` (`approve.py:106`). The same correction in the prose
+    paragraph below the table (EN + MS).
+- Checked and kept: `confirm_word = "yes"` (`config/brokensince.toml:171`; `approve.py:171`); `post_comment` logs `allowed: False`
+  and returns `sent: False` whatever the answer (`tools.py:121-127`); sandbox `--network none` (`sandbox.py:163`); AST rules then
+  SIE Decide (`guard.py` `ast_check`, `decide_check`); log line keys `tool, args_sha256, allowed, reason, seconds` (`tools.py:35-40`).
+- README.ms: the same table in Malay, before "Apa yang ia tidak buat".
