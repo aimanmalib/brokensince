@@ -77,6 +77,7 @@ PROVEN: every release behaves as the committed result says.
 4. Open one case: [#71567](https://aimanmalib.github.io/brokensince/case/71567.html) shows the release strip, the failing test, the evidence block and every action.
 5. Check the method: frozen sets (sha256 below), harness proof rule, earlier invalid runs kept in `eval/results/_superseded/`.
 6. See a human-approved action on a repository of ours: in [brokensince-sandbox](https://github.com/aimanmalib/brokensince-sandbox) the bot proposes a fix on issue #1 and opens [PR #3](https://github.com/aimanmalib/brokensince-sandbox/pull/3) only after the maintainer comments `/approve`; issue #2, not approved, is left alone ([61 s recording of a 95 s run](https://github.com/aimanmalib/brokensince-sandbox/releases/tag/demo-20261207)).
+7. Beyond pandas, run tonight on an open dask issue: [dask#12198](https://github.com/dask/dask/issues/12198) is broken since dask 2024.11.1 (2024.10.0 passes), and the cause is an xarray version check that only switches on at dask 2024.11.0, already fixed in xarray 2026.12.0. Logs, test and result files: [gist](https://gist.github.com/aimanmalib/5ed5792ad8547d9e6e9526265f31cb37). No PR opened: there is nothing to fix in dask.
 
 ## Results
 
