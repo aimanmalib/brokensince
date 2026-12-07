@@ -115,7 +115,7 @@ SIE menambah median 4.55 s bagi setiap pepijat dibaiki dan 3.7 s bagi setiap lap
 |---|---|---|
 | Boleh buat tanpa bertanya | Membaca isu GitHub (GET sahaja) dan PyPI. Memanggil SIE. Menjalankan ujian dalam kotak pasir. Menulis fail larian (log tindakan, laporan, ujian) ke folder cache, `~/.cache/brokensince` | `brokensince/issues.py`, `brokensince/tools.py`, `brokensince/sandbox.py` |
 | Perlu seseorang menaip `yes` | `brokensince approve`: satu komit dengan ujian gagal, pada cawangan tempatan dalam klon pandas yang alamat hantarnya dilumpuhkan | `brokensince/approve.py` |
-| Sentiasa ditolak | Mengepos ke GitHub: `post_comment` ialah larian kering yang ditolak. Rangkaian dalam kotak pasir. Kod pelapor yang ditanda peraturan AST atau SIE Decide | `brokensince/guard.py`, `brokensince/sandbox.py` |
+| Sentiasa ditolak | Mengepos ke GitHub: `post_comment` ialah larian kering yang ditolak. Rangkaian dalam kotak pasir. Kod pelapor yang ditanda peraturan AST atau SIE Decide | `brokensince/tools.py`, `brokensince/guard.py`, `brokensince/sandbox.py` |
 | Direkod | Setiap panggilan alat, satu baris jsonl: alat, cincangan argumen, dibenarkan atau disekat, sebab, saat | `brokensince/tools.py` |
 
 Apa yang ia tidak buat: produknya mentriage (hasilnya ujian yang gagal, keluaran pertama yang rosak dan blok bukti); lengan

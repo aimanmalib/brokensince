@@ -30,3 +30,11 @@ def test_enforcing_files_exist_and_back_the_claims():
     assert "\"-X\", \"GET\"" in src["issues"]                                # GitHub read is GET only
     assert CFG["paths"]["cache"] in _safety()                               # run files go to the cache folder
     assert "has no address to" not in README
+
+
+def test_each_row_names_the_file_that_holds_its_mechanism():
+    """A row that names a mechanism must list the module where that mechanism is written, in EN and MS."""
+    for text in (_safety(), (ROOT / "README.ms.md").read_text()):
+        for row in (x for x in text.splitlines() if x.startswith("| ") and "`post_comment`" in x):
+            assert "`brokensince/tools.py`" in row.rsplit("|", 2)[1], row
+    assert "def post_comment" in (ROOT / "brokensince" / "tools.py").read_text()

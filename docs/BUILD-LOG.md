@@ -341,6 +341,9 @@ Measured facts only; each line says how it was measured.
   - Row 2 "a pandas clone that has no address to push to" → "a pandas clone whose push address is disabled": `approve.clone()` runs
     `git remote set-url --push origin no-upstream-writes-from-brokensince` (`approve.py:106`). The same correction in the prose
     paragraph below the table (EN + MS).
+  - Row 3 "Enforced in" named only `guard.py` and `sandbox.py`, but neither has a line about `post_comment`; the refusal lives in
+    `tools.py:121-127` (logs `allowed: False`, returns `sent: False`), so `brokensince/tools.py` is added to that cell (EN + MS),
+    found by the reviewer after the first JD2 commit.
 - Checked and kept: `confirm_word = "yes"` (`config/brokensince.toml:171`; `approve.py:171`); `post_comment` logs `allowed: False`
   and returns `sent: False` whatever the answer (`tools.py:121-127`); sandbox `--network none` (`sandbox.py:163`); AST rules then
   SIE Decide (`guard.py` `ast_check`, `decide_check`); log line keys `tool, args_sha256, allowed, reason, seconds` (`tools.py:35-40`).
