@@ -1,29 +1,29 @@
-# BrokenSince — Track 2: Agentic Engineering
-
-- **Workflow:** pandas maintainers triage bug reports by hand: read the issue, rebuild the reporter's environment, try the snippet, search for an earlier report. pandas closed 1,260 bug reports in 2026 up to 30 November ([GitHub search count](eval/pandas-bugs-2026.json)).
+- **Workflow:** pandas maintainers triage each bug report by hand, rebuilding the environment and searching for duplicates; they closed 1,260 in 2026 up to 30 November ([count](eval/pandas-bugs-2026.json)).
 - **Input:** A GitHub issue as people write it: prose, partial code, tracebacks and `pd.show_versions()` dumps.
-- **Action:** Four SIE models read the report and stop what cannot be reproduced here. They find the earlier duplicate and the source file to look at. Claude writes one failing pytest. A sandbox with no network runs it on the real releases and names the first one that broke. A separate fix arm proposes a patch. Nothing is posted.
-- **Proof:** The harness decides, not the model. On real pandas history, sets frozen first: SIE ranks the duplicate a maintainer named first in 28 of 66 reports, keyword search in 12 (p = 0.0004). SIE ranks a file the merged fix changed first in 50 of 95 bugs, keyword search in 21 (p < 0.0001). The harness accepted the fix arm's patch on 16 of 18 bugs. Reproducing a bug is no better with SIE: 27 of 40 against 28.
+- **Action:** Four SIE models screen the report and find the earlier duplicate and the file to look at; a failing pytest then names the first broken release.
+- **Proof:** A harness decides, not the model: on frozen pandas history SIE ranks a file the merged fix changed first in 50 of 95 bugs, keyword search in 21.
 
-Superlinked has permission to republish this project as an example.
+<p align="center"><img src="docs/img/logo.svg" width="240" alt="BrokenSince logo: two passing releases, the break, two failing releases"></p>
 
-<img src="docs/img/logo.svg" alt="BrokenSince: two passing releases, the break, two failing releases" width="180">
+<h1 align="center">BrokenSince</h1>
 
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3b3fb6)](LICENSE) [![ci](https://github.com/aimanmalib/brokensince/actions/workflows/ci.yml/badge.svg)](https://github.com/aimanmalib/brokensince/actions/workflows/ci.yml) · Built by Aiman Malib (Malaysia) for
-[Infer-a-thon with Superlinked (Geek Room)](https://luma.com/f7ef30j2), Track 2: Agentic Engineering · [Ringkasan Bahasa Melayu](README.ms.md)
+<p align="center"><a href="https://github.com/aimanmalib/brokensince/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/brokensince/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-3b3fb6" alt="Licence: Apache-2.0"></a></p>
 
-Problem statement: Do real engineering work end to end using SIE, and prove it worked
+<p align="center"><b>Turns a pandas bug report into a failing test and the first release it broke in, proven in a sandbox with no network.</b><br><i>Mengubah laporan pepijat pandas menjadi ujian yang gagal dan keluaran pertama yang rosak, dibuktikan dalam kotak pasir tanpa rangkaian.</i><br><a href="https://aimanmalib.github.io/brokensince/media/demo.mp4"><b>▶︎ Demo video, 191 s</b></a> · <a href="docs/deck.pdf">deck (PDF)</a> · <a href="https://aimanmalib.github.io/brokensince/"><b>report site</b></a> · <a href="#check-one-result-yourself-2-minutes-no-api-key">2-minute check</a> · <a href="#two-minutes-nothing-to-install-but-docker">Docker</a> · <a href="README.ms.md">Bahasa Melayu</a><br>Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-<a href="https://aimanmalib.github.io/brokensince/media/demo.mp4"><b>▶︎ Demo video, 191 s</b></a> · <a href="docs/deck.pdf">Deck (PDF)</a> · <a href="https://aimanmalib.github.io/brokensince/">Report site</a>
+On 95 real pandas bugs, with every set frozen first, SIE ranked a file the merged fix changed first in **50**; keyword search did in 21.
 
-**Two minutes, nothing to install but Docker:**
+<p align="center"><a href="https://aimanmalib.github.io/brokensince/"><img src="docs/img/site-index.png" width="640" alt="BrokenSince report site on desktop: the question 'Since which pandas release has this bug been broken?', the duplicate-search result and the release strip for case #71567"></a> <a href="https://aimanmalib.github.io/brokensince/case/71567.html"><img src="docs/img/site-case-iphone.png" width="180" alt="Case #71567 on an iPhone"></a></p>
+
+<p align="center"><sub>Built for <a href="https://luma.com/f7ef30j2">Infer-a-thon with Superlinked (Geek Room)</a>, Track 2: Agentic Engineering. Problem statement: <i>Do real engineering work end to end using SIE, and prove it worked.</i></sub></p>
+
+## Two minutes, nothing to install but Docker
 
 ```bash
 docker run --rm --network none ghcr.io/aimanmalib/brokensince   # 385 MB download, no clone, no API key: prints PROVEN for #71567
 ```
 
-Then the video and the report site linked above. Headline number: SIE ranks a file the merged fix changed first in
-**50 of 95** bugs, keyword search in 21.
+Then the video and the report site linked above.
 
 | Measured on real pandas issues, every set frozen first | Without SIE | With SIE |
 |---|---|---|
@@ -34,6 +34,12 @@ Then the video and the report site linked above. Headline number: SIE ranks a fi
 | Fix arm: patches the harness accepted (n = 18) | not run | 16. 15 of them change a file the merged fix also changed |
 
 <a href="https://aimanmalib.github.io/brokensince/case/71567.html"><img src="docs/img/release-71567.png" alt="Demo case 1, #71567: proven on 3.1.0 and 3.1.1, the release strip passes up to 3.0.6, fails on 3.1.0, passes again on 3.1.1" width="460"></a>
+
+## The four lines in full
+
+- **Workflow:** pandas maintainers triage bug reports by hand: read the issue, rebuild the reporter's environment, try the snippet, search for an earlier report. pandas closed 1,260 bug reports in 2026 up to 30 November ([GitHub search count](eval/pandas-bugs-2026.json)).
+- **Action:** Four SIE models read the report and stop what cannot be reproduced here. They find the earlier duplicate and the source file to look at. Claude writes one failing pytest. A sandbox with no network runs it on the real releases and names the first one that broke. A separate fix arm proposes a patch. Nothing is posted.
+- **Proof:** The harness decides, not the model. On real pandas history, sets frozen first: SIE ranks the duplicate a maintainer named first in 28 of 66 reports, keyword search in 12 (p = 0.0004). SIE ranks a file the merged fix changed first in 50 of 95 bugs, keyword search in 21 (p < 0.0001). The harness accepted the fix arm's patch on 16 of 18 bugs. Reproducing a bug is no better with SIE: 27 of 40 against 28.
 
 ## Check one result yourself (2 minutes, no API key)
 
