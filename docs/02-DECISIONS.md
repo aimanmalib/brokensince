@@ -378,3 +378,13 @@ Menindih: D43 (form + README link v4).
 Rollback: put https://youtu.be/MdvF7RIyk3s back in the form's Demo field, `git revert` this commit, run
 `uv run brokensince report` + `python3 -P -E ~/hackathon/pakej dek .`, and upload the reverted `video/demo.mp4` and `demo.srt`
 to release `demo-20261201`.
+
+## D47: Fresh-judge pass fixes text only (7 Dec 2026)
+
+A review as a new judge (README, deck, video, site, form, sandbox, `docker run` on a clean Depot machine) found and fixed:
+the last narrated line (3:03.7 to 3:08.8) had no caption in `video/demo.srt` (two cues added by hand, times from the voice;
+`srt.py` still must not be run, D46); pandas #71953 now answers 404, so `[site] deleted_issues` shows it as text on the #72490
+case pages; README item 6 says the 61 s recording is of a 95 s run (`demo.cast` ends at 94.4 s); README.ms no longer calls
+duplicate search the strongest number (the headline is 50/95) and says the CI `verify` job does use docker.
+Not changed: the site hero still leads with 28 vs 12 (true, and the README screenshot shows it).
+Rollback: `git revert` this commit, `uv run brokensince report`, upload the reverted `demo.srt` to release `demo-20261201`.

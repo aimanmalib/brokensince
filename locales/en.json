@@ -85,6 +85,7 @@
  "loc_none": "not in the list",
  "loc_unmeasured": "This issue is not in the measured set, so there is no merged fix to compare these files with.",
  "loc_version_newest": "The issue names no release; this is the newest release before it was opened ({version}).",
+ "issue_deleted": "deleted on GitHub",
  "dups_title": "Closest earlier issues (SIE Encode + Score; the agent decides if one is the same bug)",
  "dup_named": "The agent named #{n} as the same bug.",
  "log_title": "Every action",

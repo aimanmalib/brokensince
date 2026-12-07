@@ -573,8 +573,10 @@ def case(n: int, runs: dict[str, dict], releases: list[str], loc: dict) -> str:
     parts.append(sitefix.patch_html(n, loc))   # JD4: only issues whose fix-arm patch the harness accepted
     dups = (r.get("sie") or {}).get("duplicates") or []
     if dups:
-        items = "".join(f'<li><a href="https://github.com/pandas-dev/pandas/issues/{d["number"]}">#{d["number"]}</a> '
-                        f'{esc(d["title"])} <span class="note">cosine {esc(d["cosine"])}</span></li>' for d in dups)
+        gone = set(site_cfg().get("deleted_issues", []))   # GitHub answers 404 for these: number as text, no link
+        items = "".join((f'<li>#{d["number"]} <span class="note">({t(loc, "issue_deleted")})</span> ' if d["number"] in gone
+                         else f'<li><a href="https://github.com/pandas-dev/pandas/issues/{d["number"]}">#{d["number"]}</a> ')
+                        + f'{esc(d["title"])} <span class="note">cosine {esc(d["cosine"])}</span></li>' for d in dups)
         parts.append(f'<section><h2>{t(loc, "dups_title")}</h2><ul>{items}</ul></section>')
     if body := original(n):
         parts.append(f'<section><h2>{t(loc, "original_title")}</h2><pre class="orig">{esc(body)}</pre></section>')

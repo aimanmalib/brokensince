@@ -56,7 +56,7 @@ membaikinya. Keluaran pertama yang rosak ialah pasangan bersebelahan (lulus pada
 memakai perkataan status ini: `lulus`, `gagal`, `gagal_sepadan` (gagal dengan simptom yang dilaporkan), `gagal_lain` (gagal kerana
 sebab lain), `lain` dan `tamat_masa`.
 
-Angka SIE yang paling kuat ialah carian pendua, diukur sendiri tanpa Claude: bagi 66 laporan pandas yang ditutup penyelenggara
+Carian pendua, diukur sendiri tanpa Claude: bagi 66 laporan pandas yang ditutup penyelenggara
 dengan «Duplicate of #N», carian atas 6,961 isu pandas sejak 2022, SIE Encode + SIE Score meletakkan isu yang dinamakan di tempat
 pertama bagi 28 dan carian kata kunci BM25 bagi 12 (tiga teratas: 37 lawan 23). Isu yang sama melalui setiap lengan, jadi ujian
 dipasangkan: 18 isu hanya SIE betul, 2 hanya BM25, ujian McNemar tepat p = 0.0004
@@ -135,6 +135,6 @@ selepas larian itu menyekat 24 daripada 24 (amaran palsu kekal 2; tiada pada 527
 yang dibenarkan peraturan lama sama ada terhenti dengan ralat (13) atau tamat dengan tulisan hanya dalam `/tmp` sementara tanpa rangkaian (6)
 ([`summary.md`](eval/results/guard-20261206/summary.md), Inggeris).
 
-Ujian dijalankan dalam CI (`.github/workflows/ci.yml`, luar talian: tiada kunci SIE, tiada Claude, tiada docker). Angka penuh dan
+Ujian dijalankan dalam CI (`.github/workflows/ci.yml`: job `test` luar talian, tiada kunci SIE, tiada Claude, tiada docker; job `verify` menjalankan semula #71567 dengan docker). Angka penuh dan
 cara menjalankan: [README.md](README.md). Laman laporan dalam dua bahasa: <https://aimanmalib.github.io/brokensince/> dan
 <https://aimanmalib.github.io/brokensince/ms/>.

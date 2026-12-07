@@ -85,6 +85,7 @@
  "loc_none": "tiada dalam senarai",
  "loc_unmeasured": "Isu ini tiada dalam set yang diukur, jadi tiada pembaikan yang digabung untuk dibandingkan dengan fail ini.",
  "loc_version_newest": "Isu ini tidak menyebut keluaran; ini keluaran terbaharu sebelum ia dibuka ({version}).",
+ "issue_deleted": "sudah dipadam di GitHub",
  "dups_title": "Isu lebih awal yang paling hampir (SIE Encode + Score; ejen memutuskan sama ada ia pepijat yang sama)",
  "dup_named": "Ejen menamakan #{n} sebagai pepijat yang sama.",
  "log_title": "Setiap tindakan",
