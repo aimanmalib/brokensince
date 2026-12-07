@@ -433,3 +433,15 @@ Measured facts only; each line says how it was measured.
 - Deck rebuilt by the packaging engine, 12 slides (D45); `pakej/dek/semak.py`: 60 numbers on the slides, 0 missing from the
   sources, every link 200 (YouTube via oEmbed). Site rebuilt: only `index.html` (EN, MS) changed; WebKit iPhone 13 and Chromium
   1440: 0 overflow, 0 console errors. Tests: 249 passed.
+
+## D46: video v5 (7 Dec, 14:20 UTC)
+- Docker scene: `docker run --rm --network none ghcr.io/aimanmalib/brokensince` recorded with asciinema in a Depot sandbox
+  (`berat`), rc 0, `PROVEN` (`video/v5/docker-recorded.cast`, image digest in `video/v5/docker-image.txt`).
+- Approval scene: `demo.cast` from release `demo-20261207` of aimanmalib/brokensince-sandbox, retimed to 12.5 s.
+- Render + loudnorm off the host (`video/v5/jalan.sh`, Depot sandbox, 168 s). `pakej video ukur`: 1920×1080, 190.967 s video /
+  190.954 s audio, −16.5 LUFS, −2.8 dBTP, V3–V5 pass. blackdetect: no black frames. silencedetect (−40 dB, 1.5 s): end card only
+  (188.6–191.0 s). 20 frames sampled evenly and looked at (JANA v5).
+- YouTube Unlisted https://youtu.be/_Jm30l25yRs: API `processed`, `unlisted`, PT3M11S; oEmbed 200. Form Demo field changed,
+  "Changes saved", read back in a new tab.
+- Deck (`pakej dek`, 12 slides): 60 numbers, 0 missing from the sources, every link 200. Site rebuilt (`brokensince report`).
+  Tests: 249 passed. `gilap readme` LULUS. `pagar semak` LULUS.

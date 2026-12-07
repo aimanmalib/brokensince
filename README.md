@@ -14,7 +14,7 @@ Superlinked has permission to republish this project as an example.
 
 Problem statement: Do real engineering work end to end using SIE, and prove it worked
 
-<a href="https://aimanmalib.github.io/brokensince/media/demo.mp4"><b>▶︎ Demo video, 169 s</b></a> · <a href="docs/deck.pdf">Deck (PDF)</a> · <a href="https://aimanmalib.github.io/brokensince/">Report site</a>
+<a href="https://aimanmalib.github.io/brokensince/media/demo.mp4"><b>▶︎ Demo video, 191 s</b></a> · <a href="docs/deck.pdf">Deck (PDF)</a> · <a href="https://aimanmalib.github.io/brokensince/">Report site</a>
 
 **Two minutes, nothing to install but Docker:**
 
@@ -65,7 +65,7 @@ PROVEN: every release behaves as the committed result says.
 
 ## Judges in 2 minutes
 
-1. Watch the [169 s video](https://aimanmalib.github.io/brokensince/media/demo.mp4): three cases (a real run recorded end to end, a duplicate SIE and the pandas maintainers agree on, an open issue reproduced on the release it was reported on), a patch for case 1 that the harness accepted, the same tools over MCP, one blocked report, the measured numbers. The same video is on [YouTube](https://youtu.be/MdvF7RIyk3s), the link in the submission form.
+1. Watch the [191 s video](https://aimanmalib.github.io/brokensince/media/demo.mp4): the headline number on screen from the first second, three cases (a real run recorded end to end, a duplicate SIE and the pandas maintainers agree on, an open issue reproduced on the release it was reported on), a patch for case 1 that the harness accepted, the same tools over MCP, one blocked report, the measured numbers, then the one-line Docker run (PROVEN, no network) and the human approval demo (`/approve` on issue #1, then pull request #3). The same video is on [YouTube](https://youtu.be/_Jm30l25yRs), the link in the submission form.
 2. See where SIE does the work: [four SIE models, each with its call and the file that calls it](#sie-models-which-one-and-where). Arm B of run 5 made 389 SIE calls on the 40 fixed bugs, for $0.032 ([summary](eval/results/eval-20261205/summary.md)).
 3. Read the [results table](#results): both arms, both sets, plain reading underneath.
 4. Open one case: [#71567](https://aimanmalib.github.io/brokensince/case/71567.html) shows the release strip, the failing test, the evidence block and every action.

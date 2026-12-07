@@ -27,7 +27,7 @@
    "lead": "pandas maintainers triage bug reports by hand: 1,260 closed in 2026. BrokenSince reads one, writes a failing test and names the first release that broke. SIE ranks the file the merged fix changed first in 50 of 95 bugs; keyword search 21.",
    "kaki": [
     "Try it in one line: docker run --rm --network none ghcr.io/aimanmalib/brokensince (prints PROVEN for #71567, no key)",
-    "Demo video (169 s): https://aimanmalib.github.io/brokensince/media/demo.mp4 · YouTube: https://youtu.be/MdvF7RIyk3s",
+    "Demo video (191 s): https://aimanmalib.github.io/brokensince/media/demo.mp4 · YouTube: https://youtu.be/_Jm30l25yRs",
     "https://aimanmalib.github.io/brokensince/ · https://github.com/aimanmalib/brokensince",
     "Aiman Malib (Malaysia). Solo."
    ]

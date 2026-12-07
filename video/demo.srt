@@ -337,3 +337,51 @@ No gain there,
 85
 00:02:40,430 --> 00:02:41,540
 and we say so.
+
+86
+00:02:42,034 --> 00:02:43,184
+Try it in one line:
+
+87
+00:02:43,214 --> 00:02:45,184
+Docker, no network, no keys.
+
+88
+00:02:45,234 --> 00:02:46,434
+It re-runs case one
+
+89
+00:02:46,464 --> 00:02:48,084
+on three pandas releases.
+
+90
+00:02:48,124 --> 00:02:49,034
+Proven.
+
+91
+00:02:49,834 --> 00:02:51,784
+And nothing changes a shared repository
+
+92
+00:02:51,794 --> 00:02:53,134
+until a person approves.
+
+93
+00:02:53,164 --> 00:02:54,284
+On our sandbox repo
+
+94
+00:02:54,314 --> 00:02:56,334
+the agent proposes and waits.
+
+95
+00:02:56,354 --> 00:02:59,084
+A maintainer types /approve on issue 1.
+
+96
+00:02:59,114 --> 00:03:01,214
+Only then does it open pull request #3.
+
+97
+00:03:01,234 --> 00:03:02,934
+Issue #2 still waits.

@@ -131,14 +131,14 @@ def test_maintainer_comment_capture_has_no_author_bar():
 
 
 def test_jana_describes_the_committed_video():
-    """video/JANA.json is the record of THIS demo.mp4: same sha256, measured length within 170 s
-    (the limit the v2/v3 rows set and the project gate still checks; house limit 180 s), voice within 0.8 s, 20 frames."""
+    """video/JANA.json is the record of THIS demo.mp4: same sha256, measured length within 210 s (D46: the rules set no
+    length; v5 adds the Docker + approval segment, target <= 3:30), voice within 0.8 s, no black frames, 20 frames."""
     import hashlib
     jana = json.loads((V / "JANA.json").read_text())
     assert jana["sha256_mp4"] == hashlib.sha256((V / "demo.mp4").read_bytes()).hexdigest()
-    assert jana["ukur"]["lulus"] and jana["ukur"]["tempoh_video"] <= 170
-    assert jana["v4"]["suara_mula_s"] <= 0.8 and all(s["mula"] >= 2.0 for s in jana["v4"]["senyap_1_5s"])
-    assert len(jana["v4"]["bingkai"]) == 20
+    assert jana["ukur"]["lulus"] and jana["ukur"]["tempoh_video"] <= 210
+    assert jana["v5"]["suara_mula_s"] <= 0.8 and all(s["mula"] >= 2.0 for s in jana["v5"]["senyap_1_5s"])
+    assert len(jana["v5"]["bingkai"]) == 20 and jana["v5"]["hitam"] == []
 
 
 def test_readme_deck_and_site_name_the_committed_video_length():
@@ -153,8 +153,8 @@ def test_readme_deck_and_site_name_the_committed_video_length():
 
 
 def test_readme_links_the_youtube_copy_the_form_uses():
-    """7 Dec: the form links the same video on YouTube (MdvF7RIyk3s); README (EN + MS) say so and carry that link."""
+    """7 Dec (D46): the form links the same video on YouTube (_Jm30l25yRs, v5); README (EN + MS) say so and carry that link."""
     readme, ms = (ROOT / "README.md").read_text(), (ROOT / "README.ms.md").read_text()
-    assert "The same video is on [YouTube](https://youtu.be/MdvF7RIyk3s), the link in the submission form." in readme
-    assert "video yang sama di [YouTube](https://youtu.be/MdvF7RIyk3s), pautan dalam borang hantaran" in ms
-    assert "g3m6J5AbEgU" not in readme + ms
+    assert "The same video is on [YouTube](https://youtu.be/_Jm30l25yRs), the link in the submission form." in readme
+    assert "video yang sama di [YouTube](https://youtu.be/_Jm30l25yRs), pautan dalam borang hantaran" in ms
+    assert "g3m6J5AbEgU" not in readme + ms and "MdvF7RIyk3s" not in readme + ms

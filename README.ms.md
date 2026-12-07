@@ -3,7 +3,7 @@
 > **English summary:** Malay summary of BrokenSince, a triage agent for pandas bug reports that uses SIE before Claude and proves
 > each result with a test that fails on the reported release and passes on the fixing one. Full English README: [README.md](README.md).
 
-▶︎ [Video demo, 169 s](https://aimanmalib.github.io/brokensince/media/demo.mp4) (Inggeris; video yang sama di [YouTube](https://youtu.be/MdvF7RIyk3s), pautan dalam borang hantaran)
+▶︎ [Video demo, 191 s](https://aimanmalib.github.io/brokensince/media/demo.mp4) (Inggeris; video yang sama di [YouTube](https://youtu.be/_Jm30l25yRs), pautan dalam borang hantaran)
 
 | Diukur pada isu pandas sebenar, setiap set dibekukan dahulu | Tanpa SIE | Dengan SIE |
 |---|---|---|

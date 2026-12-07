@@ -9,6 +9,11 @@ Measured on real pandas issues, sets frozen before any run:
 - 40 fixed bugs: 27 proven with SIE, 28 without.
 - 18 fixed bugs: the harness accepted the fix arm's patch 16 times.
 
+Try it in one line (no clone, no keys, no network):
+docker run --rm --network none ghcr.io/aimanmalib/brokensince
+
+A person approves before the agent acts: on github.com/aimanmalib/brokensince-sandbox the agent proposes on issues #1 and #2, does nothing until a maintainer comments /approve on #1, then opens pull request #3. #2 is left waiting.
+
 Code and every result file: https://github.com/aimanmalib/brokensince
 Report site: https://aimanmalib.github.io/brokensince/
 

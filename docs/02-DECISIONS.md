@@ -364,3 +364,17 @@ last frame of the sandbox's 61 s recording. Slide 1 now states the problem and t
 the last slide leads with it. On the site, "Try it" leads with the Docker line and "Safety" links PR #3 (`[site] approve_demo_url`).
 The video is unchanged: a new segment needs new narration, a remote render, a new upload and a form edit in the last hours.
 Rollback: `git revert` this commit and rebuild with `python3 -P -E ~/hackathon/pakej dek .` and `uv run brokensince report`.
+
+## D46: Video v5 shows the Docker run, the human approval and the headline number early (7 Dec 2026)
+Judge pass 21:53 MYT: the video did not show (a) the one-line Docker run, (b) the `/approve` → PR #3 demo, and the headline
+number (50/95 vs 21/95) came only at the end. v5 = v4 unchanged plus a card with 50/95 vs 21/95 over the opening frames
+(0.5–15 s) and a 21.8 s segment before the end card: the real `docker run --rm --network none ghcr.io/aimanmalib/brokensince`
+(recorded in a clean Depot sandbox, real time, PROVEN), then the sandbox's recorded `/approve` run (retimed, labelled "shown
+faster"). Two new narration lines in the same voice as v4. 191 s: the rules set no length (hand-in guide), the target was ≤ 3:30.
+Built off the host by `video/v5/jalan.sh` (inputs and retime anchors in its header). New Unlisted upload
+https://youtu.be/_Jm30l25yRs; the form's Demo field, README, README.ms, deck and site link it. v4 (MdvF7RIyk3s) stays online.
+`video/srt.py` would rebuild `demo.srt` from `index.html` without the v5 lines: do not run it for v5.
+Menindih: D43 (form + README link v4).
+Rollback: put https://youtu.be/MdvF7RIyk3s back in the form's Demo field, `git revert` this commit, run
+`uv run brokensince report` + `python3 -P -E ~/hackathon/pakej dek .`, and upload the reverted `video/demo.mp4` and `demo.srt`
+to release `demo-20261201`.

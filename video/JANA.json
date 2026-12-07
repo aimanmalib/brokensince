@@ -1,16 +1,16 @@
 {
  "enjin": "pakej-juri",
  "versi": "a81c2768d267",
- "masa": "2026-12-07T13:05:22Z",
+ "masa": "2026-12-07T14:18:02Z",
  "mp4": "video/demo.mp4",
- "sha256_mp4": "de92a195b671dc00e188d1f1674ab6338be9ea5f3da5940fbc74a60b9400961d",
- "bait_mp4": 16241435,
+ "sha256_mp4": "4d0e4e881395cae7979fb345dd03740c3eb1a4d164c3a74b1c97b39d3a95db4d",
+ "bait_mp4": 14495804,
  "ukur": {
   "fail": "video/demo.mp4",
-  "tempoh_video": 169.167,
-  "tempoh_audio": 169.152,
+  "tempoh_video": 190.967,
+  "tempoh_audio": 190.954,
   "lufs": -16.5,
-  "puncak_dbtp": -2.7,
+  "puncak_dbtp": -2.8,
   "lebar": 1920,
   "tinggi": 1080,
   "semak": {
@@ -21,8 +21,8 @@
   "lulus": true
  },
  "sebelum": {
-  "lufs": -15.0,
-  "puncak_dbtp": -1.8
+  "lufs": -16.56,
+  "puncak_dbtp": -2.85
  },
  "suara": {
   "penjana": "vp",
@@ -142,5 +142,66 @@
    156.48,
    164.94
   ]
+ },
+ "v5": {
+  "_nota": "D46 v5: v4 + headline card (50/95 vs 21/95, 0.5-15 s) + 21.8 s segment cut in at 161.634 s before the end card: the real one-line Docker run (PROVEN, real time) and the sandbox approval run (/approve on #1, then PR #3; retimed, labelled 'shown faster'). Two new voice lines by vp (video/v5/suara, skrip video/v5/skrip.json); built off the host by video/v5/jalan.sh (berat, Depot sandbox), two-pass loudnorm -16.5/-2.0/11. Measured on this file: pakej video ukur V3-V5 LULUS; blackdetect d=0.1 pix_th=0.10 = none; silencedetect -40 dB 1.5 s = end card only; 20 frames sampled evenly and looked at.",
+  "segmen": {
+   "mula_s": 161.634,
+   "tempoh_s": 21.8,
+   "docker_s": [
+    161.634,
+    169.534
+   ],
+   "lulus_s": [
+    169.534,
+    183.434
+   ]
+  },
+  "kad_angka_s": [
+   0.5,
+   15.0
+  ],
+  "suara": {
+   "docker": {
+    "mula_s": 162.034,
+    "sha256": "ac18a31872ee860bac3822c112cdb81594e0d9345a774f9d24b5b682c5d4f3b2"
+   },
+   "lulus": {
+    "mula_s": 169.834,
+    "sha256": "38f944b8496955056ef0f751a399a570a2815311f2ee9d4fc8be7cef50f3d7e6"
+   }
+  },
+  "senyap_1_5s": [
+   {
+    "mula": 188.635,
+    "tamat": 190.955,
+    "saat": 2.32
+   }
+  ],
+  "hitam": [],
+  "suara_mula_s": 0.3,
+  "bingkai": [
+   4.77,
+   14.32,
+   23.87,
+   33.42,
+   42.97,
+   52.52,
+   62.06,
+   71.61,
+   81.16,
+   90.71,
+   100.26,
+   109.81,
+   119.35,
+   128.9,
+   138.45,
+   148.0,
+   157.55,
+   167.1,
+   176.64,
+   186.19
+  ],
+  "youtube": "https://youtu.be/_Jm30l25yRs"
  }
 }

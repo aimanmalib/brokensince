@@ -1,6 +1,6 @@
 [
  {
-  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nBrokenSince\n\npandas maintainers triage bug reports by hand: 1,260 closed in 2026. BrokenSince reads one, writes a failing test and names the first release that broke. SIE ranks the file the merged fix changed first in 50 of 95 bugs; keyword search 21.\n\nTry it in one line: docker run --rm --network none ghcr.io/aimanmalib/brokensince (prints PROVEN for #71567, no key)\n\nDemo video (169 s): https://aimanmalib.github.io/brokensince/media/demo.mp4 · YouTube: https://youtu.be/MdvF7RIyk3s\n\nhttps://aimanmalib.github.io/brokensince/ · https://github.com/aimanmalib/brokensince\n\nAiman Malib (Malaysia). Solo.",
+  "text": "Infer-a-thon with Superlinked (Geek Room) · Track 2: Agentic Engineering\nBrokenSince\n\npandas maintainers triage bug reports by hand: 1,260 closed in 2026. BrokenSince reads one, writes a failing test and names the first release that broke. SIE ranks the file the merged fix changed first in 50 of 95 bugs; keyword search 21.\n\nTry it in one line: docker run --rm --network none ghcr.io/aimanmalib/brokensince (prints PROVEN for #71567, no key)\n\nDemo video (191 s): https://aimanmalib.github.io/brokensince/media/demo.mp4 · YouTube: https://youtu.be/_Jm30l25yRs\n\nhttps://aimanmalib.github.io/brokensince/ · https://github.com/aimanmalib/brokensince\n\nAiman Malib (Malaysia). Solo.",
   "links": [
    {
     "href": "https://aimanmalib.github.io/brokensince/media/demo.mp4",
@@ -10,10 +10,10 @@
     "h": 30
    },
    {
-    "href": "https://youtu.be/MdvF7RIyk3s",
+    "href": "https://youtu.be/_Jm30l25yRs",
     "x": 1230.4375,
     "y": 851.21875,
-    "w": 359.3125,
+    "w": 354.046875,
     "h": 30
    },
    {

@@ -1,0 +1,8 @@
+{
+ "baris": [
+  {"id": "docker", "sari": "Try it in one line: Docker, no network, no keys. It re-runs case one on three pandas releases. Proven.",
+   "baca": "Try it in one line: Docker, no network, no keys. It re-runs case one on three pandas releases. Proven."},
+  {"id": "lulus", "sari": "And nothing changes a shared repository until a person approves. On our sandbox repo the agent proposes and waits. A maintainer types /approve on issue 1. Only then does it open pull request #3. Issue #2 still waits.",
+   "baca": "And nothing changes a shared repository until a person approves. On our sandbox repo the agent proposes and waits. A maintainer types slash approve on issue one. Only then does it open pull request three. Issue two still waits."}
+ ]
+}
