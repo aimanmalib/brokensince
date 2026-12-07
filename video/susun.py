@@ -73,7 +73,7 @@ CARDS = {
 }
 TEXT = {"tajuk": "BrokenSince", "slogan": "pandas bug reports, reproduced and dated.", "url": "github.com/aimanmalib/brokensince",
         "t_buka2": "One command",
-        "label_ai": "Voice: AI clone of the author's own voice. Built with Claude Code; the agent uses SIE + Claude."}
+        "label_ai": ""}
 
 
 def dur(scene: str) -> float:

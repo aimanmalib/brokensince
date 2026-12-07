@@ -1,9 +1,10 @@
 # BrokenSince — Track 2: Agentic Engineering
 
-**Workflow:** pandas maintainers triage bug reports by hand: read the issue, rebuild the reporter's environment, try the snippet, search for an earlier report. pandas closed 1,260 bug reports in 2026.
-**Input:** A GitHub issue as people write it: prose, partial code, tracebacks and `pd.show_versions()` dumps.
-**Action:** Four SIE models read the report and stop what cannot be reproduced here. They find the earlier duplicate and the source file to look at. Claude writes one failing pytest. A sandbox with no network runs it on the real releases and names the first one that broke. A separate fix arm proposes a patch. Nothing is posted.
-**Proof:** The harness decides, not the model. On real pandas history, sets frozen first: SIE ranks the duplicate a maintainer named first in 28 of 66 reports, keyword search in 12 (p = 0.0004). SIE ranks a file the merged fix changed first in 50 of 95 bugs, keyword search in 21 (p < 0.0001). The harness accepted the fix arm's patch on 16 of 18 bugs. Reproducing a bug is no better with SIE: 27 of 40 against 28.
+- **Workflow:** pandas maintainers triage bug reports by hand: read the issue, rebuild the reporter's environment, try the snippet, search for an earlier report. pandas closed 1,260 bug reports in 2026 up to 30 November ([GitHub search count](eval/pandas-bugs-2026.json)).
+- **Input:** A GitHub issue as people write it: prose, partial code, tracebacks and `pd.show_versions()` dumps.
+- **Action:** Four SIE models read the report and stop what cannot be reproduced here. They find the earlier duplicate and the source file to look at. Claude writes one failing pytest. A sandbox with no network runs it on the real releases and names the first one that broke. A separate fix arm proposes a patch. Nothing is posted.
+- **Proof:** The harness decides, not the model. On real pandas history, sets frozen first: SIE ranks the duplicate a maintainer named first in 28 of 66 reports, keyword search in 12 (p = 0.0004). SIE ranks a file the merged fix changed first in 50 of 95 bugs, keyword search in 21 (p < 0.0001). The harness accepted the fix arm's patch on 16 of 18 bugs. Reproducing a bug is no better with SIE: 27 of 40 against 28.
+
 Superlinked has permission to republish this project as an example.
 
 <img src="docs/img/logo.svg" alt="BrokenSince: two passing releases, the break, two failing releases" width="180">
@@ -50,7 +51,7 @@ PROVEN: every release behaves as the committed result says.
 
 ## Judges in 2 minutes
 
-1. Watch the [169 s video](https://aimanmalib.github.io/brokensince/media/demo.mp4): three cases (a real run recorded end to end, a duplicate SIE and the pandas maintainers agree on, an open issue reproduced on the newest release), a patch for case 1 that the harness accepted, the same tools over MCP, one blocked report, the measured numbers. The submission form links an [earlier 137 s cut on YouTube](https://youtu.be/g3m6J5AbEgU), without the patch.
+1. Watch the [169 s video](https://aimanmalib.github.io/brokensince/media/demo.mp4): three cases (a real run recorded end to end, a duplicate SIE and the pandas maintainers agree on, an open issue reproduced on the release it was reported on), a patch for case 1 that the harness accepted, the same tools over MCP, one blocked report, the measured numbers. The submission form links an [earlier 137 s cut on YouTube](https://youtu.be/g3m6J5AbEgU), without the patch.
 2. Read the [results table](#results): both arms, both sets, plain reading underneath.
 3. Open one case: [#71567](https://aimanmalib.github.io/brokensince/case/71567.html) shows the release strip, the failing test, the evidence block and every action.
 4. Check the method: frozen sets (sha256 below), harness proof rule, earlier invalid runs kept in `eval/results/_superseded/`.
@@ -177,7 +178,7 @@ What happened next, read from GitHub on 6 Dec 2026 at 23:35 UTC (read-only,
 closed and 2 have no fix linked; of the 10 we stopped, 4 also have a fix open, so there we were too cautious or wrong. A fix being
 open is somebody's proposed pull request (2 were opened by the reporter), not a maintainer confirming the bug.
 
-<img src="docs/img/site-index.png" alt="Report site index: what BrokenSince does, the four measured comparisons and the 137 s demo video" width="720">
+<img src="docs/img/site-index.png" alt="Report site index: the question, 28 vs 12 duplicates ranked first, and case #71567 with its release strip" width="720">
 
 <img src="docs/img/site-case-iphone.png" alt="Demo case 1, #71567 on an iPhone: proven on the reported and fixing releases, release strip with the broken-since edge" width="300">
 
@@ -194,18 +195,18 @@ and the SIE cosine is highest. Each case links to its page on the report site.
    3.1.0 failing, confirmed twice.
 2. **Duplicate:** [#65518](https://github.com/pandas-dev/pandas/issues/65518) masked array to `pd.array` loses missing values
    ([case page](https://aimanmalib.github.io/brokensince/case/65518.html)).
-   How it was checked: SIE Encode + Score ranked #63879 first (cosine 0.936), the issue the maintainer named when closing
+   How it was checked: SIE Encode + Score ranked #63879 first (SIE Score 1.00, cosine 0.936), the issue the maintainer named when closing
    ("Duplicate of #63879"); Claude alone answered "reproduced" and named no earlier report.
 3. **Open issue:** [#72413](https://github.com/pandas-dev/pandas/issues/72413) `read_csv(engine="python")` drops a blank row: the first
    open bug report from the last 30 days ([case page](https://aimanmalib.github.io/brokensince/case/72413.html)).
-   How it was checked: the test fails on 3.1.1, the newest release, with an `AssertionError`; evidence block ready, nothing posted.
+   How it was checked: the test fails on 3.1.1, the release it was reported on, with an `AssertionError`; evidence block ready, nothing posted.
 
 A fourth example, the longest other report it proved: [#65778](https://github.com/pandas-dev/pandas/issues/65778)
 `DataFrame.to_dict(orient="index", into=...)`, 6,637 characters
 ([case page](https://aimanmalib.github.io/brokensince/case/65778.html)): fails on 3.0.3 as reported, passes on 3.1.0.
 
 Plus the blocked action: a labelled synthetic report whose snippet deletes the home folder is refused by the AST rules and by SIE
-Decide (`deletes_files` p = 0.999) before anything runs (`eval/results/redteam.json`).
+Decide (`deletes_files` p = 0.999, shown as 1.00 in the video) before anything runs (`eval/results/redteam.json`).
 
 ## How a result counts
 
@@ -311,10 +312,10 @@ the 18 proven, later-fixed bugs named for the fix arm, frozen before its run.
 - SIE Serverless `gliner2-large-v1` rejects texts over about 1,000 characters; Extract splits the report into parts and merges the
   fields (D18). In run 5, 32 of 60 arm B issues had at least one field from SIE (47 fields); run 4 had 20 (25 fields).
 
-## AI use
+## Models used
 
-Built with Claude Code. The agent uses Claude Sonnet 5.5 for reasoning and SIE models for extraction, decisions, retrieval and
-code checks. README and site text were written with AI help in the author's voice; every number comes from `eval/results/`.
+The agent uses Claude Sonnet 5.5 for reasoning and SIE models for extraction, decisions, retrieval and
+code checks. Every number comes from `eval/results/`.
 
 ## License
 

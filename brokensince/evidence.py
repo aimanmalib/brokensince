@@ -22,6 +22,8 @@ def en() -> dict:
 def sie_models(r: dict) -> list[str]:
     """SIE models this run used: tasks it called, mapped through the config mode whose extract model the run recorded."""
     tasks = [k for k, v in ((r.get("sie_calls") or {}).get("by_task") or {}).items() if v]
+    if not tasks and "sie_calls" not in r:  # only result files written before the call log existed
+        tasks = tasks_from_sie_block(r.get("sie") or {})
     if not tasks:
         return []
     used = ((r.get("sie") or {}).get("extract") or {}).get("model")
@@ -30,6 +32,23 @@ def sie_models(r: dict) -> list[str]:
     if table is None:
         return []
     return [table[k] for k in ("extract", "decide", "encode", "score") if k in tasks and k in table]
+
+
+def tasks_from_sie_block(sie: dict) -> list[str]:
+    """Older result files (before the SIE call log) keep only the `sie` block: read the tasks from what it holds."""
+    tasks = []
+    ex = sie.get("extract") or {}
+    if ex.get("model") and not ex.get("error"):
+        tasks.append("extract")
+    if sie.get("decision"):
+        tasks.append("decide")
+    hits = [h for key in ("duplicates_considered", "duplicates", "similar_tests") for h in (sie.get(key) or [])
+            if isinstance(h, dict)]
+    if any("cosine" in h for h in hits):
+        tasks.append("encode")
+    if any("rerank" in h or "score" in h for h in hits):
+        tasks.append("score")
+    return tasks
 
 
 def disclosure(r: dict, loc: dict) -> str:

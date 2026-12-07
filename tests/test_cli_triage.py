@@ -40,3 +40,15 @@ def test_arm_b_evidence_names_sie_models(monkeypatch, tmp_path, capsys):
 def test_no_sie_calls_still_says_so(monkeypatch, tmp_path, capsys):
     out = _run(monkeypatch, tmp_path, capsys, [], "A")
     assert "no SIE call" in next(ln for ln in out.splitlines() if "Tool output from BrokenSince" in ln)
+
+
+def test_old_result_with_sie_block_names_sie_models():
+    """Case 3 (#72413, run of 30 Nov) predates the SIE call log; its `sie` block still shows Extract, Decide, Encode, Score."""
+    import json
+    from pathlib import Path
+    from brokensince import evidence
+    r = json.loads((Path(__file__).resolve().parent.parent / "eval/results/live-2026-11-30/72413.json").read_text())
+    assert "sie_calls" not in r
+    assert evidence.sie_models(r) == ["fastino/gliner2-large-v1", "fastino/GLiNER2.5-Decide", "BAAI/bge-m3",
+                                      "Qwen/Qwen3-Reranker-4B"]
+    assert evidence.sie_models({"arm": "A"}) == []

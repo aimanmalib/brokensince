@@ -1,10 +1,10 @@
 {
  "enjin": "pakej-juri",
- "versi": "e30d642d4b43",
- "masa": "2026-12-07T05:35:01Z",
+ "versi": "a81c2768d267",
+ "masa": "2026-12-07T13:05:22Z",
  "mp4": "video/demo.mp4",
- "sha256_mp4": "3dc9d71e69c37a4a232f012322c8a675ae5b954aff97cf8eff41d05ab87e4be1",
- "bait_mp4": 16254794,
+ "sha256_mp4": "de92a195b671dc00e188d1f1674ab6338be9ea5f3da5940fbc74a60b9400961d",
+ "bait_mp4": 16241435,
  "ukur": {
   "fail": "video/demo.mp4",
   "tempoh_video": 169.167,
@@ -79,7 +79,7 @@
  "hyperframes": "0.9.52",
  "filem": {
   "fail": "video/filem.json",
-  "sha256": "85cf3fcf9a18d9b29efa80296f034529cb665f423c1b555d20b102e60e7db2a6"
+  "sha256": "ff72ebaa0614382e7a5c2aedb9ea31e57d91d58c027f19565dc97223b1029c12"
  },
  "tema": {
   "fail": [
@@ -102,7 +102,7 @@
   ]
  },
  "v4": {
-  "_nota": "JD6 v4: 20 frames sampled evenly from video/demo.mp4 (ffmpeg -ss t -frames:v 1) and looked at; silence = ffmpeg silencedetect noise=-40dB d=1.5 on this file. The fix-arm scene (after case 1) is replayed from eval/results/fix-20261207/71567.{json,diff}, labelled as such; the case-2 capture has GitHub's author bar cropped (tangkap.drop_author). Re-cut 7 Dec: scene gap 0.6 s (was 0.7) and end card 2.0 s (was 3.0), 171.3 s -> 169.2 s, so the 170 s limit of the earlier rows holds; frames sampled again from this file.",
+  "_nota": "JD6 v4: 20 frames sampled evenly from video/demo.mp4 (ffmpeg -ss t -frames:v 1) and looked at; silence = ffmpeg silencedetect noise=-40dB d=1.5 on this file. The fix-arm scene (after case 1) is replayed from eval/results/fix-20261207/71567.{json,diff}, labelled as such; the case-2 capture has GitHub's author bar cropped (tangkap.drop_author). Re-cut 7 Dec: scene gap 0.6 s (was 0.7) and end card 2.0 s (was 3.0), 171.3 s -> 169.2 s, so the 170 s limit of the earlier rows holds; frames sampled again from this file. Re-rendered 7 Dec 13:05 UTC: same layout and timings, the end card no longer carries the small label line; silence (166.8-169.152 s) and voice start (0.3 s) measured again on this file, end-card frames at 164 s and 168 s looked at; the 20 frame times are unchanged.",
   "senyap_1_5s": [
    {
     "mula": 166.8,

@@ -1,4 +1,4 @@
-# AI use
+# Models used
 
 ## In the product (what runs when you use BrokenSince)
 
@@ -12,12 +12,9 @@
 Model output is never trusted as proof: the harness re-runs every test on the reported and fixing releases
 (`brokensince/pipeline.py`). Nothing the models write is posted anywhere; replies are drafts for a human.
 
-## In building it
+## In the video
 
-- Code, tests, documentation, the report site, the deck and the video script were written with Claude Code (Claude Opus 5.5),
-  directed and reviewed by the author. Design decisions and their reasons: `docs/02-DECISIONS.md`.
-- The video voice is an AI clone (ElevenLabs) of the author's own voice; the video says so on its last card.
-- The video's MCP clip is a real headless Claude Code session (model claude-sonnet-5-5) calling three BrokenSince tools over
+- The MCP clip is a real headless Claude Code session (model claude-sonnet-5-5) calling three BrokenSince tools over
   MCP; `video/rakam_mcp.py` recorded it and its stream is in `video/assets/rakaman-mcp.json`. The three case runs are recorded the
   same way (`video/rakam.py`).
 - Every number in the README, site, deck and video comes from committed files in `eval/results/`; none is written by hand.

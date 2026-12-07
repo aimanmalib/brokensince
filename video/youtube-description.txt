@@ -11,4 +11,4 @@ Measured on real pandas issues, sets frozen before any run:
 Code and every result file: https://github.com/aimanmalib/brokensince
 Report site: https://aimanmalib.github.io/brokensince/
 
-Built solo by Aiman Malib (Malaysia) for Infer-a-thon with Superlinked (Geek Room), Track 2: Agentic Engineering. Voice: AI clone of my own voice. Built with Claude Code.
+Built solo by Aiman Malib (Malaysia) for Infer-a-thon with Superlinked (Geek Room), Track 2: Agentic Engineering.

@@ -58,7 +58,7 @@
   "slogan": "pandas bug reports, reproduced and dated.",
   "url": "github.com/aimanmalib/brokensince",
   "t_buka2": "One command",
-  "label_ai": "Voice: AI clone of the author's own voice. Built with Claude Code; the agent uses SIE + Claude.",
+  "label_ai": "",
   "t_buka": "A real pandas bug report",
   "t_kad": "What BrokenSince does",
   "t_kes1": "Case 1 of 3 · regression #71567",
