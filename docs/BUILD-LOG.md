@@ -414,3 +414,5 @@ Measured facts only; each line says how it was measured.
   (`JANA.json` `v4`).
 - README, README.ms, deck slide 1 (`pakej dek`, 12 slides) and the site caption now say 169 s. `tests/test_video_claims.py`
   holds the length at ≤ 170 s and fails on the 171 s record.
+- The gate also checks that the README links the YouTube video the form uses (`g3m6J5AbEgU`, v3). JD6 had dropped it. The sentence
+  "The submission form links an earlier 137 s cut on YouTube" now links it (README.ms too); D42 otherwise stands.

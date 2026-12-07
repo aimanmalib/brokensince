@@ -50,7 +50,7 @@ PROVEN: every release behaves as the committed result says.
 
 ## Judges in 2 minutes
 
-1. Watch the [169 s video](https://aimanmalib.github.io/brokensince/media/demo.mp4): three cases (a real run recorded end to end, a duplicate SIE and the pandas maintainers agree on, an open issue reproduced on the newest release), a patch for case 1 that the harness accepted, the same tools over MCP, one blocked report, the measured numbers. The submission form links an earlier 137 s cut on YouTube, without the patch.
+1. Watch the [169 s video](https://aimanmalib.github.io/brokensince/media/demo.mp4): three cases (a real run recorded end to end, a duplicate SIE and the pandas maintainers agree on, an open issue reproduced on the newest release), a patch for case 1 that the harness accepted, the same tools over MCP, one blocked report, the measured numbers. The submission form links an [earlier 137 s cut on YouTube](https://youtu.be/g3m6J5AbEgU), without the patch.
 2. Read the [results table](#results): both arms, both sets, plain reading underneath.
 3. Open one case: [#71567](https://aimanmalib.github.io/brokensince/case/71567.html) shows the release strip, the failing test, the evidence block and every action.
 4. Check the method: frozen sets (sha256 below), harness proof rule, earlier invalid runs kept in `eval/results/_superseded/`.

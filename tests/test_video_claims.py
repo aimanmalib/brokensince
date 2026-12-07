@@ -150,3 +150,12 @@ def test_readme_deck_and_site_name_the_committed_video_length():
     assert f"[Video demo, {n} s]({url})" in ms
     assert f"Demo video ({n} s): {url}" in (ROOT / "deck" / "kandungan.json").read_text()
     assert f"{n} s" in (ROOT / "site" / "index.html").read_text()
+
+
+def test_readme_links_the_youtube_cut_the_form_uses():
+    """D42: the README says the form links an earlier YouTube cut; that sentence carries the youtu.be link (EN + MS)."""
+    import re
+    yt = r"\(https://youtu\.be/[A-Za-z0-9_-]{11}\)"
+    readme, ms = (ROOT / "README.md").read_text(), (ROOT / "README.ms.md").read_text()
+    assert re.search(r"form links an \[earlier \d+ s cut on YouTube\]" + yt, readme)
+    assert re.search(r"borang hantaran memaut \[potongan \d+ s yang lebih awal di YouTube\]" + yt, ms)
