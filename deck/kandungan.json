@@ -24,11 +24,11 @@
   {
    "jenis": "kulit",
    "tajuk": "BrokenSince",
-   "lead": "Reads a pandas bug report, writes a failing test, and names the first release that broke. Proven, not claimed.",
+   "lead": "pandas maintainers triage bug reports by hand: 1,260 closed in 2026. BrokenSince reads one, writes a failing test and names the first release that broke. SIE ranks the file the merged fix changed first in 50 of 95 bugs; keyword search 21.",
    "kaki": [
-    "Demo video (169 s): https://aimanmalib.github.io/brokensince/media/demo.mp4",
-    "https://aimanmalib.github.io/brokensince/",
-    "https://github.com/aimanmalib/brokensince",
+    "Try it in one line: docker run --rm --network none ghcr.io/aimanmalib/brokensince (prints PROVEN for #71567, no key)",
+    "Demo video (169 s): https://aimanmalib.github.io/brokensince/media/demo.mp4 · YouTube: https://youtu.be/MdvF7RIyk3s",
+    "https://aimanmalib.github.io/brokensince/ · https://github.com/aimanmalib/brokensince",
     "Aiman Malib (Malaysia). Solo."
    ]
   },
@@ -40,7 +40,7 @@
     "Workflow: pandas maintainers triage bug reports by hand. pandas closed 1,260 bug reports in 2026.",
     "Input: a GitHub issue as people write it: prose, partial code, tracebacks and pd.show_versions() dumps.",
     "Action: Claude writes one minimal pytest, and a network-less sandbox runs it on the real releases. It returns the failing test, the first release that broke, and an evidence block. It posts nothing.",
-    "Proof: the harness decides, not the model. The test must fail on the reported release with the reported error and pass on the release that fixed it."
+    "Proof: the harness decides, not the model. The test must fail on the reported release with the reported error and pass on the release that fixed it. The first broken release is the adjacent pair, run twice. Sets are frozen by sha256 before any run."
    ]
   },
   {
@@ -56,19 +56,6 @@
     "Score, Qwen/Qwen3-Reranker-4B: reranks duplicates, tests, files (duplicates.py, test_index.py, locate.py)."
    ],
    "kapsyen": "One report, start to finish."
-  },
-  {
-   "jenis": "biasa",
-   "tajuk": "One real run: #71567, checked by the harness",
-   "kriteria": "Verify",
-   "poin": [
-    "Regex reads the version dump and the traceback. SIE Extract fills what regex cannot parse: here, the expected behaviour.",
-    "In run 5, SIE arm: 203 fields from regex, 47 from SIE.",
-    "Claude writes one test. The harness re-runs it: fail on the reported release, pass on the fixing release.",
-    "First broken release = adjacent pair, run twice. Sets frozen by sha256 before any run."
-   ],
-   "gambar": "../docs/img/release-71567.png",
-   "kapsyen": "#71567 on the report site: 3.0.6 passes, 3.1.0 fails with the reported error, 3.1.1 passes."
   },
   {
    "jenis": "angka",
@@ -184,7 +171,7 @@
    "tajuk": "Does no damage",
    "kriteria": "Safety",
    "poin": [
-    "Never writes to GitHub. Human gate: brokensince approve writes the failing test as one local commit only after a typed yes.",
+    "Never writes to pandas on GitHub. Human gate: brokensince approve writes the failing test as one local commit only after a typed yes.",
     "Reporter code is checked before it runs. Labelled set: static rules blocked 5 of 24 unsafe snippets, SIE Decide 1 more; new rules 24 of 24. 2 false alarms on 29 harmless snippets, both times.",
     "Sandbox: no network, read-only root, 256 MB /tmp, no capabilities, 1 CPU, 2 GB, 120 s."
    ],
@@ -198,16 +185,31 @@
   },
   {
    "jenis": "biasa",
-   "tajuk": "Try it",
+   "tajuk": "A person approves, then the agent acts",
+   "kriteria": "Not break anything",
+   "poin": [
+    "On our own repository, brokensince-sandbox: the bot posts its proof on issue #1 and waits.",
+    "Before approval: nothing done. A maintainer comments /approve on issue #1 only.",
+    "After approval: the full test suite passes on the branch in the sandbox, then the bot opens pull request #3. Issue #2, not approved, is left alone.",
+    "On pandas it never writes: the gate there is one local commit after a typed yes."
+   ],
+   "gambar": "../docs/img/deck-approve.png",
+   "kapsyen": "Last frame of the 61 s recording (github.com/aimanmalib/brokensince-sandbox, release demo-20261207).",
+   "kaki": [
+    "Pull request: https://github.com/aimanmalib/brokensince-sandbox/pull/3"
+   ]
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "Try it in one line",
    "kriteria": "Functional",
    "poin": [
+    "docker run --rm --network none ghcr.io/aimanmalib/brokensince: 385 MB, no clone, no API key. Re-runs the committed test for #71567 on 3.0.6, 3.1.0 and 3.1.1 and prints PROVEN.",
     "Report site with every case: https://aimanmalib.github.io/brokensince/",
     "Code and result files: https://github.com/aimanmalib/brokensince",
-    "uv run brokensince triage <issue>",
-    "uv run brokensince verify 71567: re-runs the committed test on 3.0.6, 3.1.0 and 3.1.1 with docker + PyPI only, no API key, and says whether each release still behaves as recorded.",
+    "uv run brokensince verify 71567 (or --all: 48 of 48 PROVEN) · uv run brokensince triage <issue>",
     "uv run brokensince mcp: the same tools for Claude Code over stdio (fetch_issue, triage_issue, run_test, find_duplicates, ...)",
-    "uv run pytest: the test suite, no keys needed.",
-    "Apache-2.0."
+    "uv run pytest: the test suite, no keys needed. Apache-2.0."
    ]
   }
  ]

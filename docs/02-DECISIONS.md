@@ -355,3 +355,12 @@ no `state/`, no `.env`. The verdict rules, the sha256 check and the release list
 Workflow `image` pushes `latest` + the commit sha, then pulls the sha tag on a fresh runner with no login and runs the line above.
 Rollback: delete `Dockerfile`, `.dockerignore`, `.github/workflows/image.yml`, the README line, and `git revert` this commit; the
 default `docker` sandbox path is unchanged.
+
+## D45: The deck and the site show the one-line Docker run and the human-approved action (7 Dec 2026)
+A judge reading only the deck or the site did not see the two things added on 7 Dec (D44 image, sandbox `/approve` → PR #3).
+The deck keeps the 12-slide ceiling of the packaging engine, so "One real run: #71567" was folded into slide 2 (its harness rule)
+and slide 8 (its release strip is in the three-cases card); its place goes to "A person approves, then the agent acts", with the
+last frame of the sandbox's 61 s recording. Slide 1 now states the problem and the headline number and carries the Docker line;
+the last slide leads with it. On the site, "Try it" leads with the Docker line and "Safety" links PR #3 (`[site] approve_demo_url`).
+The video is unchanged: a new segment needs new narration, a remote render, a new upload and a form edit in the last hours.
+Rollback: `git revert` this commit and rebuild with `python3 -P -E ~/hackathon/pakej dek .` and `uv run brokensince report`.

@@ -426,3 +426,10 @@ Measured facts only; each line says how it was measured.
 - Release `demo-20261201`: `deck.pdf`, `demo.mp4` and `demo.srt` have the same sha256 as `docs/deck.pdf`, `video/demo.mp4` and
   `video/demo.srt`; the Pages copy of the MP4 matches too.
 - Workflows `ci` and `pages` passed on `a049ce7`. Submission gate: 0 failures. This entry is the last commit before the freeze.
+
+## JD9: deck and site show the Docker line and the approval demo (7 Dec, 13:50 UTC)
+- Clean machine (Depot sandbox, `berat`): `docker run --rm --network none ghcr.io/aimanmalib/brokensince` pulled the image and
+  printed `PROVEN` for #71567, rc 0, 20 s.
+- Deck rebuilt by the packaging engine, 12 slides (D45); `pakej/dek/semak.py`: 60 numbers on the slides, 0 missing from the
+  sources, every link 200 (YouTube via oEmbed). Site rebuilt: only `index.html` (EN, MS) changed; WebKit iPhone 13 and Chromium
+  1440: 0 overflow, 0 console errors. Tests: 249 passed.

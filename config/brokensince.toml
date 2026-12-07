@@ -141,10 +141,14 @@ readme_case_shot = "docs/img/site-case-iphone.png"   # first screen of the hero 
 # JC11: header anchors into the index, in page order (labels = locales nav_<id>; each id is a section id on the index page)
 nav = ["how", "numbers", "cases", "queue", "safety", "try"]
 repo_url = "https://github.com/aimanmalib/brokensince"
+# Human-approved action on our own repository (D44 follow-up): issue #1 /approve → PR #3; release holds the 61 s recording
+approve_demo_url = "https://github.com/aimanmalib/brokensince-sandbox/pull/3"
 # JD4: result files linked from the index numbers and the case-page patch block (path = repository path)
 results_url = "https://github.com/aimanmalib/brokensince/blob/main/{path}"
 fix_fold_lines = 30                 # a patch longer than this starts folded on its case page
-try_commands = ["git clone https://github.com/aimanmalib/brokensince && cd brokensince",
+try_commands = ["docker run --rm --network none ghcr.io/aimanmalib/brokensince   # prints PROVEN, no key",
+                "# or from a clone:",
+                "git clone https://github.com/aimanmalib/brokensince && cd brokensince",
                 "uv run brokensince verify 71567      # any proven issue; --open for this week's queue; --all for every one"]
 
 [control2]

@@ -227,7 +227,7 @@ def redteam_html(loc: dict) -> str:
     rt = json.loads(path.read_text())
     return (f'<section id="safety"><h2>{t(loc, "redteam_title")}</h2><p>{t(loc, "redteam_body")}</p>'
             f'<p class="blocked">{t(loc, "redteam_blocked", reasons=", ".join(rt["run_test"]["reasons"]))}</p>'
-            f'<p>{t(loc, "redteam_post", note=rt["post_comment"]["note"])}</p>{guard_measured_html(loc)}'
+            f'<p>{t(loc, "redteam_post", note=rt["post_comment"]["note"])}</p><p>{t(loc, "approve_demo")} <a href="{esc(site_cfg()["approve_demo_url"])}">{t(loc, "approve_link")}</a></p>{guard_measured_html(loc)}'
             f'{log_table(rt["actions"], loc)}</section>')
 
 
