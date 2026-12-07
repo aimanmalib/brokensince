@@ -71,6 +71,44 @@
    "sama": {
     "eval/results/duplicates-20261205/results.json:indexes.wide.arms.bm25.hits@1": 12
    }
+  },
+  {
+   "ayat": "SIE ranks the pandas source files against the report.",
+   "bukti": [
+    "eval/results/fix-20261207/71567.json:likely",
+    "eval/results/locate-20261206/results.json:models.score"
+   ]
+  },
+  {
+   "ayat": "The harness accepted 16 of 18 patches this way.",
+   "bukti": [
+    "eval/results/fix-20261207/results.json:accepted",
+    "eval/results/fix-20261207/results.json:tried"
+   ],
+   "sama": {
+    "eval/results/fix-20261207/results.json:accepted": 16,
+    "eval/results/fix-20261207/results.json:tried": 18
+   }
+  },
+  {
+   "ayat": "On 95 fixed bugs, SIE ranks the file the fix changed first 50 times.",
+   "bukti": [
+    "eval/results/locate-20261206/results.json:n",
+    "eval/results/locate-20261206/results.json:arms.sie-score.hits@1"
+   ],
+   "sama": {
+    "eval/results/locate-20261206/results.json:n": 95,
+    "eval/results/locate-20261206/results.json:arms.sie-score.hits@1": 50
+   }
+  },
+  {
+   "ayat": "Keyword search, 21.",
+   "bukti": [
+    "eval/results/locate-20261206/results.json:arms.bm25.hits@1"
+   ],
+   "sama": {
+    "eval/results/locate-20261206/results.json:arms.bm25.hits@1": 21
+   }
   }
  ]
 }

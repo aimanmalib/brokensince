@@ -130,7 +130,7 @@ og_image_max_kb = 300               # link previews (WhatsApp, Facebook) drop ca
 favicon_svg = "docs/img/logo.svg"
 video = "video/demo.mp4"            # copied into site/media/ so Pages serves it as video/mp4 with range requests
 video_meta = "video/JANA.json"      # duration shown next to the player
-youtube = "https://youtu.be/g3m6J5AbEgU"  # unlisted YouTube copy of the SAME video (v3, 137 s; linked in the caption; empty = no link)
+youtube = ""  # unlisted YouTube copy of the SAME video, linked in the caption; empty = no link (YouTube holds v3, 137 s; the site plays v4, D42)
 case_shot = "img/case-{n}.png"      # screenshot of the hero case page, under the hero
 shot_width = 1280                   # aspect of the case-page screenshot (content column, device scale 1.5)
 shot_height = 900

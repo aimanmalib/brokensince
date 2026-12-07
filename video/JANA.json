@@ -1,16 +1,16 @@
 {
  "enjin": "pakej-juri",
  "versi": "e30d642d4b43",
- "masa": "2026-12-06T19:36:51Z",
+ "masa": "2026-12-07T05:09:41Z",
  "mp4": "video/demo.mp4",
- "sha256_mp4": "f918944a0925aca8f501d52177b60d028b74704ca0e658493b3933beabf454fe",
- "bait_mp4": 14546542,
+ "sha256_mp4": "1cb05fc914f42d726ad11f7a5d2cc85ada3ab0ba94a1e6d4744da787b69fb387",
+ "bait_mp4": 16220943,
  "ukur": {
   "fail": "video/demo.mp4",
-  "tempoh_video": 137.133,
-  "tempoh_audio": 137.13,
+  "tempoh_video": 171.267,
+  "tempoh_audio": 171.264,
   "lufs": -16.5,
-  "puncak_dbtp": -3.2,
+  "puncak_dbtp": -3.0,
   "lebar": 1920,
   "tinggi": 1080,
   "semak": {
@@ -22,7 +22,7 @@
  },
  "sebelum": {
   "lufs": -14.4,
-  "puncak_dbtp": -1.1
+  "puncak_dbtp": -1.3
  },
  "suara": {
   "penjana": "vp",
@@ -41,6 +41,10 @@
    {
     "id": "kes1",
     "sha256": "a840bfe6a3967d9d00484e3d750ac7004574975ef7b1206f7a49ae3b414ba63b"
+   },
+   {
+    "id": "baiki",
+    "sha256": "c15af00fa1b82de26fec1d8e86c42583d159bc2e7eba64062feec4af3bf92abf"
    },
    {
     "id": "kes2",
@@ -64,7 +68,7 @@
    },
    {
     "id": "angka",
-    "sha256": "e01c375bbfe3d8403254ad497bf954b9bca07de29f00feba0fd630af74d67603"
+    "sha256": "cc435fa75e6008e7baec22fc6087d0040591f378164d0e96f663c8a530808153"
    },
    {
     "id": "tutup",
@@ -75,7 +79,7 @@
  "hyperframes": "0.9.52",
  "filem": {
   "fail": "video/filem.json",
-  "sha256": "62b8efaa7f4b459a52ad1c4faf9d22573aa4074e55f36304a8e72d65da1fc55a"
+  "sha256": "b9707bdd95811722a35f17e4ab2b556bbed889c1f3c9595c45d42be3f8c5bcff"
  },
  "tema": {
   "fail": [
@@ -91,105 +95,52 @@
    "fon_paparan": "sandaran",
    "fon_mono": "--mono"
   },
-  "fon_dibuang": []
+  "fon_dibuang": [
+   "../fonts/figtree-latin-wght.woff2",
+   "../fonts/geist-mono-latin-400.woff2",
+   "../fonts/geist-mono-latin-500.woff2"
+  ]
  },
- "v3": {
-  "_nota": "JC4 v3: 20 frames sampled evenly from video/demo.mp4 (ffmpeg -ss t -frames:v 1) and looked at; silence = ffmpeg silencedetect noise=-40dB d=1.5 on this file. Loudness stays at the house standard (-16.5 LUFS, V4); the raw render measured -14.4 LUFS before loudnorm (D31).",
+ "v4": {
+  "_nota": "JD6 v4: 20 frames sampled evenly from video/demo.mp4 (ffmpeg -ss t -frames:v 1) and looked at; silence = ffmpeg silencedetect noise=-40dB d=1.5 on this file. The fix-arm scene (after case 1) is replayed from eval/results/fix-20261207/71567.{json,diff}, labelled as such; the case-2 capture has GitHub's author bar cropped (tangkap.drop_author).",
   "senyap_1_5s": [
    {
-    "mula": 133.69,
-    "tamat": 137.131,
-    "saat": 3.44
+    "mula": 167.8,
+    "tamat": 171.264,
+    "saat": 3.46
    }
   ],
   "suara_mula_s": 0.3,
   "rakaman": {
    "rakaman.json": "2026-12-06T18:54:08Z",
    "rakaman-65518.json": "2026-12-06T19:04:01Z",
-   "rakaman-72413.json": "2026-12-06T19:05:31Z",
-   "rakaman-mcp.json": "2026-12-06T19:21:24Z"
+   "rakaman-72413.json": "2026-12-06T19:05:31Z"
+  },
+  "baiki": {
+   "rekod": "eval/results/fix-20261207/71567.json",
+   "mula_s": 47.21
   },
   "bingkai": [
-   {
-    "t": 3.43,
-    "sha256_png": "a4a8f4bccf717b83"
-   },
-   {
-    "t": 10.28,
-    "sha256_png": "9405b6f04e1cdbd5"
-   },
-   {
-    "t": 17.14,
-    "sha256_png": "ca0fd87006a51aa0"
-   },
-   {
-    "t": 24.0,
-    "sha256_png": "6e38cb87aa70acfb"
-   },
-   {
-    "t": 30.85,
-    "sha256_png": "40e34243a4e05004"
-   },
-   {
-    "t": 37.71,
-    "sha256_png": "c8790ea2496720a3"
-   },
-   {
-    "t": 44.57,
-    "sha256_png": "c87bd00501b04e85"
-   },
-   {
-    "t": 51.42,
-    "sha256_png": "206301fac6eb6926"
-   },
-   {
-    "t": 58.28,
-    "sha256_png": "03314052089a5a4f"
-   },
-   {
-    "t": 65.14,
-    "sha256_png": "18c79734792db91d"
-   },
-   {
-    "t": 71.99,
-    "sha256_png": "94129d68c918d284"
-   },
-   {
-    "t": 78.85,
-    "sha256_png": "4853c32c7dc2509a"
-   },
-   {
-    "t": 85.71,
-    "sha256_png": "371698fa697e4395"
-   },
-   {
-    "t": 92.56,
-    "sha256_png": "f3408f05812a8082"
-   },
-   {
-    "t": 99.42,
-    "sha256_png": "5802a47a858733c0"
-   },
-   {
-    "t": 106.28,
-    "sha256_png": "a49981bc29f6d577"
-   },
-   {
-    "t": 113.13,
-    "sha256_png": "cb9c8f3c73047c35"
-   },
-   {
-    "t": 119.99,
-    "sha256_png": "0a219c4b974552b6"
-   },
-   {
-    "t": 126.85,
-    "sha256_png": "6a168bf088114763"
-   },
-   {
-    "t": 133.7,
-    "sha256_png": "cf74501863acabb2"
-   }
+   4.28,
+   12.85,
+   21.41,
+   29.97,
+   38.54,
+   47.1,
+   55.66,
+   64.23,
+   72.79,
+   81.35,
+   89.92,
+   98.48,
+   107.04,
+   115.61,
+   124.17,
+   132.73,
+   141.3,
+   149.86,
+   158.42,
+   166.99
   ]
  }
 }

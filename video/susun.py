@@ -2,9 +2,10 @@
 
     python3 video/susun.py && python3 -P -E ~/hackathon/pakej video bina ~/brokensince
 
-Scene order = skrip.json order (v3, JC4). A scene is one of:
+Scene order = skrip.json order (v4, JD6). A scene is one of:
 - a terminal (TERM): the lines of a REAL recorded run (video/assets/rakaman*.json from rakam.py / rakam_mcp.py), shown at their
   recorded times, sped up to fit the narration; every line keeps its own real elapsed-seconds stamp;
+- the fix arm (baiki.py): #71567 replayed from its recorded result file, rows + the diff;
 - a capture (video/assets/<name>.png from tangkap.py, 1:1 in the frame);
 - a text card (CARDS) or the closing card.
 Things appear when the voice says them: AT maps an element to a phrase of the spoken line, timed by the voice's own character
@@ -18,12 +19,15 @@ import subprocess
 
 from PIL import Image
 
+import baiki
+
 V = pathlib.Path(__file__).resolve().parent
 HOLD, OUTRO, VOICE_IN = 0.7, 3.0, 0.3
 FRAME_W, PAD = 1444, 28  # widest shown image, inner padding
 TITLES = {
     "buka": "A real pandas bug report", "kad": "What BrokenSince does",
-    "kes1": "Case 1 of 3 · regression #71567", "kes2": "Case 2 of 3 · duplicate #65518",
+    "kes1": "Case 1 of 3 · regression #71567", "baiki": "Fix arm · #71567",
+    "kes2": "Case 2 of 3 · duplicate #65518",
     "kes3": "Case 3 of 3 · open issue #72413", "mcp": "Claude Code, calling the same tools over MCP",
     "tidakpasti": "Not sure? It says what is missing", "sekat": "Unsafe code: blocked before it runs",
     "angka": "Measured, with and without SIE", "tutup": "BrokenSince",
@@ -32,6 +36,7 @@ CHECKED = {  # one line under each case title: how the result was checked (READM
     "kes1": "Checked: fails on 3.1.0 with the reported ValueError, passes on 3.1.1; bisection confirmed twice",
     "kes2": "Checked: the maintainer closed it as “Duplicate of #63879”",
     "kes3": "Checked: the harness re-ran the test on 3.1.1 and saw the reported error; nothing posted",
+    "baiki": baiki.checked(baiki.record()),
 }
 # scene → (recording, which lines: "all" | "until:<step>" , extra lines kept besides the "[ t] step text" progress lines)
 TERM = {
@@ -56,11 +61,15 @@ CARDS = {
                        "returns a failing test"),
                       ("Proof", "the harness decides: fails on the reported release, passes on the fixing one",
                        "and the evidence")]),
-    "angka": ("angka", [("27 vs 28", "of 40 fixed bugs proven on the real releases: with SIE vs without", "On forty"),
+    # (figure, what it counts, phrase it arrives on, row style): the two significant results first, the tie last and said plainly
+    "angka": ("angka", [("28 vs 12", "of 66 maintainer-confirmed duplicates, named issue first: SIE vs keyword "
+                         "search (BM25), exact McNemar p = 0.0004", "On sixty six", "kuat"),
+                        ("50 vs 21", "of 95 fixed bugs, the file the fix changed ranked first: SIE vs keyword "
+                         "search (BM25), p < 0.0001", "On ninety five", "kuat"),
                         ("38 vs 32", "of 60 reports closed without a fix, answered right: SIE + Claude vs Claude alone",
-                         "On sixty reports"),
-                        ("28 vs 12", "of 66 maintainer-confirmed duplicates, named issue first: SIE vs keyword "
-                         "search (BM25), exact McNemar p = 0.0004", "On sixty six")]),
+                         "On sixty reports", ""),
+                        ("27 vs 28", "of 40 fixed bugs proven on the real releases, with SIE vs without: "
+                         "no gain here, and we say so", "On forty", "redup")]),
 }
 TEXT = {"tajuk": "BrokenSince", "slogan": "pandas bug reports, reproduced and dated.", "url": "github.com/aimanmalib/brokensince",
         "t_buka2": "One command",
@@ -164,15 +173,13 @@ def shot(img: str, top: int, max_h: int, width: int = FRAME_W, left: int | None 
 def card(sid: str, st: float) -> tuple[str, list[str]]:
     kind, items = CARDS[sid]
     e, tw = html.escape, []
-    times = [st + VOICE_IN + at(sid, phrase) for *_, phrase in items]
+    times = [st + VOICE_IN + at(sid, item[2]) for item in items]
     if kind == "angka":
-        cells = "".join(f'<div class="row{" kuat" if i == len(items) - 1 else ""}" id="a{i}"><b>{e(n)}</b><span>{e(lab)}</span></div>'
-                        for i, (n, lab, _) in enumerate(items))
+        cells = "".join(f'<div class="row {cls}" id="a{i}"><b>{e(n)}</b><span>{e(lab)}</span></div>'
+                        for i, (n, lab, _, cls) in enumerate(items))
         body = f'<div class="angka">{cells}</div>'
         for i, t in enumerate(times):
             tw.append(tween(f"#a{i}", "{y: 24, opacity: 0}", '{y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}', t))
-        # the strongest number arrives last and stays: the two before it step back
-        tw += [f'tl.to("#a{i}", {{opacity: 0.42, duration: 0.5, ease: "power2.out"}}, {times[-1]:.2f});' for i in range(len(items) - 1)]
     else:
         cells = "".join(f'<div class="row" id="b{i}"><b>{e(term)}</b><span>{e(text)}</span></div>'
                         for i, (term, text, _) in enumerate(items))
@@ -217,6 +224,11 @@ def main() -> None:
             scenes.append(head.format(kind="shot") + label + frame + f'<div class="over dark" id="buka-term"><div class="label">{{{{t_buka2}}}}</div>{body}</div></div>')
             tweens.append(tween("#f-gh-71567", "{y: 14, opacity: 0.6}", '{y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}', st))
             tweens.append(tween("#buka-term", "{opacity: 0}", '{opacity: 1, duration: 0.4, ease: "power2.out"}', st + 2.6))
+            tweens += tw
+            continue
+        if sid == "baiki":
+            body, tw = baiki.scene(sid, st, at, VOICE_IN, tween)
+            scenes.append(head.format(kind="shot dark") + label + body + "</div>")
             tweens += tw
             continue
         if sid in TERM:

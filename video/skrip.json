@@ -1,5 +1,5 @@
 {
- "_nota": "v3 (JC4). Script = judge round 2 §8 D, with case 3 dated instead of 'this week'; the 2.2.3 sentence is backed by the recorded run (bisect: 2.2.3 FAIL). Numbers from eval/results/eval-20261205/summary.json (run 5), eval/results/control2-20261205/paired.json (60 reports closed without a fix) and eval/results/duplicates-20261205/results.json; run lines from video/assets/rakaman*.json (real recorded runs). SIE sentences are matched to result fields in video/sie-claims.json.",
+ "_nota": "v4 (JD6). v3 script (judge round 2 §8 D) plus the fix-arm line (judge round 3 §8 H) after case 1, and the numbers line in the round 3 order (28 vs 12, 50 vs 21, 38 vs 32, then 27 vs 28: no gain there). Numbers from eval/results/eval-20261205/summary.json (run 5), eval/results/control2-20261205/paired.json, eval/results/duplicates-20261205/results.json, eval/results/locate-20261206/results.json and eval/results/fix-20261207/results.json; run lines from video/assets/rakaman*.json (real recorded runs); the fix-arm lines from the recorded result eval/results/fix-20261207/71567.json. SIE sentences are matched to result fields in video/sie-claims.json.",
  "baris": [
   {
    "id": "buka",
@@ -14,6 +14,11 @@
    "id": "kes1",
    "sari": "Case one. SIE goes first. Decide says this is a bug and it can be reproduced here. Encode and Score bring the closest earlier reports and the closest pandas test. Claude writes one test. Then the harness runs it itself. It fails on 3.1.0 with the reported error. It passes on 3.1.1. And 3.0.6 was the last good release. Broken since 3.1.0.",
    "baca": "Case one. S I E goes first. Decide says this is a bug and it can be reproduced here. Encode and Score bring the closest earlier reports and the closest pandas test. Claude writes one test. Then the harness runs it itself. It fails on three point one point oh with the reported error. It passes on three point one point one. And three point oh point six was the last good release. Broken since three point one point oh."
+  },
+  {
+   "id": "baiki",
+   "sari": "Then the fix arm. SIE ranks the pandas source files against the report. A second Claude session may edit pandas source files, never the tests. The harness mounts the patch read-only and runs the failing test again. It passes. The nearest pandas test module shows no new failure. The harness accepted 16 of 18 patches this way. No patch is sent anywhere.",
+   "baca": "Then the fix arm. S I E ranks the pandas source files against the report. A second Claude session may edit pandas source files, never the tests. The harness mounts the patch read-only and runs the failing test again. It passes. The nearest pandas test module shows no new failure. The harness accepted sixteen of eighteen patches this way. No patch is sent anywhere."
   },
   {
    "id": "kes2",
@@ -40,8 +45,8 @@
   },
   {
    "id": "angka",
-   "sari": "Measured on frozen sets. On 40 fixed bugs, both arms prove about the same: 27 with SIE, 28 without. On 60 reports closed without a fix, SIE plus Claude was right 38 times, Claude alone 32. On 66 duplicates confirmed by maintainers, SIE ranks the right issue first 28 times. Keyword search, 12.",
-   "baca": "Measured on frozen sets. On forty fixed bugs, both arms prove about the same: twenty seven with S I E, twenty eight without. On sixty reports closed without a fix, S I E plus Claude was right thirty eight times, Claude alone thirty two. On sixty six duplicates confirmed by maintainers, S I E ranks the right issue first twenty eight times. Keyword search, twelve."
+   "sari": "Measured on frozen sets. On 66 duplicates confirmed by maintainers, SIE ranks the right issue first 28 times. Keyword search, 12. On 95 fixed bugs, SIE ranks the file the fix changed first 50 times. Keyword search, 21. On 60 reports closed without a fix, SIE plus Claude was right 38 times, Claude alone 32. On 40 fixed bugs, both arms prove about the same: 27 with SIE, 28 without. No gain there, and we say so.",
+   "baca": "Measured on frozen sets. On sixty six duplicates confirmed by maintainers, S I E ranks the right issue first twenty eight times. Keyword search, twelve. On ninety five fixed bugs, S I E ranks the file the fix changed first fifty times. Keyword search, twenty one. On sixty reports closed without a fix, S I E plus Claude was right thirty eight times, Claude alone thirty two. On forty fixed bugs, both arms prove about the same: twenty seven with S I E, twenty eight without. No gain there, and we say so."
   },
   {
    "id": "tutup",

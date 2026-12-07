@@ -1,6 +1,6 @@
 {
  "_nota": "Nilai filem (kaedah v2) yang boleh diubah tanpa sentuh kod: tempoh, masa mula setiap baris suara (saat), had sari kata, teks {{kunci}} templat. Lepas ubah: python3 -P -E ~/hackathon/pakej video bina <repo>",
- "tempoh": 137.12,
+ "tempoh": 171.24,
  "sari": {
   "maks_perkataan": 7,
   "tanpa": [
@@ -21,32 +21,36 @@
    "mula": 21.75
   },
   {
-   "id": "kes2",
+   "id": "baiki",
    "mula": 47.21
   },
   {
+   "id": "kes2",
+   "mula": 70.04
+  },
+  {
    "id": "kes3",
-   "mula": 59.46
+   "mula": 82.28
   },
   {
    "id": "mcp",
-   "mula": 81.63
+   "mula": 104.46
   },
   {
    "id": "tidakpasti",
-   "mula": 94.37
+   "mula": 117.2
   },
   {
    "id": "sekat",
-   "mula": 99.98
+   "mula": 122.81
   },
   {
    "id": "angka",
-   "mula": 106.41
+   "mula": 129.23
   },
   {
    "id": "tutup",
-   "mula": 128.81
+   "mula": 162.92
   }
  ],
  "teks": {
@@ -58,6 +62,7 @@
   "t_buka": "A real pandas bug report",
   "t_kad": "What BrokenSince does",
   "t_kes1": "Case 1 of 3 · regression #71567",
+  "t_baiki": "Fix arm · #71567",
   "t_kes2": "Case 2 of 3 · duplicate #65518",
   "t_kes3": "Case 3 of 3 · open issue #72413",
   "t_mcp": "Claude Code, calling the same tools over MCP",
@@ -67,6 +72,7 @@
   "t_tutup": "BrokenSince",
   "c_kes1": "Checked: fails on 3.1.0 with the reported ValueError, passes on 3.1.1; bisection confirmed twice",
   "c_kes2": "Checked: the maintainer closed it as “Duplicate of #63879”",
-  "c_kes3": "Checked: the harness re-ran the test on 3.1.1 and saw the reported error; nothing posted"
+  "c_kes3": "Checked: the harness re-ran the test on 3.1.1 and saw the reported error; nothing posted",
+  "c_baiki": "Checked: the harness re-ran the failing test on 3.1.0 with the patch (passes) and test_map.py (27 passed, no new failure)"
  }
 }

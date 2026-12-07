@@ -98,19 +98,54 @@ def test_v3_mcp_clip_is_a_real_claude_code_session_calling_the_tools():
     assert calls and all(c.startswith("brokensince · ") for c in calls) and any("run_test(" in c for c in calls)
 
 
-def test_v3_voice_starts_at_once_and_the_numbers_end_on_the_strongest():
-    """Round-2 judges: v2 opened with 4.45 s of silence and ended on a tie; v3 speaks within 0.8 s and ends on 28 vs 12."""
+def test_v4_voice_starts_at_once_and_the_numbers_lead_with_the_significant_results():
+    """Round-3 judges: v3 opened the numbers with 27 vs 28 (no gain). v4 leads with 28 vs 12 and 50 vs 21 and ends on the tie,
+    said plainly; the voice still starts within 0.8 s."""
     film = json.loads((V / "filem.json").read_text())
     assert film["suara"][0]["mula"] <= 0.8
     angka = next(b["sari"] for b in json.loads((V / "skrip.json").read_text())["baris"] if b["id"] == "angka")
-    assert angka.index("27 with SIE") < angka.index("right 38 times") < angka.index("first 28 times")
+    assert angka.index("first 28 times") < angka.index("first 50 times") < angka.index("right 38 times") < angka.index("27 with SIE")
+    assert angka.rstrip().endswith("No gain there, and we say so.")
+
+
+def test_v4_fix_arm_scene_comes_from_the_recorded_result_file():
+    """JD6: the fix-arm rows and diff on screen are read from eval/results/fix-20261207/71567.{json,diff}; it follows case 1."""
+    import sys
+    sys.path.insert(0, str(V))
+    import baiki
+    ids = [b["id"] for b in json.loads((V / "skrip.json").read_text())["baris"]]
+    assert ids.index("baiki") == ids.index("kes1") + 1
+    rec = baiki.record()
+    text = " ".join(r["text"] for r in baiki.rows(rec))
+    assert rec["accepted"] and "ACCEPTED" in text and "Nothing is sent" in text
+    assert rec["checks"]["module"]["file"] in text and rec["checks"]["module"]["patched_counts"] in text
+    assert all(f.rsplit("/", 1)[1] in text for f in rec["likely"]) and "1 passed" in text
+    assert len(baiki.diff_lines()) == rec["diff_lines"]
+
+
+def test_maintainer_comment_capture_has_no_author_bar():
+    """Judge round 3 §7 point 4: the case-2 capture shows the comment text, not the maintainer's avatar or handle."""
+    from PIL import Image
+    im = Image.open(V / "assets" / "pendua-gh.png")
+    assert im.height < 160
 
 
 def test_jana_describes_the_committed_video():
-    """video/JANA.json is the record of THIS demo.mp4: same sha256, measured length within 170 s, voice within 0.8 s, 20 frames."""
+    """video/JANA.json is the record of THIS demo.mp4: same sha256, measured length within 180 s, voice within 0.8 s, 20 frames."""
     import hashlib
     jana = json.loads((V / "JANA.json").read_text())
     assert jana["sha256_mp4"] == hashlib.sha256((V / "demo.mp4").read_bytes()).hexdigest()
-    assert jana["ukur"]["lulus"] and jana["ukur"]["tempoh_video"] <= 170
-    assert jana["v3"]["suara_mula_s"] <= 0.8 and all(s["mula"] >= 2.0 for s in jana["v3"]["senyap_1_5s"])
-    assert len(jana["v3"]["bingkai"]) == 20
+    assert jana["ukur"]["lulus"] and jana["ukur"]["tempoh_video"] <= 180
+    assert jana["v4"]["suara_mula_s"] <= 0.8 and all(s["mula"] >= 2.0 for s in jana["v4"]["senyap_1_5s"])
+    assert len(jana["v4"]["bingkai"]) == 20
+
+
+def test_readme_deck_and_site_name_the_committed_video_length():
+    """JD6: README (EN + MS), deck slide 1 and the site player state the length of THIS demo.mp4, and link the site copy."""
+    n = round(json.loads((V / "JANA.json").read_text())["ukur"]["tempoh_video"])
+    url = "https://aimanmalib.github.io/brokensince/media/demo.mp4"
+    readme, ms = (ROOT / "README.md").read_text(), (ROOT / "README.ms.md").read_text()
+    assert f'<a href="{url}"><b>▶︎ Demo video, {n} s</b></a>' in readme and f"[{n} s video]({url})" in readme
+    assert f"[Video demo, {n} s]({url})" in ms
+    assert f"Demo video ({n} s): {url}" in (ROOT / "deck" / "kandungan.json").read_text()
+    assert f"{n} s" in (ROOT / "site" / "index.html").read_text()

@@ -382,3 +382,26 @@ Measured facts only; each line says how it was measured.
   broke mid-word on a phone. Both were fixed and both have a test. Screenshot: `docs/img/site-patch-iphone.png`.
 - Tests: `tests/test_sitefix.py` (block on the 16 accepted pages only, diff + both checks, folding, escaping, index numbers from the
   result files, model names, full-size screenshot link); `tests/test_site.py` hero-figure order now includes both new lines.
+
+## JD6: demo video v4, 171 s (7 Dec, 05:15 UTC)
+- New scene after case 1, "Fix arm · #71567" (`video/baiki.py`). `brokensince fix` prints one line at the end, so there is no
+  line-by-line recording to replay. The rows and the 15-line diff come from the committed result of that run,
+  `eval/results/fix-20261207/71567.{json,diff}`: likely files, the Claude edit (+5 −1 in `datetimelike.py`), the failing test with
+  the patch mounted read-only (1 passed), `test_map.py` 27 passed before and after, and the verdict: accepted. The corner label reads "recorded
+  run, 65 s, replayed from its result". The voice is judge round 3 §8 H as written, with "16 of 18" in the captions.
+- Numbers scene: 28 vs 12, then 50 vs 21 (new, `locate-20261206/results.json` `arms`), then 38 vs 32, then 27 vs 28, which ends
+  with "No gain there, and we say so". v3 opened with 27 vs 28. Two new lines of voice (`baiki`, `angka`) were made with the same
+  voice clone. The other nine are unchanged (sha256 cache). `video/sie-claims.json` ties each new SIE sentence to a result field.
+- The case 2 capture no longer shows the maintainer's avatar or username: `tangkap.drop_author` crops GitHub's author bar, and the
+  comment text stays.
+- Render: `video/render-jauh.sh` (berat/Depot), twice. In the first render the fix-arm title ran into the corner label, and the
+  four number rows ran into the scene title. In the second render both were fixed (shorter title, smaller rows) and the diff was
+  made larger. `pakej video ukur`: 1920×1080, 171.3 s video / 171.3 s audio, −16.5 LUFS, −3.0 dBTP, checks V3–V5 pass; voice starts
+  at 0.3 s; the only silence ≥ 1.5 s is the end card (3.5 s). I looked at 20 frames sampled evenly (`JANA.json` `v4`).
+  `hyperframes check` reports one layout error, on the opening scene, where the terminal is laid over the issue on purpose
+  (unchanged since v3).
+- Links: the README link line, "Judges in 2 minutes", README.ms, deck slide 1 (`pakej dek`, 12 slides) and the site player all
+  point to the v4 file on the site (`media/demo.mp4`). YouTube holds v3 (137 s); the form links it. The README now says so, and
+  `[site] youtube` is empty so the caption does not call v3 a copy of v4 (D42).
+- Tests: `tests/test_video_claims.py`: the numbers start with the two significant results and end on the tie; the fix-arm rows
+  come from the result file; the capture has no author bar; JANA `v4`; README, deck and site state the measured length.

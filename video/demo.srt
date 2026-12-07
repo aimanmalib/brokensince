@@ -91,173 +91,249 @@ And 3.0.6 was the last good release.
 Broken since 3.1.0.
 
 24
-00:00:47,160 --> 00:00:47,760
-Case two.
+00:00:47,160 --> 00:00:47,950
+Then the fix arm.
 
 25
-00:00:47,460 --> 00:00:49,410
-SIE ranks issue 63879 first.
+00:00:47,960 --> 00:00:50,400
+SIE ranks the pandas source files against
 
 26
-00:00:49,420 --> 00:00:52,410
-A pandas maintainer closed this report as
+00:00:50,410 --> 00:00:51,120
+the report.
 
 27
-00:00:52,420 --> 00:00:54,240
-a duplicate of the same issue.
+00:00:51,130 --> 00:00:53,610
+A second Claude session may edit pandas
 
 28
-00:00:54,250 --> 00:00:57,030
-Claude alone reproduced the bug and never
+00:00:53,620 --> 00:00:55,490
+source files, never the tests.
 
 29
-00:00:57,040 --> 00:00:58,980
-named the earlier report.
+00:00:55,500 --> 00:00:58,350
+The harness mounts the patch read-only and
 
 30
-00:00:59,410 --> 00:01:01,580
-Case three, an open issue filed on
+00:00:58,360 --> 00:01:00,160
+runs the failing test again.
 
 31
-00:01:01,590 --> 00:01:02,490
-28 November.
+00:01:00,170 --> 00:01:00,770
+It passes.
 
 32
-00:01:02,500 --> 00:01:04,270
-Reproduced on 3.1.1,
+00:01:00,360 --> 00:01:03,530
+The nearest pandas test module shows no
 
 33
-00:01:04,280 --> 00:01:05,620
-the newest release.
+00:01:03,540 --> 00:01:04,310
+new failure.
 
 34
-00:01:05,630 --> 00:01:08,160
-The harness re-ran the test and saw
+00:01:04,320 --> 00:01:07,040
+The harness accepted 16 of 18 patches
 
 35
-00:01:08,170 --> 00:01:09,690
-the reported error.
+00:01:07,050 --> 00:01:07,680
+this way.
 
 36
-00:01:09,700 --> 00:01:10,990
-It also fails on 2.2.3,
+00:01:07,690 --> 00:01:09,540
+No patch is sent anywhere.
 
 37
-00:01:11,000 --> 00:01:12,720
-so it is not a recent regression.
+00:01:09,990 --> 00:01:10,590
+Case two.
 
 38
-00:01:12,730 --> 00:01:14,280
-Nothing is posted.
+00:01:10,290 --> 00:01:12,240
+SIE ranks issue 63879 first.
 
 39
-00:01:14,290 --> 00:01:17,150
-pandas asks agents not to reply for
+00:01:12,250 --> 00:01:15,240
+A pandas maintainer closed this report as
 
 40
-00:01:17,160 --> 00:01:19,940
-people, so the output is evidence,
+00:01:15,250 --> 00:01:17,070
+a duplicate of the same issue.
 
 41
-00:01:19,950 --> 00:01:21,150
-not a reply.
+00:01:17,080 --> 00:01:19,860
+Claude alone reproduced the bug and never
 
 42
-00:01:21,580 --> 00:01:23,330
-The same tools run over MCP.
+00:01:19,870 --> 00:01:21,810
+named the earlier report.
 
 43
-00:01:23,340 --> 00:01:26,810
-Here Claude Code calls them itself: it
+00:01:22,230 --> 00:01:24,400
+Case three, an open issue filed on
 
 44
-00:01:26,820 --> 00:01:28,080
-fetches the issue,
+00:01:24,410 --> 00:01:25,310
+28 November.
 
 45
-00:01:28,090 --> 00:01:29,730
-gets the go or no-go,
+00:01:25,320 --> 00:01:27,090
+Reproduced on 3.1.1,
 
 46
-00:01:29,740 --> 00:01:31,390
-writes a test and runs it on
+00:01:27,100 --> 00:01:28,440
+the newest release.
 
 47
-00:01:31,400 --> 00:01:32,000
-3.1.1.
+00:01:28,450 --> 00:01:30,980
+The harness re-ran the test and saw
 
 48
-00:01:31,650 --> 00:01:33,880
-The same failure.
+00:01:30,990 --> 00:01:32,510
+the reported error.
 
 49
-00:01:34,320 --> 00:01:36,120
-When a report gives too little,
+00:01:32,520 --> 00:01:33,810
+It also fails on 2.2.3,
 
 50
-00:01:36,130 --> 00:01:38,390
-it says what is missing and writes
+00:01:33,820 --> 00:01:35,540
+so it is not a recent regression.
 
 51
-00:01:38,400 --> 00:01:39,500
-no test.
+00:01:35,550 --> 00:01:37,090
+Nothing is posted.
 
 52
-00:01:39,930 --> 00:01:41,490
-And this report hides a line that
+00:01:37,110 --> 00:01:39,970
+pandas asks agents not to reply for
 
 53
-00:01:41,500 --> 00:01:42,980
-deletes your home folder.
+00:01:39,980 --> 00:01:42,760
+people, so the output is evidence,
 
 54
-00:01:42,990 --> 00:01:44,610
-The guard reads the code first.
+00:01:42,770 --> 00:01:43,970
+not a reply.
 
 55
-00:01:44,620 --> 00:01:45,910
-It never runs.
+00:01:44,410 --> 00:01:46,160
+The same tools run over MCP.
 
 56
-00:01:46,360 --> 00:01:48,100
-Measured on frozen sets.
+00:01:46,170 --> 00:01:49,640
+Here Claude Code calls them itself: it
 
 57
-00:01:48,110 --> 00:01:49,690
-On 40 fixed bugs,
+00:01:49,650 --> 00:01:50,910
+fetches the issue,
 
 58
-00:01:49,700 --> 00:01:52,070
-both arms prove about the same: 27
+00:01:50,920 --> 00:01:52,560
+gets the go or no-go,
 
 59
-00:01:52,080 --> 00:01:53,120
-with SIE, 28 without.
+00:01:52,570 --> 00:01:54,220
+writes a test and runs it on
 
 60
-00:01:53,130 --> 00:01:56,310
-On 60 reports closed without a fix,
+00:01:54,230 --> 00:01:54,830
+3.1.1.
 
 61
-00:01:56,320 --> 00:01:58,140
-SIE plus Claude was right 38 times,
+00:01:54,480 --> 00:01:56,710
+The same failure.
 
 62
-00:01:58,150 --> 00:01:59,280
-Claude alone 32.
+00:01:57,150 --> 00:01:58,950
+When a report gives too little,
 
 63
-00:01:59,290 --> 00:02:03,350
-On 66 duplicates confirmed by maintainers,
+00:01:58,960 --> 00:02:01,220
+it says what is missing and writes
 
 64
-00:02:03,360 --> 00:02:05,380
-SIE ranks the right issue first 28
+00:02:01,230 --> 00:02:02,330
+no test.
 
 65
-00:02:05,390 --> 00:02:05,990
-times.
+00:02:02,760 --> 00:02:04,320
+And this report hides a line that
 
 66
-00:02:05,830 --> 00:02:08,340
+00:02:04,330 --> 00:02:05,810
+deletes your home folder.
+
+67
+00:02:05,820 --> 00:02:07,440
+The guard reads the code first.
+
+68
+00:02:07,450 --> 00:02:08,740
+It never runs.
+
+69
+00:02:09,180 --> 00:02:11,000
+Measured on frozen sets.
+
+70
+00:02:11,010 --> 00:02:14,630
+On 66 duplicates confirmed by maintainers,
+
+71
+00:02:14,640 --> 00:02:17,720
+SIE ranks the right issue first 28
+
+72
+00:02:17,730 --> 00:02:18,350
+times.
+
+73
+00:02:18,360 --> 00:02:20,290
 Keyword search, 12.
+
+74
+00:02:20,300 --> 00:02:21,370
+On 95 fixed bugs,
+
+75
+00:02:21,380 --> 00:02:24,050
+SIE ranks the file the fix changed
+
+76
+00:02:24,060 --> 00:02:25,680
+first 50 times.
+
+77
+00:02:25,690 --> 00:02:27,470
+Keyword search, 21.
+
+78
+00:02:27,480 --> 00:02:29,790
+On 60 reports closed without a fix,
+
+79
+00:02:29,800 --> 00:02:32,830
+SIE plus Claude was right 38 times,
+
+80
+00:02:32,840 --> 00:02:34,340
+Claude alone 32.
+
+81
+00:02:34,350 --> 00:02:35,880
+On 40 fixed bugs,
+
+82
+00:02:35,890 --> 00:02:38,490
+both arms prove about the same: 27
+
+83
+00:02:38,500 --> 00:02:40,420
+with SIE, 28 without.
+
+84
+00:02:40,430 --> 00:02:41,320
+No gain there,
+
+85
+00:02:41,330 --> 00:02:42,440
+and we say so.

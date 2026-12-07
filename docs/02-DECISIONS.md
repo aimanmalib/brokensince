@@ -326,3 +326,14 @@ as if it were accepted. The four SIE model names sit under "How a result counts"
 SIE is used finds them. The list is read from the published run's `meta.json`, so it cannot drift from the run. The screenshot under
 "Cases" opens the full-size image (a jury saw 1632 px shown at 358 px on a phone); the case page stays one tap away in the caption.
 Rollback: `git revert` the JD4 commit and run `uv run brokensince report`.
+
+## D42: The repository plays video v4 from the site; YouTube keeps v3 (7 Dec 2026)
+v4 (171 s) adds the fix arm and puts the significant numbers first. Only the author can upload to YouTube and edit the form, so the
+repository links the copy that Pages serves (`media/demo.mp4`, the same file as `video/demo.mp4`). YouTube and the form keep v3
+(137 s), and the README says that the form links an earlier cut without the patch. `[site] youtube` is empty because the caption
+says "Also on YouTube" for a copy of the same video, and v3 is not a copy of v4. If the author uploads v4: set `[site] youtube`,
+put the new link in the README link line, and run `brokensince report` + `pakej dek`.
+The fix-arm scene is replayed from the result file and is labelled that way. It is not a new recording: a new run could give a
+different patch than the published, measured one.
+Rollback: `git revert` the JD6 commit, run `uv run brokensince report`, and upload the reverted `video/demo.mp4` and
+`docs/deck.pdf` to the `demo-20261201` release.

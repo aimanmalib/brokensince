@@ -13,7 +13,7 @@ Superlinked has permission to republish this project as an example.
 
 Problem statement: Do real engineering work end to end using SIE, and prove it worked
 
-<a href="https://youtu.be/g3m6J5AbEgU"><b>▶︎ Demo video, 137 s</b></a> · <a href="docs/deck.pdf">Deck (PDF)</a> · <a href="https://aimanmalib.github.io/brokensince/">Report site</a>
+<a href="https://aimanmalib.github.io/brokensince/media/demo.mp4"><b>▶︎ Demo video, 171 s</b></a> · <a href="docs/deck.pdf">Deck (PDF)</a> · <a href="https://aimanmalib.github.io/brokensince/">Report site</a>
 
 | Measured on real pandas issues, every set frozen first | Without SIE | With SIE |
 |---|---|---|
@@ -50,7 +50,7 @@ PROVEN: every release behaves as the committed result says.
 
 ## Judges in 2 minutes
 
-1. Watch the [137 s video](https://youtu.be/g3m6J5AbEgU): three cases (a real run recorded end to end, a duplicate SIE and the pandas maintainers agree on, an open issue reproduced on the newest release), the same tools over MCP, one blocked report, the measured numbers.
+1. Watch the [171 s video](https://aimanmalib.github.io/brokensince/media/demo.mp4): three cases (a real run recorded end to end, a duplicate SIE and the pandas maintainers agree on, an open issue reproduced on the newest release), a patch for case 1 that the harness accepted, the same tools over MCP, one blocked report, the measured numbers. The submission form links an earlier 137 s cut on YouTube, without the patch.
 2. Read the [results table](#results): both arms, both sets, plain reading underneath.
 3. Open one case: [#71567](https://aimanmalib.github.io/brokensince/case/71567.html) shows the release strip, the failing test, the evidence block and every action.
 4. Check the method: frozen sets (sha256 below), harness proof rule, earlier invalid runs kept in `eval/results/_superseded/`.
