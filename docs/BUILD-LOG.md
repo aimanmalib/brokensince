@@ -416,3 +416,13 @@ Measured facts only; each line says how it was measured.
   holds the length at ≤ 170 s and fails on the 171 s record.
 - The gate also checks that the README links the YouTube video the form uses (`g3m6J5AbEgU`, v3). JD6 had dropped it. The sentence
   "The submission form links an earlier 137 s cut on YouTube" now links it (README.ms too); D42 otherwise stands.
+
+## JD8: final check before the deadline (7 Dec, 10:05 UTC)
+- Fresh clone of `main` at `a049ce7` from GitHub into an empty temp folder: `uv sync --frozen && uv run pytest -q` = 246 passed.
+- `uv run brokensince verify 71567` in that clone: 3.0.6 pass, 3.1.0 fail (ValueError), 3.1.1 pass = `PROVEN`.
+- Links: 30 outside links in README, README.ms, the deck source, the site index pages and `video/youtube-description.txt`,
+  plus 132 relative links of the published site (index EN + MS, case #71567), all HTTP 200 without cookies. The demo MP4 on
+  Pages is 200; the YouTube oEmbed for the form's video (`g3m6J5AbEgU`) is 200.
+- Release `demo-20261201`: `deck.pdf`, `demo.mp4` and `demo.srt` have the same sha256 as `docs/deck.pdf`, `video/demo.mp4` and
+  `video/demo.srt`; the Pages copy of the MP4 matches too.
+- Workflows `ci` and `pages` passed on `a049ce7`. Submission gate: 0 failures. This entry is the last commit before the freeze.
