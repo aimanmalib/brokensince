@@ -279,3 +279,15 @@ open counts as "a fix is open", merged as "a fix was merged", a closed unmerged 
 does not close the issue is not counted (#72517 has one, by its reporter). A linked PR is somebody's proposed fix, not a maintainer
 confirming the bug, so the page and README never say "confirmed"; PRs by the reporter are marked. The page reads the newest
 follow-up file, so a later read adds a file instead of rewriting this one. Rollback: `git revert` the JC14 commit and rebuild the site.
+
+## D38: The index page reads as a product, not a report dump (7 Dec 2026)
+JC11. A juror scored the site 29/45 on the look rubric against 36/45 for the best-looking entry: no brand mark, no single call to
+action, system fonts, and a phone page too long to capture. Narrow change, same content and numbers: logo + anchor nav in every
+header (anchors in config `[site] nav`, labels in `locales/`), a hero with one question, one sentence, the strongest SIE number
+and one "Open a case" button, the rule-picked case inside a browser frame, the other numbers and the video under "Numbers", the
+per-issue table under `<details>`. Figtree + Geist Mono are self-hosted from `site/fonts/` with their OFL files (no third-party
+request from the page). The ground moves from cool grey to warm stone; pass / fail colours are unchanged. The flow diagram reads the
+same tokens, so `docs/img/flow.svg` was rebuilt; `docs/deck.pdf` still carries the older colours until the deck is rebuilt.
+Menindih: the "system UI stack" and "cool grey ground" lines of DESIGN.md (that file is not rewritten in this change; this record
+wins where they differ). Rollback: `git revert` the JC11 commit and run
+`brokensince report` + `python3 -m brokensince.siteshots` (+ `--readme`).

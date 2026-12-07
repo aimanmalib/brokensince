@@ -184,5 +184,18 @@
  "ap_written": "Diluluskan. Komit {commit} pada cawangan tempatan {branch} dalam {clone}.",
  "ap_local": "Ia kekal di mesin ini: klon itu tidak boleh menghantarnya ke mana-mana. Buka pull request sendiri jika mahu.",
  "ap_error": "Diluluskan, tetapi tiada apa baharu ditulis: {error}.",
- "ap_refused": "#{issue}: tiada apa untuk diluluskan ({reason})."
+ "ap_refused": "#{issue}: tiada apa untuk diluluskan ({reason}).",
+ "nav_label": "Dalam halaman ini",
+ "nav_how": "Bila keputusan dikira",
+ "nav_numbers": "Angka",
+ "nav_cases": "Kes",
+ "nav_queue": "Barisan minggu ini",
+ "nav_safety": "Keselamatan",
+ "nav_try": "Cuba sendiri",
+ "hero_title": "Sejak keluaran pandas yang mana pepijat ini rosak?",
+ "hero_lede": "BrokenSince membaca laporan, menulis ujian yang gagal, menjalankannya pada setiap keluaran dalam kotak pasir tanpa rangkaian, dan menamakan keluaran pertama yang rosak.",
+ "hero_cta": "Buka satu kes",
+ "cases_all": "Setiap isu dalam larian ({n}), dengan keputusan setiap lengan dan keluaran pertama yang rosak",
+ "try_body": "Anda hanya perlu Docker dan uv: tiada kunci SIE dan tiada panggilan Claude. Arahan ini menjalankan semula ujian terkomit #71567 pada setiap keluaran yang dinamakan keputusan itu dan menyatakan, keluaran demi keluaran, sama ada ia masih berkelakuan seperti yang didakwa keputusan itu.",
+ "try_note": "Output penuh larian tempatan, dalam README"
 }

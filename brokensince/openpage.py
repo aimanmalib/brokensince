@@ -45,7 +45,7 @@ def index_section(loc: dict) -> str:
     s = summary()
     if not s:
         return ""
-    return (f'<section><h2>{t(loc, "open_title")}</h2><p>{_counts(s, loc)}</p>'
+    return (f'<section id="queue"><h2>{t(loc, "open_title")}</h2><p>{_counts(s, loc)}</p>'
             f'<p><a href="open.html">{t(loc, "open_link")}</a></p></section>')
 
 

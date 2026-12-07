@@ -134,6 +134,7 @@ def head_meta(loc: dict, title: str, depth: int, path: str) -> str:
 
 
 def page(loc: dict, title: str, body: str, depth: int, other_href: str, path: str = "") -> str:
+    from . import sitenav   # imports esc/t from this module, so loaded on use
     up = "../" * depth
     return f"""<!doctype html>
 <html lang="{loc['lang']}">
@@ -143,11 +144,11 @@ def page(loc: dict, title: str, body: str, depth: int, other_href: str, path: st
 <title>{esc(title)}</title>
 <meta name="description" content="{t(loc, 'tagline')}">
 {head_meta(loc, title, depth, path)}
+<link rel="preload" href="{up}fonts/figtree-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}assets/{css_name()}">
 </head>
 <body>
-<header class="top"><a class="brand" href="{up}{'' if loc['lang'] == 'en' else 'ms/'}index.html">BrokenSince</a>
-<a class="lang" href="{other_href}" hreflang="{'ms' if loc['lang'] == 'en' else 'en'}">{t(loc, 'other_lang')}</a></header>
+{sitenav.header(loc, up, other_href)}
 <main>
 {body}
 </main>
@@ -224,7 +225,7 @@ def redteam_html(loc: dict) -> str:
     if not path.exists():
         return ""
     rt = json.loads(path.read_text())
-    return (f'<section><h2>{t(loc, "redteam_title")}</h2><p>{t(loc, "redteam_body")}</p>'
+    return (f'<section id="safety"><h2>{t(loc, "redteam_title")}</h2><p>{t(loc, "redteam_body")}</p>'
             f'<p class="blocked">{t(loc, "redteam_blocked", reasons=", ".join(rt["run_test"]["reasons"]))}</p>'
             f'<p>{t(loc, "redteam_post", note=rt["post_comment"]["note"])}</p>{guard_measured_html(loc)}'
             f'{log_table(rt["actions"], loc)}</section>')
@@ -259,9 +260,9 @@ def dup_html(loc: dict) -> str:
         return f'<td>{r["hits@1"]}\u00a0/\u00a0{v["n"]} · {r["hits@3"]}\u00a0/\u00a0{v["n"]}</td>'
     rows = "".join(f'<tr><th scope="row">{t(loc, "dup_arm_" + a.replace("-", "_"))}</th>'
                    f'{"".join(cell(v, a) for v in res["indexes"].values())}</tr>' for a in arms)
-    return (f'<section><h2>{t(loc, "dup_title")}</h2><p>{t(loc, "dup_body", n=res["n_frozen"])}</p><div class="scroll"><table>'
+    return (f'<div class="dup"><h3>{t(loc, "dup_title")}</h3><p>{t(loc, "dup_body", n=res["n_frozen"])}</p><div class="scroll"><table>'
             f'<thead><tr><th scope="col">{t(loc, "dup_col_arm")}</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
-            f'<p class="note">{t(loc, "dup_note", path="eval/results/" + runs[-1].parent.name + "/summary.md")}</p></section>')
+            f'<p class="note">{t(loc, "dup_note", path="eval/results/" + runs[-1].parent.name + "/summary.md")}</p></div>')
 
 
 def frozen_html(loc: dict) -> str:
@@ -356,19 +357,28 @@ def demo_html(results: dict, loc: dict) -> str:
                   f'{esc(items[picks[k]]["title"])}<br><span class="note">'
                   f'{t(loc, "demo_how_" + k, **how_facts(results[picks[k]][keys[k]]))}</span></li>'
                   for k in DEMO_ORDER if k in picks)
-    return f'<section><h2>{t(loc, "demo_title")}</h2><p class="note">{t(loc, "demo_rule")}</p><ul>{lis}</ul></section>'
+    return f'<div class="demo"><h3>{t(loc, "demo_title")}</h3><p class="note">{t(loc, "demo_rule")}</p><ul>{lis}</ul></div>'
 
 
 def index(m: dict, results: dict, releases: list[str], loc: dict) -> str:
-    from . import openpage   # imports esc/t from this module, so loaded on use
-    prefix = ""
-    body = (f'<h1>{t(loc, "site_title")}</h1><p class="lede">{t(loc, "tagline")}</p>'
-            f'{hero_html(m, results, releases, loc) or headline_html(m, loc)}'
-            f'<section><h2>{t(loc, "how_title")}</h2><p>{t(loc, "how_body")}</p></section>'
-            f'<section><h2>{t(loc, "metrics_title")}</h2><p class="note">{t(loc, "metrics_note")}</p>{metrics_table(m, loc)}</section>'
-            f'{dup_html(loc)}{demo_html(results, loc)}{openpage.index_section(loc)}<section><h2>{t(loc, "cases_title")}</h2>{cases_table(results, releases, loc, prefix)}</section>'
-            f'{redteam_html(loc)}{frozen_html(loc)}')
-    return body
+    """JC11 order = the header anchors: hero, how, numbers, cases, queue, safety, try; frozen sets close the page."""
+    from . import openpage, sitenav   # import esc/t from this module, so loaded on use
+    hero = hero_html(m, results, releases, loc)
+    top = hero or f'<h1>{t(loc, "site_title")}</h1><p class="lede">{t(loc, "tagline")}</p>{headline_html(m, loc)}'
+    rest = "".join(f'<li><b class="fig">{f}</b> {s}</li>' for f, s in hero_figures(m, loc)[1 if hero else 0:])
+    n = demo_cases(results, {i["number"]: i for i in json.loads((config.ROOT / "eval" / "set.json").read_text())}).get("regression")
+    shot = (f'<figure class="shot"><a href="case/{n}.html"><img src="{"" if loc["lang"] == "en" else "../"}'
+            f'{site_cfg()["case_shot"].format(n=n)}" alt="{t(loc, "hero_shot_alt", n=n)}" width="{site_cfg()["shot_width"]}" '
+            f'height="{site_cfg()["shot_height"]}" decoding="async"></a>'
+            f'<figcaption>{t(loc, "hero_shot_caption", n=n)}</figcaption></figure>') if n is not None else ""
+    video = video_html(n, loc, "" if loc["lang"] == "en" else "../") if n is not None else ""
+    return (f'{top}<section id="how"><h2>{t(loc, "how_title")}</h2><p>{t(loc, "how_body")}</p></section>'
+            f'<section id="numbers"><h2>{t(loc, "metrics_title")}</h2><div class="numbers-top"><ul class="proofs" '
+            f'aria-label="{t(loc, "proofs_label")}">{rest}</ul>{video}</div><p class="note">{t(loc, "metrics_note")}</p>'
+            f'{metrics_table(m, loc)}{dup_html(loc)}</section>'
+            f'<section id="cases"><h2>{t(loc, "cases_title")}</h2>{demo_html(results, loc)}{shot}<details class="all"><summary>'
+            f'{t(loc, "cases_all", n=len(results))}</summary>{cases_table(results, releases, loc, "")}</details></section>'
+            f'{openpage.index_section(loc)}{redteam_html(loc)}{sitenav.try_html(loc)}{frozen_html(loc)}')
 
 
 # ---------- hero (index top): measured numbers, the rule-picked regression, the demo video, the case page ----------
@@ -426,22 +436,20 @@ def video_html(n: int, loc: dict, up: str = "") -> str:
 
 
 def hero_html(m: dict, results: dict, releases: list[str], loc: dict) -> str:
+    """JC11: one question, one sentence, ONE number (the strongest SIE result), one action; the rule-picked case in a browser frame."""
+    from . import sitenav
     figs = hero_figures(m, loc)
     items = {i["number"]: i for i in json.loads((config.ROOT / "eval" / "set.json").read_text())}
     n = demo_cases(results, items).get("regression")
     if not figs or n is None:
         return ""
     r = results[n]["set-B"]
-    lis = "".join(f'<li><b class="fig">{f}</b> {s}</li>' for f, s in figs)
-    shot = site_cfg()["case_shot"].format(n=n)
-    up = "" if loc["lang"] == "en" else "../"
-    return (f'<section class="hero"><div class="hero-top"><ul class="proofs" aria-label="{t(loc, "proofs_label")}">{lis}</ul>'
-            f'{video_html(n, loc, up)}</div>'
-            f'<figure class="lead-case"><figcaption><a href="case/{n}.html">{t(loc, "hero_case", n=n, title=r.get("title", ""))}</a>'
-            f'<span class="proof">{proof_text(r, loc)} {since_text(r, loc)}</span></figcaption>{strip(r, releases, loc)}</figure>'
-            f'<figure class="shot"><a href="case/{n}.html"><img src="{up}{shot}" alt="{t(loc, "hero_shot_alt", n=n)}" '
-            f'width="{site_cfg()["shot_width"]}" height="{site_cfg()["shot_height"]}" decoding="async"></a>'
-            f'<figcaption>{t(loc, "hero_shot_caption", n=n)}</figcaption></figure></section>')
+    fig, sentence = figs[0]
+    card = (f'<figure class="lead-case"><figcaption><a href="case/{n}.html">{t(loc, "hero_case", n=n, title=r.get("title", ""))}</a>'
+            f'<span class="proof">{proof_text(r, loc)} {since_text(r, loc)}</span></figcaption>{strip(r, releases, loc)}</figure>')
+    return (f'<section class="hero"><div class="hero-copy"><h1>{t(loc, "hero_title")}</h1><p class="lede">{t(loc, "hero_lede")}</p>'
+            f'<p class="lead-fig"><b class="fig">{fig}</b> {sentence}</p>'
+            f'<p><a class="cta" href="case/{n}.html">{t(loc, "hero_cta")}</a></p></div>{sitenav.frame(n, card)}</section>')
 
 
 # ---------- case page ----------
@@ -588,6 +596,10 @@ def build(stamp: Path | None = None, out: Path | None = None) -> Path:
     for old in (out / "assets").glob("style*.css"):
         old.unlink()
     shutil.copy(CSS_SRC, out / "assets" / css_name())
+    from . import sitenav
+    (out / "fonts").mkdir(exist_ok=True)
+    for f in sitenav.FONTS:
+        shutil.copy(CSS_SRC.parent / "fonts" / f, out / "fonts" / f)
     cfg = site_cfg()
     shutil.copy(config.ROOT / cfg["favicon_svg"], out / "favicon.svg")
     if (video := config.ROOT / cfg["video"]).exists():   # same bytes as the committed video: git stores one blob

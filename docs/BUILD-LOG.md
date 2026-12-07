@@ -270,3 +270,17 @@ Measured facts only; each line says how it was measured.
   `eval/results/likely-20261206/` (99 SIE calls, 0 failed, 1,004 credits; 4 issues name no release → newest release before the issue
   opened). Those pages show the files and say there is no merged fix to compare; all 81 EN + 81 MS pages now have the section.
   `tests/test_locate_pages.py` (3, red on the JC12a code).
+
+## JC11 — the index page look (7 Dec, ~08:30 MYT)
+- Header on every page: logo + wordmark + anchors How a result counts · Numbers · Cases · This week's queue · Safety · Try it
+  (each anchor is a section id on the index; new "Try it" block with the two `verify` commands from config).
+- Hero: one question (h1, 40 px on iPhone 13, 62 px at 1440), one sentence, ONE figure (28 vs 12, the paired duplicate result),
+  one "Open a case" button, #71567 with its release strip inside a browser frame. The other figures + video moved to "Numbers";
+  the case screenshot opens "Cases"; the per-issue table (61 rows) is folded under `<details>`.
+- Fonts: Figtree (variable) + Geist Mono 400/500, woff2 from Fontsource 5.3.1, copied into `site/fonts/` with the OFL texts.
+- Measured (WebKit iPhone 13, WebKit 320 px, Chromium 1440; index, MS index, case #71567, open queue): scrollWidth = clientWidth on
+  every page; index height on iPhone 13 = 7,825 CSS px (23,475 device px, under the 32,767 capture limit). `siteshots` overflow
+  check: no wide element on any page. `og.png`, `site/img/case-71567.png`, `docs/img/site-index.png`,
+  `docs/img/site-case-iphone.png` and `docs/img/flow.svg` rebuilt from the new look.
+- Tests: `tests/test_site.py` +4 (one question / one number / one action, brand + anchors on every page, self-hosted fonts,
+  folded table) and the hero-case test follows the new structure; all 5 red on the JC14 code.

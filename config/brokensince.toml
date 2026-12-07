@@ -135,6 +135,11 @@ shot_height = 900
 readme_index_shot = "docs/img/site-index.png"
 readme_index_size = [1280, 820]     # CSS pixels at device scale 1.5
 readme_case_shot = "docs/img/site-case-iphone.png"   # first screen of the hero case page, WebKit iPhone 13
+# JC11: header anchors into the index, in page order (labels = locales nav_<id>; each id is a section id on the index page)
+nav = ["how", "numbers", "cases", "queue", "safety", "try"]
+repo_url = "https://github.com/aimanmalib/brokensince"
+try_commands = ["git clone https://github.com/aimanmalib/brokensince && cd brokensince",
+                "uv run brokensince verify 71567      # any proven issue; --open for this week's queue; --all for every one"]
 
 [control2]
 # JB9: a second, larger control set drawn with the same rule as eval/control.json (closed without a fix, code block, one of the

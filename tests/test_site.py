@@ -98,11 +98,54 @@ def test_hero_numbers_come_from_the_result_files():
 
 
 def test_hero_case_is_the_rule_pick_with_strip_and_screenshot():
+    """JC11: the rule-picked case sits in the hero's browser frame with its release strip; its screenshot opens the Cases section."""
     html = (SITE / "index.html").read_text()
     n = re.search(r'class="lead-case"><figcaption><a href="case/(\d+)\.html"', html).group(1)
-    hero = html.split('class="lead-case"')[1].split("</section>")[0]
+    hero = html.split('<section class="hero">')[1].split("</section>")[0]
+    assert 'class="frame"' in hero and f"brokensince/case/{n}.html</span>" in hero
     assert 'class="strip"' in hero and "fail edge" in hero
-    assert report.site_cfg()["case_shot"].format(n=n) in hero
+    cases = html.split('<section id="cases">')[1].split("</section>")[0]
+    assert report.site_cfg()["case_shot"].format(n=n) in cases
+
+
+def test_hero_has_one_question_one_number_one_action():
+    """JC11 (rubric R2/R3): one h1, ONE figure (the first, strongest SIE result) and one call to action to the hero case."""
+    for page in (SITE / "index.html", SITE / "ms" / "index.html"):
+        hero = page.read_text().split('<section class="hero">')[1].split("</section>")[0]
+        assert hero.count("<h1>") == 1 and hero.count('class="fig"') == 1 and hero.count('class="cta"') == 1, page
+        n = re.search(r'class="lead-case"><figcaption><a href="case/(\d+)\.html"', hero).group(1)
+        assert f'class="cta" href="case/{n}.html"' in hero, page
+
+
+def test_header_brand_and_anchor_nav_on_every_page():
+    """JC11 (R1/R5): every page shows the logo in its header and the same anchors; each anchor is a section id on that
+    language's index page (from a case page the anchor points at index.html#id)."""
+    ids = report.site_cfg()["nav"]
+    for lang, idx in (("en", SITE / "index.html"), ("ms", SITE / "ms" / "index.html")):
+        text = idx.read_text()
+        assert all(f'<section id="{i}">' in text for i in ids), (lang, [i for i in ids if f'id="{i}"' not in text])
+    for page in PAGES:
+        head = page.read_text().split("<main>")[0]
+        assert 'class="brand"' in head and "favicon.svg\" alt=\"\"" in head, page
+        assert [h.split("#")[1] for h in re.findall(r'href="([^"]*index\.html#[a-z]+)"', head)] == ids, page
+
+
+def test_fonts_are_self_hosted_with_licence():
+    """JC11 (R4): Figtree + Geist Mono come from site/fonts/ (no font CDN), with their OFL licence files beside them."""
+    from brokensince import sitenav
+    css = (SITE / "assets" / report.css_name()).read_text()
+    for f in sitenav.FONTS:
+        assert (SITE / "fonts" / f).read_bytes() == (config.ROOT / "brokensince" / "templates" / "fonts" / f).read_bytes()
+    for f in (x for x in sitenav.FONTS if x.endswith(".woff2")):
+        assert f'url("../fonts/{f}")' in css
+    assert "googleapis" not in css and all("fonts.g" not in p.read_text() for p in PAGES)
+
+
+def test_per_issue_table_is_folded_on_the_index():
+    """JC11 (R6): the long per-issue table sits under <details>, so the phone index stays short enough to capture."""
+    for page in (SITE / "index.html", SITE / "ms" / "index.html"):
+        text = page.read_text()
+        assert re.search(r'<details class="all"><summary>[^<]+</summary><div class="scroll"><table class="cases">', text), page
 
 
 def test_hero_falls_back_to_headline_when_runs_are_incomplete():
