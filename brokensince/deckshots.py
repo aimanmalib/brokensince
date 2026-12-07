@@ -9,7 +9,8 @@ The deck's picture column is a little under half a slide wide, so pictures are c
 - the duplicate case: the SIE candidates captured for the video stacked over the maintainer's public GitHub comment;
 - deck-record-<n>.png: the "What SIE extracted" table of the lead case page (source of every field);
 - deck-cases.png: deck/kad.html, the three demo cases, styled by the site's own stylesheet;
-- deck-blocked.png: the blocked unsafe report, one frame of video/demo.mp4 without its burned-in caption (needs ffmpeg).
+- deck-blocked.png: the blocked unsafe report, one frame of video/demo.mp4 without its burned-in caption (needs ffmpeg);
+- fix-<n>.svg: the patch the fix arm's harness accepted for the lead case, eval/results/fix-20261207/<n>.diff verbatim.
 Needs Playwright Chromium; the test suite never imports this module.
 """
 from __future__ import annotations
@@ -32,6 +33,7 @@ PANEL_WIDTH = 760                     # css px: about the width the deck shows a
 CASES_HTML = config.ROOT / "deck" / "kad.html"
 BLOCKED_AT_S = 104                    # video/demo.mp4 second showing the blocked report
 BLOCKED_CROP = (230, 120, 1690, 950)  # px of the 1920x1080 frame: the panel, above the caption
+FIX_DIR = config.ROOT / "eval" / "results" / "fix-20261207"   # the fix arm run the deck quotes
 
 
 STYLE = config.ROOT / "brokensince" / "templates" / "style.css"
@@ -70,6 +72,31 @@ def flow_svg(spec: dict, tok: dict, w: int = 840, box_x: int = 150, box_h: int =
     return "\n".join(o + ["</svg>"]) + "\n"
 
 
+def diff_svg(diff: str, tok: dict, title: str, font: int = 19, pad: int = 18) -> str:
+    """A unified diff as a picture, line for line: removed lines on the fail tint, added on the pass tint."""
+    esc = html.escape
+    lines = diff.rstrip("\n").split("\n")
+    step, cw = round(font * 1.5), font * 0.61
+    w = round(pad * 2 + max(len(x) for x in lines) * cw)
+    h = pad * 2 + len(lines) * step
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
+         f'font-family="{esc(tok["mono"])}" font-size="{font}">', f"<title>{esc(title)}</title>",
+         f'<rect width="{w}" height="{h}" rx="10" fill="{tok["code-bg"]}"/>']
+    for i, x in enumerate(lines):
+        y = pad + i * step
+        bg, fg = ("fail-bg", "fail") if x[:1] == "-" and not x.startswith("---") else \
+            ("pass-bg", "pass") if x[:1] == "+" and not x.startswith("+++") else (None, "accent" if x.startswith("@@") else
+                                                                                   "muted" if x[:3] in ("---", "+++") else "ink")
+        if bg:
+            o.append(f'<rect x="0" y="{y}" width="{w}" height="{step}" fill="{tok[bg]}"/>')
+        o.append(f'<text x="{pad}" y="{y + step * 0.72:.1f}" fill="{tok[fg]}" xml:space="preserve">{esc(x)}</text>')
+    return "\n".join(o + ["</svg>"]) + "\n"
+
+
+def fix_svg(n: int) -> str:
+    return diff_svg((FIX_DIR / f"{n}.diff").read_text(), tokens(), f"Patch accepted by the harness for pandas #{n}")
+
+
 def lead_case() -> int:
     """Issue number of the hero case, read from the built page (the page picked it by rule)."""
     m = re.search(r'<figure class="lead-case"><figcaption><a href="case/(\d+)\.html"', (SITE / "index.html").read_text())
@@ -101,6 +128,7 @@ def main() -> int:
     video_frame(BLOCKED_AT_S, BLOCKED_CROP, OUT / "deck-blocked.png")
     tok = tokens()
     (OUT / "flow.svg").write_text(flow_svg(json.loads((OUT / "flow.json").read_text()), tok))
+    (OUT / f"fix-{n}.svg").write_text(fix_svg(n))
     stack(DUP_PARTS, OUT / f"dup-{DUP_CASE}.png", tok["ground"])
     print(OUT / "flow.svg", OUT / f"release-{n}.png", OUT / f"dup-{DUP_CASE}.png")
     return 0

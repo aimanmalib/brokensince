@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 456" width="940" height="456" font-family="&quot;Geist Mono&quot;, ui-monospace, &quot;SF Mono&quot;, Menlo, Consolas, monospace" font-size="19">
+<title>Patch accepted by the harness for pandas #71567</title>
+<rect width="940" height="456" rx="10" fill="#f0ede6"/>
+<text x="18" y="38.2" fill="#5a554c" xml:space="preserve">--- a/pandas/core/arrays/datetimelike.py</text>
+<text x="18" y="66.2" fill="#5a554c" xml:space="preserve">+++ b/pandas/core/arrays/datetimelike.py</text>
+<text x="18" y="94.2" fill="#3b3fb6" xml:space="preserve">@@ -763,7 +763,11 @@</text>
+<text x="18" y="122.2" fill="#1c1a17" xml:space="preserve">         if isinstance(result, ABCMultiIndex):</text>
+<text x="18" y="150.2" fill="#1c1a17" xml:space="preserve">             return result.to_numpy()</text>
+<text x="18" y="178.2" fill="#1c1a17" xml:space="preserve">         else:</text>
+<rect x="0" y="186" width="940" height="28" fill="#fbe7ec"/>
+<text x="18" y="206.2" fill="#b3203f" xml:space="preserve">-            return result.array</text>
+<rect x="0" y="214" width="940" height="28" fill="#e3f3ec"/>
+<text x="18" y="234.2" fill="#17724f" xml:space="preserve">+            arr = result.array</text>
+<rect x="0" y="242" width="940" height="28" fill="#e3f3ec"/>
+<text x="18" y="262.2" fill="#17724f" xml:space="preserve">+            if getattr(arr, &quot;_readonly&quot;, False):</text>
+<rect x="0" y="270" width="940" height="28" fill="#e3f3ec"/>
+<text x="18" y="290.2" fill="#17724f" xml:space="preserve">+                # Index data is read-only; don&#x27;t propagate that to the result</text>
+<rect x="0" y="298" width="940" height="28" fill="#e3f3ec"/>
+<text x="18" y="318.2" fill="#17724f" xml:space="preserve">+                arr = arr.copy()</text>
+<rect x="0" y="326" width="940" height="28" fill="#e3f3ec"/>
+<text x="18" y="346.2" fill="#17724f" xml:space="preserve">+            return arr</text>
+<text x="18" y="374.2" fill="#1c1a17" xml:space="preserve"> </text>
+<text x="18" y="402.2" fill="#1c1a17" xml:space="preserve">     def isin(self, values: ArrayLike) -&gt; npt.NDArray[np.bool_]:</text>
+<text x="18" y="430.2" fill="#1c1a17" xml:space="preserve">         &quot;&quot;&quot;</text>
+</svg>

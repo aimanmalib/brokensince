@@ -309,3 +309,12 @@ smoke run of #71567 went to the cache before freezing; it is not used. The upstr
 never shown to the agent. "Accepted" means two checks passed, not that the patch is right: no pandas maintainer has reviewed any of
 them, and none is sent anywhere (no push, no pull request, no comment).
 Rollback: `git revert` the JC12b commit; nothing else reads `eval/results/fix-*`.
+
+## D40: Deck v4 stays at 12 slides; the two #71567 slides become one (7 Dec 2026)
+JD3 asked for two new slides after the measured slide ("Where is the bug?" and "A patch the harness accepts"), which would make 13.
+The submission check allows at most 12 slides (`dek_slaid_maks`, enforced by both the deck engine and the hand-in gate), so one
+slide had to go. "One real run: #71567" and "Checks its own work" told one story about the same issue; they are now one slide,
+"One real run: #71567, checked by the harness", with the release-strip picture (the proof) and the record's key line ("203 fields
+from regex, 47 from SIE"). The record table picture (`docs/img/deck-record-71567.png`) stays in the repository, unused by the deck.
+The four SIE model names sit on "How it works" as bullet lines, not a table: the deck engine has no table type.
+Rollback: `git revert` the JD3 commit and re-upload `docs/deck.pdf` to the `demo-20261201` release.

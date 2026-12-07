@@ -12,7 +12,10 @@
   "eval/results/eval-20261205/control-B/65518.json",
   "eval/results/control2-20261205/paired.md",
   "eval/results/duplicates-20261205/paired.md",
-  "eval/results/guard-20261206/summary.md"
+  "eval/results/guard-20261206/summary.md",
+  "eval/results/locate-20261206/summary.md",
+  "eval/results/locate-20261206/paired.md",
+  "eval/results/fix-20261207/summary.md"
  ],
  "tema": [
   "brokensince/templates/style.css"
@@ -46,33 +49,23 @@
    "kriteria": "Agentic workflow",
    "gambar": "../docs/img/flow.svg",
    "poin": [
-    "SIE reads and sorts every report before Claude spends a token.",
-    "Claude writes one failing test; SIE checks the code first.",
-    "The harness, not the model, decides what counts as proof."
+    "Four SIE models on SIE Serverless. Claude Sonnet 5.5 is the only frontier model.",
+    "Extract, fastino/gliner2-large-v1: bug fields regex cannot parse (triage.py).",
+    "Decide, fastino/GLiNER2.5-Decide: go or no-go before Claude; checks reporter code (triage.py, guard.py).",
+    "Encode, BAAI/bge-m3: report, earlier issues, every function (duplicates.py, locate.py).",
+    "Score, Qwen/Qwen3-Reranker-4B: reranks duplicates, tests, files (duplicates.py, test_index.py, locate.py)."
    ],
    "kapsyen": "One report, start to finish."
   },
   {
    "jenis": "biasa",
-   "tajuk": "One real run: #71567",
-   "kriteria": "Use SIE meaningfully",
-   "poin": [
-    "Regex reads the version dump and the traceback.",
-    "SIE Extract fills what regex cannot parse: here, the expected behaviour.",
-    "In run 5, SIE arm: 203 fields from regex, 47 from SIE; 32 of 60 issues had a field from SIE.",
-    "Then SIE Decide says go or no-go, and SIE Encode + Score bring earlier reports and the closest pandas test."
-   ],
-   "gambar": "../docs/img/deck-record-71567.png",
-   "kapsyen": "The #71567 case page on the report site: every field with its source."
-  },
-  {
-   "jenis": "biasa",
-   "tajuk": "Checks its own work",
+   "tajuk": "One real run: #71567, checked by the harness",
    "kriteria": "Verify",
    "poin": [
-    "The harness re-runs the test: fail on the reported release, pass on the fixing release.",
-    "First broken release = adjacent pair, run twice.",
-    "Sets frozen by sha256 before any run."
+    "Regex reads the version dump and the traceback. SIE Extract fills what regex cannot parse: here, the expected behaviour.",
+    "In run 5, SIE arm: 203 fields from regex, 47 from SIE.",
+    "Claude writes one test. The harness re-runs it: fail on the reported release, pass on the fixing release.",
+    "First broken release = adjacent pair, run twice. Sets frozen by sha256 before any run."
    ],
    "gambar": "../docs/img/release-71567.png",
    "kapsyen": "#71567 on the report site: 3.0.6 passes, 3.1.0 fails with the reported error, 3.1.1 passes."
@@ -83,15 +76,62 @@
    "angka": [
     {
      "nilai": "28/66",
-     "label": "maintainer-confirmed duplicates where SIE Encode + Score ranks the named issue first, searching 6,961 pandas issues since 2022. Keyword search (BM25): 12 of 66. Paired, exact McNemar p = 0.0004."
+     "label": "duplicates ranked first. Keyword search: 12. p = 0.0004"
+    },
+    {
+     "nilai": "50/95",
+     "label": "bugs with the fixed file ranked first. Keyword search: 21. p < 0.0001"
+    },
+    {
+     "nilai": "38/60",
+     "label": "reports turned away correctly. Claude alone: 32. p = 0.146"
+    },
+    {
+     "nilai": "27/40",
+     "label": "bugs proven. Claude alone: 28. No gain here, and we say so."
     }
    ],
    "kaki": [
-    "38 of 60: reports closed without a fix, answered correctly with SIE. Claude alone: 32 of 60 (p = 0.146, not significant). SIE stopped 9 before any Claude call, all correctly, and the SIE arm used 13% fewer Claude tokens on these reports (690,911 against 795,473).",
-    "27 of 40: fixed bugs proven with SIE. Claude alone: 28 of 40. No gain here, and we say so.",
-    "Sets frozen by sha256 before any run. The SIE gate was calibrated on 73 separate issues. Sources: eval/results/duplicates-20261205/paired.md, eval/results/control2-20261205/paired.md, eval/results/eval-20261205/summary.md"
+    "Paired, exact McNemar. Duplicates: maintainer-confirmed, SIE Encode + Score against BM25 over 6,961 pandas issues since 2022. Turned away: SIE stopped 9 before any Claude call, all correctly, with 13% fewer Claude tokens (690,911 against 795,473).",
+    "Sets frozen by sha256 before any run. The SIE gate was calibrated on 73 separate issues. Sources: eval/results/duplicates-20261205/paired.md, eval/results/locate-20261206/paired.md, eval/results/control2-20261205/paired.md, eval/results/eval-20261205/summary.md"
    ],
-   "lead": "SIE helps most on reports that should be turned away."
+   "lead": "SIE wins where ranking matters. Where Claude does the work alone, the gain is small or none."
+  },
+  {
+   "jenis": "angka",
+   "tajuk": "Where is the bug?",
+   "kriteria": "Use SIE meaningfully",
+   "lead": "SIE Encode + Score ranks the source files of the reported release against the report. No Claude call.",
+   "angka": [
+    {
+     "nilai": "50/95",
+     "label": "bugs where a file the merged fix changed comes first"
+    },
+    {
+     "nilai": "21/95",
+     "label": "the same with keyword search (BM25)"
+    },
+    {
+     "nilai": "70/95",
+     "label": "that file in the top 3. Keyword search: 36"
+    }
+   ],
+   "kaki": [
+    "Paired, exact McNemar p < 0.0001. Source: eval/results/locate-20261206/summary.md"
+   ]
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "A patch the harness accepts",
+   "kriteria": "Agentic workflow",
+   "poin": [
+    "A second Claude session starts from the failing test and SIE's likely files.",
+    "The harness mounts the patch read-only, runs the failing test again and runs the nearest pandas test module.",
+    "Accepted: 16 of 18. Accepted is not correct: one test, one module, no maintainer review.",
+    "No patch is sent anywhere. Source: eval/results/fix-20261207/summary.md"
+   ],
+   "gambar": "../docs/img/fix-71567.svg",
+   "kapsyen": "#71567: the 15-line patch. The failing test passes; pandas/tests/frame/methods/test_map.py: 27 passed / 27 passed."
   },
   {
    "jenis": "biasa",

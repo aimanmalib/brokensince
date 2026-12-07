@@ -60,19 +60,56 @@ def test_pdf_and_content_match_the_generation_record():
     assert jana["slaid"] == len(DECK["slaid"])
 
 
-def test_measured_slide_leads_with_the_duplicate_result():
-    """Slide 6 puts the strongest paired result first and alone in the big figure (JC5); the rest is the footer."""
+def test_measured_slide_shows_the_two_significant_results_first():
+    """Slide 'Measured' (JD3): duplicates, then file ranking, then turned away, then proven, each from its result file."""
     w = json.loads((ROOT / "eval/results/duplicates-20261205/paired.json").read_text())["wide"]
-    row = next(r for r in w["rows"] if (r["arm"], r["against"], r["k"]) == ("sie-score", "bm25", 1))
-    s = slide("Measured, with and without SIE")
-    assert [a["nilai"] for a in s["angka"]] == [f"{row['arm_hits']}/{w['n']}"]
-    label = s["angka"][0]["label"]
-    assert f"BM25): {row['against_hits']} of {w['n']}" in label
-    assert f"p = {row['p']:.4f}" in label
-    assert f"{w['issues_in_index']:,} pandas issues" in label
+    dup = next(r for r in w["rows"] if (r["arm"], r["against"], r["k"]) == ("sie-score", "bm25", 1))
+    loc = json.loads((ROOT / "eval/results/locate-20261206/results.json").read_text())
     pooled = next(x for x in (ROOT / "eval/results/control2-20261205/paired.md").read_text().splitlines() if "**pooled**" in x)
     n, b, a = [c.strip(" *") for c in pooled.split("|")[2:5]]
-    assert s["kaki"][0].startswith(f"{b} of {n}:") and f"Claude alone: {a} of {n}" in s["kaki"][0]
+    s = slide("Measured, with and without SIE")
+    assert [x["nilai"] for x in s["angka"]] == [f"{dup['arm_hits']}/{w['n']}", f"{loc['arms']['sie-score']['hits@1']}/{loc['n']}",
+                                               f"{b}/{n}", "27/40"]
+    labels = [x["label"] for x in s["angka"]]
+    assert f"Keyword search: {dup['against_hits']}. p = {dup['p']:.4f}" in labels[0]
+    assert f"Keyword search: {loc['arms']['bm25']['hits@1']}. p < 0.0001" in labels[1]
+    assert f"Claude alone: {a}." in labels[2]
+    assert "Claude alone: 28. No gain here" in labels[3]
+    assert "proved 27 and Claude alone 28" in (ROOT / "eval/results/eval-20261205/summary.md").read_text()
+    assert f"{w['issues_in_index']:,} pandas issues" in s["kaki"][0]
+
+
+def test_where_is_the_bug_slide_matches_the_locate_run():
+    loc = json.loads((ROOT / "eval/results/locate-20261206/results.json").read_text())
+    s, arms = slide("Where is the bug?"), loc["arms"]
+    assert [x["nilai"] for x in s["angka"]] == [f"{arms['sie-score']['hits@1']}/{loc['n']}", f"{arms['bm25']['hits@1']}/{loc['n']}",
+                                               f"{arms['sie-score']['hits@3']}/{loc['n']}"]
+    assert f"Keyword search: {arms['bm25']['hits@3']}" in s["angka"][2]["label"]
+    row = next(r for r in loc["paired"] if (r["arm"], r["against"], r["k"]) == ("sie-score", "bm25", 1))
+    assert row["p"] < 0.0001 and "p < 0.0001" in s["kaki"][0]
+
+
+def test_patch_slide_matches_the_fix_run_and_shows_the_committed_diff():
+    from brokensince import deckshots
+    r = json.loads((ROOT / "eval/results/fix-20261207/results.json").read_text())
+    s = slide("A patch the harness accepts")
+    assert f"Accepted: {r['accepted']} of {r['tried']}." in text(s)
+    n = int(s["gambar"].rsplit("fix-", 1)[1].split(".")[0])
+    assert (ROOT / "docs" / "img" / f"fix-{n}.svg").read_text() == deckshots.fix_svg(n)
+    diff = (ROOT / f"eval/results/fix-20261207/{n}.diff").read_text()
+    assert s["kapsyen"].startswith(f"#{n}: the {len(diff.splitlines())}-line patch")
+    assert "test_map.py`: 27 passed / 27 passed" in (ROOT / "eval/results/fix-20261207/summary.md").read_text()
+    assert "test_map.py: 27 passed / 27 passed" in s["kapsyen"]
+    titles = [x["tajuk"] for x in DECK["slaid"]]
+    assert titles.index("Measured, with and without SIE") + 1 == titles.index("Where is the bug?") \
+        == titles.index("A patch the harness accepts") - 1
+
+
+def test_how_it_works_names_the_four_sie_models_of_the_run():
+    models = json.loads((ROOT / "eval/results/eval-20261205/meta.json").read_text())["sie_models"]
+    t = text(slide("How it works"))
+    for name in models.values():
+        assert name in t, name
 
 
 def test_cases_picture_states_what_the_result_files_say():

@@ -348,3 +348,17 @@ Measured facts only; each line says how it was measured.
   and returns `sent: False` whatever the answer (`tools.py:121-127`); sandbox `--network none` (`sandbox.py:163`); AST rules then
   SIE Decide (`guard.py` `ast_check`, `decide_check`); log line keys `tool, args_sha256, allowed, reason, seconds` (`tools.py:35-40`).
 - README.ms: the same table in Malay, before "Apa yang ia tidak buat".
+
+## JD3 — Deck v4 (7 Dec, 04:50 UTC)
+- `deck/kandungan.json` → `docs/deck.pdf` with `pakej dek`: 12 slides (the hand-in limit; D40), not 13. Slide 1 already linked the
+  137 s video (JD5). Slide 3 "How it works": the four SIE models of run 5 (`eval-20261205/meta.json` `sie_models`), each with its
+  call and module. Slides 4 + 5 (#71567 run, harness check) merged into one. Slide 5 "Measured": 28/66, 50/95, 38/60, 27/40 in that
+  order, "No gain here, and we say so" on the last. New slide 6 "Where is the bug?": 50/95 against 21/95, top 3 70/95 against 36
+  (`locate-20261206`). New slide 7 "A patch the harness accepts": 16 of 18, "Accepted is not correct", with
+  `docs/img/fix-71567.svg`, the 15-line `fix-20261207/71567.diff` drawn line for line (`deckshots.fix_svg`).
+- `sumber` adds `locate-20261206/summary.md`, `locate-20261206/paired.md`, `fix-20261207/summary.md`; `dek/semak.py`: LULUS
+  (every number on a slide is in a listed source; three links 200). Every page rendered to PNG and looked at: no text over the
+  page number or out of its column (slide 3's first draft ran past the bottom; bullets shortened).
+- `tests/test_deck.py`: the measured slide's order and values, the locate slide, the patch slide and its picture, and the four
+  model names, all read from the result files; four of them are red on the old `deck/kandungan.json`.
+- Release asset `demo-20261201/deck.pdf` re-uploaded (`--clobber`) from this commit.
