@@ -1,16 +1,16 @@
 {
  "enjin": "pakej-juri",
  "versi": "e30d642d4b43",
- "masa": "2026-12-07T05:09:41Z",
+ "masa": "2026-12-07T05:35:01Z",
  "mp4": "video/demo.mp4",
- "sha256_mp4": "1cb05fc914f42d726ad11f7a5d2cc85ada3ab0ba94a1e6d4744da787b69fb387",
- "bait_mp4": 16220943,
+ "sha256_mp4": "3dc9d71e69c37a4a232f012322c8a675ae5b954aff97cf8eff41d05ab87e4be1",
+ "bait_mp4": 16254794,
  "ukur": {
   "fail": "video/demo.mp4",
-  "tempoh_video": 171.267,
-  "tempoh_audio": 171.264,
+  "tempoh_video": 169.167,
+  "tempoh_audio": 169.152,
   "lufs": -16.5,
-  "puncak_dbtp": -3.0,
+  "puncak_dbtp": -2.7,
   "lebar": 1920,
   "tinggi": 1080,
   "semak": {
@@ -21,8 +21,8 @@
   "lulus": true
  },
  "sebelum": {
-  "lufs": -14.4,
-  "puncak_dbtp": -1.3
+  "lufs": -15.0,
+  "puncak_dbtp": -1.8
  },
  "suara": {
   "penjana": "vp",
@@ -79,7 +79,7 @@
  "hyperframes": "0.9.52",
  "filem": {
   "fail": "video/filem.json",
-  "sha256": "b9707bdd95811722a35f17e4ab2b556bbed889c1f3c9595c45d42be3f8c5bcff"
+  "sha256": "85cf3fcf9a18d9b29efa80296f034529cb665f423c1b555d20b102e60e7db2a6"
  },
  "tema": {
   "fail": [
@@ -102,12 +102,12 @@
   ]
  },
  "v4": {
-  "_nota": "JD6 v4: 20 frames sampled evenly from video/demo.mp4 (ffmpeg -ss t -frames:v 1) and looked at; silence = ffmpeg silencedetect noise=-40dB d=1.5 on this file. The fix-arm scene (after case 1) is replayed from eval/results/fix-20261207/71567.{json,diff}, labelled as such; the case-2 capture has GitHub's author bar cropped (tangkap.drop_author).",
+  "_nota": "JD6 v4: 20 frames sampled evenly from video/demo.mp4 (ffmpeg -ss t -frames:v 1) and looked at; silence = ffmpeg silencedetect noise=-40dB d=1.5 on this file. The fix-arm scene (after case 1) is replayed from eval/results/fix-20261207/71567.{json,diff}, labelled as such; the case-2 capture has GitHub's author bar cropped (tangkap.drop_author). Re-cut 7 Dec: scene gap 0.6 s (was 0.7) and end card 2.0 s (was 3.0), 171.3 s -> 169.2 s, so the 170 s limit of the earlier rows holds; frames sampled again from this file.",
   "senyap_1_5s": [
    {
-    "mula": 167.8,
-    "tamat": 171.264,
-    "saat": 3.46
+    "mula": 166.8,
+    "tamat": 169.152,
+    "saat": 2.35
    }
   ],
   "suara_mula_s": 0.3,
@@ -118,29 +118,29 @@
   },
   "baiki": {
    "rekod": "eval/results/fix-20261207/71567.json",
-   "mula_s": 47.21
+   "mula_s": 46.91
   },
   "bingkai": [
-   4.28,
-   12.85,
-   21.41,
-   29.97,
-   38.54,
-   47.1,
-   55.66,
-   64.23,
-   72.79,
-   81.35,
-   89.92,
-   98.48,
-   107.04,
-   115.61,
-   124.17,
-   132.73,
-   141.3,
-   149.86,
-   158.42,
-   166.99
+   4.23,
+   12.69,
+   21.15,
+   29.6,
+   38.06,
+   46.52,
+   54.98,
+   63.44,
+   71.9,
+   80.35,
+   88.81,
+   97.27,
+   105.73,
+   114.19,
+   122.65,
+   131.1,
+   139.56,
+   148.02,
+   156.48,
+   164.94
   ]
  }
 }

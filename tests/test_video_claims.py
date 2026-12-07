@@ -131,11 +131,12 @@ def test_maintainer_comment_capture_has_no_author_bar():
 
 
 def test_jana_describes_the_committed_video():
-    """video/JANA.json is the record of THIS demo.mp4: same sha256, measured length within 180 s, voice within 0.8 s, 20 frames."""
+    """video/JANA.json is the record of THIS demo.mp4: same sha256, measured length within 170 s
+    (the limit the v2/v3 rows set and the project gate still checks; house limit 180 s), voice within 0.8 s, 20 frames."""
     import hashlib
     jana = json.loads((V / "JANA.json").read_text())
     assert jana["sha256_mp4"] == hashlib.sha256((V / "demo.mp4").read_bytes()).hexdigest()
-    assert jana["ukur"]["lulus"] and jana["ukur"]["tempoh_video"] <= 180
+    assert jana["ukur"]["lulus"] and jana["ukur"]["tempoh_video"] <= 170
     assert jana["v4"]["suara_mula_s"] <= 0.8 and all(s["mula"] >= 2.0 for s in jana["v4"]["senyap_1_5s"])
     assert len(jana["v4"]["bingkai"]) == 20
 

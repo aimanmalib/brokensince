@@ -405,3 +405,12 @@ Measured facts only; each line says how it was measured.
   `[site] youtube` is empty so the caption does not call v3 a copy of v4 (D42).
 - Tests: `tests/test_video_claims.py`: the numbers start with the two significant results and end on the tie; the fix-arm rows
   come from the result file; the capture has no author bar; JANA `v4`; README, deck and site state the measured length.
+
+## JD6b: v4 re-cut to 169 s (7 Dec, 05:40 UTC)
+- The 171.3 s cut broke the 170 s limit that the v2 and v3 rows set and the project gate still checks. `video/susun.py`: gap
+  after each line 0.6 s (was 0.7), end card 2.0 s (was 3.0). Same voice lines, same scenes, same order.
+- Render: `video/render-jauh.sh` (berat/Depot) once. `pakej video ukur`: 1920×1080, 169.2 s video / 169.2 s audio, −16.5 LUFS,
+  −2.7 dBTP, V3–V5 pass. Voice starts at 0.3 s. The only silence ≥ 1.5 s is the end card (2.4 s). I looked at 20 new frames, sampled evenly
+  (`JANA.json` `v4`).
+- README, README.ms, deck slide 1 (`pakej dek`, 12 slides) and the site caption now say 169 s. `tests/test_video_claims.py`
+  holds the length at ≤ 170 s and fails on the 171 s record.

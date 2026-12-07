@@ -66,15 +66,16 @@
       .angka .kuat b { font-size: 140px; }
       .angka { row-gap: 30px; margin-top: 70px; }
       .angka b, .angka .kuat b { font-size: 96px; }
-      .angka span, .angka .kuat span { font-size: 34px; max-width: 980px; }
+      .angka span, .angka .kuat span { font-size: 34px; max-width: 1120px; }
+      .angka .row { grid-template-columns: 500px 1fr; }
       .angka .kuat span { font-weight: 600; }
       .angka .redup b { color: color-mix(in srgb, var(--aksen) 55%, var(--latar)); }
       .term-fix { top: 166px; font-size: 27px; }
       .term-fix .cmd { margin-bottom: 20px; }
       .term-fix .tl { grid-template-columns: 120px 230px 1fr; margin: 7px 0; }
-      .diff { position: absolute; left: 130px; width: 1660px; top: 540px; padding: 16px 26px; border-radius: 14px;
+      .diff { position: absolute; left: 130px; width: 1660px; top: 468px; padding: 16px 26px; border-radius: 14px;
         background: color-mix(in srgb, var(--latar) 6%, var(--dakwat)); border: 2px solid color-mix(in srgb, var(--latar) 18%, var(--dakwat));
-        font: 500 21px/1.3 var(--fon-mono); white-space: pre; }
+        font: 500 24px/1.3 var(--fon-mono); white-space: pre; }
       .diff .d-file { font-weight: 700; margin-bottom: 6px; color: color-mix(in srgb, var(--latar) 70%, var(--dakwat)); }
       .diff .d-add { color: #8fe3a5; }
       .diff .d-del { color: #ff9b9b; }
@@ -85,116 +86,116 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="171.24" data-width="1920" data-height="1080">
-      <div id="s-buka" class="clip scene shot" data-start="0.0" data-duration="5.68" data-track-index="1" data-track-kind="graphics"><div class="label">A real pandas bug report</div><div class="frame" id="f-gh-71567" style="top: 130px; height: 876px; width: 1500px; left: 210px"><img id="i-gh-71567" src="assets/gh-71567.png" alt="" style="width: 1444px"></div><div class="over dark" id="buka-term"><div class="label">One command</div><div class="term"><div class="cmd" id="buka-cmd"><span class="pr">$</span> brokensince triage 71567 --fixed-in 3.1.1</div><div class="out"><div class="tl" id="buka-l0"><span class="ts">0.0s</span><span class="st">issue</span><span class="tx">#71567 BUG: pd.Series.map on dtype: datetime64[us] makes underlying da… (8,425 chars)</span></div></div></div></div></div>
-      <div id="s-kad" class="clip scene card" data-start="5.68" data-duration="15.77" data-track-index="1" data-track-kind="graphics"><div class="label">What BrokenSince does</div><div class="baris"><div class="row" id="b0"><b>Workflow</b><span>pandas maintainers triage bug reports by hand: 1,260 closed in 2026</span></div><div class="row" id="b1"><b>Input</b><span>a GitHub issue as people write it: prose, partial code, tracebacks</span></div><div class="row" id="b2"><b>Action</b><span>SIE sorts it, Claude writes one test, a network-less sandbox runs it on real releases</span></div><div class="row" id="b3"><b>Proof</b><span>the harness decides: fails on the reported release, passes on the fixing one</span></div></div></div>
-      <div id="s-kes1" class="clip scene shot dark" data-start="21.45" data-duration="25.46" data-track-index="1" data-track-kind="graphics"><div class="label">Case 1 of 3 · regression #71567</div><div class="cek">Checked: fails on 3.1.0 with the reported ValueError, passes on 3.1.1; bisection confirmed twice</div><div class="term"><div class="cmd" id="kes1-cmd"><span class="pr">$</span> brokensince triage 71567 --fixed-in 3.1.1</div><div class="out"><div class="tl" id="kes1-l0"><span class="ts">0.0s</span><span class="st">issue</span><span class="tx">#71567 BUG: pd.Series.map on dtype: datetime64[us] makes underlying da… (8,425 chars)</span></div><div class="tl" id="kes1-l1"><span class="ts">5.8s</span><span class="st">Record (regex)</span><span class="tx">3.1.0 · ValueError · date_range</span></div><div class="tl" id="kes1-l2"><span class="ts">5.8s</span><span class="st">SIE Extract</span><span class="tx">expected: .transform · API Series, map</span></div><div class="tl" id="kes1-l3"><span class="ts">5.8s</span><span class="st">SIE Decide</span><span class="tx">bug 0.87 · self_contained 0.42 → go</span></div><div class="tl" id="kes1-l4"><span class="ts">6.8s</span><span class="st">SIE dups</span><span class="tx">4 earlier report(s) ≥ 0.50; closest #62307 (0.75), handed to Claude to judge</span></div><div class="tl" id="kes1-l5"><span class="ts">8.4s</span><span class="st">SIE tests</span><span class="tx">closest pandas test test_map_box_timestamps (0.99)</span></div><div class="tl" id="kes1-l6"><span class="ts">34.3s</span><span class="st">Claude test</span><span class="tx">pandas 3.1.0: FAIL, the error the report shows</span></div><div class="tl" id="kes1-l7"><span class="ts">38.3s</span><span class="st">Claude</span><span class="tx">verdict reproduced</span></div><div class="tl" id="kes1-l8"><span class="ts">48.5s</span><span class="st">harness</span><span class="tx">reported pandas 3.1.0: FAIL ValueError</span></div><div class="tl" id="kes1-l9"><span class="ts">63.4s</span><span class="st">harness</span><span class="tx">fixed pandas 3.1.1: PASS</span></div><div class="tl fin" id="kes1-l10"><span class="ts">143.0s</span><span class="st">bisect</span><span class="tx">2.2.3 PASS · 3.0.0 PASS · 3.0.3 PASS · 3.0.5 PASS · 3.0.6 PASS · 3.1.0 FAIL → broken since 3.1.0 (last good 3.0.6)</span></div><div class="tl fin" id="kes1-l11"><span class="ts">143.0s</span><span class="st">done</span><span class="tx">reproduced, proof True</span></div></div></div><div class="laju">real run, 150 s, shown 6× faster</div></div>
-      <div id="s-baiki" class="clip scene shot dark" data-start="46.91" data-duration="22.83" data-track-index="1" data-track-kind="graphics"><div class="label">Fix arm · #71567</div><div class="cek">Checked: the harness re-ran the failing test on 3.1.0 with the patch (passes) and test_map.py (27 passed, no new failure)</div><div class="term term-fix"><div class="cmd"><span class="pr">$</span> brokensince fix 71567</div><div class="out"><div class="tl" id="baiki-l0"><span class="ts"></span><span class="st">SIE locate</span><span class="tx">likely files: datetimes.py · blocks.py · datetimelike.py</span></div><div class="tl" id="baiki-l1"><span class="ts"></span><span class="st">Claude</span><span class="tx">claude-sonnet-5-5, 11 turns: edits pandas/core/arrays/datetimelike.py (+5 −1)</span></div><div class="tl" id="baiki-l2"><span class="ts"></span><span class="st">harness</span><span class="tx">failing test, patch mounted read-only: 1 passed</span></div><div class="tl" id="baiki-l3"><span class="ts"></span><span class="st">harness</span><span class="tx">pandas/tests/frame/methods/test_map.py: 27 passed before, 27 passed after</span></div><div class="tl fin" id="baiki-l4"><span class="ts">65.1s</span><span class="st">verdict</span><span class="tx">ACCEPTED: both checks pass; the file the merged pandas fix changed. Nothing is sent.</span></div></div></div><div class="laju">recorded run, 65 s, replayed from its result</div><div class="diff" id="baiki-diff"><div class="d-file">pandas/core/arrays/datetimelike.py</div><div class="d-hunk">@@ -763,7 +763,11 @@</div><div class="d-ctx">         if isinstance(result, ABCMultiIndex):</div><div class="d-ctx">             return result.to_numpy()</div><div class="d-ctx">         else:</div><div class="d-del">-            return result.array</div><div class="d-add">+            arr = result.array</div><div class="d-add">+            if getattr(arr, &quot;_readonly&quot;, False):</div><div class="d-add">+                # Index data is read-only; don&#x27;t propagate that to the result</div><div class="d-add">+                arr = arr.copy()</div><div class="d-add">+            return arr</div><div class="d-ctx"> </div><div class="d-ctx">     def isin(self, values: ArrayLike) -&gt; npt.NDArray[np.bool_]:</div><div class="d-ctx">         &quot;&quot;&quot;</div></div></div>
-      <div id="s-kes2" class="clip scene shot dark" data-start="69.74" data-duration="12.25" data-track-index="1" data-track-kind="graphics"><div class="label">Case 2 of 3 · duplicate #65518</div><div class="cek">Checked: the maintainer closed it as “Duplicate of #63879”</div><div class="term"><div class="cmd" id="kes2-cmd"><span class="pr">$</span> brokensince triage 65518</div><div class="out"><div class="tl" id="kes2-l0"><span class="ts">0.0s</span><span class="st">issue</span><span class="tx">#65518 BUG: Conversion from np.ma.masked_array to pd.array does not pr… (1,832 chars)</span></div><div class="tl" id="kes2-l1"><span class="ts">2.3s</span><span class="st">Record (regex)</span><span class="tx">3.0.0 · array</span></div><div class="tl" id="kes2-l2"><span class="ts">2.3s</span><span class="st">SIE Extract</span><span class="tx">API Series</span></div><div class="tl" id="kes2-l3"><span class="ts">2.3s</span><span class="st">SIE Decide</span><span class="tx">bug 0.78 · self_contained 0.55 → go</span></div><div class="tl fin" id="kes2-l4"><span class="ts">4.1s</span><span class="st">SIE dups</span><span class="tx">3 earlier report(s) ≥ 0.50; closest #63879 (1.00), handed to Claude to judge</span></div></div></div><div class="laju">real run, first 10 s of 59 s, real time</div><div class="frame" id="f-pendua-gh" style="top: 590px; height: 186px; width: 1428px; left: 102px"><img id="i-pendua-gh" src="assets/pendua-gh.png" alt="" style="width: 1372px"></div><div class="cap-side" id="c-pendua-gh">pandas issue #65518: the maintainer&#x27;s own comment</div><div class="note" id="n-kes2">Claude alone, same report: “reproduced”, no earlier report named</div></div>
-      <div id="s-kes3" class="clip scene shot dark" data-start="81.98" data-duration="22.17" data-track-index="1" data-track-kind="graphics"><div class="label">Case 3 of 3 · open issue #72413</div><div class="cek">Checked: the harness re-ran the test on 3.1.1 and saw the reported error; nothing posted</div><div class="term"><div class="cmd" id="kes3-cmd"><span class="pr">$</span> brokensince triage 72413</div><div class="out"><div class="tl" id="kes3-l0"><span class="ts">0.0s</span><span class="st">issue</span><span class="tx">#72413 BUG: read_csv(engine=&quot;python&quot;) drops one blank row after header… (3,087 chars)</span></div><div class="tl" id="kes3-l1"><span class="ts">2.8s</span><span class="st">Record (regex)</span><span class="tx">3.1.1 · read_csv</span></div><div class="tl" id="kes3-l2"><span class="ts">2.8s</span><span class="st">SIE Extract</span><span class="tx">nothing beyond the regex record</span></div><div class="tl" id="kes3-l3"><span class="ts">2.8s</span><span class="st">SIE Decide</span><span class="tx">bug 0.88 · self_contained 0.53 → go</span></div><div class="tl" id="kes3-l4"><span class="ts">5.0s</span><span class="st">SIE dups</span><span class="tx">5 earlier report(s) ≥ 0.50; closest #66657 (0.94), handed to Claude to judge</span></div><div class="tl" id="kes3-l5"><span class="ts">24.6s</span><span class="st">SIE tests</span><span class="tx">closest pandas test test_empty_lines (1.00)</span></div><div class="tl" id="kes3-l6"><span class="ts">44.3s</span><span class="st">Claude test</span><span class="tx">pandas 3.1.1: FAIL, the error the report shows</span></div><div class="tl" id="kes3-l7"><span class="ts">48.7s</span><span class="st">Claude</span><span class="tx">verdict reproduced</span></div><div class="tl" id="kes3-l8"><span class="ts">65.5s</span><span class="st">harness</span><span class="tx">reported pandas 3.1.1: FAIL AssertionError</span></div><div class="tl fin" id="kes3-l9"><span class="ts">79.1s</span><span class="st">bisect</span><span class="tx">2.2.3 FAIL · 3.1.1 FAIL → broken_before_range</span></div><div class="tl fin" id="kes3-l10"><span class="ts">79.1s</span><span class="st">done</span><span class="tx">reproduced, proof True</span></div><div class="tl fin" id="kes3-l11"><span class="ts"></span><span class="st">output</span><span class="tx">Evidence block (tool output, for a person&#x27;s own comment). Nothing is posted.</span></div></div></div><div class="laju">real run, 90 s, shown 4× faster</div></div>
-      <div id="s-mcp" class="clip scene shot dark" data-start="104.16" data-duration="12.74" data-track-index="1" data-track-kind="graphics"><div class="label">Claude Code, calling the same tools over MCP</div><div class="term term-mcp"><div class="cmd" id="mcp-cmd"><span class="pr">$</span> claude -p &quot;…issue 72413…&quot;   (MCP server: brokensince)</div><div class="out"><div class="tl" id="mcp-l0"><span class="ts">20.1s</span><span class="st">tool call</span><span class="tx">brokensince · fetch_issue(issue=72413)</span></div><div class="tl" id="mcp-l1"><span class="ts">20.7s</span><span class="st">result</span><span class="tx">{ &quot;number&quot;: 72413, &quot;url&quot;: &quot;https://github.com/pandas-dev/pandas/issues/72413&quot;, &quot;title&quot;: &quot;BUG: read_csv(engine…</span></div><div class="tl" id="mcp-l2"><span class="ts">23.6s</span><span class="st">tool call</span><span class="tx">brokensince · triage_issue(issue=72413)</span></div><div class="tl" id="mcp-l3"><span class="ts">106.3s</span><span class="st">result</span><span class="tx">{ &quot;decision&quot;: { &quot;kind&quot;: { &quot;answer&quot;: &quot;bug&quot;, &quot;probabilities&quot;: { &quot;bug&quot;: 0.881, &quot;enhancement&quot;: 0.025, &quot;usage_ques…</span></div><div class="tl" id="mcp-l4"><span class="ts">110.0s</span><span class="st">tool call</span><span class="tx">brokensince · run_test(issue=72413, version=&quot;3.1.1&quot;, code=&quot;from io import StringIO import pandas as pd def…&quot;)</span></div><div class="tl" id="mcp-l5"><span class="ts">117.6s</span><span class="st">result</span><span class="tx">{ &quot;status&quot;: &quot;gagal&quot;, &quot;symptom&quot;: &quot;gagal_sepadan&quot;, &quot;exc_type&quot;: &quot;AssertionError&quot;, &quot;message&quot;: &quot;&quot;, &quot;seconds&quot;: 6.2,…</span></div><div class="tl fin" id="mcp-l6"><span class="ts">119.7s</span><span class="st">Claude</span><span class="tx">The minimal test failed on pandas 3.1.1 with `assert 1 == 2`, so `read_csv(engine=&quot;python&quot;, skip_blank_lines=False)` drops the blank row after the header, as i…</span></div></div></div><div class="laju laju-bawah">real run, 120 s, waits shortened; times are real</div></div>
-      <div id="s-tidakpasti" class="clip scene shot" data-start="116.9" data-duration="5.61" data-track-index="1" data-track-kind="graphics"><div class="label">Not sure? It says what is missing</div><div class="frame" id="f-tidakpasti" style="top: 130px; height: 816px; width: 1432px; left: 244px"><img id="i-tidakpasti" src="assets/tidakpasti.png" alt="" style="width: 1376px"></div></div>
-      <div id="s-sekat" class="clip scene shot" data-start="122.51" data-duration="6.42" data-track-index="1" data-track-kind="graphics"><div class="label">Unsafe code: blocked before it runs</div><div class="frame" id="f-sekat" style="top: 130px; height: 794px; width: 1432px; left: 244px"><img id="i-sekat" src="assets/sekat.png" alt="" style="width: 1376px"></div></div>
-      <div id="s-angka" class="clip scene card" data-start="128.93" data-duration="33.69" data-track-index="1" data-track-kind="graphics"><div class="label">Measured, with and without SIE</div><div class="angka"><div class="row kuat" id="a0"><b>28 vs 12</b><span>of 66 maintainer-confirmed duplicates, named issue first: SIE vs keyword search (BM25), exact McNemar p = 0.0004</span></div><div class="row kuat" id="a1"><b>50 vs 21</b><span>of 95 fixed bugs, the file the fix changed ranked first: SIE vs keyword search (BM25), p &lt; 0.0001</span></div><div class="row " id="a2"><b>38 vs 32</b><span>of 60 reports closed without a fix, answered right: SIE + Claude vs Claude alone</span></div><div class="row redup" id="a3"><b>27 vs 28</b><span>of 40 fixed bugs proven on the real releases, with SIE vs without: no gain here, and we say so</span></div></div></div>
-      <div id="s-tutup" class="clip scene card" data-start="162.62" data-duration="8.61" data-track-index="1" data-track-kind="graphics"><div class="garis-aksen"></div><div id="tutup-tajuk" class="tajuk">BrokenSince</div><div class="slogan">pandas bug reports, reproduced and dated.</div><div id="tutup-url" class="url">github.com/aimanmalib/brokensince</div><div class="halus">Voice: AI clone of the author&#x27;s own voice. Built with Claude Code; the agent uses SIE + Claude.</div></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="169.14" data-width="1920" data-height="1080">
+      <div id="s-buka" class="clip scene shot" data-start="0.0" data-duration="5.58" data-track-index="1" data-track-kind="graphics"><div class="label">A real pandas bug report</div><div class="frame" id="f-gh-71567" style="top: 130px; height: 876px; width: 1500px; left: 210px"><img id="i-gh-71567" src="assets/gh-71567.png" alt="" style="width: 1444px"></div><div class="over dark" id="buka-term"><div class="label">One command</div><div class="term"><div class="cmd" id="buka-cmd"><span class="pr">$</span> brokensince triage 71567 --fixed-in 3.1.1</div><div class="out"><div class="tl" id="buka-l0"><span class="ts">0.0s</span><span class="st">issue</span><span class="tx">#71567 BUG: pd.Series.map on dtype: datetime64[us] makes underlying da… (8,425 chars)</span></div></div></div></div></div>
+      <div id="s-kad" class="clip scene card" data-start="5.58" data-duration="15.67" data-track-index="1" data-track-kind="graphics"><div class="label">What BrokenSince does</div><div class="baris"><div class="row" id="b0"><b>Workflow</b><span>pandas maintainers triage bug reports by hand: 1,260 closed in 2026</span></div><div class="row" id="b1"><b>Input</b><span>a GitHub issue as people write it: prose, partial code, tracebacks</span></div><div class="row" id="b2"><b>Action</b><span>SIE sorts it, Claude writes one test, a network-less sandbox runs it on real releases</span></div><div class="row" id="b3"><b>Proof</b><span>the harness decides: fails on the reported release, passes on the fixing one</span></div></div></div>
+      <div id="s-kes1" class="clip scene shot dark" data-start="21.25" data-duration="25.36" data-track-index="1" data-track-kind="graphics"><div class="label">Case 1 of 3 · regression #71567</div><div class="cek">Checked: fails on 3.1.0 with the reported ValueError, passes on 3.1.1; bisection confirmed twice</div><div class="term"><div class="cmd" id="kes1-cmd"><span class="pr">$</span> brokensince triage 71567 --fixed-in 3.1.1</div><div class="out"><div class="tl" id="kes1-l0"><span class="ts">0.0s</span><span class="st">issue</span><span class="tx">#71567 BUG: pd.Series.map on dtype: datetime64[us] makes underlying da… (8,425 chars)</span></div><div class="tl" id="kes1-l1"><span class="ts">5.8s</span><span class="st">Record (regex)</span><span class="tx">3.1.0 · ValueError · date_range</span></div><div class="tl" id="kes1-l2"><span class="ts">5.8s</span><span class="st">SIE Extract</span><span class="tx">expected: .transform · API Series, map</span></div><div class="tl" id="kes1-l3"><span class="ts">5.8s</span><span class="st">SIE Decide</span><span class="tx">bug 0.87 · self_contained 0.42 → go</span></div><div class="tl" id="kes1-l4"><span class="ts">6.8s</span><span class="st">SIE dups</span><span class="tx">4 earlier report(s) ≥ 0.50; closest #62307 (0.75), handed to Claude to judge</span></div><div class="tl" id="kes1-l5"><span class="ts">8.4s</span><span class="st">SIE tests</span><span class="tx">closest pandas test test_map_box_timestamps (0.99)</span></div><div class="tl" id="kes1-l6"><span class="ts">34.3s</span><span class="st">Claude test</span><span class="tx">pandas 3.1.0: FAIL, the error the report shows</span></div><div class="tl" id="kes1-l7"><span class="ts">38.3s</span><span class="st">Claude</span><span class="tx">verdict reproduced</span></div><div class="tl" id="kes1-l8"><span class="ts">48.5s</span><span class="st">harness</span><span class="tx">reported pandas 3.1.0: FAIL ValueError</span></div><div class="tl" id="kes1-l9"><span class="ts">63.4s</span><span class="st">harness</span><span class="tx">fixed pandas 3.1.1: PASS</span></div><div class="tl fin" id="kes1-l10"><span class="ts">143.0s</span><span class="st">bisect</span><span class="tx">2.2.3 PASS · 3.0.0 PASS · 3.0.3 PASS · 3.0.5 PASS · 3.0.6 PASS · 3.1.0 FAIL → broken since 3.1.0 (last good 3.0.6)</span></div><div class="tl fin" id="kes1-l11"><span class="ts">143.0s</span><span class="st">done</span><span class="tx">reproduced, proof True</span></div></div></div><div class="laju">real run, 150 s, shown 6× faster</div></div>
+      <div id="s-baiki" class="clip scene shot dark" data-start="46.61" data-duration="22.73" data-track-index="1" data-track-kind="graphics"><div class="label">Fix arm · #71567</div><div class="cek">Checked: the harness re-ran the failing test on 3.1.0 with the patch (passes) and test_map.py (27 passed, no new failure)</div><div class="term term-fix"><div class="cmd"><span class="pr">$</span> brokensince fix 71567</div><div class="out"><div class="tl" id="baiki-l0"><span class="ts"></span><span class="st">SIE locate</span><span class="tx">likely files: datetimes.py · blocks.py · datetimelike.py</span></div><div class="tl" id="baiki-l1"><span class="ts"></span><span class="st">Claude</span><span class="tx">claude-sonnet-5-5, 11 turns: edits pandas/core/arrays/datetimelike.py (+5 −1)</span></div><div class="tl" id="baiki-l2"><span class="ts"></span><span class="st">harness</span><span class="tx">failing test, patch mounted read-only: 1 passed</span></div><div class="tl" id="baiki-l3"><span class="ts"></span><span class="st">harness</span><span class="tx">pandas/tests/frame/methods/test_map.py: 27 passed before, 27 passed after</span></div><div class="tl fin" id="baiki-l4"><span class="ts">65.1s</span><span class="st">verdict</span><span class="tx">ACCEPTED: both checks pass; the file the merged pandas fix changed. Nothing is sent.</span></div></div></div><div class="laju">recorded run, 65 s, replayed from its result</div><div class="diff" id="baiki-diff"><div class="d-file">pandas/core/arrays/datetimelike.py</div><div class="d-hunk">@@ -763,7 +763,11 @@</div><div class="d-ctx">         if isinstance(result, ABCMultiIndex):</div><div class="d-ctx">             return result.to_numpy()</div><div class="d-ctx">         else:</div><div class="d-del">-            return result.array</div><div class="d-add">+            arr = result.array</div><div class="d-add">+            if getattr(arr, &quot;_readonly&quot;, False):</div><div class="d-add">+                # Index data is read-only; don&#x27;t propagate that to the result</div><div class="d-add">+                arr = arr.copy()</div><div class="d-add">+            return arr</div><div class="d-ctx"> </div><div class="d-ctx">     def isin(self, values: ArrayLike) -&gt; npt.NDArray[np.bool_]:</div><div class="d-ctx">         &quot;&quot;&quot;</div></div></div>
+      <div id="s-kes2" class="clip scene shot dark" data-start="69.34" data-duration="12.15" data-track-index="1" data-track-kind="graphics"><div class="label">Case 2 of 3 · duplicate #65518</div><div class="cek">Checked: the maintainer closed it as “Duplicate of #63879”</div><div class="term"><div class="cmd" id="kes2-cmd"><span class="pr">$</span> brokensince triage 65518</div><div class="out"><div class="tl" id="kes2-l0"><span class="ts">0.0s</span><span class="st">issue</span><span class="tx">#65518 BUG: Conversion from np.ma.masked_array to pd.array does not pr… (1,832 chars)</span></div><div class="tl" id="kes2-l1"><span class="ts">2.3s</span><span class="st">Record (regex)</span><span class="tx">3.0.0 · array</span></div><div class="tl" id="kes2-l2"><span class="ts">2.3s</span><span class="st">SIE Extract</span><span class="tx">API Series</span></div><div class="tl" id="kes2-l3"><span class="ts">2.3s</span><span class="st">SIE Decide</span><span class="tx">bug 0.78 · self_contained 0.55 → go</span></div><div class="tl fin" id="kes2-l4"><span class="ts">4.1s</span><span class="st">SIE dups</span><span class="tx">3 earlier report(s) ≥ 0.50; closest #63879 (1.00), handed to Claude to judge</span></div></div></div><div class="laju">real run, first 10 s of 59 s, real time</div><div class="frame" id="f-pendua-gh" style="top: 590px; height: 186px; width: 1428px; left: 102px"><img id="i-pendua-gh" src="assets/pendua-gh.png" alt="" style="width: 1372px"></div><div class="cap-side" id="c-pendua-gh">pandas issue #65518: the maintainer&#x27;s own comment</div><div class="note" id="n-kes2">Claude alone, same report: “reproduced”, no earlier report named</div></div>
+      <div id="s-kes3" class="clip scene shot dark" data-start="81.48" data-duration="22.07" data-track-index="1" data-track-kind="graphics"><div class="label">Case 3 of 3 · open issue #72413</div><div class="cek">Checked: the harness re-ran the test on 3.1.1 and saw the reported error; nothing posted</div><div class="term"><div class="cmd" id="kes3-cmd"><span class="pr">$</span> brokensince triage 72413</div><div class="out"><div class="tl" id="kes3-l0"><span class="ts">0.0s</span><span class="st">issue</span><span class="tx">#72413 BUG: read_csv(engine=&quot;python&quot;) drops one blank row after header… (3,087 chars)</span></div><div class="tl" id="kes3-l1"><span class="ts">2.8s</span><span class="st">Record (regex)</span><span class="tx">3.1.1 · read_csv</span></div><div class="tl" id="kes3-l2"><span class="ts">2.8s</span><span class="st">SIE Extract</span><span class="tx">nothing beyond the regex record</span></div><div class="tl" id="kes3-l3"><span class="ts">2.8s</span><span class="st">SIE Decide</span><span class="tx">bug 0.88 · self_contained 0.53 → go</span></div><div class="tl" id="kes3-l4"><span class="ts">5.0s</span><span class="st">SIE dups</span><span class="tx">5 earlier report(s) ≥ 0.50; closest #66657 (0.94), handed to Claude to judge</span></div><div class="tl" id="kes3-l5"><span class="ts">24.6s</span><span class="st">SIE tests</span><span class="tx">closest pandas test test_empty_lines (1.00)</span></div><div class="tl" id="kes3-l6"><span class="ts">44.3s</span><span class="st">Claude test</span><span class="tx">pandas 3.1.1: FAIL, the error the report shows</span></div><div class="tl" id="kes3-l7"><span class="ts">48.7s</span><span class="st">Claude</span><span class="tx">verdict reproduced</span></div><div class="tl" id="kes3-l8"><span class="ts">65.5s</span><span class="st">harness</span><span class="tx">reported pandas 3.1.1: FAIL AssertionError</span></div><div class="tl fin" id="kes3-l9"><span class="ts">79.1s</span><span class="st">bisect</span><span class="tx">2.2.3 FAIL · 3.1.1 FAIL → broken_before_range</span></div><div class="tl fin" id="kes3-l10"><span class="ts">79.1s</span><span class="st">done</span><span class="tx">reproduced, proof True</span></div><div class="tl fin" id="kes3-l11"><span class="ts"></span><span class="st">output</span><span class="tx">Evidence block (tool output, for a person&#x27;s own comment). Nothing is posted.</span></div></div></div><div class="laju">real run, 90 s, shown 4× faster</div></div>
+      <div id="s-mcp" class="clip scene shot dark" data-start="103.56" data-duration="12.64" data-track-index="1" data-track-kind="graphics"><div class="label">Claude Code, calling the same tools over MCP</div><div class="term term-mcp"><div class="cmd" id="mcp-cmd"><span class="pr">$</span> claude -p &quot;…issue 72413…&quot;   (MCP server: brokensince)</div><div class="out"><div class="tl" id="mcp-l0"><span class="ts">20.1s</span><span class="st">tool call</span><span class="tx">brokensince · fetch_issue(issue=72413)</span></div><div class="tl" id="mcp-l1"><span class="ts">20.7s</span><span class="st">result</span><span class="tx">{ &quot;number&quot;: 72413, &quot;url&quot;: &quot;https://github.com/pandas-dev/pandas/issues/72413&quot;, &quot;title&quot;: &quot;BUG: read_csv(engine…</span></div><div class="tl" id="mcp-l2"><span class="ts">23.6s</span><span class="st">tool call</span><span class="tx">brokensince · triage_issue(issue=72413)</span></div><div class="tl" id="mcp-l3"><span class="ts">106.3s</span><span class="st">result</span><span class="tx">{ &quot;decision&quot;: { &quot;kind&quot;: { &quot;answer&quot;: &quot;bug&quot;, &quot;probabilities&quot;: { &quot;bug&quot;: 0.881, &quot;enhancement&quot;: 0.025, &quot;usage_ques…</span></div><div class="tl" id="mcp-l4"><span class="ts">110.0s</span><span class="st">tool call</span><span class="tx">brokensince · run_test(issue=72413, version=&quot;3.1.1&quot;, code=&quot;from io import StringIO import pandas as pd def…&quot;)</span></div><div class="tl" id="mcp-l5"><span class="ts">117.6s</span><span class="st">result</span><span class="tx">{ &quot;status&quot;: &quot;gagal&quot;, &quot;symptom&quot;: &quot;gagal_sepadan&quot;, &quot;exc_type&quot;: &quot;AssertionError&quot;, &quot;message&quot;: &quot;&quot;, &quot;seconds&quot;: 6.2,…</span></div><div class="tl fin" id="mcp-l6"><span class="ts">119.7s</span><span class="st">Claude</span><span class="tx">The minimal test failed on pandas 3.1.1 with `assert 1 == 2`, so `read_csv(engine=&quot;python&quot;, skip_blank_lines=False)` drops the blank row after the header, as i…</span></div></div></div><div class="laju laju-bawah">real run, 120 s, waits shortened; times are real</div></div>
+      <div id="s-tidakpasti" class="clip scene shot" data-start="116.2" data-duration="5.51" data-track-index="1" data-track-kind="graphics"><div class="label">Not sure? It says what is missing</div><div class="frame" id="f-tidakpasti" style="top: 130px; height: 816px; width: 1432px; left: 244px"><img id="i-tidakpasti" src="assets/tidakpasti.png" alt="" style="width: 1376px"></div></div>
+      <div id="s-sekat" class="clip scene shot" data-start="121.71" data-duration="6.32" data-track-index="1" data-track-kind="graphics"><div class="label">Unsafe code: blocked before it runs</div><div class="frame" id="f-sekat" style="top: 130px; height: 794px; width: 1432px; left: 244px"><img id="i-sekat" src="assets/sekat.png" alt="" style="width: 1376px"></div></div>
+      <div id="s-angka" class="clip scene card" data-start="128.03" data-duration="33.59" data-track-index="1" data-track-kind="graphics"><div class="label">Measured, with and without SIE</div><div class="angka"><div class="row kuat" id="a0"><b>28 vs 12</b><span>of 66 maintainer-confirmed duplicates, named issue first: SIE vs keyword search (BM25), exact McNemar p = 0.0004</span></div><div class="row kuat" id="a1"><b>50 vs 21</b><span>of 95 fixed bugs, the file the fix changed ranked first: SIE vs keyword search (BM25), p &lt; 0.0001</span></div><div class="row " id="a2"><b>38 vs 32</b><span>of 60 reports closed without a fix, answered right: SIE + Claude vs Claude alone</span></div><div class="row redup" id="a3"><b>27 vs 28</b><span>of 40 fixed bugs proven on the real releases, with SIE vs without: no gain here, and we say so</span></div></div></div>
+      <div id="s-tutup" class="clip scene card" data-start="161.62" data-duration="7.51" data-track-index="1" data-track-kind="graphics"><div class="garis-aksen"></div><div id="tutup-tajuk" class="tajuk">BrokenSince</div><div class="slogan">pandas bug reports, reproduced and dated.</div><div id="tutup-url" class="url">github.com/aimanmalib/brokensince</div><div class="halus">Voice: AI clone of the author&#x27;s own voice. Built with Claude Code; the agent uses SIE + Claude.</div></div>
       <div id="captions" data-track-kind="captions">
         <div id="cap-buka-0" class="clip cap" data-start="0.25" data-duration="1.32" data-track-index="30"><span>This is a real pandas bug report.</span></div>
         <div id="cap-buka-1" class="clip cap" data-start="1.58" data-duration="1.94" data-track-index="30"><span>One command, and the agent has to</span></div>
         <div id="cap-buka-2" class="clip cap" data-start="3.53" data-duration="1.66" data-track-index="30"><span>prove what it says.</span></div>
-        <div id="cap-kad-0" class="clip cap" data-start="5.93" data-duration="2.54" data-track-index="30"><span>Maintainers triage these by hand.</span></div>
-        <div id="cap-kad-1" class="clip cap" data-start="8.48" data-duration="2.35" data-track-index="30"><span>pandas closed 1,260 of them in 2026.</span></div>
-        <div id="cap-kad-2" class="clip cap" data-start="10.84" data-duration="3.32" data-track-index="30"><span>BrokenSince takes the issue as written and</span></div>
-        <div id="cap-kad-3" class="clip cap" data-start="14.17" data-duration="1.56" data-track-index="30"><span>returns a failing test,</span></div>
-        <div id="cap-kad-4" class="clip cap" data-start="15.74" data-duration="2.01" data-track-index="30"><span>the first release that broke,</span></div>
-        <div id="cap-kad-5" class="clip cap" data-start="17.76" data-duration="0.86" data-track-index="30"><span>and the evidence.</span></div>
-        <div id="cap-kad-6" class="clip cap" data-start="18.63" data-duration="2.64" data-track-index="30"><span>A person writes the comment.</span></div>
-        <div id="cap-kes1-0" class="clip cap" data-start="21.70" data-duration="0.85" data-track-index="30"><span>Case one.</span></div>
-        <div id="cap-kes1-1" class="clip cap" data-start="22.56" data-duration="0.63" data-track-index="30"><span>SIE goes first.</span></div>
-        <div id="cap-kes1-2" class="clip cap" data-start="23.20" data-duration="2.21" data-track-index="30"><span>Decide says this is a bug and</span></div>
-        <div id="cap-kes1-3" class="clip cap" data-start="25.42" data-duration="1.85" data-track-index="30"><span>it can be reproduced here.</span></div>
-        <div id="cap-kes1-4" class="clip cap" data-start="27.28" data-duration="3.11" data-track-index="30"><span>Encode and Score bring the closest earlier</span></div>
-        <div id="cap-kes1-5" class="clip cap" data-start="30.40" data-duration="3.60" data-track-index="30"><span>reports and the closest pandas test.</span></div>
-        <div id="cap-kes1-6" class="clip cap" data-start="34.01" data-duration="2.05" data-track-index="30"><span>Claude writes one test.</span></div>
-        <div id="cap-kes1-7" class="clip cap" data-start="36.07" data-duration="1.72" data-track-index="30"><span>Then the harness runs it itself.</span></div>
-        <div id="cap-kes1-8" class="clip cap" data-start="37.80" data-duration="2.53" data-track-index="30"><span>It fails on 3.1.0 with the reported</span></div>
-        <div id="cap-kes1-9" class="clip cap" data-start="40.34" data-duration="0.60" data-track-index="30"><span>error.</span></div>
-        <div id="cap-kes1-10" class="clip cap" data-start="40.76" data-duration="1.08" data-track-index="30"><span>It passes on 3.1.1.</span></div>
-        <div id="cap-kes1-11" class="clip cap" data-start="41.85" data-duration="3.16" data-track-index="30"><span>And 3.0.6 was the last good release.</span></div>
-        <div id="cap-kes1-12" class="clip cap" data-start="45.02" data-duration="1.70" data-track-index="30"><span>Broken since 3.1.0.</span></div>
-        <div id="cap-baiki-0" class="clip cap" data-start="47.16" data-duration="0.79" data-track-index="30"><span>Then the fix arm.</span></div>
-        <div id="cap-baiki-1" class="clip cap" data-start="47.96" data-duration="2.44" data-track-index="30"><span>SIE ranks the pandas source files against</span></div>
-        <div id="cap-baiki-2" class="clip cap" data-start="50.41" data-duration="0.71" data-track-index="30"><span>the report.</span></div>
-        <div id="cap-baiki-3" class="clip cap" data-start="51.13" data-duration="2.48" data-track-index="30"><span>A second Claude session may edit pandas</span></div>
-        <div id="cap-baiki-4" class="clip cap" data-start="53.62" data-duration="1.87" data-track-index="30"><span>source files, never the tests.</span></div>
-        <div id="cap-baiki-5" class="clip cap" data-start="55.50" data-duration="2.85" data-track-index="30"><span>The harness mounts the patch read-only and</span></div>
-        <div id="cap-baiki-6" class="clip cap" data-start="58.36" data-duration="1.80" data-track-index="30"><span>runs the failing test again.</span></div>
-        <div id="cap-baiki-7" class="clip cap" data-start="60.17" data-duration="0.60" data-track-index="30"><span>It passes.</span></div>
-        <div id="cap-baiki-8" class="clip cap" data-start="60.36" data-duration="3.17" data-track-index="30"><span>The nearest pandas test module shows no</span></div>
-        <div id="cap-baiki-9" class="clip cap" data-start="63.54" data-duration="0.77" data-track-index="30"><span>new failure.</span></div>
-        <div id="cap-baiki-10" class="clip cap" data-start="64.32" data-duration="2.72" data-track-index="30"><span>The harness accepted 16 of 18 patches</span></div>
-        <div id="cap-baiki-11" class="clip cap" data-start="67.05" data-duration="0.63" data-track-index="30"><span>this way.</span></div>
-        <div id="cap-baiki-12" class="clip cap" data-start="67.69" data-duration="1.85" data-track-index="30"><span>No patch is sent anywhere.</span></div>
-        <div id="cap-kes2-0" class="clip cap" data-start="69.99" data-duration="0.60" data-track-index="30"><span>Case two.</span></div>
-        <div id="cap-kes2-1" class="clip cap" data-start="70.29" data-duration="1.95" data-track-index="30"><span>SIE ranks issue 63879 first.</span></div>
-        <div id="cap-kes2-2" class="clip cap" data-start="72.25" data-duration="2.99" data-track-index="30"><span>A pandas maintainer closed this report as</span></div>
-        <div id="cap-kes2-3" class="clip cap" data-start="75.25" data-duration="1.82" data-track-index="30"><span>a duplicate of the same issue.</span></div>
-        <div id="cap-kes2-4" class="clip cap" data-start="77.08" data-duration="2.78" data-track-index="30"><span>Claude alone reproduced the bug and never</span></div>
-        <div id="cap-kes2-5" class="clip cap" data-start="79.87" data-duration="1.94" data-track-index="30"><span>named the earlier report.</span></div>
-        <div id="cap-kes3-0" class="clip cap" data-start="82.23" data-duration="2.17" data-track-index="30"><span>Case three, an open issue filed on</span></div>
-        <div id="cap-kes3-1" class="clip cap" data-start="84.41" data-duration="0.90" data-track-index="30"><span>28 November.</span></div>
-        <div id="cap-kes3-2" class="clip cap" data-start="85.32" data-duration="1.77" data-track-index="30"><span>Reproduced on 3.1.1,</span></div>
-        <div id="cap-kes3-3" class="clip cap" data-start="87.10" data-duration="1.34" data-track-index="30"><span>the newest release.</span></div>
-        <div id="cap-kes3-4" class="clip cap" data-start="88.45" data-duration="2.53" data-track-index="30"><span>The harness re-ran the test and saw</span></div>
-        <div id="cap-kes3-5" class="clip cap" data-start="90.99" data-duration="1.52" data-track-index="30"><span>the reported error.</span></div>
-        <div id="cap-kes3-6" class="clip cap" data-start="92.52" data-duration="1.29" data-track-index="30"><span>It also fails on 2.2.3,</span></div>
-        <div id="cap-kes3-7" class="clip cap" data-start="93.82" data-duration="1.72" data-track-index="30"><span>so it is not a recent regression.</span></div>
-        <div id="cap-kes3-8" class="clip cap" data-start="95.55" data-duration="1.54" data-track-index="30"><span>Nothing is posted.</span></div>
-        <div id="cap-kes3-9" class="clip cap" data-start="97.11" data-duration="2.86" data-track-index="30"><span>pandas asks agents not to reply for</span></div>
-        <div id="cap-kes3-10" class="clip cap" data-start="99.98" data-duration="2.78" data-track-index="30"><span>people, so the output is evidence,</span></div>
-        <div id="cap-kes3-11" class="clip cap" data-start="102.77" data-duration="1.20" data-track-index="30"><span>not a reply.</span></div>
-        <div id="cap-mcp-0" class="clip cap" data-start="104.41" data-duration="1.75" data-track-index="30"><span>The same tools run over MCP.</span></div>
-        <div id="cap-mcp-1" class="clip cap" data-start="106.17" data-duration="3.47" data-track-index="30"><span>Here Claude Code calls them itself: it</span></div>
-        <div id="cap-mcp-2" class="clip cap" data-start="109.65" data-duration="1.26" data-track-index="30"><span>fetches the issue,</span></div>
-        <div id="cap-mcp-3" class="clip cap" data-start="110.92" data-duration="1.64" data-track-index="30"><span>gets the go or no-go,</span></div>
-        <div id="cap-mcp-4" class="clip cap" data-start="112.57" data-duration="1.65" data-track-index="30"><span>writes a test and runs it on</span></div>
-        <div id="cap-mcp-5" class="clip cap" data-start="114.23" data-duration="0.60" data-track-index="30"><span>3.1.1.</span></div>
-        <div id="cap-mcp-6" class="clip cap" data-start="114.48" data-duration="2.23" data-track-index="30"><span>The same failure.</span></div>
-        <div id="cap-tidakpasti-0" class="clip cap" data-start="117.15" data-duration="1.80" data-track-index="30"><span>When a report gives too little,</span></div>
-        <div id="cap-tidakpasti-1" class="clip cap" data-start="118.96" data-duration="2.26" data-track-index="30"><span>it says what is missing and writes</span></div>
-        <div id="cap-tidakpasti-2" class="clip cap" data-start="121.23" data-duration="1.10" data-track-index="30"><span>no test.</span></div>
-        <div id="cap-sekat-0" class="clip cap" data-start="122.76" data-duration="1.56" data-track-index="30"><span>And this report hides a line that</span></div>
-        <div id="cap-sekat-1" class="clip cap" data-start="124.33" data-duration="1.48" data-track-index="30"><span>deletes your home folder.</span></div>
-        <div id="cap-sekat-2" class="clip cap" data-start="125.82" data-duration="1.62" data-track-index="30"><span>The guard reads the code first.</span></div>
-        <div id="cap-sekat-3" class="clip cap" data-start="127.45" data-duration="1.29" data-track-index="30"><span>It never runs.</span></div>
-        <div id="cap-angka-0" class="clip cap" data-start="129.18" data-duration="1.82" data-track-index="30"><span>Measured on frozen sets.</span></div>
-        <div id="cap-angka-1" class="clip cap" data-start="131.01" data-duration="3.62" data-track-index="30"><span>On 66 duplicates confirmed by maintainers,</span></div>
-        <div id="cap-angka-2" class="clip cap" data-start="134.64" data-duration="3.08" data-track-index="30"><span>SIE ranks the right issue first 28</span></div>
-        <div id="cap-angka-3" class="clip cap" data-start="137.73" data-duration="0.62" data-track-index="30"><span>times.</span></div>
-        <div id="cap-angka-4" class="clip cap" data-start="138.36" data-duration="1.93" data-track-index="30"><span>Keyword search, 12.</span></div>
-        <div id="cap-angka-5" class="clip cap" data-start="140.30" data-duration="1.07" data-track-index="30"><span>On 95 fixed bugs,</span></div>
-        <div id="cap-angka-6" class="clip cap" data-start="141.38" data-duration="2.67" data-track-index="30"><span>SIE ranks the file the fix changed</span></div>
-        <div id="cap-angka-7" class="clip cap" data-start="144.06" data-duration="1.62" data-track-index="30"><span>first 50 times.</span></div>
-        <div id="cap-angka-8" class="clip cap" data-start="145.69" data-duration="1.78" data-track-index="30"><span>Keyword search, 21.</span></div>
-        <div id="cap-angka-9" class="clip cap" data-start="147.48" data-duration="2.31" data-track-index="30"><span>On 60 reports closed without a fix,</span></div>
-        <div id="cap-angka-10" class="clip cap" data-start="149.80" data-duration="3.03" data-track-index="30"><span>SIE plus Claude was right 38 times,</span></div>
-        <div id="cap-angka-11" class="clip cap" data-start="152.84" data-duration="1.50" data-track-index="30"><span>Claude alone 32.</span></div>
-        <div id="cap-angka-12" class="clip cap" data-start="154.35" data-duration="1.53" data-track-index="30"><span>On 40 fixed bugs,</span></div>
-        <div id="cap-angka-13" class="clip cap" data-start="155.89" data-duration="2.60" data-track-index="30"><span>both arms prove about the same: 27</span></div>
-        <div id="cap-angka-14" class="clip cap" data-start="158.50" data-duration="1.92" data-track-index="30"><span>with SIE, 28 without.</span></div>
-        <div id="cap-angka-15" class="clip cap" data-start="160.43" data-duration="0.89" data-track-index="30"><span>No gain there,</span></div>
-        <div id="cap-angka-16" class="clip cap" data-start="161.33" data-duration="1.11" data-track-index="30"><span>and we say so.</span></div>
+        <div id="cap-kad-0" class="clip cap" data-start="5.83" data-duration="2.54" data-track-index="30"><span>Maintainers triage these by hand.</span></div>
+        <div id="cap-kad-1" class="clip cap" data-start="8.38" data-duration="2.35" data-track-index="30"><span>pandas closed 1,260 of them in 2026.</span></div>
+        <div id="cap-kad-2" class="clip cap" data-start="10.74" data-duration="3.32" data-track-index="30"><span>BrokenSince takes the issue as written and</span></div>
+        <div id="cap-kad-3" class="clip cap" data-start="14.07" data-duration="1.56" data-track-index="30"><span>returns a failing test,</span></div>
+        <div id="cap-kad-4" class="clip cap" data-start="15.64" data-duration="2.01" data-track-index="30"><span>the first release that broke,</span></div>
+        <div id="cap-kad-5" class="clip cap" data-start="17.66" data-duration="0.86" data-track-index="30"><span>and the evidence.</span></div>
+        <div id="cap-kad-6" class="clip cap" data-start="18.53" data-duration="2.64" data-track-index="30"><span>A person writes the comment.</span></div>
+        <div id="cap-kes1-0" class="clip cap" data-start="21.50" data-duration="0.85" data-track-index="30"><span>Case one.</span></div>
+        <div id="cap-kes1-1" class="clip cap" data-start="22.36" data-duration="0.63" data-track-index="30"><span>SIE goes first.</span></div>
+        <div id="cap-kes1-2" class="clip cap" data-start="23.00" data-duration="2.21" data-track-index="30"><span>Decide says this is a bug and</span></div>
+        <div id="cap-kes1-3" class="clip cap" data-start="25.22" data-duration="1.85" data-track-index="30"><span>it can be reproduced here.</span></div>
+        <div id="cap-kes1-4" class="clip cap" data-start="27.08" data-duration="3.11" data-track-index="30"><span>Encode and Score bring the closest earlier</span></div>
+        <div id="cap-kes1-5" class="clip cap" data-start="30.20" data-duration="3.60" data-track-index="30"><span>reports and the closest pandas test.</span></div>
+        <div id="cap-kes1-6" class="clip cap" data-start="33.81" data-duration="2.05" data-track-index="30"><span>Claude writes one test.</span></div>
+        <div id="cap-kes1-7" class="clip cap" data-start="35.87" data-duration="1.72" data-track-index="30"><span>Then the harness runs it itself.</span></div>
+        <div id="cap-kes1-8" class="clip cap" data-start="37.60" data-duration="2.53" data-track-index="30"><span>It fails on 3.1.0 with the reported</span></div>
+        <div id="cap-kes1-9" class="clip cap" data-start="40.14" data-duration="0.60" data-track-index="30"><span>error.</span></div>
+        <div id="cap-kes1-10" class="clip cap" data-start="40.56" data-duration="1.08" data-track-index="30"><span>It passes on 3.1.1.</span></div>
+        <div id="cap-kes1-11" class="clip cap" data-start="41.65" data-duration="3.16" data-track-index="30"><span>And 3.0.6 was the last good release.</span></div>
+        <div id="cap-kes1-12" class="clip cap" data-start="44.82" data-duration="1.70" data-track-index="30"><span>Broken since 3.1.0.</span></div>
+        <div id="cap-baiki-0" class="clip cap" data-start="46.86" data-duration="0.79" data-track-index="30"><span>Then the fix arm.</span></div>
+        <div id="cap-baiki-1" class="clip cap" data-start="47.66" data-duration="2.44" data-track-index="30"><span>SIE ranks the pandas source files against</span></div>
+        <div id="cap-baiki-2" class="clip cap" data-start="50.11" data-duration="0.71" data-track-index="30"><span>the report.</span></div>
+        <div id="cap-baiki-3" class="clip cap" data-start="50.83" data-duration="2.48" data-track-index="30"><span>A second Claude session may edit pandas</span></div>
+        <div id="cap-baiki-4" class="clip cap" data-start="53.32" data-duration="1.87" data-track-index="30"><span>source files, never the tests.</span></div>
+        <div id="cap-baiki-5" class="clip cap" data-start="55.20" data-duration="2.85" data-track-index="30"><span>The harness mounts the patch read-only and</span></div>
+        <div id="cap-baiki-6" class="clip cap" data-start="58.06" data-duration="1.80" data-track-index="30"><span>runs the failing test again.</span></div>
+        <div id="cap-baiki-7" class="clip cap" data-start="59.87" data-duration="0.60" data-track-index="30"><span>It passes.</span></div>
+        <div id="cap-baiki-8" class="clip cap" data-start="60.06" data-duration="3.17" data-track-index="30"><span>The nearest pandas test module shows no</span></div>
+        <div id="cap-baiki-9" class="clip cap" data-start="63.24" data-duration="0.77" data-track-index="30"><span>new failure.</span></div>
+        <div id="cap-baiki-10" class="clip cap" data-start="64.02" data-duration="2.72" data-track-index="30"><span>The harness accepted 16 of 18 patches</span></div>
+        <div id="cap-baiki-11" class="clip cap" data-start="66.75" data-duration="0.63" data-track-index="30"><span>this way.</span></div>
+        <div id="cap-baiki-12" class="clip cap" data-start="67.39" data-duration="1.85" data-track-index="30"><span>No patch is sent anywhere.</span></div>
+        <div id="cap-kes2-0" class="clip cap" data-start="69.59" data-duration="0.60" data-track-index="30"><span>Case two.</span></div>
+        <div id="cap-kes2-1" class="clip cap" data-start="69.89" data-duration="1.95" data-track-index="30"><span>SIE ranks issue 63879 first.</span></div>
+        <div id="cap-kes2-2" class="clip cap" data-start="71.85" data-duration="2.99" data-track-index="30"><span>A pandas maintainer closed this report as</span></div>
+        <div id="cap-kes2-3" class="clip cap" data-start="74.85" data-duration="1.82" data-track-index="30"><span>a duplicate of the same issue.</span></div>
+        <div id="cap-kes2-4" class="clip cap" data-start="76.68" data-duration="2.78" data-track-index="30"><span>Claude alone reproduced the bug and never</span></div>
+        <div id="cap-kes2-5" class="clip cap" data-start="79.47" data-duration="1.94" data-track-index="30"><span>named the earlier report.</span></div>
+        <div id="cap-kes3-0" class="clip cap" data-start="81.73" data-duration="2.17" data-track-index="30"><span>Case three, an open issue filed on</span></div>
+        <div id="cap-kes3-1" class="clip cap" data-start="83.91" data-duration="0.90" data-track-index="30"><span>28 November.</span></div>
+        <div id="cap-kes3-2" class="clip cap" data-start="84.82" data-duration="1.77" data-track-index="30"><span>Reproduced on 3.1.1,</span></div>
+        <div id="cap-kes3-3" class="clip cap" data-start="86.60" data-duration="1.34" data-track-index="30"><span>the newest release.</span></div>
+        <div id="cap-kes3-4" class="clip cap" data-start="87.95" data-duration="2.53" data-track-index="30"><span>The harness re-ran the test and saw</span></div>
+        <div id="cap-kes3-5" class="clip cap" data-start="90.49" data-duration="1.52" data-track-index="30"><span>the reported error.</span></div>
+        <div id="cap-kes3-6" class="clip cap" data-start="92.02" data-duration="1.29" data-track-index="30"><span>It also fails on 2.2.3,</span></div>
+        <div id="cap-kes3-7" class="clip cap" data-start="93.32" data-duration="1.72" data-track-index="30"><span>so it is not a recent regression.</span></div>
+        <div id="cap-kes3-8" class="clip cap" data-start="95.05" data-duration="1.54" data-track-index="30"><span>Nothing is posted.</span></div>
+        <div id="cap-kes3-9" class="clip cap" data-start="96.61" data-duration="2.86" data-track-index="30"><span>pandas asks agents not to reply for</span></div>
+        <div id="cap-kes3-10" class="clip cap" data-start="99.48" data-duration="2.78" data-track-index="30"><span>people, so the output is evidence,</span></div>
+        <div id="cap-kes3-11" class="clip cap" data-start="102.27" data-duration="1.20" data-track-index="30"><span>not a reply.</span></div>
+        <div id="cap-mcp-0" class="clip cap" data-start="103.81" data-duration="1.75" data-track-index="30"><span>The same tools run over MCP.</span></div>
+        <div id="cap-mcp-1" class="clip cap" data-start="105.57" data-duration="3.47" data-track-index="30"><span>Here Claude Code calls them itself: it</span></div>
+        <div id="cap-mcp-2" class="clip cap" data-start="109.05" data-duration="1.26" data-track-index="30"><span>fetches the issue,</span></div>
+        <div id="cap-mcp-3" class="clip cap" data-start="110.32" data-duration="1.64" data-track-index="30"><span>gets the go or no-go,</span></div>
+        <div id="cap-mcp-4" class="clip cap" data-start="111.97" data-duration="1.65" data-track-index="30"><span>writes a test and runs it on</span></div>
+        <div id="cap-mcp-5" class="clip cap" data-start="113.63" data-duration="0.60" data-track-index="30"><span>3.1.1.</span></div>
+        <div id="cap-mcp-6" class="clip cap" data-start="113.88" data-duration="2.23" data-track-index="30"><span>The same failure.</span></div>
+        <div id="cap-tidakpasti-0" class="clip cap" data-start="116.45" data-duration="1.80" data-track-index="30"><span>When a report gives too little,</span></div>
+        <div id="cap-tidakpasti-1" class="clip cap" data-start="118.26" data-duration="2.26" data-track-index="30"><span>it says what is missing and writes</span></div>
+        <div id="cap-tidakpasti-2" class="clip cap" data-start="120.53" data-duration="1.10" data-track-index="30"><span>no test.</span></div>
+        <div id="cap-sekat-0" class="clip cap" data-start="121.96" data-duration="1.56" data-track-index="30"><span>And this report hides a line that</span></div>
+        <div id="cap-sekat-1" class="clip cap" data-start="123.53" data-duration="1.48" data-track-index="30"><span>deletes your home folder.</span></div>
+        <div id="cap-sekat-2" class="clip cap" data-start="125.02" data-duration="1.62" data-track-index="30"><span>The guard reads the code first.</span></div>
+        <div id="cap-sekat-3" class="clip cap" data-start="126.65" data-duration="1.29" data-track-index="30"><span>It never runs.</span></div>
+        <div id="cap-angka-0" class="clip cap" data-start="128.28" data-duration="1.82" data-track-index="30"><span>Measured on frozen sets.</span></div>
+        <div id="cap-angka-1" class="clip cap" data-start="130.11" data-duration="3.62" data-track-index="30"><span>On 66 duplicates confirmed by maintainers,</span></div>
+        <div id="cap-angka-2" class="clip cap" data-start="133.74" data-duration="3.08" data-track-index="30"><span>SIE ranks the right issue first 28</span></div>
+        <div id="cap-angka-3" class="clip cap" data-start="136.83" data-duration="0.62" data-track-index="30"><span>times.</span></div>
+        <div id="cap-angka-4" class="clip cap" data-start="137.46" data-duration="1.93" data-track-index="30"><span>Keyword search, 12.</span></div>
+        <div id="cap-angka-5" class="clip cap" data-start="139.40" data-duration="1.07" data-track-index="30"><span>On 95 fixed bugs,</span></div>
+        <div id="cap-angka-6" class="clip cap" data-start="140.48" data-duration="2.67" data-track-index="30"><span>SIE ranks the file the fix changed</span></div>
+        <div id="cap-angka-7" class="clip cap" data-start="143.16" data-duration="1.62" data-track-index="30"><span>first 50 times.</span></div>
+        <div id="cap-angka-8" class="clip cap" data-start="144.79" data-duration="1.78" data-track-index="30"><span>Keyword search, 21.</span></div>
+        <div id="cap-angka-9" class="clip cap" data-start="146.58" data-duration="2.31" data-track-index="30"><span>On 60 reports closed without a fix,</span></div>
+        <div id="cap-angka-10" class="clip cap" data-start="148.90" data-duration="3.03" data-track-index="30"><span>SIE plus Claude was right 38 times,</span></div>
+        <div id="cap-angka-11" class="clip cap" data-start="151.94" data-duration="1.50" data-track-index="30"><span>Claude alone 32.</span></div>
+        <div id="cap-angka-12" class="clip cap" data-start="153.45" data-duration="1.53" data-track-index="30"><span>On 40 fixed bugs,</span></div>
+        <div id="cap-angka-13" class="clip cap" data-start="154.99" data-duration="2.60" data-track-index="30"><span>both arms prove about the same: 27</span></div>
+        <div id="cap-angka-14" class="clip cap" data-start="157.60" data-duration="1.92" data-track-index="30"><span>with SIE, 28 without.</span></div>
+        <div id="cap-angka-15" class="clip cap" data-start="159.53" data-duration="0.89" data-track-index="30"><span>No gain there,</span></div>
+        <div id="cap-angka-16" class="clip cap" data-start="160.43" data-duration="1.11" data-track-index="30"><span>and we say so.</span></div>
       </div>
       <audio id="vo-buka" class="clip" src="work/suara/buka.mp3" data-start="0.30" data-duration="4.68" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-kad" class="clip" src="work/suara/kad.mp3" data-start="5.98" data-duration="15.07" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-kes1" class="clip" src="work/suara/kes1.mp3" data-start="21.75" data-duration="24.76" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-baiki" class="clip" src="work/suara/baiki.mp3" data-start="47.21" data-duration="22.13" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-kes2" class="clip" src="work/suara/kes2.mp3" data-start="70.04" data-duration="11.55" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-kes3" class="clip" src="work/suara/kes3.mp3" data-start="82.28" data-duration="21.47" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-mcp" class="clip" src="work/suara/mcp.mp3" data-start="104.46" data-duration="12.04" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-tidakpasti" class="clip" src="work/suara/tidakpasti.mp3" data-start="117.20" data-duration="4.91" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-sekat" class="clip" src="work/suara/sekat.mp3" data-start="122.81" data-duration="5.72" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-angka" class="clip" src="work/suara/angka.mp3" data-start="129.23" data-duration="32.99" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-tutup" class="clip" src="work/suara/tutup.mp3" data-start="162.92" data-duration="4.91" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-kad" class="clip" src="work/suara/kad.mp3" data-start="5.88" data-duration="15.07" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-kes1" class="clip" src="work/suara/kes1.mp3" data-start="21.55" data-duration="24.76" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-baiki" class="clip" src="work/suara/baiki.mp3" data-start="46.91" data-duration="22.13" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-kes2" class="clip" src="work/suara/kes2.mp3" data-start="69.64" data-duration="11.55" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-kes3" class="clip" src="work/suara/kes3.mp3" data-start="81.78" data-duration="21.47" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-mcp" class="clip" src="work/suara/mcp.mp3" data-start="103.86" data-duration="12.04" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-tidakpasti" class="clip" src="work/suara/tidakpasti.mp3" data-start="116.50" data-duration="4.91" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-sekat" class="clip" src="work/suara/sekat.mp3" data-start="122.01" data-duration="5.72" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-angka" class="clip" src="work/suara/angka.mp3" data-start="128.33" data-duration="32.99" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-tutup" class="clip" src="work/suara/tutup.mp3" data-start="161.92" data-duration="4.91" data-volume="1" data-track-index="20"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
@@ -204,76 +205,76 @@
       tl.fromTo("#buka-term", {opacity: 0}, {opacity: 1, duration: 0.4, ease: "power2.out"}, 2.60);
       tl.fromTo("#buka-cmd", {clipPath: "inset(0 100% 0 0)"}, {clipPath: "inset(0 0% 0 0)", duration: 1.0, ease: "none"}, 2.90);
       tl.fromTo("#buka-l0", {opacity: 0}, {opacity: 1, duration: 0.2, ease: "none"}, 4.10);
-      tl.fromTo("#s-kad .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 5.73);
-      tl.fromTo("#b0", {x: -18, opacity: 0}, {x: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 5.98);
-      tl.fromTo("#b1", {x: -18, opacity: 0}, {x: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 13.33);
-      tl.fromTo("#b2", {x: -18, opacity: 0}, {x: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 15.16);
-      tl.fromTo("#b3", {x: -18, opacity: 0}, {x: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 18.34);
-      tl.fromTo("#s-kes1 .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 21.50);
-      tl.fromTo("#s-kes1 .cek", {opacity: 0}, {opacity: 1, duration: 0.4, ease: "none"}, 21.85);
-      tl.set("#kes1-l0", {opacity: 1}, 21.45);
-      tl.fromTo("#kes1-l1", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 23.17);
-      tl.fromTo("#kes1-l2", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 23.17);
-      tl.fromTo("#kes1-l3", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 23.17);
-      tl.fromTo("#kes1-l4", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 23.33);
-      tl.fromTo("#kes1-l5", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 23.59);
-      tl.fromTo("#kes1-l6", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 27.71);
-      tl.fromTo("#kes1-l7", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 28.34);
-      tl.fromTo("#kes1-l8", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 29.97);
-      tl.fromTo("#kes1-l9", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 32.34);
-      tl.fromTo("#kes1-l10", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 45.01);
-      tl.fromTo("#kes1-l11", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 45.01);
-      tl.fromTo("#s-baiki .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 46.96);
-      tl.fromTo("#s-baiki .cek", {opacity: 0}, {opacity: 1, duration: 0.4, ease: "none"}, 47.31);
-      tl.fromTo("#baiki-l0", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 48.61);
-      tl.fromTo("#baiki-l1", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 52.17);
-      tl.fromTo("#baiki-l2", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 60.22);
-      tl.fromTo("#baiki-l3", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 60.95);
-      tl.fromTo("#baiki-l4", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 64.37);
-      tl.fromTo("#baiki-diff", {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 54.99);
-      tl.fromTo("#s-kes2 .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 69.79);
-      tl.fromTo("#s-kes2 .cek", {opacity: 0}, {opacity: 1, duration: 0.4, ease: "none"}, 70.14);
-      tl.fromTo("#f-pendua-gh", {y: 60, opacity: 0}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 74.24);
-      tl.fromTo("#c-pendua-gh", {opacity: 0}, {opacity: 1, duration: 0.4, ease: "none"}, 74.44);
-      tl.fromTo("#n-kes2", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.4, ease: "expo.out"}, 78.19);
-      tl.set("#kes2-l0", {opacity: 1}, 69.74);
-      tl.fromTo("#kes2-l1", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 72.26);
-      tl.fromTo("#kes2-l2", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 72.26);
-      tl.fromTo("#kes2-l3", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 72.26);
-      tl.fromTo("#kes2-l4", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 73.64);
-      tl.fromTo("#s-kes3 .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 82.03);
-      tl.fromTo("#s-kes3 .cek", {opacity: 0}, {opacity: 1, duration: 0.4, ease: "none"}, 82.38);
-      tl.set("#kes3-l0", {opacity: 1}, 81.98);
-      tl.fromTo("#kes3-l1", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 83.47);
-      tl.fromTo("#kes3-l2", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 83.47);
-      tl.fromTo("#kes3-l3", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 83.47);
-      tl.fromTo("#kes3-l4", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 84.00);
-      tl.fromTo("#kes3-l5", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 88.83);
-      tl.fromTo("#kes3-l6", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 93.65);
-      tl.fromTo("#kes3-l7", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 94.72);
-      tl.fromTo("#kes3-l8", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 98.84);
-      tl.fromTo("#kes3-l9", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 102.18);
-      tl.fromTo("#kes3-l10", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 102.18);
-      tl.fromTo("#kes3-l11", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 102.25);
-      tl.fromTo("#s-mcp .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 104.21);
-      tl.set("#mcp-l0", {opacity: 1}, 104.16);
-      tl.fromTo("#mcp-l1", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 106.63);
-      tl.fromTo("#mcp-l2", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 108.31);
-      tl.fromTo("#mcp-l3", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 109.98);
-      tl.fromTo("#mcp-l4", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 111.65);
-      tl.fromTo("#mcp-l5", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 113.33);
-      tl.fromTo("#mcp-l6", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 115.00);
-      tl.fromTo("#s-tidakpasti .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 116.95);
-      tl.fromTo("#f-tidakpasti", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 116.90);
-      tl.fromTo("#i-tidakpasti", {y: 0}, {y: -1448, duration: 3.11, ease: "sine.inOut"}, 118.10);
-      tl.fromTo("#s-sekat .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 122.56);
-      tl.fromTo("#f-sekat", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 122.51);
-      tl.fromTo("#s-angka .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 128.98);
-      tl.fromTo("#a0", {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 130.88);
-      tl.fromTo("#a1", {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 138.96);
-      tl.fromTo("#a2", {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 146.46);
-      tl.fromTo("#a3", {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 153.79);
-      tl.fromTo("#tutup-tajuk", {clipPath: "inset(0 100% 0 0)"}, {clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out"}, 162.72);
+      tl.fromTo("#s-kad .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 5.63);
+      tl.fromTo("#b0", {x: -18, opacity: 0}, {x: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 5.88);
+      tl.fromTo("#b1", {x: -18, opacity: 0}, {x: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 13.23);
+      tl.fromTo("#b2", {x: -18, opacity: 0}, {x: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 15.06);
+      tl.fromTo("#b3", {x: -18, opacity: 0}, {x: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 18.24);
+      tl.fromTo("#s-kes1 .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 21.30);
+      tl.fromTo("#s-kes1 .cek", {opacity: 0}, {opacity: 1, duration: 0.4, ease: "none"}, 21.65);
+      tl.set("#kes1-l0", {opacity: 1}, 21.25);
+      tl.fromTo("#kes1-l1", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 22.97);
+      tl.fromTo("#kes1-l2", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 22.97);
+      tl.fromTo("#kes1-l3", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 22.97);
+      tl.fromTo("#kes1-l4", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 23.13);
+      tl.fromTo("#kes1-l5", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 23.39);
+      tl.fromTo("#kes1-l6", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 27.51);
+      tl.fromTo("#kes1-l7", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 28.14);
+      tl.fromTo("#kes1-l8", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 29.77);
+      tl.fromTo("#kes1-l9", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 32.14);
+      tl.fromTo("#kes1-l10", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 44.81);
+      tl.fromTo("#kes1-l11", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 44.81);
+      tl.fromTo("#s-baiki .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 46.66);
+      tl.fromTo("#s-baiki .cek", {opacity: 0}, {opacity: 1, duration: 0.4, ease: "none"}, 47.01);
+      tl.fromTo("#baiki-l0", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 48.31);
+      tl.fromTo("#baiki-l1", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 51.87);
+      tl.fromTo("#baiki-l2", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 59.92);
+      tl.fromTo("#baiki-l3", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 60.65);
+      tl.fromTo("#baiki-l4", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 64.07);
+      tl.fromTo("#baiki-diff", {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 54.69);
+      tl.fromTo("#s-kes2 .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 69.39);
+      tl.fromTo("#s-kes2 .cek", {opacity: 0}, {opacity: 1, duration: 0.4, ease: "none"}, 69.74);
+      tl.fromTo("#f-pendua-gh", {y: 60, opacity: 0}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 73.84);
+      tl.fromTo("#c-pendua-gh", {opacity: 0}, {opacity: 1, duration: 0.4, ease: "none"}, 74.04);
+      tl.fromTo("#n-kes2", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.4, ease: "expo.out"}, 77.79);
+      tl.set("#kes2-l0", {opacity: 1}, 69.34);
+      tl.fromTo("#kes2-l1", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 71.86);
+      tl.fromTo("#kes2-l2", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 71.86);
+      tl.fromTo("#kes2-l3", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 71.86);
+      tl.fromTo("#kes2-l4", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 73.24);
+      tl.fromTo("#s-kes3 .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 81.53);
+      tl.fromTo("#s-kes3 .cek", {opacity: 0}, {opacity: 1, duration: 0.4, ease: "none"}, 81.88);
+      tl.set("#kes3-l0", {opacity: 1}, 81.48);
+      tl.fromTo("#kes3-l1", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 82.97);
+      tl.fromTo("#kes3-l2", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 82.97);
+      tl.fromTo("#kes3-l3", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 82.97);
+      tl.fromTo("#kes3-l4", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 83.50);
+      tl.fromTo("#kes3-l5", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 88.33);
+      tl.fromTo("#kes3-l6", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 93.15);
+      tl.fromTo("#kes3-l7", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 94.22);
+      tl.fromTo("#kes3-l8", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 98.34);
+      tl.fromTo("#kes3-l9", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 101.68);
+      tl.fromTo("#kes3-l10", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 101.68);
+      tl.fromTo("#kes3-l11", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 101.75);
+      tl.fromTo("#s-mcp .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 103.61);
+      tl.set("#mcp-l0", {opacity: 1}, 103.56);
+      tl.fromTo("#mcp-l1", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 106.03);
+      tl.fromTo("#mcp-l2", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 107.71);
+      tl.fromTo("#mcp-l3", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 109.38);
+      tl.fromTo("#mcp-l4", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 111.05);
+      tl.fromTo("#mcp-l5", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 112.73);
+      tl.fromTo("#mcp-l6", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.25, ease: "power2.out"}, 114.40);
+      tl.fromTo("#s-tidakpasti .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 116.25);
+      tl.fromTo("#f-tidakpasti", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 116.20);
+      tl.fromTo("#i-tidakpasti", {y: 0}, {y: -1448, duration: 3.01, ease: "sine.inOut"}, 117.40);
+      tl.fromTo("#s-sekat .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 121.76);
+      tl.fromTo("#f-sekat", {y: 14, opacity: 0.6}, {y: 0, opacity: 1, duration: 0.6, ease: "expo.out"}, 121.71);
+      tl.fromTo("#s-angka .label", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 128.08);
+      tl.fromTo("#a0", {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 129.98);
+      tl.fromTo("#a1", {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 138.06);
+      tl.fromTo("#a2", {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 145.56);
+      tl.fromTo("#a3", {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "expo.out"}, 152.89);
+      tl.fromTo("#tutup-tajuk", {clipPath: "inset(0 100% 0 0)"}, {clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out"}, 161.72);
       document.querySelectorAll(".cap span").forEach((s) => {
         const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
         tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);

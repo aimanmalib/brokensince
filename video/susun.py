@@ -22,7 +22,7 @@ from PIL import Image
 import baiki
 
 V = pathlib.Path(__file__).resolve().parent
-HOLD, OUTRO, VOICE_IN = 0.7, 3.0, 0.3
+HOLD, OUTRO, VOICE_IN = 0.6, 2.0, 0.3  # gaps + end card trimmed so the cut stays <= 170 s
 FRAME_W, PAD = 1444, 28  # widest shown image, inner padding
 TITLES = {
     "buka": "A real pandas bug report", "kad": "What BrokenSince does",

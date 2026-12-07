@@ -1,6 +1,6 @@
 {
  "_nota": "Nilai filem (kaedah v2) yang boleh diubah tanpa sentuh kod: tempoh, masa mula setiap baris suara (saat), had sari kata, teks {{kunci}} templat. Lepas ubah: python3 -P -E ~/hackathon/pakej video bina <repo>",
- "tempoh": 171.24,
+ "tempoh": 169.14,
  "sari": {
   "maks_perkataan": 7,
   "tanpa": [
@@ -14,43 +14,43 @@
   },
   {
    "id": "kad",
-   "mula": 5.98
+   "mula": 5.88
   },
   {
    "id": "kes1",
-   "mula": 21.75
+   "mula": 21.55
   },
   {
    "id": "baiki",
-   "mula": 47.21
+   "mula": 46.91
   },
   {
    "id": "kes2",
-   "mula": 70.04
+   "mula": 69.64
   },
   {
    "id": "kes3",
-   "mula": 82.28
+   "mula": 81.78
   },
   {
    "id": "mcp",
-   "mula": 104.46
+   "mula": 103.86
   },
   {
    "id": "tidakpasti",
-   "mula": 117.2
+   "mula": 116.5
   },
   {
    "id": "sekat",
-   "mula": 122.81
+   "mula": 122.01
   },
   {
    "id": "angka",
-   "mula": 129.23
+   "mula": 128.33
   },
   {
    "id": "tutup",
-   "mula": 162.92
+   "mula": 161.92
   }
  ],
  "teks": {
