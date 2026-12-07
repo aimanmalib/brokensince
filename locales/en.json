@@ -162,6 +162,7 @@
  "vf_test_changed": "test     {path}  sha256 {got}… ≠ {want}… recorded: the test was changed",
  "vf_blocked": "The static guard blocks this test file; it was not run.",
  "vf_env": "sandbox  docker, no network, pandas + pytest{extras} from PyPI",
+ "vf_env_local": "sandbox  this container (start it with --network none), pandas + pytest{extras} from PyPI",
  "vf_role_reported": "reported",
  "vf_role_fixed": "fixing release",
  "vf_role_last_good": "last good",

@@ -177,6 +177,22 @@ def docker_command(env_dir: Path, test_file: Path, name: str) -> list[str]:
     ]
 
 
+def local_mode() -> bool:
+    """BROKENSINCE_SANDBOX=local: this process already runs inside the sandbox (the published image, D44), so the test runs
+    in a child interpreter here instead of in a nested `docker run`. The image is meant to be started with --network none."""
+    return os.environ.get("BROKENSINCE_SANDBOX", "docker") == "local"
+
+
+def local_command(env_dir: Path, test_file: Path, rootdir: Path) -> tuple[list[str], dict]:
+    """Image mode: the same pytest call as docker_command, run by a bare interpreter whose only packages are in env_dir."""
+    python = os.environ.get("BROKENSINCE_LOCAL_PYTHON", "/usr/local/bin/python3")
+    env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "PYTHONPATH": str(env_dir), "PYTHONDONTWRITEBYTECODE": "1",
+           "HOME": str(rootdir), "MPLBACKEND": "Agg"}
+    cmd = [python, "-s", "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", f"--rootdir={rootdir}",
+           "-o", "junit_family=xunit2", f"--junitxml={rootdir}/r.xml", str(test_file), "--tb=short"]
+    return cmd, env
+
+
 _EXC_RE = re.compile(r"^E\s+([A-Za-z_][\w.]*(?:Error|Exception|Warning|Exit|Interrupt))\b:?\s*(.*)$", re.M)
 
 
@@ -208,13 +224,21 @@ def _run_in_env(env_dir: Path, test_source: str, pandas_version: str, run_dir: P
     test_file.write_text(test_source)
     test_file.chmod(0o644)
     name = f"brokensince-run-{uuid.uuid4().hex[:10]}"
-    cmd = docker_command(env_dir, test_file, name)
     timeout = config.load()["sandbox"]["timeout_s"]
+    kwargs: dict = {}
+    if local_mode():
+        rootdir = run_dir / name
+        rootdir.mkdir(parents=True, exist_ok=True)
+        cmd, kwargs["env"] = local_command(env_dir, test_file, rootdir)
+        kwargs["cwd"] = rootdir
+    else:
+        cmd = docker_command(env_dir, test_file, name)
     start = time.monotonic()
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, **kwargs)
     except subprocess.TimeoutExpired:
-        subprocess.run(["docker", "rm", "-fv", name], capture_output=True)
+        if not local_mode():
+            subprocess.run(["docker", "rm", "-fv", name], capture_output=True)
         return {"status": "tamat_masa", "exc_type": None, "message": f">{timeout}s", "seconds": timeout,
                 "version": pandas_version, "output": ""}
     output = (proc.stdout + proc.stderr)[-4000:]

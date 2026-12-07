@@ -162,6 +162,7 @@
  "vf_test_changed": "ujian    {path}  sha256 {got}… ≠ {want}… direkod: ujian telah diubah",
  "vf_blocked": "Pengawal statik menyekat fail ujian ini; ia tidak dijalankan.",
  "vf_env": "kotak    docker, tanpa rangkaian, pandas + pytest{extras} dari PyPI",
+ "vf_env_local": "kotak    kontena ini (mulakan dengan --network none), pandas + pytest{extras} dari PyPI",
  "vf_role_reported": "dilaporkan",
  "vf_role_fixed": "keluaran pembaiki",
  "vf_role_last_good": "baik terakhir",

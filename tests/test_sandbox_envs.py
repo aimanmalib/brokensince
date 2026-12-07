@@ -133,3 +133,27 @@ def test_use_env_holds_shared_lock(cache, monkeypatch):
         os.utime(env / ".brokensince-ok", (1, 1))
         assert sandbox.evict_envs(cache, _limit_for(1)) == ["pandas-3.1.1"]
     assert env.exists()
+
+
+def test_local_mode_runs_pytest_in_bare_interpreter(tmp_path, monkeypatch):
+    """Image mode (D44): no nested docker; the child sees only the env folder on its path and inherits no host env."""
+    monkeypatch.setenv("BROKENSINCE_LOCAL_PYTHON", "/usr/local/bin/python3")
+    monkeypatch.setenv("SIE_API_KEY", "must-not-leak")
+    cmd, env = sandbox.local_command(tmp_path / "env", tmp_path / "t.py", tmp_path / "run")
+    assert cmd[:4] == ["/usr/local/bin/python3", "-s", "-m", "pytest"] and "docker" not in cmd
+    assert str(tmp_path / "t.py") in cmd and f"--rootdir={tmp_path / 'run'}" in cmd
+    assert env["PYTHONPATH"] == str(tmp_path / "env") and "SIE_API_KEY" not in env
+    monkeypatch.delenv("BROKENSINCE_SANDBOX", raising=False)
+    assert not sandbox.local_mode()
+    monkeypatch.setenv("BROKENSINCE_SANDBOX", "local")
+    assert sandbox.local_mode()
+
+
+def test_local_mode_end_to_end(tmp_path, monkeypatch):
+    """The real child interpreter runs a failing test and the result maps like a docker run does."""
+    monkeypatch.setenv("BROKENSINCE_SANDBOX", "local")
+    monkeypatch.setenv("BROKENSINCE_LOCAL_PYTHON", sys.executable)
+    monkeypatch.setattr(config, "load", lambda: {"sandbox": {"timeout_s": 60}})
+    env = Path(sys.modules["pytest"].__file__).resolve().parent.parent  # site-packages holding pytest
+    r = sandbox._run_in_env(env, "def test_x():\n    raise KeyError('k')\n", "0", tmp_path)
+    assert r["status"] == "gagal" and r["exc_type"] == "KeyError", r["output"]

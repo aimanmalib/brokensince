@@ -344,3 +344,14 @@ card no longer carries the small label line. That file was uploaded Unlisted (ht
 field now links it, so the form, README, deck and site show one video. `[site] youtube` is set, the README link line names it.
 v3 (g3m6J5AbEgU) stays online, not deleted.
 Rollback: put g3m6J5AbEgU back in the form and the README line, empty `[site] youtube`, `git revert` this commit, `brokensince report`.
+
+## D44: A published image re-runs the demo proof with no clone and no key (7 Dec 2026)
+`docker run --rm --network none ghcr.io/aimanmalib/brokensince` runs `brokensince verify 71567`. The image is itself the sandbox:
+with `BROKENSINCE_SANDBOX=local` the committed test runs in a child interpreter (user 65534, only the pandas env on its path, no
+inherited environment) instead of a nested `docker run`, which would need the host's docker socket. The three pandas releases
+the #71567 result claims something about are installed at build time, so the default command needs no network. Other issues
+(`... verify <issue>`) install their releases from PyPI first. `.dockerignore` lets in only code, config, locales and `eval/`:
+no `state/`, no `.env`. The verdict rules, the sha256 check and the release list are the same code as `uv run brokensince verify`.
+Workflow `image` pushes `latest` + the commit sha, then pulls the sha tag on a fresh runner with no login and runs the line above.
+Rollback: delete `Dockerfile`, `.dockerignore`, `.github/workflows/image.yml`, the README line, and `git revert` this commit; the
+default `docker` sandbox path is unchanged.

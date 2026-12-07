@@ -94,7 +94,7 @@ def verify(result_path: Path, runner: Runner | None = None, say: Callable[[str],
         return False
     exc = (result["checks"].get("reported") or {}).get("exc_type")
     extras = ["pyarrow"] if _PYARROW.search(source) else []
-    say(t["vf_env"].format(extras=" + pyarrow" if extras else ""))
+    say(t["vf_env_local" if sandbox.local_mode() else "vf_env"].format(extras=" + pyarrow" if extras else ""))
     ok_all = same
     for version, roles, expect in expectations(result):
         r = runner(source, version, extras)

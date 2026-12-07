@@ -1,0 +1,12 @@
+# Only what `brokensince verify` needs goes into the image. Never state/ (SIE key) or .env.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!brokensince/
+!config/
+!locales/
+!eval/
+**/__pycache__
+eval/cache/
