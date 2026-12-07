@@ -362,17 +362,18 @@ def demo_html(results: dict, loc: dict) -> str:
 
 def index(m: dict, results: dict, releases: list[str], loc: dict) -> str:
     """JC11 order = the header anchors: hero, how, numbers, cases, queue, safety, try; frozen sets close the page."""
-    from . import openpage, sitenav   # import esc/t from this module, so loaded on use
+    from . import openpage, sitefix, sitenav   # import esc/t from this module, so loaded on use
     hero = hero_html(m, results, releases, loc)
     top = hero or f'<h1>{t(loc, "site_title")}</h1><p class="lede">{t(loc, "tagline")}</p>{headline_html(m, loc)}'
     rest = "".join(f'<li><b class="fig">{f}</b> {s}</li>' for f, s in hero_figures(m, loc)[1 if hero else 0:])
     n = demo_cases(results, {i["number"]: i for i in json.loads((config.ROOT / "eval" / "set.json").read_text())}).get("regression")
-    shot = (f'<figure class="shot"><a href="case/{n}.html"><img src="{"" if loc["lang"] == "en" else "../"}'
-            f'{site_cfg()["case_shot"].format(n=n)}" alt="{t(loc, "hero_shot_alt", n=n)}" width="{site_cfg()["shot_width"]}" '
+    img = f'{"" if loc["lang"] == "en" else "../"}{site_cfg()["case_shot"].format(n=n)}'   # JD4: tap opens the full-size image
+    shot = (f'<figure class="shot"><a href="{img}" title="{t(loc, "hero_shot_open")}"><img src="{img}" '
+            f'alt="{t(loc, "hero_shot_alt", n=n)}" width="{site_cfg()["shot_width"]}" '
             f'height="{site_cfg()["shot_height"]}" decoding="async"></a>'
-            f'<figcaption>{t(loc, "hero_shot_caption", n=n)}</figcaption></figure>') if n is not None else ""
+            f'<figcaption><a href="case/{n}.html">{t(loc, "hero_shot_caption", n=n)}</a></figcaption></figure>') if n is not None else ""
     video = video_html(n, loc, "" if loc["lang"] == "en" else "../") if n is not None else ""
-    return (f'{top}<section id="how"><h2>{t(loc, "how_title")}</h2><p>{t(loc, "how_body")}</p></section>'
+    return (f'{top}<section id="how"><h2>{t(loc, "how_title")}</h2><p>{t(loc, "how_body")}</p>{sitefix.models_html(loc)}</section>'
             f'<section id="numbers"><h2>{t(loc, "metrics_title")}</h2><div class="numbers-top"><ul class="proofs" '
             f'aria-label="{t(loc, "proofs_label")}">{rest}</ul>{video}</div><p class="note">{t(loc, "metrics_note")}</p>'
             f'{metrics_table(m, loc)}{dup_html(loc)}</section>'
@@ -404,10 +405,13 @@ def paired_duplicates() -> dict | None:
 
 def hero_figures(m: dict, loc: dict) -> list[tuple[str, str]]:
     """(figure, sentence) pairs, strongest SIE result first, only from complete runs in the committed result files; a missing source drops its line."""
-    out = []
+    from . import sitefix
+    out, more = [], sitefix.figures(loc)
     if dup := paired_duplicates():
         out.append((t(loc, "fig_vs", x=dup["arm_hits"], y=dup["against_hits"]),
                     t(loc, "hero_dups", n=dup["n"], index=f'{dup["issues_in_index"]:,}', p=f'{dup["p"]:.4f}')))
+    if "locate" in more:   # JD4 order (deck slide 5): duplicates, file ranking, guard, bugs proven; the fix arm closes
+        out.append(more["locate"])
     ca, cb = m.get("control-A"), m.get("control-B")
     if ca and cb and ca["ran"] == ca["n"] and cb["ran"] == cb["n"]:
         out.append((t(loc, "fig_vs", x=cb["M4"]["correct"], y=ca["M4"]["correct"]), t(loc, "hero_control", n=cb["n"])))
@@ -417,6 +421,8 @@ def hero_figures(m: dict, loc: dict) -> list[tuple[str, str]]:
     a, b = m.get("set-A"), m.get("set-B")
     if a and b and a["ran"] == a["n"] and b["ran"] == b["n"]:
         out.append((t(loc, "fig_vs", x=b["M1"]["proven"], y=a["M1"]["proven"]), t(loc, "hero_bugs", n=b["n"])))
+    if "fix" in more:
+        out.append(more["fix"])
     return out
 
 
@@ -563,6 +569,8 @@ def case(n: int, runs: dict[str, dict], releases: list[str], loc: dict) -> str:
                      + f'<h3>{t(loc, "log_title")}</h3>{log_table(x.get("_actions", []), loc)}</section>')
     parts.append(record_html(r, loc))
     parts.append(locate_html(n, loc))
+    from . import sitefix
+    parts.append(sitefix.patch_html(n, loc))   # JD4: only issues whose fix-arm patch the harness accepted
     dups = (r.get("sie") or {}).get("duplicates") or []
     if dups:
         items = "".join(f'<li><a href="https://github.com/pandas-dev/pandas/issues/{d["number"]}">#{d["number"]}</a> '

@@ -141,6 +141,9 @@ readme_case_shot = "docs/img/site-case-iphone.png"   # first screen of the hero 
 # JC11: header anchors into the index, in page order (labels = locales nav_<id>; each id is a section id on the index page)
 nav = ["how", "numbers", "cases", "queue", "safety", "try"]
 repo_url = "https://github.com/aimanmalib/brokensince"
+# JD4: result files linked from the index numbers and the case-page patch block (path = repository path)
+results_url = "https://github.com/aimanmalib/brokensince/blob/main/{path}"
+fix_fold_lines = 30                 # a patch longer than this starts folded on its case page
 try_commands = ["git clone https://github.com/aimanmalib/brokensince && cd brokensince",
                 "uv run brokensince verify 71567      # any proven issue; --open for this week's queue; --all for every one"]
 

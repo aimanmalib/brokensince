@@ -362,3 +362,23 @@ Measured facts only; each line says how it was measured.
 - `tests/test_deck.py`: the measured slide's order and values, the locate slide, the patch slide and its picture, and the four
   model names, all read from the result files; four of them are red on the old `deck/kandungan.json`.
 - Release asset `demo-20261201/deck.pdf` re-uploaded (`--clobber`) from this commit.
+
+## JD4: report site with file ranking, fix arm and model names (7 Dec, 04:30 UTC)
+- New module `brokensince/sitefix.py` (renders only; no model call). It reads the newest `eval/results/locate-*/results.json` and
+  `eval/results/fix-*/` when the site is built. Labels are in `locales/en.json` and `locales/ms.json`. The link pattern
+  (`results_url`) and the fold length (`fix_fold_lines` = 30) are in `config [site]`.
+- Index "Numbers": 50 vs 21 (file ranking, n = 95, p < 0.0001) comes second, after 28 vs 12, and 16 of 18 (fix arm) comes last;
+  each links its `summary.md` on GitHub. "How a result counts" now names the four SIE models from `eval-20261205/meta.json`, each
+  with its call and job. On a phone the table stacks: model name on one line, call and job under it.
+- Case pages: the 16 issues whose patch the harness accepted get "Patch the harness accepted". The block shows the two checks (the
+  failing test passes; the nearest module before and after, plus new failures), whether the patch touches a file the upstream fix
+  changed, and the diff with added and removed lines tinted. The diff scrolls inside its own block, and a diff over 30 lines starts
+  folded (#62816, 108 lines). It also carries the patch file, the fix summary and "Accepted is not correct". The 2 patches that
+  were not accepted (65112, 66100) get no block.
+- The case screenshot under "Cases" now opens the full-size image; its caption links the case page.
+- Checked with Playwright (`ujian-pelayar.sh`) on WebKit iPhone 13, WebKit 320 px and Chromium 1440, on six pages: both indexes,
+  #71567 in EN and MS, #62816 with the diff open, and #65112. Result: 0 horizontal overflow and 0 console errors on all 18 loads.
+  First look: file names in the checks showed escaped `<code>` tags (the locale helper escapes its arguments) and the model names
+  broke mid-word on a phone. Both were fixed and both have a test. Screenshot: `docs/img/site-patch-iphone.png`.
+- Tests: `tests/test_sitefix.py` (block on the 16 accepted pages only, diff + both checks, folding, escaping, index numbers from the
+  result files, model names, full-size screenshot link); `tests/test_site.py` hero-figure order now includes both new lines.

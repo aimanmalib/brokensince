@@ -88,6 +88,11 @@ def test_hero_numbers_come_from_the_result_files():
             (m["set-B"]["M1"]["proven"], m["set-A"]["M1"]["proven"])]
     if pooled := report.pooled_control():   # JB9: both control sets paired, from eval/results/control2-*/paired.json
         want.insert(2, (pooled["B_correct"], pooled["A_correct"]))
+    # JD4: file ranking (locate, SIE Score vs BM25 at k = 1) second, the fix arm (accepted of tried) last
+    loc_run = json.loads(max((config.ROOT / "eval" / "results").glob("locate-*/results.json")).read_text())
+    want.insert(1, (loc_run["arms"]["sie-score"]["hits@1"], loc_run["arms"]["bm25"]["hits@1"]))
+    fix_run = json.loads(max((config.ROOT / "eval" / "results").glob("fix-*/results.json")).read_text())
+    want.append((fix_run["accepted"], fix_run["tried"]))
     p = report.paired_duplicates()
     assert (p["arm_hits"], p["against_hits"]) == want[0]   # paired.json agrees with results.json
     for page in (SITE / "index.html", SITE / "ms" / "index.html"):

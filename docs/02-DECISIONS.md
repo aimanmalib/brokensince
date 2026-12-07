@@ -318,3 +318,11 @@ slide had to go. "One real run: #71567" and "Checks its own work" told one story
 from regex, 47 from SIE"). The record table picture (`docs/img/deck-record-71567.png`) stays in the repository, unused by the deck.
 The four SIE model names sit on "How it works" as bullet lines, not a table: the deck engine has no table type.
 Rollback: `git revert` the JD3 commit and re-upload `docs/deck.pdf` to the `demo-20261201` release.
+
+## D41: Site shows the fix arm only where the harness accepted the patch (7 Dec 2026)
+Case pages carry the "Patch the harness accepted" block only for the 16 accepted patches. The 2 patches that were not accepted are
+listed in `eval/results/fix-20261207/summary.md`, which the index links, so a case page never shows a patch the harness rejected
+as if it were accepted. The four SIE model names sit under "How a result counts" on the index, where a reader looking for how
+SIE is used finds them. The list is read from the published run's `meta.json`, so it cannot drift from the run. The screenshot under
+"Cases" opens the full-size image (a jury saw 1632 px shown at 358 px on a phone); the case page stays one tap away in the caption.
+Rollback: `git revert` the JD4 commit and run `uv run brokensince report`.

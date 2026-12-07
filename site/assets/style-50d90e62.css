@@ -148,6 +148,27 @@ figcaption { color: var(--muted); font-size: .9rem; margin-top: .5rem; max-width
 .shot img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); background: var(--paper); }
 .shot a:focus-visible { outline-offset: 4px; display: block; }
 
+/* JD4: the fix-arm patch on a case page: added/removed lines tinted with the pass/fail tokens, the block scrolls, not the page */
+.checks { padding-left: 1.2rem; max-width: 70ch; }
+.checks li + li { margin-top: .35rem; }
+.checks code { overflow-wrap: anywhere; }
+pre.diff { padding: .6rem 0; font-size: .8rem; line-height: 1.45; }
+pre.diff code { display: block; min-width: max-content; }
+pre.diff span { display: block; padding: 0 1rem; white-space: pre; }
+pre.diff .d-add { background: var(--pass-bg); color: var(--pass); }
+pre.diff .d-del { background: var(--fail-bg); color: var(--fail); }
+pre.diff .d-hunk { color: var(--accent-deep); }
+pre.diff .d-file { color: var(--muted); }
+details.diff summary { cursor: pointer; font-weight: 600; padding: .4rem 0; }
+details.diff summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.models th[scope=row] { white-space: nowrap; }
+@media (max-width: 480px) {   /* phone: the model name gets its own line, call and job sit under it */
+  .models thead { display: none; }
+  .models tbody tr { display: grid; grid-template-columns: 5.2rem 1fr; border-bottom: 1px solid var(--rule); }
+  .models tbody tr:last-child { border-bottom: 0; }
+  .models th[scope=row] { grid-column: 1 / -1; padding-bottom: .1rem; }
+  .models th, .models td { border-bottom: 0; } }
+
 .arm-run + .arm-run { border-top: 1px solid var(--rule); margin-top: 2.5rem; }
 @media (max-width: 480px) { th, td { padding: .5rem .55rem; } .strip, .lead-case .strip { grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr)); }
   .lead-case { padding: .9rem .8rem 1rem; } }
