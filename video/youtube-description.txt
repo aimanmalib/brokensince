@@ -1,9 +1,10 @@
-BrokenSince reads a real pandas bug report, writes one failing test, runs it in a network-less sandbox on the real releases, and names the first release that broke. The harness re-runs the test. The model's word does not count.
+BrokenSince reads a real pandas bug report, writes one failing test, runs it in a sandbox with no network on the real releases, and names the first release that broke. The harness re-runs the test. The model's word does not count.
 
-What SIE does: Decide stops reports that cannot be reproduced. Encode + Score find the earlier duplicate and the closest pandas test. Decide checks the reporter's code before it runs.
+What SIE does: Decide stops reports that cannot be reproduced. Encode + Score find the earlier duplicate and the closest pandas test. They also rank the source files against the report. Decide checks the reporter's code before it runs.
 
 Measured on real pandas issues, sets frozen before any run:
 - 66 duplicates confirmed by maintainers: SIE ranks the named issue first 28 times, keyword search 12.
+- 95 fixed bugs: SIE ranks a file the merged fix changed first 50 times, keyword search 21.
 - 60 reports closed without a fix: SIE + Claude right 38 times, Claude alone 32.
 - 40 fixed bugs: 27 proven with SIE, 28 without.
 

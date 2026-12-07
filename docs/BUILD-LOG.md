@@ -302,3 +302,14 @@ Measured facts only; each line says how it was measured.
 - Tests: `tests/test_fix.py` (12): sandbox flags kept and the patch mounted before the image, edits limited to non-test source,
   accept, four ways to refuse, the harness re-checks after an agent that claims success, module counts; the `module_did_not_run`
   test is red on the run-1 code.
+
+## JD5 — one current video everywhere (7 Dec, 03:05–03:30 UTC)
+- The author uploaded v3 (137 s, the same file as `video/demo.mp4`, sha256 `f918944a…`) as a new unlisted YouTube video:
+  `https://youtu.be/g3m6J5AbEgU` (oEmbed 200 at 03:08 UTC). The 99 s v2 (`tMZHvcRiqLI`) stays online, linked from nowhere in the repo.
+- README link line and "Judges in 2 minutes" item 1, README.ms, deck slide 1 (`pakej dek`, still 11 slides), site caption (EN + MS,
+  `config [site] youtube`) now point at `g3m6J5AbEgU`; one video in the README head (the old MP4 copy link is gone; the report
+  site still plays `media/demo.mp4`, v3). The release asset `demo.mp4` was v2 and is replaced with v3 (+ `demo.srt`, `deck.pdf`).
+- Item 1 rewritten from the v3 captions (`video/demo.srt`): three cases (a real run, a duplicate, an open issue on the newest
+  release), the tools over MCP, one blocked report, the numbers.
+- `video/youtube-description.txt` = the description pasted on YouTube (adds the 50 vs 21 file-ranking line from
+  `eval/results/locate-20261206/summary.md`; "a sandbox with no network" for "a network-less sandbox").

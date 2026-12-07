@@ -13,7 +13,7 @@ Superlinked has permission to republish this project as an example.
 
 Problem statement: Do real engineering work end to end using SIE, and prove it worked
 
-<a href="https://youtu.be/tMZHvcRiqLI"><b>▶︎ Demo video, 99 s</b></a> · <a href="docs/deck.pdf">Deck (PDF)</a> · <a href="https://aimanmalib.github.io/brokensince/">Report site</a>
+<a href="https://youtu.be/g3m6J5AbEgU"><b>▶︎ Demo video, 137 s</b></a> · <a href="docs/deck.pdf">Deck (PDF)</a> · <a href="https://aimanmalib.github.io/brokensince/">Report site</a>
 
 <a href="https://aimanmalib.github.io/brokensince/case/71567.html"><img src="docs/img/release-71567.png" alt="Demo case 1, #71567: proven on 3.1.0 and 3.1.1, the release strip passes up to 3.0.6, fails on 3.1.0, passes again on 3.1.1" width="460"></a>
 
@@ -42,7 +42,7 @@ PROVEN: every release behaves as the committed result says.
 
 ## Judges in 2 minutes
 
-1. Watch the [99 s video](https://youtu.be/tMZHvcRiqLI) (MP4 copy: [release asset](https://github.com/aimanmalib/brokensince/releases/download/demo-20261201/demo.mp4)): a real run recorded end to end, a duplicate SIE and the pandas maintainers agree on, one blocked action, the measured numbers.
+1. Watch the [137 s video](https://youtu.be/g3m6J5AbEgU): three cases (a real run recorded end to end, a duplicate SIE and the pandas maintainers agree on, an open issue reproduced on the newest release), the same tools over MCP, one blocked report, the measured numbers.
 2. Read the [results table](#results): both arms, both sets, plain reading underneath.
 3. Open one case: [#71567](https://aimanmalib.github.io/brokensince/case/71567.html) shows the release strip, the failing test, the evidence block and every action.
 4. Check the method: frozen sets (sha256 below), harness proof rule, earlier invalid runs kept in `eval/results/_superseded/`.

@@ -1,16 +1,16 @@
 {
   "enjin": "pakej-juri",
   "versi": "ccbb90b49c8b",
-  "masa": "2026-12-06T22:00:13Z",
+  "masa": "2026-12-07T03:09:03Z",
   "pdf": "docs/deck.pdf",
-  "sha256_pdf": "f8bfbba870e0d95fad08f2ccc139421af61ea34d4d818c252d65307b508865ad",
-  "bait_pdf": 879420,
+  "sha256_pdf": "067925b0b7c0e358be55d9a87ff8e508f0071e3df01b65da40d9ad6029cdc840",
+  "bait_pdf": 879439,
   "html": "deck/index.html",
   "slaid": 11,
   "pptx": null,
   "kandungan": {
     "fail": "deck/kandungan.json",
-    "sha256": "ea9c151cc51c8c2b47fdf85fb28f8748db618fb3b24bd16bb0a80cb51c9f2421"
+    "sha256": "fffd6ea35559bec85f83b8f4b5e972e9e26f669ad1e248904ce7a834ebec17a0"
   },
   "sumber": [
     "README.md",
@@ -38,6 +38,10 @@
       "fon_paparan": "sandaran",
       "fon_mono": "--mono"
     },
-    "fon_dibuang": []
+    "fon_dibuang": [
+      "../fonts/figtree-latin-wght.woff2",
+      "../fonts/geist-mono-latin-400.woff2",
+      "../fonts/geist-mono-latin-500.woff2"
+    ]
   }
 }
