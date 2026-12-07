@@ -337,3 +337,10 @@ The fix-arm scene is replayed from the result file and is labelled that way. It 
 different patch than the published, measured one.
 Rollback: `git revert` the JD6 commit, run `uv run brokensince report`, and upload the reverted `video/demo.mp4` and
 `docs/deck.pdf` to the `demo-20261201` release.
+
+## D43: YouTube and the form now carry the same video as the site (7 Dec 2026)
+Menindih: D42 (YouTube keeps v3). v4 was re-rendered off-host with the same layout and timings (169.2 s, V3-V5 pass); the end
+card no longer carries the small label line. That file was uploaded Unlisted (https://youtu.be/MdvF7RIyk3s) and the form's Demo
+field now links it, so the form, README, deck and site show one video. `[site] youtube` is set, the README link line names it.
+v3 (g3m6J5AbEgU) stays online, not deleted.
+Rollback: put g3m6J5AbEgU back in the form and the README line, empty `[site] youtube`, `git revert` this commit, `brokensince report`.

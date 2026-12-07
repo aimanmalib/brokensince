@@ -7,6 +7,7 @@ Measured on real pandas issues, sets frozen before any run:
 - 95 fixed bugs: SIE ranks a file the merged fix changed first 50 times, keyword search 21.
 - 60 reports closed without a fix: SIE + Claude right 38 times, Claude alone 32.
 - 40 fixed bugs: 27 proven with SIE, 28 without.
+- 18 fixed bugs: the harness accepted the fix arm's patch 16 times.
 
 Code and every result file: https://github.com/aimanmalib/brokensince
 Report site: https://aimanmalib.github.io/brokensince/

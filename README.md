@@ -51,10 +51,11 @@ PROVEN: every release behaves as the committed result says.
 
 ## Judges in 2 minutes
 
-1. Watch the [169 s video](https://aimanmalib.github.io/brokensince/media/demo.mp4): three cases (a real run recorded end to end, a duplicate SIE and the pandas maintainers agree on, an open issue reproduced on the release it was reported on), a patch for case 1 that the harness accepted, the same tools over MCP, one blocked report, the measured numbers. The submission form links an [earlier 137 s cut on YouTube](https://youtu.be/g3m6J5AbEgU), without the patch.
-2. Read the [results table](#results): both arms, both sets, plain reading underneath.
-3. Open one case: [#71567](https://aimanmalib.github.io/brokensince/case/71567.html) shows the release strip, the failing test, the evidence block and every action.
-4. Check the method: frozen sets (sha256 below), harness proof rule, earlier invalid runs kept in `eval/results/_superseded/`.
+1. Watch the [169 s video](https://aimanmalib.github.io/brokensince/media/demo.mp4): three cases (a real run recorded end to end, a duplicate SIE and the pandas maintainers agree on, an open issue reproduced on the release it was reported on), a patch for case 1 that the harness accepted, the same tools over MCP, one blocked report, the measured numbers. The same video is on [YouTube](https://youtu.be/MdvF7RIyk3s), the link in the submission form.
+2. See where SIE does the work: [four SIE models, each with its call and the file that calls it](#sie-models-which-one-and-where). Arm B of run 5 made 389 SIE calls on the 40 fixed bugs, for $0.032 ([summary](eval/results/eval-20261205/summary.md)).
+3. Read the [results table](#results): both arms, both sets, plain reading underneath.
+4. Open one case: [#71567](https://aimanmalib.github.io/brokensince/case/71567.html) shows the release strip, the failing test, the evidence block and every action.
+5. Check the method: frozen sets (sha256 below), harness proof rule, earlier invalid runs kept in `eval/results/_superseded/`.
 
 ## Results
 

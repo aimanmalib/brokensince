@@ -152,10 +152,9 @@ def test_readme_deck_and_site_name_the_committed_video_length():
     assert f"{n} s" in (ROOT / "site" / "index.html").read_text()
 
 
-def test_readme_links_the_youtube_cut_the_form_uses():
-    """D42: the README says the form links an earlier YouTube cut; that sentence carries the youtu.be link (EN + MS)."""
-    import re
-    yt = r"\(https://youtu\.be/[A-Za-z0-9_-]{11}\)"
+def test_readme_links_the_youtube_copy_the_form_uses():
+    """7 Dec: the form links the same video on YouTube (MdvF7RIyk3s); README (EN + MS) say so and carry that link."""
     readme, ms = (ROOT / "README.md").read_text(), (ROOT / "README.ms.md").read_text()
-    assert re.search(r"form links an \[earlier \d+ s cut on YouTube\]" + yt, readme)
-    assert re.search(r"borang hantaran memaut \[potongan \d+ s yang lebih awal di YouTube\]" + yt, ms)
+    assert "The same video is on [YouTube](https://youtu.be/MdvF7RIyk3s), the link in the submission form." in readme
+    assert "video yang sama di [YouTube](https://youtu.be/MdvF7RIyk3s), pautan dalam borang hantaran" in ms
+    assert "g3m6J5AbEgU" not in readme + ms
