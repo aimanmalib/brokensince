@@ -70,6 +70,7 @@ PROVEN: every release behaves as the committed result says.
 3. Read the [results table](#results): both arms, both sets, plain reading underneath.
 4. Open one case: [#71567](https://aimanmalib.github.io/brokensince/case/71567.html) shows the release strip, the failing test, the evidence block and every action.
 5. Check the method: frozen sets (sha256 below), harness proof rule, earlier invalid runs kept in `eval/results/_superseded/`.
+6. See a human-approved action on a repository of ours: in [brokensince-sandbox](https://github.com/aimanmalib/brokensince-sandbox) the bot proposes a fix on issue #1 and opens [PR #3](https://github.com/aimanmalib/brokensince-sandbox/pull/3) only after the maintainer comments `/approve`; issue #2, not approved, is left alone ([61 s recording](https://github.com/aimanmalib/brokensince-sandbox/releases/tag/demo-20261207)).
 
 ## Results
 
