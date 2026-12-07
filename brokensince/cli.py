@@ -62,6 +62,9 @@ def main(argv: list[str] | None = None) -> int:
     le = sub.add_parser("locate-eval", help="file ranking alone against the merged fix, no Claude (JC12a): build | run")
     le.add_argument("action", choices=["build", "run"])
     sub.add_parser("locate-pages", help="likely location for every case page outside the measured set (SIE only, no Claude)")
+    fx = sub.add_parser("fix", help="separate fix arm (JC12b): <issue> | build (freeze the list) | run | summary; patches go nowhere")
+    fx.add_argument("target", help="an issue number, or build | run | summary")
+    fx.add_argument("--name", default=None, help="frozen list / results folder name (default: newest eval/fix-*.json)")
     sub.add_parser("mcp", help="serve the tools over stdio MCP (for Claude Code or any MCP client)")
     k = sub.add_parser("sie", help="start/stop the self-hosted SIE container (mode L)")
     k.add_argument("action", choices=["up", "down", "status"])
@@ -215,6 +218,21 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Likely location for #{num} in pandas {version} (SIE Encode + Score, no Claude):")
         for i, row in enumerate(locate.likely_location(num, version), 1):
             print(f"  {i}. {row['file']}  {', '.join(dict.fromkeys(row['where']))}  score {row['score']}")
+        return 0
+    if args.cmd == "fix":
+        from . import config, fix
+        if args.target == "build":
+            print(fix.freeze())
+            return 0
+        name = args.name or max((p.stem for p in (config.ROOT / "eval").glob("fix-*.json")), default="")
+        if args.target == "run":
+            print(fix.run(name) / "summary.md")
+        elif args.target == "summary":
+            print(fix.summary(config.ROOT / "eval" / "results" / name, name))
+        else:
+            row = fix.fix_one(int(args.target), config.cache_dir("fix", "one"))
+            print(f"#{row['issue']} {'ACCEPTED' if row['accepted'] else 'not accepted'} ({row['reason']}); files: "
+                  f"{', '.join(row['files_touched']) or 'none'}; diff: {config.cache_dir('fix', 'one') / (str(row['issue']) + '.diff')}")
         return 0
     if args.cmd == "mcp":
         from . import mcp_server

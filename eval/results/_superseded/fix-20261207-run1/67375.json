@@ -1,0 +1,57 @@
+{
+ "issue": 67375,
+ "title": "BUG: read_csv with usecols raises IndexError in low-memory mixed-dtype warning path",
+ "version": "3.0.5",
+ "result": "eval/results/eval-20261205/set-B/67375.json",
+ "test_sha256": "c23b71ca9ecc36b28df5cba3ae3d8b37ebe575d02891d029bfdb1ec107809ad8",
+ "likely": [
+  "pandas/io/parsers/c_parser_wrapper.py",
+  "pandas/io/parsers/python_parser.py",
+  "pandas/io/parsers/base_parser.py"
+ ],
+ "accepted": true,
+ "reason": "both_checks_pass",
+ "checks": {
+  "files": [
+   "pandas/io/parsers/c_parser_wrapper.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n=============================== warnings summary ===============================\n::test_usecols_lowmem_mixed_dtype\n  /work/test_repro.py:16: DtypeWarning: Columns (0: Overall_Judgment) have mixed types. Specify dtype option on import or set low_memory=False.\n    df = pd.read_csv(io.StringIO(data), usecols=[\"Overall_Judgment\"])\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 2.11s\n"
+  },
+  "module": {
+   "file": "pandas/tests/io/parser/usecols/test_usecols_basic.py",
+   "baseline": "lulus",
+   "baseline_failed": [],
+   "patched": "lulus",
+   "patched_failed": [],
+   "new_failures": []
+  },
+  "accepted": true,
+  "reason": "both_checks_pass"
+ },
+ "files_touched": [
+  "pandas/io/parsers/c_parser_wrapper.py"
+ ],
+ "upstream_files": [
+  "pandas/io/parsers/c_parser_wrapper.py"
+ ],
+ "same_files_as_upstream": [
+  "pandas/io/parsers/c_parser_wrapper.py"
+ ],
+ "diff_sha256": "af1c47be1d86a4aa2febf6d8afd3d8d31ca354fa746cecdb076d53798a7713c5",
+ "diff_lines": 25,
+ "explanation": "In _concatenate_chunks, chunk keys are positions in the original file, but column_names (self.names) is already filtered by usecols. Indexing it by the original position raised IndexError whenever the selected column sat beyond the filtered list's length. Fix: map the sorted chunk keys to column_names when lengths match (otherwise a bounds-safe lookup), and use that map when building the DtypeWarning. The failing test now passes, emitting the expected DtypeWarning, and the usecols test module still passes.",
+ "agent_check_runs": 2,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 13,
+  "subtype": "success",
+  "tokens_in": 55524,
+  "tokens_out": 2663,
+  "error": null
+ },
+ "seconds": 78.5
+}

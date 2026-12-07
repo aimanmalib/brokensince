@@ -1,0 +1,17 @@
+--- a/pandas/core/arrays/masked.py
++++ b/pandas/core/arrays/masked.py
+@@ -1688,7 +1688,13 @@
+         return self._wrap_reduction_result("max", result, skipna=skipna, axis=axis)
+ 
+     def map(self, mapper, na_action: Literal["ignore"] | None = None):
+-        return map_array(self.to_numpy(), mapper, na_action=na_action)
++        if self.dtype.kind in "iu" and self._mask.any():
++            # to_numpy would cast to float64 and lose precision for large ints
++            arr = self._data.astype(object)
++            arr[self._mask] = np.nan
++        else:
++            arr = self.to_numpy()
++        return map_array(arr, mapper, na_action=na_action)
+ 
+     @overload
+     def any(

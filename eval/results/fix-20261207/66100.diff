@@ -1,0 +1,11 @@
+--- a/pandas/core/indexers/utils.py
++++ b/pandas/core/indexers/utils.py
+@@ -299,6 +299,8 @@
+     """
+     if target is not None and isinstance(indexer, slice):
+         target_len = len(target)
++        if indexer.step is not None and indexer.step < 0:
++            return len(range(*indexer.indices(target_len)))
+         start = indexer.start
+         stop = indexer.stop
+         step = indexer.step

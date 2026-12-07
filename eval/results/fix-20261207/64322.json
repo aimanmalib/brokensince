@@ -1,0 +1,59 @@
+{
+ "issue": 64322,
+ "title": "BUG: Regression with interpolate: \"ValueError: window shape cannot be larger than input array shape\"",
+ "version": "3.0.1",
+ "result": "eval/results/eval-20261205/set-B/64322.json",
+ "test_sha256": "43fa72426575acca8b9ae0f2679c6f4d9338972fde18628ed8d12904fbd5f123",
+ "likely": [
+  "pandas/core/missing.py",
+  "pandas/core/generic.py",
+  "pandas/core/arrays/numpy_.py"
+ ],
+ "accepted": true,
+ "reason": "both_checks_pass",
+ "checks": {
+  "files": [
+   "pandas/core/missing.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 1.93s\n"
+  },
+  "module": {
+   "file": "pandas/tests/series/methods/test_interpolate.py",
+   "baseline": "lulus",
+   "baseline_counts": "127 passed, 71 skipped, 1 xfailed",
+   "baseline_failed": [],
+   "patched": "lulus",
+   "patched_counts": "127 passed, 71 skipped, 1 xfailed",
+   "patched_failed": [],
+   "new_failures": []
+  },
+  "accepted": true,
+  "reason": "both_checks_pass"
+ },
+ "files_touched": [
+  "pandas/core/missing.py"
+ ],
+ "upstream_files": [
+  "pandas/core/missing.py"
+ ],
+ "same_files_as_upstream": [
+  "pandas/core/missing.py"
+ ],
+ "diff_sha256": "5eaba9fde1145e017b257989077e09d07a1c6035787367db0928673525bb5cf3",
+ "diff_lines": 11,
+ "explanation": "In `_interp_limit` (pandas/core/missing.py), the limit was clamped to `N` (the array length). That makes the sliding window `N+1` long, which is longer than the input, so numpy raised the ValueError. I clamped to `N - 1` instead. A window of `N` elements always fits. A limit of `N` or more can't be exceeded within the array anyway, so the results are the same. The failing test now passes, and the series interpolate test module has no new failures.",
+ "agent_check_runs": 1,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 8,
+  "subtype": "success",
+  "tokens_in": 36228,
+  "tokens_out": 1282,
+  "error": null
+ },
+ "seconds": 59.0
+}

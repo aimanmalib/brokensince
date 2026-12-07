@@ -1,0 +1,12 @@
+--- a/pandas/core/generic.py
++++ b/pandas/core/generic.py
+@@ -2225,6 +2225,9 @@
+                 # to avoid definitional recursion
+                 # e.g. say fill_value needing _mgr to be
+                 # defined
++                # legacy pickles may carry an outdated _metadata (e.g. ["name"]);
++                # always use the class-level definition
++                state = {k: v for k, v in state.items() if k != "_metadata"}
+                 meta = set(self._internal_names + self._metadata)
+                 for k in list(meta):
+                     if k in state and k != "_flags":

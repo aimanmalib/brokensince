@@ -1,0 +1,60 @@
+{
+ "issue": 65588,
+ "title": "BUG: `DataFrame.eval` inconsistently handles duplicated columns",
+ "version": "3.0.0",
+ "result": "eval/results/eval-20261205/set-B/65588.json",
+ "test_sha256": "8a26bfc437dbc50124c45b9fc6b8846a4ad3c71ff6c1077b48b70dacf579660b",
+ "likely": [
+  "pandas/core/frame.py",
+  "pandas/core/col.py",
+  "pandas/errors/__init__.py"
+ ],
+ "accepted": true,
+ "reason": "both_checks_pass",
+ "checks": {
+  "files": [
+   "pandas/core/generic.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 2.67s\n"
+  },
+  "module": {
+   "file": "pandas/tests/frame/test_query_eval.py",
+   "baseline": "lulus",
+   "baseline_counts": "139 passed, 222 skipped",
+   "baseline_failed": [],
+   "patched": "lulus",
+   "patched_counts": "139 passed, 222 skipped",
+   "patched_failed": [],
+   "new_failures": []
+  },
+  "accepted": true,
+  "reason": "both_checks_pass"
+ },
+ "files_touched": [
+  "pandas/core/generic.py"
+ ],
+ "upstream_files": [
+  "pandas/core/frame.py",
+  "pandas/core/generic.py"
+ ],
+ "same_files_as_upstream": [
+  "pandas/core/generic.py"
+ ],
+ "diff_sha256": "61a96b9a8de548e7eab516ce281237e9a7c7f2a30f7157e669cbbb5b399a4344",
+ "diff_lines": 23,
+ "explanation": "DataFrame.eval builds its column resolvers with a dict comprehension keyed by column name, so with duplicated names the last column silently overwrote the others. In pandas/core/generic.py, `_get_cleaned_column_resolvers` now maps each duplicated label to `self[label]`, which is a DataFrame. That matches what `pd.eval(..., resolvers=(df,))` does. The target test passes, and test_query_eval.py has no new failures (139 passed, 222 skipped, same as before the patch).",
+ "agent_check_runs": 1,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 7,
+  "subtype": "success",
+  "tokens_in": 21336,
+  "tokens_out": 1564,
+  "error": null
+ },
+ "seconds": 60.0
+}

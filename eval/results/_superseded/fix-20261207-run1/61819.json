@@ -1,0 +1,57 @@
+{
+ "issue": 61819,
+ "title": "BUG: Series created from pre-2.1 legacy pickles lose their names during .copy operations",
+ "version": "2.3.0",
+ "result": "eval/results/eval-20261205/set-B/61819.json",
+ "test_sha256": "d1adaa707c50403471d50c65c0daaec87ff057c1bd57d4cdbe25fd54525156d0",
+ "likely": [
+  "pandas/core/series.py",
+  "pandas/io/pickle.py",
+  "pandas/core/indexes/base.py"
+ ],
+ "accepted": true,
+ "reason": "both_checks_pass",
+ "checks": {
+  "files": [
+   "pandas/core/generic.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 2.08s\n"
+  },
+  "module": {
+   "file": "pandas/tests/copy_view/test_constructors.py",
+   "baseline": "lain",
+   "baseline_failed": [],
+   "patched": "lain",
+   "patched_failed": [],
+   "new_failures": []
+  },
+  "accepted": true,
+  "reason": "both_checks_pass"
+ },
+ "files_touched": [
+  "pandas/core/generic.py"
+ ],
+ "upstream_files": [
+  "pandas/core/generic.py"
+ ],
+ "same_files_as_upstream": [
+  "pandas/core/generic.py"
+ ],
+ "diff_sha256": "ee0630d8b87ea3e15a63e8bfab8b11010c58c73fc0ae0eaaa4831232216279b6",
+ "diff_lines": 17,
+ "explanation": "Legacy pickles store `_metadata=['name']` in their state. `NDFrame.__setstate__` copied that onto the instance, which shadowed the class-level `_metadata=['_name']`. `copy()` then propagated the missing `name` attribute via `__finalize__` and lost the name. The fix makes `__setstate__` skip the `_metadata` key, so the class value is kept. The legacy `name` key is still applied through the `name` property setter. The target test and the nearby module (`pandas/tests/copy_view/test_constructors.py`) pass.",
+ "agent_check_runs": 1,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 7,
+  "subtype": "success",
+  "tokens_in": 27420,
+  "tokens_out": 1182,
+  "error": null
+ },
+ "seconds": 52.8
+}

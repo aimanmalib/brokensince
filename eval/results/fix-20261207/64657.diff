@@ -1,0 +1,51 @@
+--- a/pandas/core/arrays/string_.py
++++ b/pandas/core/arrays/string_.py
+@@ -1080,6 +1080,13 @@
+         result = masked_reductions.sum(
+             values=self._ndarray, mask=self.isna(), skipna=skipna
+         )
++        if (
++            not isinstance(result, str)
++            and result is not libmissing.NA
++            and not (isinstance(result, float) and result != result)
++        ):
++            # np.sum of an empty object array returns the int 0
++            result = ""
+         return self._wrap_reduction_result(axis, result)
+ 
+     def value_counts(self, dropna: bool = True) -> Series:
+--- a/pandas/core/frame.py
++++ b/pandas/core/frame.py
+@@ -13615,13 +13615,30 @@
+         # After possibly _get_data and transposing, we are now in the
+         #  simple case where we can use BlockManager.reduce
+         res = df._mgr.reduce(blk_func)
+-        out = df._constructor_from_mgr(res, axes=res.axes).iloc[0]
++        res_df = df._constructor_from_mgr(res, axes=res.axes)
++        if (
++            len(self) == 0
++            and name in ("sum", "prod")
++            and any(isinstance(dt, StringDtype) for dt in res_df._mgr.get_dtypes())
++            and not all(isinstance(dt, StringDtype) for dt in res_df._mgr.get_dtypes())
++        ):
++            # avoid coercing the non-string results to strings
++            res_df = res_df.astype(object)
++        out = res_df.iloc[0]
+         out.name = None
+         if out_dtype is not None and out.dtype != "boolean":
+             out = out.astype(out_dtype)
+         elif (df._mgr.get_dtypes() == object).any() and name not in ["any", "all"]:
+             out = out.astype(object)
+-        elif len(self) == 0 and out.dtype == object and name in ("sum", "prod"):
++        elif (
++            len(self) == 0
++            and out.dtype == object
++            and name in ("sum", "prod")
++            and not any(
++                isinstance(dt, StringDtype) or dt == object
++                for dt in df._mgr.get_dtypes()
++            )
++        ):
+             # Even if we are object dtype, follow numpy and return
+             #  float64, see test_apply_funcs_over_empty
+             out = out.astype(np.float64)

@@ -1,0 +1,59 @@
+{
+ "issue": 61819,
+ "title": "BUG: Series created from pre-2.1 legacy pickles lose their names during .copy operations",
+ "version": "2.3.0",
+ "result": "eval/results/eval-20261205/set-B/61819.json",
+ "test_sha256": "d1adaa707c50403471d50c65c0daaec87ff057c1bd57d4cdbe25fd54525156d0",
+ "likely": [
+  "pandas/core/series.py",
+  "pandas/io/pickle.py",
+  "pandas/core/indexes/base.py"
+ ],
+ "accepted": true,
+ "reason": "both_checks_pass",
+ "checks": {
+  "files": [
+   "pandas/core/generic.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 2.00s\n"
+  },
+  "module": {
+   "file": "pandas/tests/copy_view/test_constructors.py",
+   "baseline": "lulus",
+   "baseline_counts": "76 passed",
+   "baseline_failed": [],
+   "patched": "lulus",
+   "patched_counts": "76 passed",
+   "patched_failed": [],
+   "new_failures": []
+  },
+  "accepted": true,
+  "reason": "both_checks_pass"
+ },
+ "files_touched": [
+  "pandas/core/generic.py"
+ ],
+ "upstream_files": [
+  "pandas/core/generic.py"
+ ],
+ "same_files_as_upstream": [
+  "pandas/core/generic.py"
+ ],
+ "diff_sha256": "7c8e83f4d8d5e8da7129e582486c18a9700d11a65028b172fb19d911b22d587a",
+ "diff_lines": 12,
+ "explanation": "Legacy pickles store `_metadata=['name']`. `__setstate__` restored that as an instance attribute, which shadowed the class-level `_metadata` (`[]`/`['_name']`). `__finalize__` then looked for the attribute `name` rather than `_name`, so `.copy()` lost the name. The fix is in `NDFrame.__setstate__` in `pandas/core/generic.py`. It now ignores the pickled `_metadata` key and always uses the class definition. The target test passes, and the nearest module (`pandas/tests/copy_view/test_constructors.py`) has no new failures.",
+ "agent_check_runs": 1,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 6,
+  "subtype": "success",
+  "tokens_in": 22006,
+  "tokens_out": 1295,
+  "error": null
+ },
+ "seconds": 54.6
+}

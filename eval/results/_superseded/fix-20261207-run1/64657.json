@@ -1,0 +1,65 @@
+{
+ "issue": 64657,
+ "title": "BUG: DataFrame.sum() crashes on empty DataFrame with string + numeric columns",
+ "version": "3.0.1",
+ "result": "eval/results/eval-20261205/set-B/64657.json",
+ "test_sha256": "794196a3da0b6112a2bdaa0ff816545507d5935ac552b9a8832f6a9e690c5964",
+ "likely": [
+  "pandas/core/generic.py",
+  "pandas/core/apply.py",
+  "pandas/core/frame.py"
+ ],
+ "accepted": true,
+ "reason": "both_checks_pass",
+ "checks": {
+  "files": [
+   "pandas/core/arrays/string_.py",
+   "pandas/core/frame.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 2.07s\n"
+  },
+  "module": {
+   "file": "pandas/tests/frame/test_reductions.py",
+   "baseline": "gagal",
+   "baseline_failed": [
+    "../deps/pandas/tests/frame/test_reductions.py::TestDataFrameReductions::test_min_max_dt64_with_NaT_skipna_false['dateutil/Asia/Singapore']",
+    "../deps/pandas/tests/frame/test_reductions.py::TestDataFrameReductions::test_min_max_dt64_with_NaT_skipna_false['dateutil/US/Pacific']"
+   ],
+   "patched": "gagal",
+   "patched_failed": [
+    "../deps/pandas/tests/frame/test_reductions.py::TestDataFrameReductions::test_min_max_dt64_with_NaT_skipna_false['dateutil/Asia/Singapore']",
+    "../deps/pandas/tests/frame/test_reductions.py::TestDataFrameReductions::test_min_max_dt64_with_NaT_skipna_false['dateutil/US/Pacific']"
+   ],
+   "new_failures": []
+  },
+  "accepted": true,
+  "reason": "both_checks_pass"
+ },
+ "files_touched": [
+  "pandas/core/arrays/string_.py",
+  "pandas/core/frame.py"
+ ],
+ "upstream_files": [
+  "pandas/core/frame.py"
+ ],
+ "same_files_as_upstream": [
+  "pandas/core/frame.py"
+ ],
+ "diff_sha256": "e815c907ecf67b316732c23a2838975b750f7a63d64fd185dd64cd0f24801c96",
+ "diff_lines": 33,
+ "explanation": "There were two causes. (1) StringArray.sum on an empty array returned int 0, because np.sum of an empty object array is 0, instead of \"\". I fixed this in pandas/core/arrays/string_.py. (2) DataFrame._reduce in pandas/core/frame.py casts an empty object-dtype sum/prod result to float64, which crashed once a string value was present. I skipped that cast when the result contains strings. The target test passes, and the only failures in tests/frame/test_reductions.py are two dateutil-timezone tests that also fail without the patch.",
+ "agent_check_runs": 2,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 31,
+  "subtype": "success",
+  "tokens_in": 346220,
+  "tokens_out": 6334,
+  "error": null
+ },
+ "seconds": 154.8
+}

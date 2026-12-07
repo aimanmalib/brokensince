@@ -1,0 +1,59 @@
+{
+ "issue": 71743,
+ "title": "BUG: astype to a pyarrow timestamp type overwrites NaT in the original data",
+ "version": "3.1.0",
+ "result": "eval/results/eval-20261205/set-B/71743.json",
+ "test_sha256": "be48ec643180977736cfba2181c2c06b548a84157f0270f70e3b57c48bb8edde",
+ "likely": [
+  "pandas/core/arrays/arrow/array.py",
+  "pandas/core/arrays/datetimelike.py",
+  "pandas/core/arrays/datetimes.py"
+ ],
+ "accepted": true,
+ "reason": "both_checks_pass",
+ "checks": {
+  "files": [
+   "pandas/core/arrays/arrow/array.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 2.69s\n"
+  },
+  "module": {
+   "file": "pandas/tests/frame/methods/test_convert_dtypes.py",
+   "baseline": "lulus",
+   "baseline_counts": "27 passed",
+   "baseline_failed": [],
+   "patched": "lulus",
+   "patched_counts": "27 passed",
+   "patched_failed": [],
+   "new_failures": []
+  },
+  "accepted": true,
+  "reason": "both_checks_pass"
+ },
+ "files_touched": [
+  "pandas/core/arrays/arrow/array.py"
+ ],
+ "upstream_files": [
+  "pandas/core/arrays/arrow/array.py"
+ ],
+ "same_files_as_upstream": [
+  "pandas/core/arrays/arrow/array.py"
+ ],
+ "diff_sha256": "64f4c540295fbc920a8c0c2eb61bec052aa54189c1c3becb98c8ff41b27dee69",
+ "diff_lines": 17,
+ "explanation": "In ArrowExtensionArray._box_pa_array, `value_i8[dta_mask] = 0` wrote into a zero-copy view of the caller's datetime data, so NaT in the original became the epoch. The fix copies the i8 view only when there are NaTs, zeroes the mask positions in the copy, and rebuilds the DatetimeArray from it. Data with no NaT stays zero-copy. The failing test passes, and the 27 tests in test_convert_dtypes.py pass with and without the patch.",
+ "agent_check_runs": 1,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 6,
+  "subtype": "success",
+  "tokens_in": 21919,
+  "tokens_out": 1226,
+  "error": null
+ },
+ "seconds": 68.0
+}

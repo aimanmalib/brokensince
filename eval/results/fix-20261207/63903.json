@@ -1,0 +1,59 @@
+{
+ "issue": 63903,
+ "title": "BUG: Pandas converts nullable int to float, even when this loses data",
+ "version": "3.0.0",
+ "result": "eval/results/eval-20261205/set-B/63903.json",
+ "test_sha256": "e6dc190ffaf3d17a46ccb3d6e4776e60e307db37aeadb2bafd038ac36eee0bd5",
+ "likely": [
+  "pandas/core/dtypes/cast.py",
+  "pandas/core/dtypes/astype.py",
+  "pandas/core/generic.py"
+ ],
+ "accepted": true,
+ "reason": "both_checks_pass",
+ "checks": {
+  "files": [
+   "pandas/core/arrays/masked.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 2.22s\n"
+  },
+  "module": {
+   "file": "pandas/tests/series/methods/test_isna.py",
+   "baseline": "lulus",
+   "baseline_counts": "2 passed",
+   "baseline_failed": [],
+   "patched": "lulus",
+   "patched_counts": "2 passed",
+   "patched_failed": [],
+   "new_failures": []
+  },
+  "accepted": true,
+  "reason": "both_checks_pass"
+ },
+ "files_touched": [
+  "pandas/core/arrays/masked.py"
+ ],
+ "upstream_files": [
+  "pandas/core/arrays/masked.py"
+ ],
+ "same_files_as_upstream": [
+  "pandas/core/arrays/masked.py"
+ ],
+ "diff_sha256": "ddf4c470563e6dd2b6d126443986e49e32dee3e11ed49f24f1bf85f92b80f53e",
+ "diff_lines": 11,
+ "explanation": "BaseMaskedArray.map called self.to_numpy(), which turns an Int64 array that contains NA into float64. Large ints lost precision before the user function ran. I changed it to to_numpy(dtype=object) in pandas/core/arrays/masked.py, so the function gets exact Python ints and pd.NA. The failing test and the nearest test module (pandas/tests/series/methods/test_isna.py) both pass in the harness. I did not run any wider test suites.",
+ "agent_check_runs": 1,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 10,
+  "subtype": "success",
+  "tokens_in": 51382,
+  "tokens_out": 1827,
+  "error": null
+ },
+ "seconds": 65.1
+}

@@ -1,0 +1,17 @@
+--- a/pandas/core/indexes/base.py
++++ b/pandas/core/indexes/base.py
+@@ -6670,6 +6670,14 @@
+             return type(self).from_arrays(values)
+         else:
+             items = [func(x) for x in self]
++            dtype = self.dtype
++            if isinstance(dtype, ExtensionDtype) and dtype.kind in "iufb":
++                try:
++                    return Index(
++                        items, name=self.name, tupleize_cols=False, dtype=dtype
++                    )
++                except (TypeError, ValueError):
++                    pass
+             return Index(items, name=self.name, tupleize_cols=False)
+ 
+     def isin(self, values, level: str_t | int | None = None) -> npt.NDArray[np.bool_]:

@@ -1,0 +1,59 @@
+{
+ "issue": 66672,
+ "title": "BUG: Series.unstack(sort=False) puts the NaN column first while its values stay in place",
+ "version": "3.0.5",
+ "result": "eval/results/eval-20261205/set-B/66672.json",
+ "test_sha256": "2e4051463f56062271940933855f95680cc2001222ca51fa8172f9b08e48bdd4",
+ "likely": [
+  "pandas/core/reshape/reshape.py",
+  "pandas/core/series.py",
+  "pandas/core/frame.py"
+ ],
+ "accepted": true,
+ "reason": "both_checks_pass",
+ "checks": {
+  "files": [
+   "pandas/core/reshape/reshape.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 2.07s\n"
+  },
+  "module": {
+   "file": "pandas/tests/frame/test_stack_unstack.py",
+   "baseline": "lulus",
+   "baseline_counts": "1024 passed",
+   "baseline_failed": [],
+   "patched": "lulus",
+   "patched_counts": "1024 passed",
+   "patched_failed": [],
+   "new_failures": []
+  },
+  "accepted": true,
+  "reason": "both_checks_pass"
+ },
+ "files_touched": [
+  "pandas/core/reshape/reshape.py"
+ ],
+ "upstream_files": [
+  "pandas/core/reshape/reshape.py"
+ ],
+ "same_files_as_upstream": [
+  "pandas/core/reshape/reshape.py"
+ ],
+ "diff_sha256": "da9c0ecbcb8cab341aed7c3b9bb6394f975c03fe636f051745f92b88a3452730",
+ "diff_lines": 12,
+ "explanation": "In _Unstacker.get_new_columns, the value_columns-is-None branch (numpy-dtype Series.unstack) always inserted NaN at position 0. With sort=False the values aren't lifted, so the NaN column belongs at unique_nan_index. I changed it to insert at 0 only when sort=True and otherwise at unique_nan_index. The failing test now passes, and the frame/test_stack_unstack.py module still passes (1024 tests).",
+ "agent_check_runs": 1,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 7,
+  "subtype": "success",
+  "tokens_in": 24622,
+  "tokens_out": 1184,
+  "error": null
+ },
+ "seconds": 99.6
+}

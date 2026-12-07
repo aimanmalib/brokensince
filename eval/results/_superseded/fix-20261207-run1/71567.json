@@ -1,0 +1,57 @@
+{
+ "issue": 71567,
+ "title": "BUG: pd.Series.map on dtype: datetime64[us] makes underlying data values array read-only - .transform does not",
+ "version": "3.1.0",
+ "result": "eval/results/eval-20261205/set-B/71567.json",
+ "test_sha256": "f594dce6feab62f7918ccddb85ea5f0ec6cc3f5ce6d39b3df8d7aea81a73b42f",
+ "likely": [
+  "pandas/core/arrays/datetimes.py",
+  "pandas/core/internals/blocks.py",
+  "pandas/core/arrays/datetimelike.py"
+ ],
+ "accepted": true,
+ "reason": "both_checks_pass",
+ "checks": {
+  "files": [
+   "pandas/core/arrays/datetimelike.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 2.44s\n"
+  },
+  "module": {
+   "file": "pandas/tests/frame/methods/test_map.py",
+   "baseline": "lulus",
+   "baseline_failed": [],
+   "patched": "lulus",
+   "patched_failed": [],
+   "new_failures": []
+  },
+  "accepted": true,
+  "reason": "both_checks_pass"
+ },
+ "files_touched": [
+  "pandas/core/arrays/datetimelike.py"
+ ],
+ "upstream_files": [
+  "pandas/core/arrays/datetimelike.py"
+ ],
+ "same_files_as_upstream": [
+  "pandas/core/arrays/datetimelike.py"
+ ],
+ "diff_sha256": "1df86f0a1d817fc09a22ee64f39987442816e5482be3e3936b6683688dd4352b",
+ "diff_lines": 12,
+ "explanation": "DatetimeLikeArrayMixin.map wrapped the result in an Index and returned `.array`. That array shares the Index's read-only data, so a later `iloc` assignment raised ValueError. The method now returns `.array.copy()`, so the result is writeable. The failing test passes, and the nearby module (frame/methods/test_map.py) has no new failures.",
+ "agent_check_runs": 1,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 7,
+  "subtype": "success",
+  "tokens_in": 26415,
+  "tokens_out": 1173,
+  "error": null
+ },
+ "seconds": 51.2
+}

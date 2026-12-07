@@ -1,0 +1,57 @@
+{
+ "issue": 64383,
+ "title": "BUG: DataFrame.sort_index does fails with `AssertionError`",
+ "version": "3.0.1",
+ "result": "eval/results/eval-20261205/set-B/64383.json",
+ "test_sha256": "c7ca6d460e4f7d2a9c7a956643f47d616410000b96753d7e6cf024972415b70f",
+ "likely": [
+  "pandas/core/frame.py",
+  "pandas/core/generic.py",
+  "pandas/core/indexes/range.py"
+ ],
+ "accepted": true,
+ "reason": "both_checks_pass",
+ "checks": {
+  "files": [
+   "pandas/core/sorting.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 2.08s\n"
+  },
+  "module": {
+   "file": "pandas/tests/frame/methods/test_sort_index.py",
+   "baseline": "lulus",
+   "baseline_counts": "65 passed",
+   "baseline_failed": [],
+   "patched": "lulus",
+   "patched_counts": "65 passed",
+   "patched_failed": [],
+   "new_failures": []
+  },
+  "accepted": true,
+  "reason": "both_checks_pass"
+ },
+ "files_touched": [
+  "pandas/core/sorting.py"
+ ],
+ "upstream_files": [
+  "pandas/core/indexes/range.py"
+ ],
+ "same_files_as_upstream": [],
+ "diff_sha256": "843a1c7f3b7fe7187270ae8493036ee5ebedd70c2dff1c51130a8fafb21ee4e8",
+ "diff_lines": 10,
+ "explanation": "With level= given on a single-level index, get_indexer_indexer uses Index.sortlevel, which calls sort_values(return_indexer=True). For a RangeIndex that returns a RangeIndex as the indexer, not an ndarray. The assertion in reindex_indexer/take then fails. I changed pandas/core/sorting.py to convert the indexer with np.asarray(..., dtype=np.intp) in the level branch. The failing test passes, and the 65 tests in test_sort_index.py still pass.",
+ "agent_check_runs": 1,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 11,
+  "subtype": "success",
+  "tokens_in": 53676,
+  "tokens_out": 1772,
+  "error": null
+ },
+ "seconds": 72.3
+}

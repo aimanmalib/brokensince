@@ -1,0 +1,61 @@
+{
+ "issue": 62816,
+ "title": "BUG: `.unstack(sort=False)` reorders columns labels without the column values",
+ "version": "2.3.0",
+ "result": "eval/results/eval-20261205/set-B/62816.json",
+ "test_sha256": "5daa69fb68b832993d095d7a697f7eff75f95bb3027139cdb8494743d6930c9a",
+ "likely": [
+  "pandas/core/reshape/reshape.py",
+  "pandas/core/frame.py",
+  "pandas/core/series.py"
+ ],
+ "accepted": true,
+ "reason": "both_checks_pass",
+ "checks": {
+  "files": [
+   "pandas/core/reshape/reshape.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 2.18s\n"
+  },
+  "module": {
+   "file": "pandas/tests/frame/test_stack_unstack.py",
+   "baseline": "lulus",
+   "baseline_counts": "1013 passed",
+   "baseline_failed": [],
+   "patched": "lulus",
+   "patched_counts": "1013 passed",
+   "patched_failed": [],
+   "new_failures": []
+  },
+  "accepted": true,
+  "reason": "both_checks_pass"
+ },
+ "files_touched": [
+  "pandas/core/reshape/reshape.py"
+ ],
+ "upstream_files": [
+  "pandas/core/frame.py",
+  "pandas/core/reshape/reshape.py",
+  "pandas/core/series.py"
+ ],
+ "same_files_as_upstream": [
+  "pandas/core/reshape/reshape.py"
+ ],
+ "diff_sha256": "5789289142708e5e32822e4e25c241c96ad953614c2bead8cbd8853022bbb53b",
+ "diff_lines": 108,
+ "explanation": "With `sort=False`, `_Unstacker` reordered the column level labels by first appearance but left the codes pointing at the original level. The values were also never grouped by row, and the row group ids were computed in sorted order. The labels therefore didn't match the values. The fix is in pandas/core/reshape/reshape.py. For `sort=False`, the unstacked level is now reordered by first appearance and its codes remapped to match. Row groups are numbered by first appearance. Values are always permuted into group-contiguous order, using that ordering. The failing test passes. The 1013 tests in test_stack_unstack.py pass with the patch, the same as before it.",
+ "agent_check_runs": 2,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 16,
+  "subtype": "success",
+  "tokens_in": 130134,
+  "tokens_out": 5183,
+  "error": null
+ },
+ "seconds": 190.6
+}

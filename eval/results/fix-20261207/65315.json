@@ -1,0 +1,59 @@
+{
+ "issue": 65315,
+ "title": "BUG: DataFrame/Series.rename silently downcasts nullable index/column dtypes to NumPy dtypes",
+ "version": "3.0.2",
+ "result": "eval/results/eval-20261205/set-B/65315.json",
+ "test_sha256": "56f8e7373d03e5f1b6ec24c68a88625bdd8b1398bd686c44aef05592f148d680",
+ "likely": [
+  "pandas/core/frame.py",
+  "pandas/core/series.py",
+  "pandas/core/generic.py"
+ ],
+ "accepted": true,
+ "reason": "both_checks_pass",
+ "checks": {
+  "files": [
+   "pandas/core/indexes/base.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 2.07s\n"
+  },
+  "module": {
+   "file": "pandas/tests/series/methods/test_rename.py",
+   "baseline": "lulus",
+   "baseline_counts": "16 passed",
+   "baseline_failed": [],
+   "patched": "lulus",
+   "patched_counts": "16 passed",
+   "patched_failed": [],
+   "new_failures": []
+  },
+  "accepted": true,
+  "reason": "both_checks_pass"
+ },
+ "files_touched": [
+  "pandas/core/indexes/base.py"
+ ],
+ "upstream_files": [
+  "pandas/core/indexes/base.py"
+ ],
+ "same_files_as_upstream": [
+  "pandas/core/indexes/base.py"
+ ],
+ "diff_sha256": "7ba9850e3e83fe2b610b466b687d370fd88394affc6c301c62e4ba3bea55df87",
+ "diff_lines": 17,
+ "explanation": "Index._transform_index rebuilt the index from a plain list, so nullable dtypes were lost. For extension-dtype numeric/bool indexes it now passes the original dtype to Index(), and falls back to the old inference if the cast raises TypeError or ValueError. The failing test and the nearby rename tests pass.",
+ "agent_check_runs": 1,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 6,
+  "subtype": "success",
+  "tokens_in": 17601,
+  "tokens_out": 976,
+  "error": null
+ },
+ "seconds": 55.4
+}

@@ -1,0 +1,25 @@
+--- a/pandas/io/parsers/c_parser_wrapper.py
++++ b/pandas/io/parsers/c_parser_wrapper.py
+@@ -346,6 +346,13 @@
+     warning_columns = []
+ 
+     result: dict = {}
++    # chunk keys are positions in the original file, which differ from
++    # positions in column_names when usecols filters columns.
++    if len(column_names) == len(names):
++        label_map = dict(zip(sorted(names), column_names))
++    else:
++        label_map = {name: column_names[name] for name in names if name < len(column_names)}
++
+     for name in names:
+         arrs = [chunk.pop(name) for chunk in chunks]
+         # Check each arr for consistent types.
+@@ -358,7 +365,7 @@
+         else:
+             result[name] = concat_compat(arrs)
+             if len(non_cat_dtypes) > 1 and result[name].dtype == np.dtype(object):
+-                warning_columns.append(column_names[name])
++                warning_columns.append(label_map.get(name, name))
+ 
+     if warning_columns:
+         warning_names = ", ".join(

@@ -1,0 +1,26 @@
+--- a/pandas/core/col.py
++++ b/pandas/core/col.py
+@@ -32,6 +32,8 @@
+     "__rfloordiv__": "//",
+     "__mod__": "%",
+     "__rmod__": "%",
++    "__pow__": "**",
++    "__rpow__": "**",
+     "__ge__": ">=",
+     "__gt__": ">",
+     "__le__": "<=",
+@@ -198,6 +200,14 @@
+         self_repr, other_repr = self._maybe_wrap_parentheses(other)
+         return self._with_op("__rmod__", other, f"{other_repr} % {self_repr}")
+ 
++    def __pow__(self, other: Any) -> Expression:
++        self_repr, other_repr = self._maybe_wrap_parentheses(other)
++        return self._with_op("__pow__", other, f"{self_repr} ** {other_repr}")
++
++    def __rpow__(self, other: Any) -> Expression:
++        self_repr, other_repr = self._maybe_wrap_parentheses(other)
++        return self._with_op("__rpow__", other, f"{other_repr} ** {self_repr}")
++
+     # Logical ops
+     def __and__(self, other: Any) -> Expression:
+         self_repr, other_repr = self._maybe_wrap_parentheses(other)

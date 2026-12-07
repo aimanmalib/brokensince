@@ -1,0 +1,59 @@
+{
+ "issue": 62816,
+ "title": "BUG: `.unstack(sort=False)` reorders columns labels without the column values",
+ "version": "2.3.0",
+ "result": "eval/results/eval-20261205/set-B/62816.json",
+ "test_sha256": "5daa69fb68b832993d095d7a697f7eff75f95bb3027139cdb8494743d6930c9a",
+ "likely": [
+  "pandas/core/reshape/reshape.py",
+  "pandas/core/frame.py",
+  "pandas/core/series.py"
+ ],
+ "accepted": true,
+ "reason": "both_checks_pass",
+ "checks": {
+  "files": [
+   "pandas/core/reshape/reshape.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 2.19s\n"
+  },
+  "module": {
+   "file": "pandas/tests/frame/test_stack_unstack.py",
+   "baseline": "lain",
+   "baseline_failed": [],
+   "patched": "lain",
+   "patched_failed": [],
+   "new_failures": []
+  },
+  "accepted": true,
+  "reason": "both_checks_pass"
+ },
+ "files_touched": [
+  "pandas/core/reshape/reshape.py"
+ ],
+ "upstream_files": [
+  "pandas/core/frame.py",
+  "pandas/core/reshape/reshape.py",
+  "pandas/core/series.py"
+ ],
+ "same_files_as_upstream": [
+  "pandas/core/reshape/reshape.py"
+ ],
+ "diff_sha256": "6ac5973171315387cce63684f8a7b9618a3cbe85148fa1616bb3af88017e62d4",
+ "diff_lines": 43,
+ "explanation": "Cause: with sort=False, _Unstacker used the unsorted values and labels, but the selector and mask assume rows are sorted by (group, column code). The result columns were taken in order of appearance, while the selector used the raw level codes. Values therefore landed under the wrong column labels. Fix, all in reshape.py: when sort=False, remap the unstacked level's codes to their order-of-appearance rank (keeping -1 for NaN). Values and labels are now always reordered through the indexer, so they line up with the selector. The failing test passes. The nearby module, test_stack_unstack.py, has no new failures.",
+ "agent_check_runs": 2,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 12,
+  "subtype": "success",
+  "tokens_in": 62950,
+  "tokens_out": 3704,
+  "error": null
+ },
+ "seconds": 74.1
+}

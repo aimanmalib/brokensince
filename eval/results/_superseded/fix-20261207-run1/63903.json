@@ -1,0 +1,57 @@
+{
+ "issue": 63903,
+ "title": "BUG: Pandas converts nullable int to float, even when this loses data",
+ "version": "3.0.0",
+ "result": "eval/results/eval-20261205/set-B/63903.json",
+ "test_sha256": "e6dc190ffaf3d17a46ccb3d6e4776e60e307db37aeadb2bafd038ac36eee0bd5",
+ "likely": [
+  "pandas/core/dtypes/cast.py",
+  "pandas/core/dtypes/astype.py",
+  "pandas/core/generic.py"
+ ],
+ "accepted": true,
+ "reason": "both_checks_pass",
+ "checks": {
+  "files": [
+   "pandas/core/arrays/masked.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 1.91s\n"
+  },
+  "module": {
+   "file": "pandas/tests/series/methods/test_isna.py",
+   "baseline": "lulus",
+   "baseline_failed": [],
+   "patched": "lulus",
+   "patched_failed": [],
+   "new_failures": []
+  },
+  "accepted": true,
+  "reason": "both_checks_pass"
+ },
+ "files_touched": [
+  "pandas/core/arrays/masked.py"
+ ],
+ "upstream_files": [
+  "pandas/core/arrays/masked.py"
+ ],
+ "same_files_as_upstream": [
+  "pandas/core/arrays/masked.py"
+ ],
+ "diff_sha256": "0a4622e2a1757c1aadc7d9b6d8863d936b64b686cbd931f87fd6750812244a21",
+ "diff_lines": 17,
+ "explanation": "BaseMaskedArray.map called self.to_numpy(), which turns an Int64 array containing NA into float64. Values above 2**53 lost precision before the mapper ran. In map I now build an object array from the integer data for int/uint arrays that contain NA, and put NaN at the masked positions so the mapper still sees NaN as before. Other cases still use to_numpy(). The failing test passes. The harness ran only pandas/tests/series/methods/test_isna.py with no new failures. I did not run the wider apply and map tests.",
+ "agent_check_runs": 1,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 13,
+  "subtype": "success",
+  "tokens_in": 95736,
+  "tokens_out": 2814,
+  "error": null
+ },
+ "seconds": 75.0
+}

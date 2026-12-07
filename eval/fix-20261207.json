@@ -1,0 +1,23 @@
+{
+ "rule": "18 proven arm B bugs from the published run, fixed in a later release, whose merged upstream fix changed a non-test .py file under pandas/ (named in the plan before any fix-arm run)",
+ "issues": [
+  64322,
+  64657,
+  71567,
+  61709,
+  66672,
+  63903,
+  65112,
+  71743,
+  61819,
+  65315,
+  64383,
+  65588,
+  65778,
+  66100,
+  63939,
+  64267,
+  67375,
+  62816
+ ]
+}

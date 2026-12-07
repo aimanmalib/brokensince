@@ -67,6 +67,9 @@ memory = "2g"
 pids_limit = 256
 timeout_s = 120
 allowed_packages = ["pandas", "numpy", "pyarrow", "pytest", "python-dateutil", "tzdata", "pytz"]
+# Packages allowed only in the envs that run pandas' OWN test modules (brokensince fix: pandas/conftest.py imports
+# hypothesis). The triage agent never asks for packages; its envs stay pandas + pytest (+ pyarrow).
+module_packages = ["hypothesis"]
 # Soft size limit of <cache>/envs in GB (10^9 bytes), counted by unique inode (envs hard-link files). Before a new env is
 # built, the least recently used envs not held by a running test are removed. 0 = no limit (D15).
 envs_max_gb = 1.0
@@ -188,3 +191,20 @@ show = 3                     # "Likely location" lines in the CLI and on the cas
 pages_prefix = "likely"      # brokensince locate-pages: the same lines for case pages outside the set -> eval/results/likely-<date>/
 summary_url = "https://github.com/aimanmalib/brokensince/blob/main/eval/results/{stamp}/summary.md"   # linked from the case page
 graphql_batch = 20           # issues per GraphQL query (read-only; responses cached under <cache>/gh/locate)
+
+[fix]
+# JC12b: separate FIX arm (brokensince fix). Starts from a proven failing test + SIE's likely location; a separate Claude session
+# edits non-test .py files under pandas/ of the reported release; the HARNESS accepts a patch (fix.py docstring). Nothing is sent anywhere.
+rule = "18 proven arm B bugs from the published run, fixed in a later release, whose merged upstream fix changed a non-test .py file under pandas/ (named in the plan before any fix-arm run)"
+candidates = [64322, 64657, 71567, 61709, 66672, 63903, 65112, 71743, 61819, 65315, 64383, 65588, 65778, 66100, 63939, 64267, 67375, 62816]
+module_extras = ["hypothesis"]   # pandas/conftest.py imports it; allowed only through [sandbox] module_packages
+module_timeout_s = 600           # one whole pandas test module on 1 CPU
+# Same flags with and without the patch. Old pandas test modules fail to COLLECT under the newer numpy in the env (numpy
+# DeprecationWarning raised during collection, measured 7 Dec on 2.3.0 and 3.0.5); without this, check 2 never ran on 4 of 18.
+module_pytest_args = ["-W", "ignore::DeprecationWarning"]
+max_turns = 40
+issue_timeout_s = 900
+max_check_runs = 6               # run_checks calls per session; the harness runs the final check itself
+read_max_lines = 300
+search_max_hits = 40
+issue_chars = 2500

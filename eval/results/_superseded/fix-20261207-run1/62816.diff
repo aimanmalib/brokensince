@@ -1,0 +1,43 @@
+--- a/pandas/core/reshape/reshape.py
++++ b/pandas/core/reshape/reshape.py
+@@ -164,7 +164,16 @@
+ 
+         codes = list(self.index.codes)
+         levs = list(self.index.levels)
+-        to_sort = codes[:v] + codes[v + 1 :] + [codes[v]]
++        last = codes[v]
++        if not self.sort:
++            # columns are in order of appearance; remap codes to match
++            uniques = unique(last)
++            order = np.argsort(uniques)
++            pos = np.empty(len(uniques), dtype=np.intp)
++            pos[order] = np.arange(len(uniques))
++            last = pos[np.searchsorted(uniques[order], last)]
++            last = np.where(codes[v] == -1, -1, last)
++        to_sort = codes[:v] + codes[v + 1 :] + [last]
+         sizes = tuple(len(x) for x in levs[:v] + levs[v + 1 :] + [levs[v]])
+ 
+         comp_index, obs_ids = get_compressed_ids(to_sort, sizes)
+@@ -176,17 +185,13 @@
+     @cache_readonly
+     def sorted_labels(self) -> list[np.ndarray]:
+         indexer, to_sort = self._indexer_and_to_sort
+-        if self.sort:
+-            return [line.take(indexer) for line in to_sort]
+-        return to_sort
++        return [line.take(indexer) for line in to_sort]
+ 
+     def _make_sorted_values(self, values: np.ndarray) -> np.ndarray:
+-        if self.sort:
+-            indexer, _ = self._indexer_and_to_sort
+-
+-            sorted_values = algos.take_nd(values, indexer, axis=0)
+-            return sorted_values
+-        return values
++        indexer, _ = self._indexer_and_to_sort
++
++        sorted_values = algos.take_nd(values, indexer, axis=0)
++        return sorted_values
+ 
+     def _make_selectors(self):
+         new_levels = self.new_index_levels

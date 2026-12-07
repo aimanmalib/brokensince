@@ -1,0 +1,59 @@
+{
+ "issue": 64267,
+ "title": "BUG: Error message when using pd.col() and power operator ** in new expression syntax",
+ "version": "3.0.1",
+ "result": "eval/results/eval-20261205/set-B/64267.json",
+ "test_sha256": "7de54ab4db72fb826a8eb49574e318ad451e15c4ca2617d46becb55c0fdda2e2",
+ "likely": [
+  "pandas/core/col.py",
+  "pandas/core/computation/expressions.py",
+  "pandas/errors/__init__.py"
+ ],
+ "accepted": true,
+ "reason": "both_checks_pass",
+ "checks": {
+  "files": [
+   "pandas/core/col.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 2.23s\n"
+  },
+  "module": {
+   "file": "pandas/tests/test_col.py",
+   "baseline": "lulus",
+   "baseline_counts": "51 passed",
+   "baseline_failed": [],
+   "patched": "lulus",
+   "patched_counts": "51 passed",
+   "patched_failed": [],
+   "new_failures": []
+  },
+  "accepted": true,
+  "reason": "both_checks_pass"
+ },
+ "files_touched": [
+  "pandas/core/col.py"
+ ],
+ "upstream_files": [
+  "pandas/core/col.py"
+ ],
+ "same_files_as_upstream": [
+  "pandas/core/col.py"
+ ],
+ "diff_sha256": "80f30c9cd410d18a084c336145a56827e4b3fc3e4d4095f48e0f0abf727fc0b6",
+ "diff_lines": 26,
+ "explanation": "`pd.col` expressions (`Expression` in pandas/core/col.py) had no `__pow__` or `__rpow__`, so `**` raised TypeError. I added both, using the existing `_with_op` pattern, and added `**` to `_OP_SYMBOLS` for the repr. The target test passes, and the 51 tests in test_col.py still pass.",
+ "agent_check_runs": 1,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 8,
+  "subtype": "success",
+  "tokens_in": 38372,
+  "tokens_out": 1143,
+  "error": null
+ },
+ "seconds": 54.3
+}

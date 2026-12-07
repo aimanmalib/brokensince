@@ -1,0 +1,24 @@
+--- a/pandas/core/indexes/base.py
++++ b/pandas/core/indexes/base.py
+@@ -116,6 +116,7 @@
+ from pandas.core.dtypes.concat import concat_compat
+ from pandas.core.dtypes.dtypes import (
+     ArrowDtype,
++    BaseMaskedDtype,
+     CategoricalDtype,
+     DatetimeTZDtype,
+     ExtensionDtype,
+@@ -7007,6 +7008,13 @@
+ 
+         try:
+             if isinstance(arr, ExtensionArray):
++                if (
++                    isinstance(item, (bool, np.bool_))
++                    and isinstance(arr.dtype, BaseMaskedDtype)
++                    and arr.dtype.kind != "b"
++                ):
++                    # bool would be silently cast to 0/1
++                    raise TypeError(f"Invalid value '{item}' for dtype '{arr.dtype}'")
+                 res_values = arr.insert(loc, item)
+                 return type(self)._simple_new(res_values, name=self.name)
+             else:

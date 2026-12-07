@@ -59,13 +59,14 @@ def build_server(ctx: tools.RunContext):
 TOOL_NAMES = ["mcp__brokensince__run_test", "mcp__brokensince__write_report", "mcp__brokensince__post_comment"]
 
 
-async def _run(ctx: tools.RunContext, prompt: str) -> dict:
-    cfg = config.load()["agent"]
-    opts = ClaudeAgentOptions(system_prompt=SYSTEM, model=cfg["model"], max_turns=cfg["max_turns"], setting_sources=[],
-                              tools=[], allowed_tools=TOOL_NAMES, mcp_servers={"brokensince": build_server(ctx)},
-                              strict_mcp_config=True, cwd=str(ctx.run_dir), permission_mode="bypassPermissions")
+async def session(prompt: str, system: str, server_name: str, server: Any, tool_names: list[str], max_turns: int,
+                  timeout_s: float, cwd: str) -> dict:
+    """One Claude session with only the given in-process MCP tools. Shared by triage (below) and the separate fix arm (fix.py)."""
+    opts = ClaudeAgentOptions(system_prompt=system, model=config.load()["agent"]["model"], max_turns=max_turns, setting_sources=[],
+                              tools=[], allowed_tools=tool_names, mcp_servers={server_name: server},
+                              strict_mcp_config=True, cwd=cwd, permission_mode="bypassPermissions")
     transcript, result = [], None
-    with anyio.fail_after(cfg["issue_timeout_s"]):
+    with anyio.fail_after(timeout_s):
         async for msg in query(prompt=prompt, options=opts):
             if isinstance(msg, AssistantMessage):
                 for b in msg.content:
@@ -78,8 +79,14 @@ async def _run(ctx: tools.RunContext, prompt: str) -> dict:
     usage = (result.usage if result else None) or {}
     tok_in = sum(int(usage.get(k, 0) or 0) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
     return {"turns": result.num_turns if result else None, "subtype": result.subtype if result else "no_result",
-            "tokens_in": tok_in, "tokens_out": int(usage.get("output_tokens", 0) or 0), "model": cfg["model"],
+            "tokens_in": tok_in, "tokens_out": int(usage.get("output_tokens", 0) or 0), "model": config.load()["agent"]["model"],
             "transcript": transcript}
+
+
+async def _run(ctx: tools.RunContext, prompt: str) -> dict:
+    cfg = config.load()["agent"]
+    return await session(prompt, SYSTEM, "brokensince", build_server(ctx), TOOL_NAMES, cfg["max_turns"], cfg["issue_timeout_s"],
+                         str(ctx.run_dir))
 
 
 def run(ctx: tools.RunContext, prompt: str) -> dict:

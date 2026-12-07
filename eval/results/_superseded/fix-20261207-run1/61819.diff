@@ -1,0 +1,17 @@
+--- a/pandas/core/generic.py
++++ b/pandas/core/generic.py
+@@ -2227,12 +2227,12 @@
+                 # defined
+                 meta = set(self._internal_names + self._metadata)
+                 for k in list(meta):
+-                    if k in state and k != "_flags":
++                    if k in state and k not in ("_flags", "_metadata"):
+                         v = state[k]
+                         object.__setattr__(self, k, v)
+ 
+                 for k, v in state.items():
+-                    if k not in meta:
++                    if k not in meta and k != "_metadata":
+                         object.__setattr__(self, k, v)
+ 
+             else:

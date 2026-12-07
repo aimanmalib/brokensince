@@ -1,0 +1,49 @@
+{
+ "issue": 66100,
+ "title": "BUG: Assignment on negative slice gives error",
+ "version": "3.0.3",
+ "result": "eval/results/eval-20261205/set-B/66100.json",
+ "test_sha256": "3dcfbc8af4936946bfd7ff3b8d6da60369ecc56db63f39c1ceda06db0da13a3d",
+ "likely": [
+  "pandas/core/indexers/utils.py",
+  "pandas/core/internals/managers.py",
+  "pandas/core/indexing.py"
+ ],
+ "accepted": false,
+ "reason": "no_nearby_module",
+ "checks": {
+  "files": [
+   "pandas/core/indexers/utils.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 2.21s\n"
+  },
+  "accepted": false,
+  "reason": "no_nearby_module"
+ },
+ "files_touched": [
+  "pandas/core/indexers/utils.py"
+ ],
+ "upstream_files": [
+  "pandas/core/indexers/utils.py"
+ ],
+ "same_files_as_upstream": [
+  "pandas/core/indexers/utils.py"
+ ],
+ "diff_sha256": "da28c4118112aac918ca63830001b2addb6bcf1f66fde9e8a513eaa664969405",
+ "diff_lines": 11,
+ "explanation": "length_of_indexer computed wrong lengths for negative-step slices with None start/stop (e.g. [::-2]), so check_setitem_lengths raised a bogus error. For negative steps it now uses slice.indices(len) to get the length. The failing test passes. The harness did not accept the patch because it found no nearby test module to run, so I haven't confirmed that nearby tests still pass.",
+ "agent_check_runs": 1,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 8,
+  "subtype": "success",
+  "tokens_in": 29292,
+  "tokens_out": 1157,
+  "error": null
+ },
+ "seconds": 57.8
+}

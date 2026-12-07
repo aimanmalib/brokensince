@@ -1,0 +1,18 @@
+--- a/pandas/core/indexes/base.py
++++ b/pandas/core/indexes/base.py
+@@ -6670,6 +6670,15 @@
+             return type(self).from_arrays(values)
+         else:
+             items = [func(x) for x in self]
++            from pandas.core.dtypes.dtypes import BaseMaskedDtype
++
++            if isinstance(self.dtype, BaseMaskedDtype):
++                try:
++                    return Index(
++                        items, name=self.name, dtype=self.dtype, tupleize_cols=False
++                    )
++                except (TypeError, ValueError):
++                    pass
+             return Index(items, name=self.name, tupleize_cols=False)
+ 
+     def isin(self, values, level: str_t | int | None = None) -> npt.NDArray[np.bool_]:

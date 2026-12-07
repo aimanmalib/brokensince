@@ -1,0 +1,55 @@
+{
+ "issue": 61709,
+ "title": "BUG: Index[Float64].insert(1, False) casts False to 0",
+ "version": "2.3.0",
+ "result": "eval/results/eval-20261205/set-B/61709.json",
+ "test_sha256": "b9d256e08574c9e24fa5e2ae734750901560d63a4dc9227060aa40b1b05398b3",
+ "likely": [
+  "pandas/core/indexes/base.py",
+  "pandas/core/arrays/floating.py",
+  "pandas/core/dtypes/cast.py"
+ ],
+ "accepted": true,
+ "reason": "both_checks_pass",
+ "checks": {
+  "files": [
+   "pandas/core/indexes/base.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 2.09s\n"
+  },
+  "module": {
+   "file": "pandas/tests/arrays/floating/test_astype.py",
+   "baseline": "lain",
+   "baseline_failed": [],
+   "patched": "lain",
+   "patched_failed": [],
+   "new_failures": []
+  },
+  "accepted": true,
+  "reason": "both_checks_pass"
+ },
+ "files_touched": [
+  "pandas/core/indexes/base.py"
+ ],
+ "upstream_files": [
+  "pandas/core/arrays/masked.py"
+ ],
+ "same_files_as_upstream": [],
+ "diff_sha256": "7abcf1369b5a9184b7916e47ac27debd7e1a2ad968a4face5c099ecd4ddce275",
+ "diff_lines": 24,
+ "explanation": "Index.insert passed a bool to the masked array's insert. That insert goes through _from_sequence, which silently casts False to 0.0 for Float64 and Int64. I added a check in Index.insert (pandas/core/indexes/base.py). A bool item for a non-boolean masked dtype now raises TypeError, so the existing fallback finds the common dtype and casts to object. I also imported BaseMaskedDtype. The failing test passes, and the harness's nearest test module (pandas/tests/arrays/floating/test_astype.py) has no new failures. The fix lives in Index.insert, so calling insert directly on a masked array still casts a bool.",
+ "agent_check_runs": 1,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 14,
+  "subtype": "success",
+  "tokens_in": 66507,
+  "tokens_out": 2409,
+  "error": null
+ },
+ "seconds": 78.0
+}

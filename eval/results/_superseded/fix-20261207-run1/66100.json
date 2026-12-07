@@ -1,0 +1,49 @@
+{
+ "issue": 66100,
+ "title": "BUG: Assignment on negative slice gives error",
+ "version": "3.0.3",
+ "result": "eval/results/eval-20261205/set-B/66100.json",
+ "test_sha256": "3dcfbc8af4936946bfd7ff3b8d6da60369ecc56db63f39c1ceda06db0da13a3d",
+ "likely": [
+  "pandas/core/indexers/utils.py",
+  "pandas/core/internals/managers.py",
+  "pandas/core/indexing.py"
+ ],
+ "accepted": false,
+ "reason": "no_nearby_module",
+ "checks": {
+  "files": [
+   "pandas/core/indexers/utils.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 2.32s\n"
+  },
+  "accepted": false,
+  "reason": "no_nearby_module"
+ },
+ "files_touched": [
+  "pandas/core/indexers/utils.py"
+ ],
+ "upstream_files": [
+  "pandas/core/indexers/utils.py"
+ ],
+ "same_files_as_upstream": [
+  "pandas/core/indexers/utils.py"
+ ],
+ "diff_sha256": "96322bbecbffa261531e4ba2f3da2d94c78dfe991b4dc5579abfb07f7477c9a9",
+ "diff_lines": 28,
+ "explanation": "Cause: length_of_indexer computed the length of a slice with a negative step incorrectly when start/stop were None (e.g. ::-2), so check_setitem_lengths raised a bogus length-mismatch ValueError. Fix: in pandas/core/indexers/utils.py, compute the length with len(range(*slice.indices(len(target)))). The target test passes. The harness reported no_nearby_module, so I couldn't confirm the nearby tests are unaffected.",
+ "agent_check_runs": 1,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 8,
+  "subtype": "success",
+  "tokens_in": 30017,
+  "tokens_out": 1337,
+  "error": null
+ },
+ "seconds": 34.3
+}

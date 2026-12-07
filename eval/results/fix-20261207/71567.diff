@@ -1,0 +1,15 @@
+--- a/pandas/core/arrays/datetimelike.py
++++ b/pandas/core/arrays/datetimelike.py
+@@ -763,7 +763,11 @@
+         if isinstance(result, ABCMultiIndex):
+             return result.to_numpy()
+         else:
+-            return result.array
++            arr = result.array
++            if getattr(arr, "_readonly", False):
++                # Index data is read-only; don't propagate that to the result
++                arr = arr.copy()
++            return arr
+ 
+     def isin(self, values: ArrayLike) -> npt.NDArray[np.bool_]:
+         """

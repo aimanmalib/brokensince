@@ -1,0 +1,50 @@
+{
+ "issue": 65112,
+ "title": "BUG: Regression when using `.str[...]` accessor on `ArrowExtensionArray`",
+ "version": "3.0.2",
+ "result": "eval/results/eval-20261205/set-B/65112.json",
+ "test_sha256": "9a9eebfd28f059eb98164637900e2dc0c55c21938b648ba2ea3a4d9ffe24e6ef",
+ "likely": [
+  "pandas/core/arrays/_arrow_string_mixins.py",
+  "pandas/core/strings/object_array.py",
+  "pandas/core/arrays/arrow/array.py"
+ ],
+ "accepted": false,
+ "reason": "no_nearby_module",
+ "checks": {
+  "files": [
+   "pandas/core/arrays/_arrow_string_mixins.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 2.16s\n"
+  },
+  "accepted": false,
+  "reason": "no_nearby_module"
+ },
+ "files_touched": [
+  "pandas/core/arrays/_arrow_string_mixins.py"
+ ],
+ "upstream_files": [
+  "pandas/core/arrays/_arrow_string_mixins.py",
+  "pandas/core/arrays/string_arrow.py"
+ ],
+ "same_files_as_upstream": [
+  "pandas/core/arrays/_arrow_string_mixins.py"
+ ],
+ "diff_sha256": "d0bf1e8eddf999607d20ceceb81fc0d8f8463f6661055d2ead692a4867f43c93",
+ "diff_lines": 15,
+ "explanation": "The `.str[...]` accessor calls `array._str_getitem`. `ArrowExtensionArray` no longer inherits it, because `BaseStringArrayMethods` was removed from its bases. I added `_str_getitem` to `ArrowStringArrayMixin` in `pandas/core/arrays/_arrow_string_mixins.py`. It dispatches to the existing `_str_slice` for slice keys and to `_str_get` for other keys. The failing test now passes. `run_checks` still returned accepted=false with reason \"no_nearby_module\", so the nearby-module check didn't run and I haven't seen the surrounding tests pass.",
+ "agent_check_runs": 1,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 9,
+  "subtype": "success",
+  "tokens_in": 25867,
+  "tokens_out": 1370,
+  "error": null
+ },
+ "seconds": 37.9
+}

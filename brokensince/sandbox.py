@@ -34,7 +34,8 @@ class SandboxError(RuntimeError):
 
 def check_packages(packages: list[str]) -> None:
     """Reject anything outside the allow-list, URLs, paths and extras."""
-    allowed = set(config.load()["sandbox"]["allowed_packages"])
+    sb = config.load()["sandbox"]
+    allowed = set(sb["allowed_packages"]) | set(sb.get("module_packages", []))
     for spec in packages:
         m = _PKG_RE.match(spec)
         if not m or m.group(1).lower() not in allowed:

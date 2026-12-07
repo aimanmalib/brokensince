@@ -1,0 +1,59 @@
+{
+ "issue": 65778,
+ "title": "BUG: `DataFrame.to_dict(orient=\"index\", into=...)` does not apply `into` to nested mappings",
+ "version": "3.0.3",
+ "result": "eval/results/eval-20261205/set-B/65778.json",
+ "test_sha256": "d2d76163a812702cca4386e28005984850f380cb692a4b948a7ad29145bf67d9",
+ "likely": [
+  "pandas/core/frame.py",
+  "pandas/core/methods/to_dict.py",
+  "pandas/core/series.py"
+ ],
+ "accepted": true,
+ "reason": "both_checks_pass",
+ "checks": {
+  "files": [
+   "pandas/core/methods/to_dict.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 2.47s\n"
+  },
+  "module": {
+   "file": "pandas/tests/frame/methods/test_to_dict.py",
+   "baseline": "lulus",
+   "baseline_counts": "102 passed",
+   "baseline_failed": [],
+   "patched": "lulus",
+   "patched_counts": "102 passed",
+   "patched_failed": [],
+   "new_failures": []
+  },
+  "accepted": true,
+  "reason": "both_checks_pass"
+ },
+ "files_touched": [
+  "pandas/core/methods/to_dict.py"
+ ],
+ "upstream_files": [
+  "pandas/core/methods/to_dict.py"
+ ],
+ "same_files_as_upstream": [
+  "pandas/core/methods/to_dict.py"
+ ],
+ "diff_sha256": "a2eddc84e7a4de87a58a418e3a7d14622681fe604e9f0d597c4c7788809dadc7",
+ "diff_lines": 46,
+ "explanation": "In to_dict(orient=\"index\"), all three return paths built the inner row mappings with a plain dict or dict comprehension, so `into` only applied to the outer mapping. I changed them to build each row with `into_c(...)`, in pandas/core/methods/to_dict.py. The failing test now passes. The 102 tests in test_to_dict.py pass with and without the patch.",
+ "agent_check_runs": 1,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 8,
+  "subtype": "success",
+  "tokens_in": 35904,
+  "tokens_out": 1291,
+  "error": null
+ },
+ "seconds": 66.8
+}

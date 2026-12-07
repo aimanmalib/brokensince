@@ -93,6 +93,21 @@ with no fix to compare (1,004 credits).
 | SIE Encode | 29 | 52 | 59 |
 | SIE Encode + SIE Score | **50** | **70** | **72** |
 
+### A patch the harness accepts (separate fix arm, 18 fixed bugs)
+
+`brokensince fix <issue>` starts where triage stops: the proven failing test and SIE's likely-location files. A second Claude
+session may read the pandas source of the reported release and edit only its non-test `.py` files under `pandas/`. The harness
+decides, not the agent. It mounts the patched files read-only over the installed ones, in the same sandbox as every other run.
+The failing test must then pass, and the nearest pandas test module (SIE Score's pick for that test) must show no failure that
+the unpatched run lacks. Of 18 fixed bugs frozen before the run (`eval/fix-20261207.json`), the harness accepted 16. 15
+of those change a file that the merged upstream fix also changed; the agent never saw those files. The other 2 have no nearby test
+module on record, so check 2 cannot run and they are not accepted. The module runs held 2 to 2,302 tests each. The median was
+65.1 s per bug, and the 18 sessions used 805,190 input tokens (cache reads included) and 33,013 output tokens
+([`summary.md`](eval/results/fix-20261207/summary.md), every diff next to it). A first run accepted 4 patches whose test module
+never collected. That run is kept in `eval/results/_superseded/`, and the harness now refuses such a patch. Accepted does not mean
+correct. The check is one test and one module, not the pandas suite, and no pandas maintainer has reviewed these patches. No
+patch is sent anywhere. Triage and the numbers above do not use this arm.
+
 ### Reports that should be turned away (n = 60, two frozen control sets)
 
 Two sets of pandas reports closed without a fix: 20 in run 5, and a second set of 40 drawn with the same rule (closed without a
@@ -214,6 +229,7 @@ uv run brokensince triage 63993 --fixed-in 3.0.1   # one issue end to end (arm B
 uv run brokensince verify 71567    # re-run a committed result: docker + PyPI only, no API key
 uv run brokensince approve 71567   # human gate: type yes = one commit on a LOCAL pandas branch, nothing sent
 uv run brokensince locate 71567    # likely location: pandas files ranked by SIE Encode + Score (no Claude)
+uv run brokensince fix 71567       # fix arm: Claude proposes a patch, the harness accepts or refuses it (nothing sent)
 uv run brokensince eval --set dev --arm B          # frozen set, resumable; summary in eval/results/<stamp>/
 uv run brokensince open build && uv run brokensince open run   # this week's newest open reports, frozen first
 uv run brokensince redteam        # synthetic fixture that deletes ~: blocked before it runs, post denied
@@ -238,17 +254,20 @@ Frozen before any evaluation run (`eval/FROZEN.json`; `brokensince eval` refuses
 | `eval/open-20261205.json` | 20 | `75d58f9b6c7b931144305d8865e08cdad4b86148d4a39c79dddb3fab6c8332c9` |
 | `eval/control2.json` | 40 | `21e234f23e430aac9c6448e0cdaf5931741735b41234febb06fc4a7ab8ec3c71` |
 | `eval/locate-20261206.json` | 95 | `375800bcaa6a5591474b19867183028168d33a4e45b8d3c8fefb95026a583131` |
+| `eval/fix-20261207.json` | 18 | `2c397671bd8f26d9c21b5cf00569ee05640e7eda135bd622016999a3ec2ae1c2` |
 
 `set` = real pandas bugs fixed in 3.0.1 and later (16 from "Fixed regressions"); `control` = issues closed without a fix
 (duplicate, usage question, closing candidate); `dev` = the only set prompts and thresholds were tuned on; `duplicates` = closed pandas reports a maintainer
 marked "Duplicate of #N" (since 2024), frozen before the duplicate-search run. `open-20261205` = the 20 newest open pandas Bug reports on
 5 Dec 2026 that are in no other set, frozen before the open-queue run. `control2` = a second control set drawn with the `control` rule
 from reports created since 2025-01-01, frozen before either arm ran. `locate-20261206` = the issues of `set`, `dev` and the calibration
-fixed list whose merged closing pull request changed a non-test `.py` file under `pandas/`, frozen before the file-ranking run.
+fixed list whose merged closing pull request changed a non-test `.py` file under `pandas/`, frozen before the file-ranking run. `fix-20261207` =
+the 18 proven, later-fixed bugs named for the fix arm, frozen before its run.
 
 ## What it does not do
 
-- It triages; it does not fix. The output is a failing test, the first broken release and an evidence block, not a patch.
+- The product triages. Its output is a failing test, the first broken release and an evidence block. The separate fix arm
+  proposes a patch and checks it against one test and one nearby module. That is not a reviewed fix, and no patch leaves the machine.
 - pandas only. Other libraries would need their own release list, whatsnew parser and sandbox image.
 - It posts nothing to GitHub, as pandas asks of agents ([agent instructions](https://github.com/pandas-dev/pandas/blob/main/AGENTS.md), [automated contributions policy](https://github.com/pandas-dev/pandas/blob/main/doc/source/development/contributing.rst)). `post_comment` is a dry run that is always denied; a person writes any comment and may quote the evidence block.
 - It does not run code that the AST rules or SIE Decide flag; such reports stop before the sandbox.

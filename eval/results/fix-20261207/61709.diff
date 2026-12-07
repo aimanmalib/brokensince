@@ -1,0 +1,15 @@
+--- a/pandas/core/arrays/masked.py
++++ b/pandas/core/arrays/masked.py
+@@ -305,6 +305,12 @@
+         #  py38 builds.
+         raise TypeError(f"Invalid value '{value!s}' for dtype '{self.dtype}'")
+ 
++    def insert(self, loc: int, item) -> Self:
++        if is_scalar(item) and not is_valid_na_for_dtype(item, self.dtype):
++            # e.g. avoid silently casting False to 0.0
++            self._validate_setitem_value(item)
++        return super().insert(loc, item)
++
+     def __setitem__(self, key, value) -> None:
+         key = check_array_indexer(self, key)
+ 

@@ -1,0 +1,59 @@
+{
+ "issue": 63939,
+ "title": "BUG: unary operators not supported with `pd.col`",
+ "version": "3.0.0",
+ "result": "eval/results/eval-20261205/set-B/63939.json",
+ "test_sha256": "6608b615a49df37e292395491f5aeb5aacbdb049ec699ec269ee1b34be03d008",
+ "likely": [
+  "pandas/core/computation/ops.py",
+  "pandas/core/col.py",
+  "pandas/core/computation/pytables.py"
+ ],
+ "accepted": true,
+ "reason": "both_checks_pass",
+ "checks": {
+  "files": [
+   "pandas/core/col.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 1.93s\n"
+  },
+  "module": {
+   "file": "pandas/tests/test_col.py",
+   "baseline": "lulus",
+   "baseline_counts": "45 passed",
+   "baseline_failed": [],
+   "patched": "lulus",
+   "patched_counts": "45 passed",
+   "patched_failed": [],
+   "new_failures": []
+  },
+  "accepted": true,
+  "reason": "both_checks_pass"
+ },
+ "files_touched": [
+  "pandas/core/col.py"
+ ],
+ "upstream_files": [
+  "pandas/core/col.py"
+ ],
+ "same_files_as_upstream": [
+  "pandas/core/col.py"
+ ],
+ "diff_sha256": "456d7e79cf9bebee216fdada97ac91fbbf25ce98960597e57f02574cfd85cb78",
+ "diff_lines": 31,
+ "explanation": "Expression in pandas/core/col.py defined __invert__ but not __neg__, so -pd.col(\"A\") raised TypeError. I added __neg__, __pos__ and __abs__. Each returns a deferred Expression that applies the operator to the evaluated column and wraps the repr in parentheses when needed. The failing test now passes, and all 45 tests in pandas/tests/test_col.py still pass.",
+ "agent_check_runs": 1,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 7,
+  "subtype": "success",
+  "tokens_in": 31351,
+  "tokens_out": 1274,
+  "error": null
+ },
+ "seconds": 58.8
+}

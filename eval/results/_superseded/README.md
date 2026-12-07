@@ -21,3 +21,9 @@ turn (4 in set-B, 18 in control-B, 2 Dec 23:2x MYT). Not agent results; those is
 `eval-20261130-run4`: arm A plus arm B run 4 (proven 27/40, control 14/20). SIE Extract returned `INPUT_TOO_LONG` as a payload and was
 not retried, so 17/60 arm B issues had no Extract; fixed in `84a3858` (D18). Superseded by run 5 (`eval-20261205`, both arms, same code).
 See the folder's own README.md.
+
+`fix-20261207-run1`: first run of the fix arm (JC12b, 7 Dec 00:23–00:43 UTC), 16 of 18 "accepted". Harness flaw: on 4 issues
+(#61709, #61819, #62816, #66672) the nearest pandas test module did not collect, with or without the patch (numpy
+DeprecationWarning during collection), so "no new failure" held vacuously and those patches were accepted without check 2. Fixed
+in the same change (a module that did not run cannot accept; module runs ignore DeprecationWarning on both sides); all 18 re-run
+into `eval/results/fix-20261207/`. Kept as recorded.

@@ -291,3 +291,21 @@ same tokens, so `docs/img/flow.svg` was rebuilt; `docs/deck.pdf` still carries t
 Menindih: the "system UI stack" and "cool grey ground" lines of DESIGN.md (that file is not rewritten in this change; this record
 wins where they differ). Rollback: `git revert` the JC11 commit and run
 `brokensince report` + `python3 -m brokensince.siteshots` (+ `--readme`).
+
+## D39: A separate fix arm, accepted by the harness, never by the agent (7 Dec 2026)
+JC12b. A juror asked for something technically harder than triage. The fix arm is a new module (`brokensince/fix.py`,
+`brokensince fix <issue> | build | run | summary`); the triage prompt, the triage tool schema, the frozen sets and the published
+run are untouched. It starts from a failing test the harness already proved and SIE's likely-location files (JC12a). A separate
+Claude session (same model as triage, config `[fix]`) has five tools of its own: read and search the installed pandas source of the
+reported release, edit non-test `.py` files under `pandas/` on a copy, run the checks, finish. The pandas wheel ships `pandas/tests`,
+so nothing is compiled; compiled modules cannot be patched and the prompt says so.
+Acceptance belongs to the harness: the patched files are mounted read-only over the installed ones in the same sandbox command as
+every other run, and (1) the failing test must pass on the reported release, (2) the nearest pandas test module (SIE Score's first
+similar test that exists in that release) must have no failure that the unpatched run of the same module lacks. The harness runs
+both checks again after the agent finishes, whatever the agent said. pandas' `conftest.py` imports hypothesis, so module runs use
+an env with it; `[sandbox] module_packages` allows it for those envs only (the triage envs are unchanged).
+The 18 candidates were named in the plan before the run and frozen as `eval/fix-20261207.json` (new FROZEN.json entry). One
+smoke run of #71567 went to the cache before freezing; it is not used. The upstream fix's files are recorded next to each patch but
+never shown to the agent. "Accepted" means two checks passed, not that the patch is right: no pandas maintainer has reviewed any of
+them, and none is sent anywhere (no push, no pull request, no comment).
+Rollback: `git revert` the JC12b commit; nothing else reads `eval/results/fix-*`.

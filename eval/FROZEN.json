@@ -53,5 +53,11 @@
   "sha256": "375800bcaa6a5591474b19867183028168d33a4e45b8d3c8fefb95026a583131",
   "n": 95,
   "frozen_at": "2026-12-06 22:27 UTC, before any locate run"
+ },
+ "fix-20261207": {
+  "file": "fix-20261207.json",
+  "sha256": "2c397671bd8f26d9c21b5cf00569ee05640e7eda135bd622016999a3ec2ae1c2",
+  "n": 18,
+  "frozen_at": "2026-12-07 00:23 UTC, before the fix-arm run (list named in advance; one smoke run of #71567 went to the cache before this and is not used; after the run the rule text was corrected from \"regressions\" to \"bugs\" (8 of the 18 predate the tested range), the list is unchanged)"
  }
 }

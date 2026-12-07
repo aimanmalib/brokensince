@@ -1,0 +1,57 @@
+{
+ "issue": 63939,
+ "title": "BUG: unary operators not supported with `pd.col`",
+ "version": "3.0.0",
+ "result": "eval/results/eval-20261205/set-B/63939.json",
+ "test_sha256": "6608b615a49df37e292395491f5aeb5aacbdb049ec699ec269ee1b34be03d008",
+ "likely": [
+  "pandas/core/computation/ops.py",
+  "pandas/core/col.py",
+  "pandas/core/computation/pytables.py"
+ ],
+ "accepted": true,
+ "reason": "both_checks_pass",
+ "checks": {
+  "files": [
+   "pandas/core/col.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 2.04s\n"
+  },
+  "module": {
+   "file": "pandas/tests/test_col.py",
+   "baseline": "lulus",
+   "baseline_failed": [],
+   "patched": "lulus",
+   "patched_failed": [],
+   "new_failures": []
+  },
+  "accepted": true,
+  "reason": "both_checks_pass"
+ },
+ "files_touched": [
+  "pandas/core/col.py"
+ ],
+ "upstream_files": [
+  "pandas/core/col.py"
+ ],
+ "same_files_as_upstream": [
+  "pandas/core/col.py"
+ ],
+ "diff_sha256": "451d596e55527c514609721230ee365fdb11ae1c9976340bbbd8fe689262c5a0",
+ "diff_lines": 29,
+ "explanation": "pd.col's Expression class defined __invert__ but not __neg__, __pos__ or __abs__, so -pd.col(\"A\") raised TypeError. I added the three methods in pandas/core/col.py, modelled on __invert__. The failing test now passes, and the nearby module pandas/tests/test_col.py has no new failures.",
+ "agent_check_runs": 1,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 6,
+  "subtype": "success",
+  "tokens_in": 16947,
+  "tokens_out": 982,
+  "error": null
+ },
+ "seconds": 41.6
+}

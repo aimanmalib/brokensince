@@ -1,0 +1,58 @@
+{
+ "issue": 65588,
+ "title": "BUG: `DataFrame.eval` inconsistently handles duplicated columns",
+ "version": "3.0.0",
+ "result": "eval/results/eval-20261205/set-B/65588.json",
+ "test_sha256": "8a26bfc437dbc50124c45b9fc6b8846a4ad3c71ff6c1077b48b70dacf579660b",
+ "likely": [
+  "pandas/core/frame.py",
+  "pandas/core/col.py",
+  "pandas/errors/__init__.py"
+ ],
+ "accepted": true,
+ "reason": "both_checks_pass",
+ "checks": {
+  "files": [
+   "pandas/core/generic.py"
+  ],
+  "failing_test": {
+   "status": "lulus",
+   "exc_type": null,
+   "message": "",
+   "tail": ".                                                                        [100%]\n1 passed in 1.99s\n"
+  },
+  "module": {
+   "file": "pandas/tests/frame/test_query_eval.py",
+   "baseline": "lulus",
+   "baseline_failed": [],
+   "patched": "lulus",
+   "patched_failed": [],
+   "new_failures": []
+  },
+  "accepted": true,
+  "reason": "both_checks_pass"
+ },
+ "files_touched": [
+  "pandas/core/generic.py"
+ ],
+ "upstream_files": [
+  "pandas/core/frame.py",
+  "pandas/core/generic.py"
+ ],
+ "same_files_as_upstream": [
+  "pandas/core/generic.py"
+ ],
+ "diff_sha256": "a5d95552d250a4e2c430e6f8f3fcb5d4d34ee015ba99e691a58cd3c34584c334",
+ "diff_lines": 24,
+ "explanation": "DataFrame.eval builds column resolvers through a dict comprehension in NDFrame._get_cleaned_column_resolvers. With duplicated column labels, the last column overwrote the others, so eval returned a Series. pd.eval with resolvers=(df,) uses df[label], which returns a DataFrame. I changed the function so that duplicated labels resolve to self[label], which holds all matching columns. DataFrame.eval now matches pd.eval. The target test and test_query_eval.py pass.",
+ "agent_check_runs": 1,
+ "agent": {
+  "model": "claude-sonnet-5-5",
+  "turns": 7,
+  "subtype": "success",
+  "tokens_in": 21629,
+  "tokens_out": 1510,
+  "error": null
+ },
+ "seconds": 57.7
+}

@@ -43,6 +43,15 @@ halaman kes memaparnya ([`summary.md`](eval/results/locate-20261206/summary.md),
 menamakan fail yang diubah oleh pembaikan yang digabung; 49 yang lain (barisan terbuka, kawalan, belum dibaiki) datang dari
 [`likely-20261206`](eval/results/likely-20261206/summary.md) tanpa pembaikan untuk dibandingkan (1,004 kredit).
 
+Lengan pembaikan yang berasingan (`brokensince fix <isu>`): sesi Claude kedua bermula dari ujian gagal yang sudah dibuktikan dan
+fail «Likely location» SIE, dan hanya boleh menyunting fail `.py` bukan-ujian di bawah `pandas/` bagi keluaran yang dilaporkan.
+Harness yang memutuskan, bukan ejen: dengan fail bertampal dilekap baca-sahaja dalam kotak pasir yang sama, ujian gagal mesti
+lulus dan modul ujian pandas terdekat tidak boleh ada kegagalan baharu. Daripada 18 pepijat yang dibekukan sebelum larian, 16
+diterima; 15 daripadanya mengubah fail yang turut diubah pembaikan huluan (ejen tidak pernah melihat fail itu). 2 lagi tiada modul
+ujian terdekat, jadi tidak diterima. Larian pertama menerima 4 tampalan yang modul ujiannya tidak pernah berjalan; ia disimpan dalam
+`_superseded/` dan peraturan kini menolaknya. Diterima bukan bermakna betul: tiada penyelenggara pandas menyemaknya, dan tiada
+tampalan dihantar ke mana-mana ([`summary.md`](eval/results/fix-20261207/summary.md), Inggeris).
+
 Tiga kes demo, dipilih oleh kod (`report.demo_cases`), bukan dengan tangan, dan sama dalam README, laman, dek dan video:
 regresi [#71567](https://aimanmalib.github.io/brokensince/ms/case/71567.html) (gagal pada 3.1.0, lulus pada 3.0.6 dan 3.1.1,
 disahkan dua kali); pendua [#65518](https://aimanmalib.github.io/brokensince/ms/case/65518.html) (laporan kawalan yang pandas tutup
@@ -78,8 +87,8 @@ bukan pengesahan penyelenggara bahawa pepijat itu benar.
 Masa setiap isu (median): pepijat dibaiki 60.4 s tanpa SIE lawan 56.6 s dengan SIE; laporan ditutup 29.9 s lawan 34.8 s. Panggilan
 SIE menambah median 4.55 s bagi setiap pepijat dibaiki dan 3.7 s bagi setiap laporan ditutup; selebihnya masa Claude dan kotak pasir.
 
-Apa yang ia tidak buat: ia mentriage, bukan membaiki (hasilnya ujian yang gagal, keluaran pertama yang rosak dan blok bukti, bukan
-tampalan); pandas sahaja; tiada apa-apa dihantar ke GitHub, seperti yang pandas minta daripada ejen
+Apa yang ia tidak buat: produknya mentriage (hasilnya ujian yang gagal, keluaran pertama yang rosak dan blok bukti); lengan
+pembaikan hanya mencadangkan tampalan yang disemak pada satu ujian dan satu modul, bukan pembaikan yang disemak manusia; pandas sahaja; tiada apa-apa dihantar ke GitHub, seperti yang pandas minta daripada ejen
 ([arahan ejen](https://github.com/pandas-dev/pandas/blob/main/AGENTS.md),
 [polisi sumbangan automatik](https://github.com/pandas-dev/pandas/blob/main/doc/source/development/contributing.rst)): blok bukti
 (ujian, hasil harness pada setiap keluaran, satu baris menamakan alat dan model) dipetik seseorang dalam komennya sendiri; kod yang ditanda peraturan AST

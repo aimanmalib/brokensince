@@ -284,3 +284,21 @@ Measured facts only; each line says how it was measured.
   `docs/img/site-case-iphone.png` and `docs/img/flow.svg` rebuilt from the new look.
 - Tests: `tests/test_site.py` +4 (one question / one number / one action, brand + anchors on every page, self-hosted fonts,
   folded table) and the hero-case test follows the new structure; all 5 red on the JC14 code.
+
+## JC12b — fix arm (7 Dec, 00:23–01:15 UTC)
+
+- List named in the plan, frozen as `eval/fix-20261207.json` (FROZEN.json entry `fix-20261207`) at 00:23 UTC; one smoke run of
+  #71567 (accepted, 56 s) went to the cache before that and is not counted. After the run the rule text said "regressions"; 8 of the
+  18 are `broken_before_range`, so it now says "bugs" and the sha256 was recomputed (list unchanged, noted in `frozen_at`).
+- Run 1 (00:23–00:43): 16 of 18 "accepted", but on 4 (#61709, #61819, #62816, #66672) the nearest pandas test module did not
+  collect with or without the patch (numpy DeprecationWarning during collection under the env's newer numpy, measured by hand on
+  2.3.0 `copy_view/test_constructors.py` and 3.0.5 `frame/test_stack_unstack.py`). Moved to `_superseded/fix-20261207-run1`.
+  Fix: a module that did not run cannot accept (`module_did_not_run`); module runs pass `-W ignore::DeprecationWarning` on both
+  sides (config `[fix] module_pytest_args`); with it those modules ran 76 and 1,024 tests.
+- Run 2 (00:45–01:07, all 18, `nice -n 10`, one at a time): 16 accepted, 15 of them touching a file the merged fix changed; 2 not
+  accepted (`no_nearby_module`: #65112, #66100 have no similar pandas test on record; their failing tests passed with the patch).
+  Every accepted module ran with the patch with 0 new failures; module sizes 2 to 2,302 tests. Median 65.1 s per issue, 1,357 s in
+  all; 805,190 input tokens (cache reads included) and 33,013 output tokens; model `claude-sonnet-5-5`.
+- Tests: `tests/test_fix.py` (12): sandbox flags kept and the patch mounted before the image, edits limited to non-test source,
+  accept, four ways to refuse, the harness re-checks after an agent that claims success, module counts; the `module_did_not_run`
+  test is red on the run-1 code.

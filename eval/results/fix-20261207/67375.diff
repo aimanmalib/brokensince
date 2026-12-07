@@ -1,0 +1,22 @@
+--- a/pandas/io/parsers/c_parser_wrapper.py
++++ b/pandas/io/parsers/c_parser_wrapper.py
+@@ -124,6 +124,7 @@
+         # once names has been filtered, we will
+         # then set orig_names again to names
+         self.orig_names = self.names[:]
++        self._all_names = self.names[:]
+ 
+         if self.usecols:
+             usecols = evaluate_callable_usecols(self.usecols, self.orig_names)
+@@ -214,7 +215,10 @@
+             if self.low_memory:
+                 chunks = self._reader.read_low_memory(nrows)
+                 # destructive to chunks
+-                data = _concatenate_chunks(chunks, self.names)
++                data = _concatenate_chunks(
++                    chunks,
++                    self._all_names if self.usecols is not None else self.names,
++                )
+             else:
+                 data = self._reader.read(nrows)
+         except StopIteration:
