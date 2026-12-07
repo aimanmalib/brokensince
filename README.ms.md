@@ -15,6 +15,9 @@
 
 <a href="https://aimanmalib.github.io/brokensince/ms/case/71567.html"><img src="docs/img/release-71567.png" alt="Kes demo 1, #71567: lulus hingga 3.0.6, gagal pada 3.1.0, lulus semula pada 3.1.1" width="460"></a>
 
+**Tanpa klon, hanya Docker:** `docker run --rm --network none ghcr.io/aimanmalib/brokensince` (muat turun 385 MB, tanpa kunci API)
+menjalankan semula bukti #71567 dalam imej yang diterbitkan dan mencetak `PROVEN` ([D44](docs/02-DECISIONS.md)).
+
 **Semak satu keputusan sendiri (2 minit, tanpa kunci API).** Hanya perlu Docker dan uv, tanpa kunci SIE dan tanpa panggilan
 Claude: `uv run brokensince verify 71567` menjalankan semula ujian terkomit #71567 dalam kotak pasir tanpa rangkaian yang sama, pada
 setiap keluaran yang keputusan itu sebut (3.0.6 lulus, 3.1.0 gagal dengan `ValueError`, 3.1.1 lulus) dan mencetak `PROVEN`. Ubah satu

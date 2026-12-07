@@ -16,6 +16,15 @@ Problem statement: Do real engineering work end to end using SIE, and prove it w
 
 <a href="https://aimanmalib.github.io/brokensince/media/demo.mp4"><b>▶︎ Demo video, 169 s</b></a> · <a href="docs/deck.pdf">Deck (PDF)</a> · <a href="https://aimanmalib.github.io/brokensince/">Report site</a>
 
+**Two minutes, nothing to install but Docker:**
+
+```bash
+docker run --rm --network none ghcr.io/aimanmalib/brokensince   # 385 MB download, no clone, no API key: prints PROVEN for #71567
+```
+
+Then the video and the report site linked above. Headline number: SIE ranks a file the merged fix changed first in
+**50 of 95** bugs, keyword search in 21.
+
 | Measured on real pandas issues, every set frozen first | Without SIE | With SIE |
 |---|---|---|
 | Duplicate search: the issue a maintainer named, ranked first (n = 66) | 12, keyword search | **28**, p = 0.0004 |
@@ -38,6 +47,11 @@ the test, it prints `NOT PROVEN` and exits 1. CI runs it on every push (job `ver
 git clone https://github.com/aimanmalib/brokensince && cd brokensince
 uv run brokensince verify 71567      # any proven issue; --open for this week's queue; --all for every one
 ```
+
+No clone: `docker run --rm --network none ghcr.io/aimanmalib/brokensince` runs the same `verify 71567` inside the published image,
+with the three pandas releases installed at build time; `... ghcr.io/aimanmalib/brokensince verify <issue>` (without
+`--network none`) checks any other proven issue. Workflow `image` pulls it on a fresh runner with no login on every change
+([D44](docs/02-DECISIONS.md)).
 
 ```text
 #71567  BUG: pd.Series.map on dtype: datetime64[us] makes underlying data values array read-only - .transform does not
