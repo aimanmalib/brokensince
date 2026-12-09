@@ -7,7 +7,7 @@
 > **English summary:** Malay summary of BrokenSince, a triage agent for pandas bug reports that proves each result with a test
 > that fails on the reported release and passes on the fixing one. Full English README: [README.md](README.md).
 
-Pada 95 pepijat pandas sebenar, setiap set dibekukan dahulu, SIE meletakkan fail yang diubah pembaikan yang digabung di tempat pertama bagi **50**; carian kata kunci hanya 21.
+Empat model SIE (GLiNER2 Extract, GLiNER2.5-Decide, bge-m3 Encode, Qwen3-Reranker Score) menapis laporan dan mencari pendua terdahulu serta fail yang patut dilihat. Harness yang memutuskan, bukan model: `verify --all` menghasilkan semula **48 daripada 48** keputusan terbukti pada keluaran sebenar. Pada 95 pepijat pandas sebenar, setiap set dibekukan dahulu, SIE meletakkan fail yang diubah pembaikan yang digabung di tempat pertama bagi **50 daripada 95**; carian kata kunci hanya 21.
 
 <p align="center"><a href="https://aimanmalib.github.io/brokensince/ms/case/71567.html"><img src="docs/img/site-case-iphone.png" width="200" alt="Kes #71567 pada iPhone"></a></p>
 

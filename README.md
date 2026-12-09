@@ -1,7 +1,7 @@
 - **Workflow:** pandas maintainers triage each bug report by hand, rebuilding the environment and searching for duplicates; they closed 1,260 in 2026 up to 30 November ([count](eval/pandas-bugs-2026.json)).
 - **Input:** A GitHub issue as people write it: prose, partial code, tracebacks and `pd.show_versions()` dumps.
-- **Action:** Four SIE models screen the report and find the earlier duplicate and the file to look at; a failing pytest then names the first broken release.
-- **Proof:** A harness decides, not the model: on frozen pandas history SIE ranks a file the merged fix changed first in 50 of 95 bugs, keyword search in 21.
+- **Action:** Four SIE models (GLiNER2 Extract, GLiNER2.5-Decide, bge-m3 Encode, Qwen3-Reranker Score) screen the report and find the earlier duplicate and the file to look at; a failing pytest then names the first broken release.
+- **Proof:** A harness decides, not the model: `verify --all` reproduced 48 of 48 proven results on the real releases. SIE ranks a file the merged fix changed first in 50 of 95 bugs, keyword search in 21.
 
 <p align="center"><img src="docs/img/logo.svg" width="240" alt="BrokenSince logo: two passing releases, the break, two failing releases"></p>
 

@@ -445,3 +445,9 @@ Measured facts only; each line says how it was measured.
   "Changes saved", read back in a new tab.
 - Deck (`pakej dek`, 12 slides): 60 numbers, 0 missing from the sources, every link 200. Site rebuilt (`brokensince report`).
   Tests: 249 passed. `gilap readme` LULUS. `pagar semak` LULUS.
+
+## D48 / README lines (9 Dec, 11:10 UTC)
+- `54f9237`: D48 rewritten to say what changed for readers; an internal planning file removed from `docs/`; README item 7 dates
+  the dask run (7 Dec 2026). `grep -c "AI disclosure" docs/02-DECISIONS.md` = 0. CI `ci` success on `54f9237`.
+- README Action line names the four SIE models; Proof line adds `verify --all` 48 of 48 (`eval/results/verify-20261206/summary.md`)
+  before 50 of 95 vs 21 (`eval/results/locate-20261206/summary.md`). Lengths 230 and 204 characters. README.ms.md summary says the same.
