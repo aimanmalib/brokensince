@@ -220,7 +220,7 @@ The same tools run over MCP.
 
 56
 00:01:45,570 --> 00:01:49,040
-Here Claude Code calls them itself: it
+Here Claude calls them itself: it
 
 57
 00:01:49,050 --> 00:01:50,310

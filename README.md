@@ -284,7 +284,7 @@ uv run brokensince redteam        # synthetic fixture that deletes ~: blocked be
 uv run brokensince mcp            # the same tools over stdio MCP
 ```
 
-Use the tools from Claude Code: `claude mcp add brokensince -- uv --directory "$PWD" run brokensince mcp`.
+Use the tools from any MCP client, for example: `claude mcp add brokensince -- uv --directory "$PWD" run brokensince mcp`.
 
 SIE: put `SIE_API_KEY=...` in `state/sie.env` (Serverless), or run the self-hosted CPU server on `127.0.0.1:18090`
 (see `config/brokensince.toml`).

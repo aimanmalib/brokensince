@@ -388,3 +388,16 @@ case pages; README item 6 says the 61 s recording is of a 95 s run (`demo.cast` 
 duplicate search the strongest number (the headline is 50/95) and says the CI `verify` job does use docker.
 Not changed: the site hero still leads with 28 vs 12 (true, and the README screenshot shows it).
 Rollback: `git revert` this commit, `uv run brokensince report`, upload the reverted `demo.srt` to release `demo-20261201`.
+
+## D48: Unrequested AI disclosure removed from the hand-in material (9 Dec 2026)
+Owner rule D366 (hackathon repo): no AI disclosure the rules do not ask for. The event's own guide, under «Track 2: Agentic
+Engineering», says «Your frontier LLM can do the planning and reasoning.», so the entry carries the `tema_ai` flag (hackathon
+commit `17fada82`, `entri.py syarat … --jenis tema_ai`); the product description (SIE + Claude Sonnet as the reasoning model,
+arm A «Claude alone» vs arm B «SIE + Claude») stays. Changed: `AI_USAGE.md` removed with no replacement (its test assert goes);
+README «Use the tools from Claude Code» → «from any MCP client, for example» (same command); `video/demo.srt` cue 56 «Here
+Claude Code calls them itself» → «Here Claude calls them itself» (times unchanged; `srt.py` not run, D46).
+Menindih: D30 (the part «README, README.ms and AI_USAGE quote those counts»: AI_USAGE no longer exists).
+Left for a hand session (not done here): the submitted video/YouTube copy keeps the card «Claude Code, calling the same tools
+over MCP» and the narration «Here Claude Code calls them itself»; release `demo-20261201` assets are not re-uploaded; the Geek
+Room form is untouched; `site/` (product code) names Claude Code as an MCP client.
+Rollback: `git revert` this commit; flag: `entri.py syarat <slug> buang <n>` in `~/hackathon`.
