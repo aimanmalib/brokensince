@@ -123,6 +123,7 @@
  "hero_control": "daripada {n} laporan pandas yang ditutup tanpa pembaikan dijawab dengan betul, SIE + Claude lawan Claude sahaja.",
  "hero_control_pooled": "daripada {n} laporan yang ditutup tanpa pembaikan dalam {sets} set kawalan beku, berpasangan ikut isu: SIE + Claude lawan Claude sahaja (McNemar tepat p = {p}).",
  "hero_dups": "daripada {n} pendua yang disahkan penyelenggara meletakkan isu yang dinamakan di tempat pertama antara {index} isu pandas, SIE Encode + Score lawan carian kata kunci (BM25); berpasangan ikut isu, McNemar tepat p = {p}.",
+ "hero_locate": "daripada {n} pepijat yang sudah dibaiki, SIE meletakkan fail yang diubah pembaikan bergabung di tempat pertama; carian kata kunci hanya {y} (berpasangan, McNemar tepat p {p}).",
  "hero_bugs": "daripada {n} pepijat pandas sebenar yang sudah dibaiki dibuktikan oleh harness, SIE + Claude lawan Claude sahaja: ujian gagal pada keluaran yang dilaporkan dan lulus pada keluaran pembaikan.",
  "hero_case": "Dipilih ikut peraturan: #{n}, {title}",
  "hero_shot_alt": "Tangkapan skrin halaman kes isu pandas #{n}: keputusan, jalur keluaran dan ujian yang gagal.",

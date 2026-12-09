@@ -59,10 +59,29 @@ def test_index_numbers_come_from_the_result_files():
     f = json.loads(FIX.read_text())
     for root, vs, of in ((SITE, "vs", "of"), (SITE / "ms", "lawan", "daripada")):
         html = (root / "index.html").read_text()
+        hero = html.split('<p class="lead-fig">')[1].split("</p>")[0]
         numbers = html.split('<section id="numbers">')[1].split("</section>")[0]
-        assert f'{row["arm_hits"]} {vs} {row["against_hits"]}' in numbers
+        assert f'{row["arm_hits"]} {vs} {row["against_hits"]}' in hero   # JE3: file ranking is the hero number
         assert f'{f["accepted"]} {of} {f["tried"]}' in numbers
-        assert f"{LOC.parent.name}/summary.md" in numbers and f"{FIX.parent.name}/summary.md" in numbers
+        assert f"{LOC.parent.name}/summary.md" in hero and f"{FIX.parent.name}/summary.md" in numbers
+
+
+def test_hero_number_is_the_readme_headline():
+    """JE3: the site leads with the same number as the README Proof line (file ranking, k = 1), from the result file, in both
+    languages with their own wording; the duplicate-search figure it replaced moves to the Numbers list."""
+    d = json.loads(LOC.read_text())
+    row = next(r for r in d["paired"] if (r["arm"], r["against"], r["k"]) == ("sie-score", "bm25", 1))
+    en, ms = report.load_locale("en"), report.load_locale("ms")
+    assert "keyword search" in en["hero_locate"] and ms["hero_locate"] != en["hero_locate"]
+    dup = report.paired_duplicates()
+    for root, loc in ((SITE, en), (SITE / "ms", ms)):
+        html = (root / "index.html").read_text()
+        hero = html.split('<p class="lead-fig">')[1].split("</p>")[0]
+        assert report.t(loc, "fig_vs", x=row["arm_hits"], y=row["against_hits"]) in hero
+        assert f'{d["n"]} ' in hero and "McNemar" in hero and sitefix.p_text(row["p"]).replace("<", "&lt;") in hero
+        if dup:
+            numbers = html.split('<section id="numbers">')[1].split("</section>")[0]
+            assert report.t(loc, "fig_vs", x=dup["arm_hits"], y=dup["against_hits"]) in numbers
 
 
 def test_index_names_the_four_sie_models():

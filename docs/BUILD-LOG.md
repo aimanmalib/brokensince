@@ -451,3 +451,10 @@ Measured facts only; each line says how it was measured.
   the dask run (7 Dec 2026). `grep -c "AI disclosure" docs/02-DECISIONS.md` = 0. CI `ci` success on `54f9237`.
 - README Action line names the four SIE models; Proof line adds `verify --all` 48 of 48 (`eval/results/verify-20261206/summary.md`)
   before 50 of 95 vs 21 (`eval/results/locate-20261206/summary.md`). Lengths 230 and 204 characters. README.ms.md summary says the same.
+
+## Site hero = README headline (9 Dec, 11:45 UTC)
+- The site now opens with 50 vs 21 (file ranking, k = 1, `eval/results/locate-20261206/`) instead of 28 vs 12; the sentence is
+  the new `hero_locate` locale key (EN + MS) and every number in it is read from `results.json` when the site is built. 28 vs 12
+  moves to the Numbers list. `brokensince report` rebuilt `site/index.html` and `site/ms/index.html`.
+- WebKit iPhone 13 (390 px), WebKit 1440 px and 320 px, both languages: page `scrollWidth` = `clientWidth`, 0 console errors.
+  Tests: 250 passed (new `test_hero_number_is_the_readme_headline`; red on the old generator).

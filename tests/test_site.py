@@ -77,8 +77,8 @@ def test_site_video_is_the_committed_video():
 
 
 def test_hero_numbers_come_from_the_result_files():
-    """The hero figures equal the committed summary and duplicate results, strongest SIE result (paired duplicates, JC1) first;
-    both languages show the same numbers."""
+    """The hero figures equal the committed summary and duplicate results, the README headline (file ranking, JE3) first and
+    paired duplicates (JC1) second; both languages show the same numbers."""
     stamp = report.latest_stamp()
     m = json.loads((stamp / "summary.json").read_text())
     dup = json.loads(sorted((config.ROOT / "eval" / "results").glob("duplicates-*/results.json"))[-1].read_text())
@@ -88,13 +88,13 @@ def test_hero_numbers_come_from_the_result_files():
             (m["set-B"]["M1"]["proven"], m["set-A"]["M1"]["proven"])]
     if pooled := report.pooled_control():   # JB9: both control sets paired, from eval/results/control2-*/paired.json
         want.insert(2, (pooled["B_correct"], pooled["A_correct"]))
-    # JD4: file ranking (locate, SIE Score vs BM25 at k = 1) second, the fix arm (accepted of tried) last
+    # JE3: file ranking (locate, SIE Score vs BM25 at k = 1) first, as in the README Proof line; the fix arm (accepted of tried) last
     loc_run = json.loads(max((config.ROOT / "eval" / "results").glob("locate-*/results.json")).read_text())
-    want.insert(1, (loc_run["arms"]["sie-score"]["hits@1"], loc_run["arms"]["bm25"]["hits@1"]))
+    want.insert(0, (loc_run["arms"]["sie-score"]["hits@1"], loc_run["arms"]["bm25"]["hits@1"]))
     fix_run = json.loads(max((config.ROOT / "eval" / "results").glob("fix-*/results.json")).read_text())
     want.append((fix_run["accepted"], fix_run["tried"]))
     p = report.paired_duplicates()
-    assert (p["arm_hits"], p["against_hits"]) == want[0]   # paired.json agrees with results.json
+    assert (p["arm_hits"], p["against_hits"]) == want[1]   # paired.json agrees with results.json
     for page in (SITE / "index.html", SITE / "ms" / "index.html"):
         text = page.read_text()
         figs = re.findall(r'<b class="fig">(\d+) \w+ (\d+)</b>', text)

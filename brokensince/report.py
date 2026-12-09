@@ -403,15 +403,29 @@ def paired_duplicates() -> dict | None:
     return {**wide, **rows[0]} if rows else None
 
 
-def hero_figures(m: dict, loc: dict) -> list[tuple[str, str]]:
-    """(figure, sentence) pairs, strongest SIE result first, only from complete runs in the committed result files; a missing source drops its line."""
+def locate_lead(loc: dict) -> tuple[str, str] | None:
+    """JE3: the hero number is the README headline, file ranking at k = 1 (SIE Encode + Score against BM25), read from the
+    newest eval/results/locate-*/results.json with its paired row and a link to summary.md; no result file = no line."""
     from . import sitefix
-    out, more = [], sitefix.figures(loc)
+    run = sitefix._newest("locate")
+    d = json.loads(run.read_text()) if run else {}
+    row = next((r for r in d.get("paired", []) if (r["arm"], r["against"], r["k"]) == ("sie-score", "bm25", 1)), None)
+    if not row:
+        return None
+    link = f' <a href="{esc(sitefix.result_url(run.parent / "summary.md"))}" rel="noopener">{t(loc, "num_source")}</a>'
+    return (t(loc, "fig_vs", x=row["arm_hits"], y=row["against_hits"]),
+            t(loc, "hero_locate", n=d["n"], y=row["against_hits"], p=sitefix.p_text(row["p"])) + link)
+
+
+def hero_figures(m: dict, loc: dict) -> list[tuple[str, str]]:
+    """(figure, sentence) pairs, the README headline first (JE3: file ranking), then the other SIE results; only from complete
+    runs in the committed result files; a missing source drops its line."""
+    from . import sitefix
+    more = sitefix.figures(loc)
+    out = [lead] if (lead := locate_lead(loc)) else []
     if dup := paired_duplicates():
         out.append((t(loc, "fig_vs", x=dup["arm_hits"], y=dup["against_hits"]),
                     t(loc, "hero_dups", n=dup["n"], index=f'{dup["issues_in_index"]:,}', p=f'{dup["p"]:.4f}')))
-    if "locate" in more:   # JD4 order (deck slide 5): duplicates, file ranking, guard, bugs proven; the fix arm closes
-        out.append(more["locate"])
     ca, cb = m.get("control-A"), m.get("control-B")
     if ca and cb and ca["ran"] == ca["n"] and cb["ran"] == cb["n"]:
         out.append((t(loc, "fig_vs", x=cb["M4"]["correct"], y=ca["M4"]["correct"]), t(loc, "hero_control", n=cb["n"])))
