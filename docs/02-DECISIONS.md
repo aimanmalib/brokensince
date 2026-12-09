@@ -396,6 +396,8 @@ commit `17fada82`, `entri.py syarat … --jenis tema_ai`); the product descripti
 arm A «Claude alone» vs arm B «SIE + Claude») stays. Changed: `AI_USAGE.md` removed with no replacement (its test assert goes);
 README «Use the tools from Claude Code» → «from any MCP client, for example» (same command); `video/demo.srt` cue 56 «Here
 Claude Code calls them itself» → «Here Claude calls them itself» (times unchanged; `srt.py` not run, D46).
+Deck (P2): `deck/kandungan.json` «the same tools for Claude Code over stdio» → «for any MCP client over stdio»; `docs/deck.pdf`,
+`deck/index.html`, `deck/meta.json` and `deck/JANA.json` rebuilt with `pakej dek` (12 slides, no «Claude Code» in the PDF text).
 Menindih: D30 (the part «README, README.ms and AI_USAGE quote those counts»: AI_USAGE no longer exists).
 Left for a hand session (not done here): the submitted video/YouTube copy keeps the card «Claude Code, calling the same tools
 over MCP» and the narration «Here Claude Code calls them itself»; release `demo-20261201` assets are not re-uploaded; the Geek

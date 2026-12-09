@@ -208,7 +208,7 @@
     "Report site with every case: https://aimanmalib.github.io/brokensince/",
     "Code and result files: https://github.com/aimanmalib/brokensince",
     "uv run brokensince verify 71567 (or --all: 48 of 48 PROVEN) · uv run brokensince triage <issue>",
-    "uv run brokensince mcp: the same tools for Claude Code over stdio (fetch_issue, triage_issue, run_test, find_duplicates, ...)",
+    "uv run brokensince mcp: the same tools for any MCP client over stdio (fetch_issue, triage_issue, run_test, find_duplicates, ...)",
     "uv run pytest: the test suite, no keys needed. Apache-2.0."
    ]
   }
