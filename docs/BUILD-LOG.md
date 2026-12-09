@@ -458,3 +458,10 @@ Measured facts only; each line says how it was measured.
   moves to the Numbers list. `brokensince report` rebuilt `site/index.html` and `site/ms/index.html`.
 - WebKit iPhone 13 (390 px), WebKit 1440 px and 320 px, both languages: page `scrollWidth` = `clientWidth`, 0 console errors.
   Tests: 250 passed (new `test_hero_number_is_the_readme_headline`; red on the old generator).
+
+## Final check from a fresh clone (9 Dec, 12:00 UTC)
+
+- Fresh `git clone` of `main` at `296ae24` into an empty folder: `uv sync --frozen && uv run pytest -q` = 250 passed;
+  `uv run brokensince verify 71567` = `PROVEN` (3.0.6 pass, 3.1.0 fail with ValueError, 3.1.1 pass).
+- GitHub Actions on `296ae24`: `ci`, `pages` and `image` all success.
+- All 49 links in `README.md` answer HTTP 200 without cookies (repo files checked through their GitHub page).
