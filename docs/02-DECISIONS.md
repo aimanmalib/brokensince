@@ -407,3 +407,10 @@ to eight likely questions with file:line evidence (`final/FAQ.md`), a 78-second 
 48 of 48 `PROVEN` on two fresh machines). The spoken notes stay in `final/private/`, outside the repository. `README.md`
 gets one line under the existing links ("Final round: deck (PDF) · FAQ"); the submitted deck, video and site are unchanged.
 Rollback: delete that README line; `final/` rolls back with D49.
+
+## D51: FAQ line references are checked against the text they cite (13 Dec 2026)
+The D50 link line moved every `README.md` line after line 13 down by two, so the FAQ references pointed two lines early.
+Every `README.md:N` with N ≥ 14 in `final/FAQ.md` is moved by two and checked by hand; `final/README.md:8-11` becomes
+`9-12` (it was one row off). `tests/test_final_faq_refs.py` now fails when a cited line no longer holds the numbers in the
+reference's note (or, for a note without numbers, any of its words); it reports 7 problems on the D50 FAQ. `README.ms.md`
+gets the same final-round line in Malay. Rollback: revert this commit.

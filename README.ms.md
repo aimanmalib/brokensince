@@ -4,6 +4,8 @@
 
 <p align="center"><b>Mengubah laporan pepijat pandas menjadi ujian yang gagal dan keluaran pertama yang rosak, dibuktikan dalam kotak pasir tanpa rangkaian.</b><br><i>Turns a pandas bug report into a failing test and the first release it broke in, proven in a sandbox with no network.</i><br><a href="https://aimanmalib.github.io/brokensince/ms/"><b>laman laporan</b></a> · <a href="docs/deck.pdf">dek (PDF, Inggeris)</a> · <a href="README.md">README penuh (Inggeris)</a><br>Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
+<p align="center">Pusingan akhir: <a href="final/deck.pdf">dek (PDF, Inggeris)</a> · <a href="final/FAQ.md">FAQ (Inggeris)</a></p>
+
 > **English summary:** Malay summary of BrokenSince, a triage agent for pandas bug reports that proves each result with a test
 > that fails on the reported release and passes on the fixing one. Full English README: [README.md](README.md).
 

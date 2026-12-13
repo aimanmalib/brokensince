@@ -488,3 +488,9 @@ Measured facts only; each line says how it was measured.
 - GitHub Actions: `ci` success on every commit from `f0f1f36` to `bcf2ba9`; `image` success on `c2a2588` (the last
   commit that touches its paths); `pages` last ran on `296ae24`, success (`site/` unchanged since).
 - `README.md`: one link line to `final/deck.pdf` and `final/FAQ.md` (D50).
+
+### 13 Dec 2026 — K8 fix: FAQ line references (D51)
+- `final/FAQ.md`: all 17 `README.md` references moved by two lines after the D50 link line; each target read back with `sed -n`.
+  `final/README.md:8-11` → `9-12`.
+- `tests/test_final_faq_refs.py`: 3 passed on the fixed FAQ; the D50 FAQ gives 7 problems.
+- `README.ms.md`: final-round link line in Malay.
