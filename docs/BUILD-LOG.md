@@ -473,3 +473,10 @@ Measured facts only; each line says how it was measured.
   `gh attestation verify oci://ghcr.io/aimanmalib/brokensince:<sha> -R aimanmalib/brokensince` before `docker run`.
 - `tests/test_image_workflow.py` (4 tests): pins, permissions, digest subject, both tags, verify before run; 2 of 4 red on
   the old workflow. The live attestation is checked after the push (`final/evidence/image.md`, next step).
+
+## `verify --all` re-run from a clean checkout (13 Dec)
+
+- `git archive 265d69a` on fresh remote machines, `uv sync --frozen` from PyPI, then `verify --all`: 48 of 48 `PROVEN`
+  twice, the same 48 results as `eval/results/verify-20261206/`, each summary byte-identical. Docker sandbox (8 vCPU,
+  Docker 28.0.4): 3 min 12 s. Build machine with no Docker daemon (16 vCPU, `BROKENSINCE_SANDBOX=local`, D44): 136 s.
+  An earlier Docker attempt dropped its connection after 43 min with no output. `final/evidence/verify-all-20261213.md`.

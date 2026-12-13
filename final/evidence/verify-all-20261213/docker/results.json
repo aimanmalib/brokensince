@@ -1,0 +1,710 @@
+{
+ "n": 48,
+ "proven": 48,
+ "issues": [
+  {
+   "issue": 63581,
+   "set": "control-B",
+   "result": "eval/results/eval-20261205/control-B/63581.json",
+   "proven": true,
+   "lines": [
+    "#63581  BUG: iloc[0] raises ValueError with SparseArray column and numpy array column",
+    "test     eval/results/eval-20261205/control-B/63581.test.py  sha256 79ada94c0e6b… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    reported · oldest tested expect fail (ValueError)      got fail (ValueError)      ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 64047,
+   "set": "control-B",
+   "result": "eval/results/eval-20261205/control-B/64047.json",
+   "proven": true,
+   "lines": [
+    "#64047  BUG: Reindexing with fill_value",
+    "test     eval/results/eval-20261205/control-B/64047.test.py  sha256 194ca773d2ff… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.3.3    last good                expect pass                   got pass                   ok",
+    "  3.0.0    reported · first broken  expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 65308,
+   "set": "control-B",
+   "result": "eval/results/eval-20261205/control-B/65308.json",
+   "proven": true,
+   "lines": [
+    "#65308  BUG: pyarrow engine timestamp conversion fails when doing pd.read_csv",
+    "test     eval/results/eval-20261205/control-B/65308.test.py  sha256 69704e5b7030… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest + pyarrow from PyPI",
+    "  2.2.3    oldest tested            expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.2    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 65375,
+   "set": "control-B",
+   "result": "eval/results/eval-20261205/control-B/65375.json",
+   "proven": true,
+   "lines": [
+    "#65375  BUG:  Index `&` operator performs bitwise AND instead of set intersection for int64 dtype in v2.2.3",
+    "test     eval/results/eval-20261205/control-B/65375.test.py  sha256 aba922899550… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    reported · oldest tested expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 65518,
+   "set": "control-B",
+   "result": "eval/results/eval-20261205/control-B/65518.json",
+   "proven": true,
+   "lines": [
+    "#65518  BUG: Conversion from np.ma.masked_array to pd.array does not preserve missing values",
+    "test     eval/results/eval-20261205/control-B/65518.test.py  sha256 44e42baf0198… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.0    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 65765,
+   "set": "control-B",
+   "result": "eval/results/eval-20261205/control-B/65765.json",
+   "proven": true,
+   "lines": [
+    "#65765  BUG: pivot_table with multiple values and margins=True return result of margins not correct",
+    "test     eval/results/eval-20261205/control-B/65765.test.py  sha256 c7675d55ea3a… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.3    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 65804,
+   "set": "control-B",
+   "result": "eval/results/eval-20261205/control-B/65804.json",
+   "proven": true,
+   "lines": [
+    "#65804  BUG: pd.array does not preserve missing values when converting NumPy masked arrays",
+    "test     eval/results/eval-20261205/control-B/65804.test.py  sha256 3d9aa615811f… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.3    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 66009,
+   "set": "control-B",
+   "result": "eval/results/eval-20261205/control-B/66009.json",
+   "proven": true,
+   "lines": [
+    "#66009  BUG: Series.combine_first incorrectly handles duplicate indices instead of raising ValueError",
+    "test     eval/results/eval-20261205/control-B/66009.test.py  sha256 98c47bee9767… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.3    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 66390,
+   "set": "control-B",
+   "result": "eval/results/eval-20261205/control-B/66390.json",
+   "proven": true,
+   "lines": [
+    "#66390  BUG: ArrowDtype timestamp comparison with datetime.date scalar loses null propagation",
+    "test     eval/results/eval-20261205/control-B/66390.test.py  sha256 b092878fcdfc… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest + pyarrow from PyPI",
+    "  2.3.3    last good                expect pass                   got pass                   ok",
+    "  3.0.0    first broken             expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.3    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 70005,
+   "set": "control-B",
+   "result": "eval/results/eval-20261205/control-B/70005.json",
+   "proven": true,
+   "lines": [
+    "#70005  BUG: DataFrame[tuple] returns a DataFrame instead of a Series for a unique full-depth key on a MultiIndex with duplicates",
+    "test     eval/results/eval-20261205/control-B/70005.test.py  sha256 adc13fc24273… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.6    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 70748,
+   "set": "control-B",
+   "result": "eval/results/eval-20261205/control-B/70748.json",
+   "proven": true,
+   "lines": [
+    "#70748  BUG: describe() raises for numeric ExtensionArrays whose scalars can't be cast to float (e.g. pint-pandas)",
+    "test     eval/results/eval-20261205/control-B/70748.test.py  sha256 864a2d03e428… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (ValueError)      got fail (ValueError)      ok",
+    "  3.0.1    reported                 expect fail (ValueError)      got fail (ValueError)      ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 61709,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/61709.json",
+   "proven": true,
+   "lines": [
+    "#61709  BUG: Index[Float64].insert(1, False) casts False to 0",
+    "test     eval/results/eval-20261205/set-B/61709.test.py  sha256 b9d256e08574… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  2.3.0    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.1.0    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 61819,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/61819.json",
+   "proven": true,
+   "lines": [
+    "#61819  BUG: Series created from pre-2.1 legacy pickles lose their names during .copy operations",
+    "test     eval/results/eval-20261205/set-B/61819.test.py  sha256 d1adaa707c50… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  2.3.0    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.1.0    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 62816,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/62816.json",
+   "proven": true,
+   "lines": [
+    "#62816  BUG: `.unstack(sort=False)` reorders columns labels without the column values",
+    "test     eval/results/eval-20261205/set-B/62816.test.py  sha256 5daa69fb68b8… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  2.3.0    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.1.0    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 63903,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/63903.json",
+   "proven": true,
+   "lines": [
+    "#63903  BUG: Pandas converts nullable int to float, even when this loses data",
+    "test     eval/results/eval-20261205/set-B/63903.test.py  sha256 e6dc190ffaf3… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.0    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.1.0    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 63939,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/63939.json",
+   "proven": true,
+   "lines": [
+    "#63939  BUG: unary operators not supported with `pd.col`",
+    "test     eval/results/eval-20261205/set-B/63939.test.py  sha256 6608b615a49d… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  3.0.0    reported                 expect fail (TypeError)       got fail (TypeError)       ok",
+    "  3.0.1    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 64044,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/64044.json",
+   "proven": true,
+   "lines": [
+    "#64044  BUG: pd.to_timedelta unit inconsistently handled",
+    "test     eval/results/eval-20261205/set-B/64044.test.py  sha256 3bf729e5ac43… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.3.3    last good                expect pass                   got pass                   ok",
+    "  3.0.0    reported · first broken  expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.1    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 64184,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/64184.json",
+   "proven": true,
+   "lines": [
+    "#64184  BUG: Inconsistent number conversion with leading zeros in to_numeric()",
+    "test     eval/results/eval-20261205/set-B/64184.test.py  sha256 8cf022aa56a3… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.0    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.1.0    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 64267,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/64267.json",
+   "proven": true,
+   "lines": [
+    "#64267  BUG: Error message when using pd.col() and power operator ** in new expression syntax",
+    "test     eval/results/eval-20261205/set-B/64267.test.py  sha256 7de54ab4db72… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  3.0.1    reported                 expect fail (TypeError)       got fail (TypeError)       ok",
+    "  3.0.2    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 64322,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/64322.json",
+   "proven": true,
+   "lines": [
+    "#64322  BUG: Regression with interpolate: \"ValueError: window shape cannot be larger than input array shape\"",
+    "test     eval/results/eval-20261205/set-B/64322.test.py  sha256 43fa72426575… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.3.3    last good                expect pass                   got pass                   ok",
+    "  3.0.0    first broken             expect fail (ValueError)      got fail (ValueError)      ok",
+    "  3.0.1    reported                 expect fail (ValueError)      got fail (ValueError)      ok",
+    "  3.0.2    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 64383,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/64383.json",
+   "proven": true,
+   "lines": [
+    "#64383  BUG: DataFrame.sort_index does fails with `AssertionError`",
+    "test     eval/results/eval-20261205/set-B/64383.test.py  sha256 c7ca6d460e4f… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.3.3    last good                expect pass                   got pass                   ok",
+    "  3.0.0    first broken             expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.1    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.2    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 64655,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/64655.json",
+   "proven": true,
+   "lines": [
+    "#64655  BUG: C engine of `read_csv` converts `1 ,` to an integer",
+    "test     eval/results/eval-20261205/set-B/64655.test.py  sha256 b946c3e12af8… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.3.3    last good                expect pass                   got pass                   ok",
+    "  3.0.0    first broken             expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.1    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.3    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 64657,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/64657.json",
+   "proven": true,
+   "lines": [
+    "#64657  BUG: DataFrame.sum() crashes on empty DataFrame with string + numeric columns",
+    "test     eval/results/eval-20261205/set-B/64657.test.py  sha256 794196a3da0b… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.1    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.2    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 64834,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/64834.json",
+   "proven": true,
+   "lines": [
+    "#64834  BUG: bdate_range returns one less days when end and periods are given",
+    "test     eval/results/eval-20261205/set-B/64834.test.py  sha256 d266104ad5ad… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.3.3    last good                expect pass                   got pass                   ok",
+    "  3.0.0    first broken             expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.1    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.3    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 65112,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/65112.json",
+   "proven": true,
+   "lines": [
+    "#65112  BUG: Regression when using `.str[...]` accessor on `ArrowExtensionArray`",
+    "test     eval/results/eval-20261205/set-B/65112.test.py  sha256 9a9eebfd28f0… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest + pyarrow from PyPI",
+    "  2.3.3    last good                expect pass                   got pass                   ok",
+    "  3.0.0    first broken             expect fail (AttributeError)  got fail (AttributeError)  ok",
+    "  3.0.2    reported                 expect fail (AttributeError)  got fail (AttributeError)  ok",
+    "  3.0.5    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 65150,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/65150.json",
+   "proven": true,
+   "lines": [
+    "#65150  BUG: pd.to_timedelta ignores unit value for certain float values",
+    "test     eval/results/eval-20261205/set-B/65150.test.py  sha256 072fd864898b… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.3.3    last good                expect pass                   got pass                   ok",
+    "  3.0.0    first broken             expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.2    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.3    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 65315,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/65315.json",
+   "proven": true,
+   "lines": [
+    "#65315  BUG: DataFrame/Series.rename silently downcasts nullable index/column dtypes to NumPy dtypes",
+    "test     eval/results/eval-20261205/set-B/65315.test.py  sha256 56f8e7373d03… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.2    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.1.0    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 65588,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/65588.json",
+   "proven": true,
+   "lines": [
+    "#65588  BUG: `DataFrame.eval` inconsistently handles duplicated columns",
+    "test     eval/results/eval-20261205/set-B/65588.test.py  sha256 8a26bfc437db… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  3.0.0    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.1.0    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 65778,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/65778.json",
+   "proven": true,
+   "lines": [
+    "#65778  BUG: `DataFrame.to_dict(orient=\"index\", into=...)` does not apply `into` to nested mappings",
+    "test     eval/results/eval-20261205/set-B/65778.test.py  sha256 d2d76163a812… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.3    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.1.0    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 66100,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/66100.json",
+   "proven": true,
+   "lines": [
+    "#66100  BUG: Assignment on negative slice gives error",
+    "test     eval/results/eval-20261205/set-B/66100.test.py  sha256 3dcfbc8af493… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (ValueError)      got fail (ValueError)      ok",
+    "  3.0.3    reported                 expect fail (ValueError)      got fail (ValueError)      ok",
+    "  3.1.0    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 66524,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/66524.json",
+   "proven": true,
+   "lines": [
+    "#66524  BUG: read_csv c engine silently truncates integer and boolean fields at an embedded NUL byte",
+    "test     eval/results/eval-20261205/set-B/66524.test.py  sha256 15b233f35260… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.5    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.1.0    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 66525,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/66525.json",
+   "proven": true,
+   "lines": [
+    "#66525  BUG: read_csv c engine collapses distinct fields sharing a NUL-terminated prefix with dtype=object or dtype='category'",
+    "test     eval/results/eval-20261205/set-B/66525.test.py  sha256 09f97bbee639… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.5    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.1.0    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 66639,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/66639.json",
+   "proven": true,
+   "lines": [
+    "#66639  BUG: read_csv(sep=None) raises TypeError instead of falling back to the python engine",
+    "test     eval/results/eval-20261205/set-B/66639.test.py  sha256 17dc76139867… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.3.3    last good                expect pass                   got pass                   ok",
+    "  3.0.0    first broken             expect fail (TypeError)       got fail (TypeError)       ok",
+    "  3.0.5    reported                 expect fail (TypeError)       got fail (TypeError)       ok",
+    "  3.0.6    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 66672,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/66672.json",
+   "proven": true,
+   "lines": [
+    "#66672  BUG: Series.unstack(sort=False) puts the NaN column first while its values stay in place",
+    "test     eval/results/eval-20261205/set-B/66672.test.py  sha256 2e4051463f56… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  3.0.5    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.1.0    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 66893,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/66893.json",
+   "proven": true,
+   "lines": [
+    "#66893  BUG: `groupby(...).indices` / `get_group()` return the wrong group with `sort=False` + Categorical key + multiple keys",
+    "test     eval/results/eval-20261205/set-B/66893.test.py  sha256 971624f56ec7… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.3.3    last good                expect pass                   got pass                   ok",
+    "  3.0.0    first broken             expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.0.5    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.1.0    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 67375,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/67375.json",
+   "proven": true,
+   "lines": [
+    "#67375  BUG: read_csv with usecols raises IndexError in low-memory mixed-dtype warning path",
+    "test     eval/results/eval-20261205/set-B/67375.test.py  sha256 c23b71ca9ecc… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.3.3    last good                expect pass                   got pass                   ok",
+    "  3.0.0    first broken             expect fail (IndexError)      got fail (IndexError)      ok",
+    "  3.0.5    reported                 expect fail (IndexError)      got fail (IndexError)      ok",
+    "  3.0.6    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 71567,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/71567.json",
+   "proven": true,
+   "lines": [
+    "#71567  BUG: pd.Series.map on dtype: datetime64[us] makes underlying data values array read-only - .transform does not",
+    "test     eval/results/eval-20261205/set-B/71567.test.py  sha256 f594dce6feab… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  3.0.6    last good                expect pass                   got pass                   ok",
+    "  3.1.0    reported · first broken  expect fail (ValueError)      got fail (ValueError)      ok",
+    "  3.1.1    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 71743,
+   "set": "set-B",
+   "result": "eval/results/eval-20261205/set-B/71743.json",
+   "proven": true,
+   "lines": [
+    "#71743  BUG: astype to a pyarrow timestamp type overwrites NaT in the original data",
+    "test     eval/results/eval-20261205/set-B/71743.test.py  sha256 be48ec643180… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest + pyarrow from PyPI",
+    "  2.3.3    last good                expect pass                   got pass                   ok",
+    "  3.0.0    first broken             expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.1.0    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.1.1    fixing release           expect pass                   got pass                   ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 72444,
+   "set": "open-B",
+   "result": "eval/results/open-20261205/open-B/72444.json",
+   "proven": true,
+   "lines": [
+    "#72444  BUG: np.all / np.any fail on bool[pyarrow] arrays",
+    "test     eval/results/open-20261205/open-B/72444.test.py  sha256 5e8abf2efcb7… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest + pyarrow from PyPI",
+    "  2.2.3    oldest tested            expect fail (TypeError)       got fail (TypeError)       ok",
+    "  3.1.2    reported                 expect fail (TypeError)       got fail (TypeError)       ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 72449,
+   "set": "open-B",
+   "result": "eval/results/open-20261205/open-B/72449.json",
+   "proven": true,
+   "lines": [
+    "#72449  BUG: cut with integer bins drops the minimum value for short datetime ranges",
+    "test     eval/results/open-20261205/open-B/72449.test.py  sha256 3d18346cc3f4… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.1.2    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 72490,
+   "set": "open-B",
+   "result": "eval/results/open-20261205/open-B/72490.json",
+   "proven": true,
+   "lines": [
+    "#72490  BUG: timedelta_range(start, end, periods=) returns wrong values past ~104 days at ns unit",
+    "test     eval/results/open-20261205/open-B/72490.test.py  sha256 a82c565f855e… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.1.2    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 72493,
+   "set": "open-B",
+   "result": "eval/results/open-20261205/open-B/72493.json",
+   "proven": true,
+   "lines": [
+    "#72493  BUG: DataFrame.info omits the \"+\" memory qualifier for str[python] and Sparse[object] columns",
+    "test     eval/results/open-20261205/open-B/72493.test.py  sha256 7af1d3af8962… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.1.2    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 72508,
+   "set": "open-B",
+   "result": "eval/results/open-20261205/open-B/72508.json",
+   "proven": true,
+   "lines": [
+    "#72508  BUG: DataFrame.to_xml raises TypeError when writing to a text buffer",
+    "test     eval/results/open-20261205/open-B/72508.test.py  sha256 8e9858dac119… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (TypeError)       got fail (TypeError)       ok",
+    "  3.1.2    reported                 expect fail (TypeError)       got fail (TypeError)       ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 72517,
+   "set": "open-B",
+   "result": "eval/results/open-20261205/open-B/72517.json",
+   "proven": true,
+   "lines": [
+    "#72517  BUG: merge_ordered with left_by silently drops rows with missing group keys",
+    "test     eval/results/open-20261205/open-B/72517.test.py  sha256 3df1df75924c… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  3.1.2    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 72547,
+   "set": "open-B",
+   "result": "eval/results/open-20261205/open-B/72547.json",
+   "proven": true,
+   "lines": [
+    "#72547  BUG: IntervalArray min/max raise IndexError when every value is NA",
+    "test     eval/results/open-20261205/open-B/72547.test.py  sha256 04bc18ab5a52… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (IndexError)      got fail (IndexError)      ok",
+    "  3.1.2    reported                 expect fail (IndexError)      got fail (IndexError)      ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 72549,
+   "set": "open-B",
+   "result": "eval/results/open-20261205/open-B/72549.json",
+   "proven": true,
+   "lines": [
+    "#72549  BUG: read_stata(columns=tuple) raises KeyError",
+    "test     eval/results/open-20261205/open-B/72549.test.py  sha256 85c721d588ed… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (KeyError)        got fail (KeyError)        ok",
+    "  3.1.2    reported                 expect fail (KeyError)        got fail (KeyError)        ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 72552,
+   "set": "open-B",
+   "result": "eval/results/open-20261205/open-B/72552.json",
+   "proven": true,
+   "lines": [
+    "#72552  BUG: mean/std of an empty complex Series emits ComplexWarning",
+    "test     eval/results/open-20261205/open-B/72552.test.py  sha256 fcd29f1ddfce… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (ComplexWarning)  got fail (ComplexWarning)  ok",
+    "  3.1.2    reported                 expect fail (ComplexWarning)  got fail (ComplexWarning)  ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  },
+  {
+   "issue": 72564,
+   "set": "open-B",
+   "result": "eval/results/open-20261205/open-B/72564.json",
+   "proven": true,
+   "lines": [
+    "#72564  BUG: Timedelta raises a numpy warning",
+    "test     eval/results/open-20261205/open-B/72564.test.py  sha256 00945aabf2b0… = the test the run recorded",
+    "sandbox  docker, no network, pandas + pytest from PyPI",
+    "  2.2.3    oldest tested            expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "  2.3.3    reported                 expect fail (AssertionError)  got fail (AssertionError)  ok",
+    "PROVEN: every release behaves as the committed result says."
+   ]
+  }
+ ]
+}
