@@ -1,0 +1,142 @@
+{
+  "tajuk": "BrokenSince",
+  "bahasa": "en",
+  "label": "Infer-a-thon with Superlinked · Track 2: Agentic Engineering · Final",
+  "sumber": [
+    "README.md",
+    "eval/pandas-bugs-2026.json",
+    "eval/results/locate-20261206/summary.md",
+    "eval/results/duplicates-20261205/paired.md",
+    "eval/results/eval-20261205/summary.md",
+    "eval/results/fix-20261207/summary.md",
+    "eval/results/guard-20261206/summary.md",
+    "eval/results/open-20261205/summary.md",
+    "final/evidence/image.md",
+    "final/evidence/verify-all-20261213.md"
+  ],
+  "tema": [
+    "site/assets/style-50d90e62.css"
+  ],
+  "slaid": [
+    {
+      "jenis": "kulit",
+      "tajuk": "BrokenSince",
+      "lead": "A pandas bug report becomes a failing test and the first release it broke in, proven in a sandbox with no network. SIE ranks the file the merged fix changed first in 50 of 95 bugs; keyword search 21.",
+      "kaki": [
+        "docker run --rm --network none ghcr.io/aimanmalib/brokensince",
+        "https://github.com/aimanmalib/brokensince · https://aimanmalib.github.io/brokensince/",
+        "Built in Malaysia by Aiman Malib"
+      ]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "The problem",
+      "kriteria": "Real engineering work",
+      "poin": [
+        "pandas maintainers triage bug reports by hand: read the issue, rebuild the reporter's environment, try the snippet, search for an earlier report.",
+        "pandas closed 1,260 bug reports in 2026 up to 30 November.",
+        "Two questions decide what happens next: is it real, and since which release? Was it reported before?",
+        "git bisect needs a test first and a pandas build at every step. BrokenSince writes the test and walks the released wheels."
+      ],
+      "kaki": [
+        "Count: eval/pandas-bugs-2026.json · README.md, What already exists"
+      ]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "Live demo: one command",
+      "kriteria": "Functional",
+      "gambar": "demo-docker-run.png",
+      "kapsyen": "From the recorded run of the same command: last good 3.0.6, first broken 3.1.0, fixed in 3.1.1.",
+      "lead": "One command, no clone, no API key, 385 MB.",
+      "poin": [
+        "docker run --rm --network none ghcr.io/aimanmalib/brokensince",
+        "It re-runs the committed test for pandas #71567 on 3.0.6, 3.1.0 and 3.1.1 and prints PROVEN.",
+        "While it runs: the case page for #65518, where SIE found the earlier report."
+      ]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "How it works: the harness decides",
+      "kriteria": "Use SIE meaningfully",
+      "gambar": "../../docs/img/flow.svg",
+      "poin": [
+        "Extract (GLiNER2): bug fields regex cannot parse.",
+        "Decide (GLiNER2.5-Decide): go or no-go before the agent spends a token; checks reporter code.",
+        "Encode (bge-m3) + Score (Qwen3-Reranker): the earlier duplicate and the file to look at.",
+        "The test must fail on the reported release and pass on the fixing release. The model cannot mark its own work."
+      ],
+      "kapsyen": "Four SIE models, one report, start to finish."
+    },
+    {
+      "jenis": "angka",
+      "tajuk": "Measured, sets frozen first",
+      "kriteria": "Prove it worked",
+      "angka": [
+        {
+          "nilai": "50/95",
+          "label": "bugs with the fixed file ranked first. Keyword search: 21"
+        },
+        {
+          "nilai": "28/66",
+          "label": "duplicates ranked first. Keyword search: 12. p = 0.0004"
+        },
+        {
+          "nilai": "48/48",
+          "label": "proven results reproduced from a clean checkout, 13 Dec"
+        },
+        {
+          "nilai": "27/40",
+          "label": "bugs proven. Without SIE: 28. No gain here, and we say so"
+        }
+      ],
+      "kaki": [
+        "Sources: eval/results/locate-20261206/summary.md · eval/results/duplicates-20261205/paired.md · final/evidence/verify-all-20261213.md · eval/results/eval-20261205/summary.md"
+      ]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "Safe, and the image is signed",
+      "kriteria": "Not break anything",
+      "poin": [
+        "Never writes to pandas on GitHub. The only write is one local commit of the failing test, after a typed yes.",
+        "Reporter code is checked before it runs: 24 of 24 unsafe snippets blocked, 2 false alarms on 29 harmless ones.",
+        "Sandbox: no network, read-only root, no capabilities, 1 CPU, 2 GB, 120 s.",
+        "The image carries signed SLSA build provenance, checked with gh attestation verify before the registry run."
+      ],
+      "gambar": "../../docs/img/deck-blocked.png",
+      "kapsyen": "A report whose snippet deletes the home folder: blocked before it runs.",
+      "kaki": [
+        "eval/results/guard-20261206/summary.md · final/evidence/image.md"
+      ]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "Why this project",
+      "kriteria": "Real work, checkable",
+      "poin": [
+        "Real queue: on 20 open pandas reports, 10 reproduced on the reported release; nothing posted.",
+        "Every claim can be re-run by anyone: one command, or brokensince verify --all.",
+        "SIE is used where ranking matters, and measured against keyword search and against no SIE.",
+        "A patch arm goes further: 16 of 18 patches accepted by the harness. Accepted is not reviewed, and no patch leaves the machine."
+      ],
+      "kaki": [
+        "eval/results/open-20261205/summary.md · eval/results/fix-20261207/summary.md"
+      ]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "Next steps",
+      "kriteria": "Where it goes",
+      "poin": [
+        "More libraries: one open dask issue already ran, dask#12198, broken since dask 2024.11.1 (2024.10.0 passes).",
+        "More platforms: today Linux x86-64 wheels, Python 3.12, pandas 2.2.3 and later.",
+        "Maintainer review of patches before anything leaves the machine.",
+        "Try it now: docker run --rm --network none ghcr.io/aimanmalib/brokensince"
+      ],
+      "kaki": [
+        "README.md: What it does not do, Limitations · https://github.com/aimanmalib/brokensince"
+      ]
+    }
+  ]
+}

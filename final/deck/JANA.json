@@ -1,0 +1,43 @@
+{
+  "enjin": "pakej-juri",
+  "versi": "c404d4477c8e",
+  "masa": "2026-12-13T17:52:32Z",
+  "pdf": "docs/deck.pdf",
+  "sha256_pdf": "03e03bfb82e8ec6dd625df483822e106e550aa65602da8e2190f91bc03f47b2b",
+  "bait_pdf": 703218,
+  "html": "deck/index.html",
+  "slaid": 8,
+  "pptx": null,
+  "kandungan": {
+    "fail": "final/deck/kandungan.json",
+    "sha256": "6aea30c43dc60afcee33b99ea3670dbcd15cdeb03dd6c6437ad0fa5ada7ebb10"
+  },
+  "sumber": [
+    "README.md",
+    "eval/pandas-bugs-2026.json",
+    "eval/results/locate-20261206/summary.md",
+    "eval/results/duplicates-20261205/paired.md",
+    "eval/results/eval-20261205/summary.md",
+    "eval/results/fix-20261207/summary.md",
+    "eval/results/guard-20261206/summary.md",
+    "eval/results/open-20261205/summary.md",
+    "final/evidence/image.md",
+    "final/evidence/verify-all-20261213.md"
+  ],
+  "tema": {
+    "fail": [
+      "site/assets/style-50d90e62.css"
+    ],
+    "token": {
+      "latar": "--paper",
+      "dakwat": "--ink",
+      "aksen": "--accent",
+      "lembut": "--muted",
+      "garis": "--rule",
+      "fon_teks": "--font-sans",
+      "fon_paparan": "sandaran",
+      "fon_mono": "--mono"
+    },
+    "fon_dibuang": []
+  }
+}
