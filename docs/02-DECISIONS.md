@@ -398,3 +398,12 @@ submitted material, which does not change: the hand-in form links `docs/deck.pdf
 `video/`, `site/`, `eval/` and the product code stay as handed in. Files under `final/` are public, in English, and cite a
 repository file for every number. Spoken notes go in `final/private/`, which `.gitignore` keeps out of the repository.
 Rollback: `git rm -r final/` and drop the `final/private/` line from `.gitignore`.
+
+## D50: Final-round kit complete; README gets one link line (13 Dec 2026)
+`final/` now holds the eight-slide deck (`final/deck.pdf`, 8 pages, built from `final/deck/kandungan.json`), the answers
+to eight likely questions with file:line evidence (`final/FAQ.md`), a 78-second silent product tour
+(`final/media/ui-tour.mp4`, no audio stream), the signed image record (`final/evidence/image.md`: digest
+`sha256:44aa5971…`, one build-provenance attestation) and the clean-machine re-run (`final/evidence/verify-all-20261213.md`:
+48 of 48 `PROVEN` on two fresh machines). The spoken notes stay in `final/private/`, outside the repository. `README.md`
+gets one line under the existing links ("Final round: deck (PDF) · FAQ"); the submitted deck, video and site are unchanged.
+Rollback: delete that README line; `final/` rolls back with D49.

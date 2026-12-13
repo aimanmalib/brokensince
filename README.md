@@ -11,6 +11,8 @@
 
 <p align="center"><b>Turns a pandas bug report into a failing test and the first release it broke in, proven in a sandbox with no network.</b><br><i>Mengubah laporan pepijat pandas menjadi ujian yang gagal dan keluaran pertama yang rosak, dibuktikan dalam kotak pasir tanpa rangkaian.</i><br><a href="https://aimanmalib.github.io/brokensince/media/demo.mp4"><b>▶︎ Demo video, 191 s</b></a> · <a href="docs/deck.pdf">deck (PDF)</a> · <a href="https://aimanmalib.github.io/brokensince/"><b>report site</b></a> · <a href="#check-one-result-yourself-2-minutes-no-api-key">2-minute check</a> · <a href="#two-minutes-nothing-to-install-but-docker">Docker</a> · <a href="README.ms.md">Bahasa Melayu</a><br>Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
+<p align="center">Final round: <a href="final/deck.pdf">deck (PDF)</a> · <a href="final/FAQ.md">FAQ</a></p>
+
 On 95 real pandas bugs, with every set frozen first, SIE ranked a file the merged fix changed first in **50**; keyword search did in 21.
 
 <p align="center"><a href="https://aimanmalib.github.io/brokensince/"><img src="docs/img/site-index.png" width="640" alt="BrokenSince report site on desktop: the question 'Since which pandas release has this bug been broken?', the duplicate-search result and the release strip for case #71567"></a> <a href="https://aimanmalib.github.io/brokensince/case/71567.html"><img src="docs/img/site-case-iphone.png" width="180" alt="Case #71567 on an iPhone"></a></p>

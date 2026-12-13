@@ -480,3 +480,11 @@ Measured facts only; each line says how it was measured.
   twice, the same 48 results as `eval/results/verify-20261206/`, each summary byte-identical. Docker sandbox (8 vCPU,
   Docker 28.0.4): 3 min 12 s. Build machine with no Docker daemon (16 vCPU, `BROKENSINCE_SANDBOX=local`, D44): 136 s.
   An earlier Docker attempt dropped its connection after 43 min with no output. `final/evidence/verify-all-20261213.md`.
+
+## Final-round kit: check from a fresh clone (13 Dec)
+
+- Fresh `git clone --depth 1` of `main` at `bcf2ba9`: 17 tracked files under `final/` (deck, FAQ, evidence, media),
+  no `final/private/`. SHA-256 of `final/deck.pdf`, `final/FAQ.md` and `final/media/ui-tour.mp4` match the working copy.
+- GitHub Actions: `ci` success on every commit from `f0f1f36` to `bcf2ba9`; `image` success on `c2a2588` (the last
+  commit that touches its paths); `pages` last ran on `296ae24`, success (`site/` unchanged since).
+- `README.md`: one link line to `final/deck.pdf` and `final/FAQ.md` (D50).
