@@ -465,3 +465,11 @@ Measured facts only; each line says how it was measured.
   `uv run brokensince verify 71567` = `PROVEN` (3.0.6 pass, 3.1.0 fail with ValueError, 3.1.1 pass).
 - GitHub Actions on `296ae24`: `ci`, `pages` and `image` all success.
 - All 49 links in `README.md` answer HTTP 200 without cookies (repo files checked through their GitHub page).
+
+## Signed image: build-provenance attestation (13 Dec)
+
+- `.github/workflows/image.yml`: the push job gets `id-token: write` + `attestations: write` and runs
+  `actions/attest-build-provenance` (pinned v4.2.2) on the pushed digest, stored in the registry. The registry job runs
+  `gh attestation verify oci://ghcr.io/aimanmalib/brokensince:<sha> -R aimanmalib/brokensince` before `docker run`.
+- `tests/test_image_workflow.py` (4 tests): pins, permissions, digest subject, both tags, verify before run; 2 of 4 red on
+  the old workflow. The live attestation is checked after the push (`final/evidence/image.md`, next step).
