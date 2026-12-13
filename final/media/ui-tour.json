@@ -1,0 +1,64 @@
+{
+  "about": "Shot list for the silent product tour. Pages come from site/ (the published GitHub Pages build); the terminal shot replays a recorded asciinema cast. Captions are drawn in the page; the video has no audio track.",
+  "site": "site",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "scale": 1.5,
+  "fps": 30,
+  "scroll_seconds": 1.2,
+  "crf": 20,
+  "caption_max_words": 12,
+  "shots": [
+    {
+      "page": "index.html",
+      "seconds": 9,
+      "caption": "Fix file ranked first: SIE 50 of 95 bugs, keyword search 21."
+    },
+    {
+      "page": "index.html",
+      "anchor": "#numbers",
+      "seconds": 9,
+      "caption": "Duplicates ranked first: SIE 28 of 66, keyword search 12."
+    },
+    {
+      "page": "case/71567.html",
+      "seconds": 11,
+      "scroll_to": "text=The failing test",
+      "caption": "Case #71567: the failing test passes on 3.0.6, fails on 3.1.0."
+    },
+    {
+      "page": "case/65518.html",
+      "anchor": "text=Closest earlier issues",
+      "seconds": 10,
+      "caption": "SIE Encode and Score list earlier issues; the agent judges duplicates."
+    },
+    {
+      "page": "open.html",
+      "seconds": 9,
+      "caption": "This week's queue: 20 open reports, 10 reproduced, nothing posted."
+    },
+    {
+      "page": "index.html",
+      "anchor": "#safety",
+      "seconds": 10,
+      "caption": "The guard blocks unsafe code; a person approves before pull request #3."
+    },
+    {
+      "cast": "video/v5/docker-recorded.cast",
+      "title": "docker run, recorded",
+      "hold_after": 9,
+      "caption": "One command, no network: the container checks the recorded result again."
+    },
+    {
+      "card": {
+        "title": "Check one result yourself",
+        "command": "docker run --rm --network none ghcr.io/aimanmalib/brokensince",
+        "note": "github.com/aimanmalib/brokensince"
+      },
+      "seconds": 7,
+      "caption": "Try it yourself; no clone and no key needed."
+    }
+  ]
+}
