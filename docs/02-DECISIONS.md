@@ -391,3 +391,10 @@ Rollback: `git revert` this commit, `uv run brokensince report`, upload the reve
 
 ## D48: README and deck name the MCP interface, not one client (9 Dec 2026)
 The MCP server works with any MCP client, so the README and the deck say «any MCP client» and give `claude mcp add …` as one example. `AI_USAGE.md` is gone: the event guide does not ask for it and nothing linked to it; the test that read it now checks README and README.ms only. The submitted video is unchanged. Rollback: `git revert` the two D48 commits.
+
+## D49: The final-round kit lives in `final/`; submitted material stays frozen (13 Dec 2026)
+BrokenSince is a finalist. The talk material (deck, FAQ, fresh evidence, silent product tour) goes in `final/`, next to the
+submitted material, which does not change: the hand-in form links `docs/deck.pdf` and video v5, so `deck/`, `docs/deck.pdf`,
+`video/`, `site/`, `eval/` and the product code stay as handed in. Files under `final/` are public, in English, and cite a
+repository file for every number. Spoken notes go in `final/private/`, which `.gitignore` keeps out of the repository.
+Rollback: `git rm -r final/` and drop the `final/private/` line from `.gitignore`.
